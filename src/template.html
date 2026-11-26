@@ -42,7 +42,7 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align
 .hrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
 .gh-btn{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);text-decoration:none;font-size:12.5px;font-weight:600;box-shadow:var(--shadow);transition:border-color .15s, transform .15s, background .15s}
 .gh-btn:hover{border-color:var(--ink);background:var(--raise);transform:translateY(-1px)}
-.gh-btn .gh-ic{width:15px;height:15px;fill:currentColor;flex:0 0 auto}
+.gh-ic{width:15px;height:15px;fill:currentColor;flex:0 0 auto}
 .gh-btn span{color:var(--ink3);font-weight:500}
 h1{font:600 31px/1.1 var(--serif);margin:0;letter-spacing:-.01em}
 .sub{color:var(--ink2);margin-top:6px;max-width:860px}
@@ -64,8 +64,8 @@ h1{font:600 31px/1.1 var(--serif);margin:0;letter-spacing:-.01em}
 .gs input{border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:9px;padding:7px 34px 7px 30px;font:inherit;width:320px;transition:border-color .15s, box-shadow .15s}
 .gs input:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .gs .mag{position:absolute;left:9px;top:9px;color:var(--ink3);pointer-events:none}
-.gs kbd{position:absolute;right:46px;top:8px;font:10.5px var(--mono);color:var(--ink3);background:var(--bg);border:1px solid var(--line2);border-radius:4px;padding:0 5px;pointer-events:none}
-#gsres{display:none;position:absolute;right:38px;top:40px;width:min(520px,92vw);max-height:70vh;overflow:auto;background:var(--raise);border:1px solid var(--line2);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.22);z-index:40;padding:6px}
+.gs kbd{position:absolute;right:84px;top:8px;font:10.5px var(--mono);color:var(--ink3);background:var(--bg);border:1px solid var(--line2);border-radius:4px;padding:0 5px;pointer-events:none}
+#gsres{display:none;position:absolute;right:76px;top:40px;width:min(520px,92vw);max-height:70vh;overflow:auto;background:var(--raise);border:1px solid var(--line2);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.22);z-index:40;padding:6px}
 #gsres.on{display:block}
 #gsres h5{margin:8px 8px 3px;font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3)}
 #gsres button{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;border:0;background:none;padding:5px 8px;border-radius:6px;cursor:pointer}
@@ -86,8 +86,8 @@ h1{font:600 31px/1.1 var(--serif);margin:0;letter-spacing:-.01em}
 .ribbon-bar .rh-prev{color:var(--ink3);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
 .ribbon-bar .rh-btn{margin-left:auto;font-size:12px;font-weight:600;color:var(--ink2);border:1px solid var(--line2);background:var(--bg);border-radius:999px;padding:2px 10px;white-space:nowrap;flex:0 0 auto}
 .ribbon-body{display:none;padding:0 10px 10px}
-.ribbon-box.open .ribbon-body{display:block}
-.ribbon-box.open .rh-prev{opacity:.5}
+.ribbon-box.is-open .ribbon-body{display:block}
+.ribbon-box.is-open .rh-prev{opacity:.5}
 .ribbon{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0}
 .rc{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px;cursor:pointer;font-size:12.5px;line-height:1.3;text-align:left;border-top:3px solid var(--c);transition:border-color .15s, transform .12s}
 .rc:hover{border-color:var(--ink3);border-top-color:var(--c);transform:translateY(-1px)}
@@ -333,8 +333,8 @@ table.ug{border-collapse:separate;border-spacing:3px;font-size:12px}
 .lin .me{font-weight:700;background:color-mix(in srgb,var(--lc) 25%,transparent);border-radius:3px;padding:0 3px}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px;margin:8px 0}
 .facts dt{color:var(--ink3)}.facts dd{margin:0}
-.open{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border-radius:8px;padding:6px 12px;text-decoration:none;font-weight:600;font-size:13px;margin:6px 6px 0 0;border:0;cursor:pointer}
-.open.ghost{background:none;color:var(--ink);border:1px solid var(--line2)}
+a.open,button.open{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border-radius:8px;padding:6px 12px;text-decoration:none;font-weight:600;font-size:13px;margin:6px 6px 0 0;border:0;cursor:pointer}
+a.open.ghost,button.open.ghost{background:none;color:var(--ink);border:1px solid var(--line2)}
 .cov{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:6px 10px;align-items:baseline}
 
 /* matrix */
@@ -578,7 +578,7 @@ footer{margin-top:28px;color:var(--ink3);font-size:12px;max-width:1000px}
 .pstats-head .ps-sub{font-size:12px;color:var(--ink3);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pstats-head .ps-tog{font-size:12px;font-weight:600;color:var(--ink2);border:1px solid var(--line2);background:var(--bg);border-radius:999px;padding:2px 10px;white-space:nowrap}
 .pstats-body{display:none;padding:4px 12px 12px;border-top:1px solid var(--line)}
-.pstats.open .pstats-body{display:block}
+.pstats.is-open .pstats-body{display:block}
 .pstats-grid{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.55fr);gap:14px 20px;align-items:start}
 .pstats h4{margin:4px 0 8px;font:600 13px/1.2 var(--serif);color:var(--ink2);display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pstats h4 small{font:400 11px ui-sans-serif,system-ui,sans-serif;color:var(--ink3)}
@@ -720,6 +720,7 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
     <svg class="ic mag"><use href="#i-search"/></svg>
     <input id="gs" placeholder="Search topics, skills, products, papers…" autocomplete="off" aria-label="Search everything">
     <kbd>/</kbd>
+    <a class="theme" href="https://github.com/Fikri-20/ai-engineering-field-map" target="_blank" rel="noopener" title="View repository on GitHub" aria-label="View repository on GitHub"><svg class="gh-ic" aria-hidden="true"><use href="#i-github"/></svg></a>
     <button class="theme" id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg class="ic"><use href="#i-theme"/></svg></button>
     <div id="gsres"></div>
   </div>
@@ -779,7 +780,7 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
     </div>
     <div class="grp" id="linchips" style="display:none"><span class="lab">Lineages</span></div>
   </div>
-  <div class="pstats open" id="pstats"></div>
+  <div class="pstats is-open" id="pstats"></div>
   <div class="bar" id="pbar-filters" style="padding:7px 12px;display:none">
     <div class="grp" id="lanechips"><span class="lab">Lanes</span></div>
     <div class="grp" id="yrchips"><span class="lab">Era</span>
@@ -959,7 +960,7 @@ $$("#ribbon [data-go]").forEach(c => c.onclick = () => nav("topic", c.dataset.go
 {
   const rb = $("#ribbonbox"), rtog = $("#ribbontog"), rbtn = $("#ribbonbtn");
   const setRibbon = open => {
-    rb.classList.toggle("open", open);
+    rb.classList.toggle("is-open", open);
     rtog.setAttribute("aria-expanded", open ? "true" : "false");
     rbtn.textContent = open ? "Hide ▴" : "Show ▾";
     try { localStorage.setItem("fieldmap-ribbon-open", open ? "1" : "0"); } catch (e) {}
@@ -968,7 +969,7 @@ $$("#ribbon [data-go]").forEach(c => c.onclick = () => nav("topic", c.dataset.go
   let initOpen = false;
   try { initOpen = localStorage.getItem("fieldmap-ribbon-open") === "1"; } catch (e) {}
   setRibbon(initOpen);
-  rtog.onclick = () => setRibbon(!rb.classList.contains("open"));
+  rtog.onclick = () => setRibbon(!rb.classList.contains("is-open"));
 }
 
 // ---------- MAP ----------
@@ -2233,7 +2234,7 @@ function drawPaperStats() {
   }));
   const colTots = Object.fromEntries(cols.map(([ck, , fn]) => [ck, items.filter(it => fn(it.p.y)).length]));
   const top3 = [...DOMS].sort((a, b) => byDom[b].length - byDom[a].length).slice(0, 3).map(d => `${DOM[d].short}: ${byDom[d].length}`).join(" · ");
-  box.classList.toggle("open", pstatsOpen);
+  box.classList.toggle("is-open", pstatsOpen);
   box.innerHTML = `<button class="pstats-head" id="pstatstog" type="button">
       <b>Papers Breakdown · ${items.length} papers across ${DOMS.length} categories</b>
       <span class="ps-sub">${esc(top3)} · 2026: ${colTots["2026"]} · 2025: ${colTots["2025"]}</span>
