@@ -39,6 +39,11 @@ button{font:inherit;color:inherit}
 .dedication .ar{direction:rtl;font-size:14px;color:var(--ink);font-weight:600}
 .dedication .en{font-size:12.5px;color:var(--ink2)}
 header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:end;margin-bottom:14px}
+.hrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.gh-btn{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);text-decoration:none;font-size:12.5px;font-weight:600;box-shadow:var(--shadow);transition:border-color .15s, transform .15s, background .15s}
+.gh-btn:hover{border-color:var(--ink);background:var(--raise);transform:translateY(-1px)}
+.gh-btn .gh-ic{width:15px;height:15px;fill:currentColor;flex:0 0 auto}
+.gh-btn span{color:var(--ink3);font-weight:500}
 h1{font:600 31px/1.1 var(--serif);margin:0;letter-spacing:-.01em}
 .sub{color:var(--ink2);margin-top:6px;max-width:860px}
 .stats{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
@@ -687,6 +692,7 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
   <symbol id="i-skill" viewBox="0 0 16 16"><path d="M2.5 8.5l2.5 2.5 5-5.5M10.5 3.5h3v3M2.5 13h11"/></symbol>
   <symbol id="i-industry" viewBox="0 0 16 16"><path d="M2 12.5l4-4 3 2.5 5-6.5M10.5 4.5H14V8"/></symbol>
   <symbol id="i-product" viewBox="0 0 16 16"><path d="M8 1.8L14 5v6l-6 3.2L2 11V5z"/><path d="M2 5l6 3.2L14 5M8 8.2v6"/></symbol>
+  <symbol id="i-github" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
 <!--graph:icon-->
   <symbol id="i-graph" viewBox="0 0 16 16"><circle cx="3.5" cy="4.5" r="1.9"/><circle cx="12.5" cy="3.5" r="1.9"/><circle cx="8.5" cy="12.5" r="1.9"/><path d="M5.3 4.3l5.3-.6M4.6 6.1l2.9 4.7M11.7 5.2l-2.4 5.5"/></symbol>
 <!--/graph:icon-->
@@ -699,7 +705,10 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
 </div>
 <header>
   <div>
-    <h1>The AI Engineering Field Map</h1>
+    <div class="hrow">
+      <h1>The AI Engineering Field Map</h1>
+      <a class="gh-btn" href="https://github.com/Fikri-20/ai-engineering-field-map" target="_blank" rel="noopener" title="Open repository on GitHub"><svg class="gh-ic" aria-hidden="true"><use href="#i-github"/></svg>GitHub <span>Fikri-20/ai-engineering-field-map ↗</span></a>
+    </div>
     <div class="sub">Four connected layers of AI mastery: the <b>knowledge map</b> (topics, papers, courses, books), <b>skills &amp; projects</b> (what to practise and ship), <b>industry</b> (how to pace and outpace the field, roles, live benchmarks and startups), and <b>products</b> (how real systems exploit AI breakthroughs). Every skill, project, role and product links straight back to the topics it builds on.</div>
   </div>
   <div class="stats" id="stats"></div>
@@ -942,7 +951,7 @@ $("#theme").onclick = () => {
   if (curView() === "papers") drawPapers();
 };
 try { const th = localStorage.getItem("fieldmap-theme"); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
-$("#foot").innerHTML = `Checked ${esc(D.updated)}. Four integrated layers: Knowledge (${D.topics.length} topics, ${Object.keys(D.papers).length} papers, ${D.sources.length} courses/books/guides), Skills &amp; Projects (${SKL.skills.length} skills, ${SKL.projects.length} projects), Industry (${IND.roles.length} roles, live benchmarks, ${((D.usecases || {}).startups || []).length} startups), and Products (${PRD.items.length} architecture teardowns). Text version: <a href="RESOURCE-MAP.md">RESOURCE-MAP.md</a> · Route: <a href="ROUTE.md">ROUTE.md</a> · Rebuild: <code>python3 src/build_map.py</code>.`;
+$("#foot").innerHTML = `Checked ${esc(D.updated)}. Four integrated layers: Knowledge (${D.topics.length} topics, ${Object.keys(D.papers).length} papers, ${D.sources.length} courses/books/guides), Skills &amp; Projects (${SKL.skills.length} skills, ${SKL.projects.length} projects), Industry (${IND.roles.length} roles, live benchmarks, ${((D.usecases || {}).startups || []).length} startups), and Products (${PRD.items.length} architecture teardowns). Repo: <a href="https://github.com/Fikri-20/ai-engineering-field-map" target="_blank" rel="noopener">Fikri-20/ai-engineering-field-map</a> · Text version: <a href="https://github.com/Fikri-20/ai-engineering-field-map/blob/main/RESOURCE-MAP.md" target="_blank" rel="noopener">RESOURCE-MAP.md</a> · Route: <a href="https://github.com/Fikri-20/ai-engineering-field-map/blob/main/ROUTE.md" target="_blank" rel="noopener">ROUTE.md</a> · Rebuild: <code>python3 src/build_map.py</code>.`;
 $("#ribboncnt").textContent = `${D.ribbon.length} highlights`;
 $("#ribbonprev").textContent = D.ribbon.slice(0, 3).map(x => x[1]).join(" · ") + "…";
 $("#ribbon").innerHTML = D.ribbon.map(([id, h]) => `<button class="rc" data-go="${id}" style="--c:var(--${T[id].dom})"><b>${esc(h)}</b><span>${esc(T[id].name)} →</span></button>`).join("");
