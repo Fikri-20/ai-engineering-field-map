@@ -1,0 +1,5314 @@
+# The AI Engineering Field Map
+
+**A map, not a plan.** Large language models sit inside language models, inside deep learning, inside machine learning. LLM applications are built on top: the five-rung engineering ladder (prompt → context → harness → loop → graph) and thirteen segmented application pools across four horizons — the core stack (model call, RAG, agents, voice, vision/audio/3D/avatars, product/UX), autonomous agent apps (coding/app builders/SRE, computer/browser/personal OS, research & multi-agent simulations), real-world verticals (enterprise ops, healthcare/legal/education/cybersecurity, data science/bio/formal verification), and emerging 2027+ applications (robotics & XR, playable neural worlds, agentic economies, continual/ephemeral software). Evaluation, safety, governance/privacy and operations cut across everything. Each topic lists its load-bearing papers, its state in November 2026, and the exact lecture, chapter or post that teaches it. The visual version — nested map, source lens, paper timeline with lineages, course catalogue by university, the library by shelf, coverage matrix — is [index.html](index.html).
+
+> Checked 26 November 2026: 111 topics, 658 papers, 110 university courses from 46 universities, 132 books, playbooks, guides, repo & paper tutorials (82 free to read online) and 149 videos, open courses, essays and feeds. Every arXiv id was verified against its title, and every link was fetched (a few publisher pages refuse automated checks). Regenerate with `python3 src/build_map.py`.
+
+## How to read it
+
+- **Domain** answers *which part of the field is this?* The domains nest: ML ⊃ DL ⊃ LM ⊃ LLM. Inside the LLM box, topics follow the model's life, from tokens to serving.
+- **Tier** answers *how deep does an AI engineer need it?* **Core** = everyone; **Working** = practitioner depth; **Deep** = specialist.
+- **Needs** lists the topics it assumes. That is the only ordering in the map — it is conceptual, not a schedule.
+- **★** marks the papers that define a topic's frame. Read those first. **Now** is the state as of November 2026.
+
+## What changed in 2026
+
+- **The harness, not the model, is the differentiator** — Named in February 2026 by OpenAI's 'Harness engineering' post. Automated harness adaptation lets small models reach ~90% of LLM performance at ~4% of the cost, but scaffolding is model-relative ('Harness Recession').
+- **Loops prompt the agent; engineers write loops** — Named in June 2026 after Boris Cherny (Claude Code): 'I don't prompt Claude anymore… my job is to write loops.' Karpathy's autoresearch and Huntley's Ralph loop are the reference examples.
+- **Conditional memory (Engram) joins sparse MoE** — The open frontier is ultra-sparse MoE paired with conditional memory: DeepSeek's Engram (2601.07372) adds O(1) hashed N-gram memory lookups alongside MoE routing, while Kimi K3.1 Pro scales to 2,800B total / 104B active parameters.
+- **FlashAttention-4 & native NVFP4 on Blackwell** — FlashAttention-4 (Mar 2026) co-designs asymmetric pipelines and software-emulated exponentials for Blackwell tensor memory, while TileLang and CuTe DSLs are replacing hand-written CUDA.
+- **Agentic benchmarks replaced saturated ones** — Dead or saturated: MMLU, HumanEval, SWE-bench Verified, GAIA. Live: Terminal-Bench, τ³-bench, MCP Atlas, OSWorld-Verified, ARC-AGI-2/3, HLE, GPQA Diamond (Landscape, Nov 2026).
+- **MCP went stateless (2026-07-28)** — MCP 2026-07-28: stateless core, multi-round-trip requests, header routing, cacheable lists; Linux Foundation governance; ~0.5B SDK downloads a month (Landscape, Nov 2026). MCP 2026-07-28 removed protocol sessions and the initialize handshake, added server discovery, multi-round-trip requests and cacheable lists, and deprecated Roots, Sampling and Logging. MCP, goose and AGENTS.md moved to the Linux Foundation's Agentic AI Foundation (Dec 2025). Agent Skills became an open standard (agentskills.io, Dec 2025); A2A reached v1.0 (Mar 2026).
+- **Hybrid MoE + DeltaNet/Mamba + test-time memory ship** — Hybrids are production defaults: Nemotron 3 Super mixes MoE + Mamba + attention, Gated DeltaNet-2 and Qwen3.8-Next push linear-attention hybrids, and Titans / Test-Time Training update fast memory weights at inference time.
+- **Generalist world models (Cosmos 3) & open-world VLAs (π0.7)** — Generalist world models (Cosmos 3, V-JEPA 2) now couple simulation with reasoning and action, while open-world VLAs like π0.7 transfer zero-shot across unseen robot tasks.
+- **Tokenizer inflation & billed thinking tokens** — Per-token prices are not comparable across vendors (tokenizer inflation, billed thinking tokens); only cost per successful task on your data is. Keep a MIGRATIONS.md (Landscape, Nov 2026).
+- **Agentic search (grep) beat vector RAG for code** — For code, agentic search won: Claude Code dropped its vector index for grep/glob/read. A May 2026 paper found grep beat vector retrieval in four harnesses, but the result swung with how tool output was returned. Chroma's Context-1 (Mar 2026) is a 20B search subagent that prunes its own context. For documents, multilingual text and large corpora, embeddings still earn their place. 'RAG is dead' means naive single-vector RAG, not retrieval.
+- **OpenAI winds down fine-tuning; open LoRA hosts take over** — OpenAI is winding down its fine-tuning platform (no new users). Open-weight hosts carry on: Together and Fireworks (SFT, DPO, RL), Thinking Machines' Tinker (LoRA on 28+ open models), and Unsloth on one GPU. The rule every source agrees on: evals, then prompt, then retrieval for knowledge, then fine-tune for behaviour (format, tone, a small model for one job), then distil.
+- **EU labelling of AI media applies (2 Aug 2026)** — Artificial Analysis image arena (Nov 2026): GPT Image 2.6 leads at about $211 per 1k images; Nano Banana 2.1 is close at $34; the best open weights (MiniMax H3-Image, Qwen-Image-2.1, FLUX 3 Klein) trail by about 150 Elo. Video: Wan 3.0 leads at $12 per minute. OpenAI closed the Sora API on 24 Sep 2026. EU AI Act Article 50 applies from 2 Aug 2026: generated media must be marked in machine-readable form (Code of Practice final 10 Jun 2026).
+
+## The map at a glance
+
+```
+┌ Machine Learning ─────────────────────────────────────────────────────────────┐
+│  ┌ Deep Learning ──────────────────────────────────────────────────────────┐  │
+│  │  ┌ Language Models ─────────────────────────────────────────────────┐   │  │
+│  │  │  ┌ Large Language Models ─────────────────────────────────────┐  │   │  │
+│  │  │  │ tokens & data → architecture → pretraining → post-training │  │   │  │
+│  │  │  │ → inference & serving · inside the model                   │  │   │  │
+│  │  │  └────────────────────────────────────────────────────────────┘  │   │  │
+│  │  └──────────────────────────────────────────────────────────────────┘   │  │
+│  └─────────────────────────────────────────────────────────────────────────┘  │
+└───────────────────────────────────────────────────────────────────────────────┘
+                 ↓ built on the model
+┌ LLM Applications ─────────────────────────────────────────────────────────────┐
+│ Ladder:     prompt → context → harness → loop → graph                         │
+│ Core stack: model call · RAG & knowledge · agents · voice · media · product   │
+│ Agent apps: software & coding · computer/browser/OS · research & simulations  │
+│ Verticals:  enterprise & ops · regulated verticals · science & formal         │
+│ Future 27+: robotics & XR · playable worlds · agent economies · evolving apps │
+└───────────────────────────────────────────────────────────────────────────────┘
+Cross-cuts at every level: evaluation · safety & security · governance & privacy · operations
+Research frontier: multimodal & omni · diffusion LMs · world models & VLA · continual & TTT · automated research
+```
+
+| Where | Topics |
+| --- | --- |
+| **Machine Learning** | Linear algebra & calculus · Probability, information & loss · Classical models: linear, trees, SVMs *(working)* · Generalisation & evaluation basics · Reinforcement learning basics *(working)* |
+| **Deep Learning** | Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual *(working)* · Deep generative models: VAE, GAN, diffusion *(deep)* |
+| **Language Models** | Statistical LMs & perplexity *(working)* · Embeddings & vector spaces · Neural LMs, seq2seq & attention *(working)* · The Transformer · Pretrain-then-finetune: BERT, GPT, T5 |
+| **LLM · Tokens & data** | Tokenization · Pretraining & synthetic data *(working)* |
+| **LLM · Architecture** | Modern block: RMSNorm, SwiGLU, GQA, MLA *(working)* · Position & long context *(working)* · Mixture of experts *(working)* · Hybrid & sub-quadratic architectures *(deep)* |
+| **LLM · Pretraining at scale** | Scaling laws & compute budgets *(working)* · Distributed training & precision *(deep)* · A pretraining run, end to end *(working)* |
+| **LLM · Post-training** | Instruction tuning (SFT) · Preference alignment: RLHF, DPO · RL with verifiable rewards & reasoning *(working)* · Training agents (agentic RL) *(deep)* · Parameter-efficient fine-tuning · Distillation & small models *(working)* |
+| **LLM · Inference & serving** | GPU performance & the roofline *(working)* · Kernels & FlashAttention *(deep)* · Memory maths & the KV cache · Serving: batching, paging, prefix caching *(working)* · Quantization *(working)* · Decoding, sampling & speculation |
+| **LLM · Inside the model** | Mechanistic interpretability *(deep)* · In-context learning & emergence *(working)* |
+| **The engineering ladder** | Prompt engineering · Context engineering · Harness engineering · Loop engineering *(working)* · Graph engineering *(deep)* |
+| **The model call** | Structured output & function calling · Routing, caching & the gateway · Choosing models: APIs, open weights & self-hosting · Prompt, RAG or fine-tune? Adapting a model to your product · Local & on-device LLM apps *(working)* |
+| **RAG & knowledge** | Ingestion, chunking & vector databases · Search & retrieval · RAG pipelines · Query understanding & agentic RAG *(working)* · Evaluating RAG · GraphRAG & structured knowledge *(working)* · Text-to-SQL & structured data *(working)* · Document AI & multimodal RAG *(working)* |
+| **Agents** | Tool use & the agent loop · Agent frameworks & SDKs · Workflow patterns, durable execution & human-in-the-loop *(working)* · Planning & reasoning in agents *(working)* · Agent memory *(working)* · Protocols & skills: MCP, A2A *(working)* · Agent sandboxes, code execution & permissions *(working)* |
+| **Voice & speech** | Real-time voice agents *(working)* · Speech-to-text (ASR) *(working)* · Text-to-speech & voice design *(working)* · Speech-to-speech & full-duplex models *(deep)* |
+| **Vision, audio & generative media** | Vision-language apps: images, documents, video & screens *(working)* · Image & video generation in products *(working)* · Music, audio & 3D/spatial generation *(deep)* · Digital humans, avatars & real-time video *(deep)* |
+| **Product, UX & growth** | AI product & UX: streaming, generative UI, trust *(working)* · Search, recommendations & conversational commerce *(working)* · Data flywheels, HITL & continuous improvement *(working)* |
+| **Software & coding agents** | Coding-agent harnesses *(working)* · Evaluating coding agents *(working)* · Prompt-to-app & full-stack vibe builders *(working)* · Code review, testing & SRE/DevOps agents *(working)* |
+| **Computer, browser & OS agents** | GUI & OS computer-use agents *(deep)* · Browser & web-automation agents *(working)* · Personal, OS & ambient background agents *(working)* |
+| **Research & multi-agent systems** | Multi-agent systems *(deep)* · Deep research & self-improving agents *(deep)* · Multi-agent social, market & user simulations *(deep)* |
+| **Enterprise & business ops** | Customer support & service agents *(working)* · Enterprise search, copilots & knowledge workspaces *(working)* · Back-office, finance, sales & workflow automation *(working)* |
+| **Regulated & high-stakes verticals** | Healthcare, clinical & medical AI *(deep)* · Legal, contract & compliance AI *(deep)* · Education, tutoring & adaptive learning *(working)* · Cybersecurity, SOC & vulnerability agents *(deep)* |
+| **Science, data & formal reasoning** | Data science, analytics & ML-engineering agents *(working)* · Biology, chemistry & materials AI *(deep)* · Math, theorem proving & formal verification *(deep)* |
+| **Future & emerging apps (2027+)** | Embodied robotics & spatial/XR assistants *(deep)* · Playable neural worlds & AI-native games *(deep)* · Agentic commerce, wallets & autonomous orgs *(deep)* · Continual-learning & ephemeral software *(deep)* |
+| **Evaluation** | Benchmarks & contamination · Error analysis & LLM judges · Agent evaluation & reliability *(working)* |
+| **Safety & security** | Prompt injection & agent security · Guardrails & safety training *(working)* |
+| **Governance & privacy** | AI governance, regulation, IP & auditability *(working)* · Privacy, PII, confidential AI & unlearning *(working)* |
+| **Operations** | Observability & tracing *(working)* · Cost, unit economics & model lifecycle |
+| **Research frontier** | Vision-language & omni models *(deep)* · Diffusion language models *(deep)* · World models & embodied agents (VLA) *(deep)* · Automated research & open-ended discovery *(deep)* · Continual learning & test-time training *(deep)* |
+
+## The engineering ladder, in one table
+
+| Rung | Named | Engineers | Question | Framing papers |
+| --- | --- | --- | --- | --- |
+| 1. **Prompt engineering** | 2020–2024 | One call | How do I phrase one call so the model does the task? | [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165); [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903); [The Prompt Report](https://arxiv.org/abs/2406.06608) |
+| 2. **Context engineering** | mid-2025 | The context window | What does the model see on this turn — and what is left out? | [A Survey of Context Engineering for Large Language Models](https://arxiv.org/abs/2507.13334); [Agentic Context Engineering](https://arxiv.org/abs/2510.04618) |
+| 3. **Harness engineering** | Feb 2026 | One step under rules | What system surrounds the model — and what does it enforce? | [Better Harnesses, Smaller Models](https://arxiv.org/abs/2607.08938); [Harness Engineering for Language Agents](https://www.preprints.org/manuscript/202603.1756) |
+| 4. **Loop engineering** | Jun 2026 | The whole run | What runs the agent when nobody is typing? | [Self-Refine](https://arxiv.org/abs/2303.17651); [AlphaEvolve](https://arxiv.org/abs/2506.13131) |
+| 5. **Graph engineering** | late Jul 2026 | An organisation of agents | When one loop is not enough, how do many agents, tools and humans coordinate? | [Graph Engineering in the Era of LLM Agents](https://arxiv.org/abs/2608.21156); [Language Agents as Optimizable Graphs](https://arxiv.org/abs/2402.16823) |
+
+## Machine Learning
+
+*How does a program learn a function from data?* A model, a loss and a reason to trust it on new data.
+
+### Linear algebra & calculus  ·  Core
+
+**Question.** What does a matrix do to a vector, and what is a gradient?  
+**You have it when** you can read a matrix product as a change of coordinates, state the chain rule for a composition, and say what the SVD keeps.  
+**Unlocks.** Backprop & autograd · Embeddings & vector spaces  
+
+**Papers.**
+
+- ★ [The Matrix Calculus You Need For Deep Learning](https://arxiv.org/abs/1802.01528) — Parr & Howard (2018). Every derivative a network needs, derived from scratch with no prior matrix calculus.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS229](https://cs229.stanford.edu/)** · Section notes · linear algebra review — The review handout generations of students started from
+  - **[MIT 18.06](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/)** · Lectures 1–21, 29 · elimination to eigenvalues and the SVD — The standard first course
+  - **[MIT 18.065](https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/)** · SVD and low-rank lectures — Why low rank is everywhere, from LoRA to embeddings
+  - **[Tübingen · Mathematics for Machine Learning](https://www.youtube.com/playlist?list=PL05umP7R6ij1a6KdEy8PVE9zoCv6SlHRS)** · Linear algebra and calculus blocks — A lecture course on exactly the maths ML uses
+- *Books*
+  - **[Maths for ML](https://mml-book.github.io/)** · Ch. 2–5 · linear algebra, analytic geometry, decompositions, vector calculus — Exactly the linear algebra and calculus ML uses
+  - **[Strang · Linear Algebra](https://math.mit.edu/~gs/linearalgebra/ila6/indexila6.html)** · Ch. 1–7 · vectors to eigenvalues and the SVD — The standard first course, by its best-known teacher
+  - **[Linear Algebra Done Right](https://linear.axler.net/)** · Ch. 1–3, 5–7 · vector spaces, linear maps, eigenvalues, inner products, SVD — The proofs behind what Strang shows by example
+  - **[Alice in a Differentiable Wonderland](https://www.sscardapane.it/alice-book/)** · Ch. 2 · mathematical preliminaries — Linear algebra and gradients in 30 pages
+  - **[Goodfellow · Deep Learning](https://www.deeplearningbook.org/)** · Ch. 2 · linear algebra — A 20-page review aimed at deep learning
+  - **[Why Machines Learn](https://anilananthaswamy.com/why-machines-learn)** · Vectors and matrices chapters — Linear algebra with a reason to care
+  - **[Tensor Puzzles (Repo)](https://github.com/srush/Tensor-Puzzles)** · 21 broadcasting and indexing puzzles — Fluency with tensor shapes, strides and vectorised maths
+- *Videos & visual guides*
+  - **[3Blue1Brown](https://www.3blue1brown.com/topics/neural-networks)** · [Essence of Linear Algebra · Essence of Calculus](https://www.3blue1brown.com/topics/linear-algebra) — The pictures, before any symbol
+
+### Probability, information & loss  ·  Core
+
+**Question.** Why is the loss cross-entropy, and what is a bit?  
+**You have it when** you can say what a loss of 2.0 nats means and why perplexity is exp(loss).  
+**Unlocks.** Classical models: linear, trees, SVMs · Generalisation & evaluation basics · Reinforcement learning basics · Backprop & autograd · Statistical LMs & perplexity · Embeddings & vector spaces · Tokenization  
+
+**Papers.**
+
+- ★ [A Mathematical Theory of Communication](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf) — Shannon (1948). Entropy, cross-entropy, bits; the units of every loss you will write.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS229](https://cs229.stanford.edu/)** · Notes · probability review, GLMs — Likelihood → loss
+  - **[Stanford CS109](https://web.stanford.edu/class/cs109/)** · Whole course · random variables to maximum likelihood — The gentlest rigorous route to likelihood and cross-entropy
+  - **[MIT 6.041](https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/)** · Units 1–2 and Bayesian inference — Probability and inference with full problem sets
+  - **[CMU 10-301/601](https://www.mlcourse.org/10601)** · MLE, MAP and probabilistic models lectures — Likelihood, clearly
+  - **[Berkeley CS189/289A](https://eecs189.org/)** · Maximum likelihood and Gaussian lectures — Probability as the base of every loss
+  - **[Berkeley CS188](https://inst.eecs.berkeley.edu/~cs188/)** · Probability and Bayes-net lectures — Inference by hand
+  - **[Harvard CS50 AI](https://cs50.harvard.edu/ai/)** · Uncertainty week — Probability and Bayes nets from zero
+  - **[Harvard Stat 110](https://www.youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo)** · Lectures 1–20 · conditioning, random variables, expectation — Probability taught through stories
+  - **[Tübingen · Mathematics for Machine Learning](https://www.youtube.com/playlist?list=PL05umP7R6ij1a6KdEy8PVE9zoCv6SlHRS)** · Probability and statistics blocks — With a statistician's care
+  - **[Tübingen · Probabilistic Machine Learning](https://www.youtube.com/playlist?list=PL05umP7R6ij0hPfU7Yuz8J9WXjlb3MFjm)** · Lectures on probabilistic reasoning and Gaussian inference — Probability as a way of thinking, not a prerequisite
+  - **[Cambridge · Information Theory, Pattern Recognition and Neural Networks](https://www.inference.org.uk/itprnn_lectures/)** · Lectures 1–8 · entropy, source coding, inference — Information theory from its best teacher
+- *Books*
+  - **[Understanding DL](https://udlbook.github.io/udlbook/)** · Loss functions chapter — Every loss as a likelihood
+  - **[ISLR / ISLP](https://www.statlearning.com/)** · Statistical learning chapter — The vocabulary, gently
+  - **[Maths for ML](https://mml-book.github.io/)** · Ch. 6 · probability and distributions — Probability with ML's notation
+  - **[Blitzstein · Probability](https://probabilitybook.net)** · Ch. 1–5, 7, 9 · conditioning, random variables, expectation, joint distributions — Probability intuition that survives contact with real problems
+  - **[MacKay · ITILA](http://www.inference.org.uk/mackay/itila/)** · Ch. 1–6 · entropy, the source coding theorem, codes — Why cross-entropy is the loss, and what a bit is
+  - **[Bishop · PRML](https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/)** · Ch. 1–2 · probability, decision theory, information theory, distributions — The probabilistic view every later paper assumes
+  - **[Murphy · PML 1](https://probml.github.io/pml-book/book1.html)** · Ch. 2–6 · probability, statistics, decision theory, information theory — The most complete single treatment
+  - **[Goodfellow · Deep Learning](https://www.deeplearningbook.org/)** · Ch. 3 · probability and information theory — The same, for probability
+  - **[Bishop & Bishop](https://www.bishopbook.com/)** · Ch. 2–3 · probabilities; standard distributions — Bishop's probability chapters, updated
+- *Videos & visual guides*
+  - **[Zero to Hero](https://karpathy.ai/zero-to-hero.html)** · makemore part 1 — Negative log-likelihood on a bigram model
+  - **[colah's blog](https://colah.github.io/)** · [Visual Information Theory](https://colah.github.io/posts/2015-09-Visual-Information/) — Entropy, cross-entropy and KL as pictures
+  - **[StatQuest](https://statquest.org/video-index/)** · Statistics fundamentals playlist · likelihood, p-values, distributions — The slowest, clearest statistics on video
+
+### Classical models: linear, trees, SVMs  ·  Working
+
+**Question.** What are the strong non-neural baselines, and when do they still win?  
+**You have it when** you can fit logistic regression and gradient-boosted trees and say when they beat an LLM call.  
+**Needs.** Probability, information & loss  
+
+**Papers.**
+
+- ★ [Random Forests](https://doi.org/10.1023/A:1010933404324) — Breiman (2001). Bagged decision trees with random features; still a default for tabular data.
+- ★ [XGBoost: A Scalable Tree Boosting System](https://arxiv.org/abs/1603.02754) — Chen & Guestrin (2016). Gradient-boosted trees, engineered; what wins on tables before any network.
+- [Support-Vector Networks](https://doi.org/10.1007/BF00994018) — Cortes & Vapnik (1995). Maximum-margin classifiers and kernels: the strongest pre-deep-learning model.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS229](https://cs229.stanford.edu/)** · Linear models, SVMs, ensembles — The maths
+  - **[Stanford CS221](https://cs221.stanford.edu/)** · Machine-learning module — Linear predictors and losses, quickly
+  - **[MIT 6.390](https://introml.mit.edu/)** · Notes · regression, classification — Concise and current
+  - **[CMU 10-301/601](https://www.mlcourse.org/10601)** · Decision trees, linear models and ensembles lectures — The classical toolkit
+  - **[Berkeley CS189/289A](https://eecs189.org/)** · Regression, classification and decision-tree lectures — With Berkeley's mathematical bent
+  - **[Harvard CS50 AI](https://cs50.harvard.edu/ai/)** · Learning week — Classical ML with a project
+  - **[Cornell CS4780](https://www.cs.cornell.edu/courses/cs4780/2018fa/)** · Lectures and notes · perceptron to boosting — Classical models with intuition and proofs
+  - **[Cornell CS 5785](https://github.com/kuleshov/cornell-cs5785-2025-applied-ml)** · Lecture notebooks · supervised learning algorithms — Each algorithm with maths and code together
+  - **[Caltech CS156](https://work.caltech.edu/telecourse)** · Linear-model, SVM and kernel lectures — Classical models, tightly argued
+  - **[Coursera · DeepLearning.AI · Machine Learning Specialization](https://www.coursera.org/specializations/machine-learning-introduction)** · Courses 1–2 · regression, classification & decision trees — The clearest practical entry point to classical ML
+- *Books*
+  - **[ISLR / ISLP](https://www.statlearning.com/)** · Classification, trees & boosting chapters — The classical toolkit with labs
+  - **[Maths for ML](https://mml-book.github.io/)** · Ch. 9, 12 · linear regression; support vector machines — Two classical models derived end to end
+  - **[Elements of Statistical Learning](https://hastie.su.domains/ElemStatLearn/)** · Ch. 3–4, 9–10, 15 · linear methods, trees, boosting, random forests — The derivations ISLR leaves out
+  - **[Bishop · PRML](https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/)** · Ch. 3–4, 6–7 · linear models, kernels, SVMs — Classical models as Bayesian inference
+  - **[Murphy · PML 1](https://probml.github.io/pml-book/book1.html)** · Ch. 9–11, 18 · discriminant analysis, logistic and linear regression, trees and ensembles — Classical models, current notation
+  - **[Understanding ML](https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/)** · Ch. 9–10, 15 · linear predictors, boosting, SVMs — The same models, with their guarantees
+  - **[Géron · Hands-On ML](https://github.com/ageron/handson-mlp)** · Part I · classification, linear models, trees, ensembles with Scikit-Learn — Fit, tune and compare every classical model in code
+  - **[Raschka · ML with PyTorch](https://github.com/rasbt/machine-learning-book)** · Ch. 2–7 · perceptron to ensembles — Each classical algorithm coded before the library call
+  - **[100-Page ML Book](https://themlbook.com/)** · Ch. 3 · fundamental algorithms — Five models in twenty pages
+  - **[Molnar · Interpretable ML](https://christophm.github.io/interpretable-ml-book/)** · Interpretable models; SHAP; permutation importance — Explaining the classical baseline you ship
+  - **[Russell & Norvig · AIMA](https://aima.cs.berkeley.edu/)** · Ch. 19 · learning from examples — Classical learning in the wider AI picture
+  - **[Why Machines Learn](https://anilananthaswamy.com/why-machines-learn)** · Perceptron, nearest-neighbour and SVM chapters — Each idea with the person who found it
+- *Videos & visual guides*
+  - **[StatQuest](https://statquest.org/video-index/)** · Regression, trees, random forests, gradient boosting and XGBoost videos — Each algorithm worked by hand
+- *Open courses & repos*
+  - **[Ng specializations](https://www.deeplearning.ai/courses/machine-learning-specialization/)** · ML Specialization · courses 1–2 — Regression, classification and trees for beginners
+- *Essays & practitioner shelves*
+  - **[Eugene Yan patterns](https://eugeneyan.com/writing/llm-patterns/)** · When to use a classifier instead — The classifier-vs-LLM decision
+
+### Generalisation & evaluation basics  ·  Core
+
+**Question.** When does a model that fits the data also predict new data?  
+**You have it when** you can tell over- from under-fitting, hold out data honestly and read a calibration curve.  
+**Needs.** Probability, information & loss  
+
+**Papers.**
+
+- ★ [Statistical Modeling: The Two Cultures](https://doi.org/10.1214/ss/1009213726) — Breiman (2001). Why a good predictor is not a good explanation; the bias/variance culture war.
+- [On Calibration of Modern Neural Networks](https://arxiv.org/abs/1706.04599) — Guo, Pleiss, Sun & Weinberger (2017). Confidence is not accuracy; ECE and reliability diagrams.
+- [Understanding deep learning requires rethinking generalization](https://arxiv.org/abs/1611.03530) — Zhang et al. (2016). Networks fit random labels perfectly, so classical capacity arguments cannot explain why they generalise.
+- [Deep Double Descent: Where Bigger Models and More Data Hurt](https://arxiv.org/abs/1912.02292) — Nakkiran et al. (2019). Test error falls, rises, then falls again as models grow: the curve the textbook bias–variance picture omits.
+- [Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets](https://arxiv.org/abs/2201.02177) — Power et al. (2022). Generalisation can arrive long after the training loss hits zero.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS229](https://cs229.stanford.edu/)** · Bias–variance, regularisation — The classical frame
+  - **[Stanford CS329S](https://stanford-cs329s.github.io/)** · Model development and offline evaluation notes — Evaluation as it happens before a launch
+  - **[MIT 6.390](https://introml.mit.edu/)** · Notes · regularisation, validation — The standard discipline, briefly
+  - **[MIT 6.7960](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/)** · Generalisation lectures — What theory says about over-parameterised networks
+  - **[CMU 10-301/601](https://www.mlcourse.org/10601)** · Learning theory and regularisation lectures — PAC learning at a first-course level
+  - **[CMU 17-645](https://mlip-cmu.github.io/)** · Model quality and testing-in-production lectures — Evaluation beyond a held-out set
+  - **[Berkeley CS189/289A](https://eecs189.org/)** · Bias–variance and validation lectures — The decomposition, derived
+  - **[Cornell CS4780](https://www.cs.cornell.edu/courses/cs4780/2018fa/)** · Bias–variance and model-selection lectures — The clearest lecture on the decomposition
+  - **[Cornell CS 5785](https://github.com/kuleshov/cornell-cs5785-2025-applied-ml)** · Evaluation and overfitting notebooks — Diagnose a model with learning curves
+  - **[Caltech CS156](https://work.caltech.edu/telecourse)** · Lectures 2, 5–8 · feasibility of learning, VC dimension, bias–variance — The best lectures on why generalisation is possible
+  - **[Coursera · DeepLearning.AI · Machine Learning Specialization](https://www.coursera.org/specializations/machine-learning-introduction)** · Course 2 · bias, variance & error analysis — Diagnosing underfitting and overfitting systematically
+- *Books*
+  - **[ISLR / ISLP](https://www.statlearning.com/)** · Resampling & model selection chapters — Cross-validation done right
+  - **[Understanding DL](https://udlbook.github.io/udlbook/)** · Measuring performance; regularisation — Double descent and the modern view
+  - **[MacKay · ITILA](http://www.inference.org.uk/mackay/itila/)** · Ch. 28 · model comparison and Occam's razor — The Bayesian reason simpler models generalise
+  - **[Elements of Statistical Learning](https://hastie.su.domains/ElemStatLearn/)** · Ch. 7 · model assessment and selection — Bias, variance, cross-validation and the bootstrap in full
+  - **[Bishop · PRML](https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/)** · Ch. 1.3, 3.2 · model selection; bias–variance — The decomposition, derived
+  - **[Understanding ML](https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/)** · Ch. 2–7 · PAC learning, VC dimension, the bias–complexity trade-off — What a generalisation guarantee actually says
+  - **[Géron · Hands-On ML](https://github.com/ageron/handson-mlp)** · Ch. 2–3 · an end-to-end project; classification metrics — Train/test discipline on a real dataset
+  - **[100-Page ML Book](https://themlbook.com/)** · Ch. 5 · basic practice — Splits, regularisation and metrics, compressed
+  - **[Patterns, Predictions, and Actions](https://mlstory.org/)** · Generalisation chapter — What theory explains about deep learning, and what it does not
+  - **[Huyen · Designing ML Systems](https://github.com/chiphuyen/dmls-book)** · Ch. 4–6 · training data, features, offline evaluation — Leakage and evaluation as they happen in production
+  - **[ML in Production](https://mlip-cmu.github.io/book/)** · Part on quality assurance · model quality, testing in production — What 'the model is good' means once users arrive
+- *Videos & visual guides*
+  - **[StatQuest](https://statquest.org/video-index/)** · Bias and variance, cross-validation, ROC and AUC videos — The evaluation vocabulary, one idea per video
+  - **[Welch Labs](https://www.youtube.com/@WelchLabs)** · Double-descent video — Why bigger models can generalise better
+- *Open courses & repos*
+  - **[Ng specializations](https://www.deeplearning.ai/courses/machine-learning-specialization/)** · ML Specialization · advice for applying machine learning — Bias, variance and what to try next
+
+### Reinforcement learning basics  ·  Working
+
+**Question.** How does an agent learn from reward instead of labels?  
+**You have it when** you can write a policy-gradient update and explain why RLHF and GRPO are policy gradients.  
+**Needs.** Probability, information & loss  
+**Unlocks.** Preference alignment: RLHF, DPO · World models & embodied agents (VLA)  
+
+**Papers.**
+
+- ★ [Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning](https://doi.org/10.1007/BF00992696) — Williams (1992). REINFORCE: the policy gradient every RLHF and GRPO loss descends from.
+- ★ [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347) — Schulman, Wolski, Dhariwal, Radford & Klimov (2017). The RL algorithm behind RLHF; trust regions made practical.
+- [Playing Atari with Deep Reinforcement Learning](https://arxiv.org/abs/1312.5602) — Mnih et al. (2013). Deep RL from pixels; the start of deep reinforcement learning.
+- [Mastering the game of Go with deep neural networks and tree search](https://www.nature.com/articles/nature16961) — Silver et al. (2016). Policy and value networks plus search: the template that test-time compute still follows.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS234](https://web.stanford.edu/class/cs234/)** · Policy gradient & PPO lectures — The course
+  - **[Stanford CME295](https://cme295.stanford.edu/syllabus/)** · L4 · RL with LLMs — From PPO to GRPO in one lecture
+  - **[Stanford CS224R](https://cs224r.stanford.edu/)** · Imitation learning, policy gradient and actor-critic lectures — A current deep-RL sequence with homework
+  - **[Stanford CS221](https://cs221.stanford.edu/)** · Markov decision processes and RL modules — States, rewards and policies from the planning side
+  - **[Berkeley CS285](https://rail.eecs.berkeley.edu/deeprlcourse/)** · Policy gradient, actor-critic and Q-learning lectures — The derivations that PPO and GRPO rest on
+  - **[Berkeley CS188](https://inst.eecs.berkeley.edu/~cs188/)** · MDP and reinforcement-learning lectures; project 3 — Value iteration and Q-learning you can watch play
+  - **[UCL · Reinforcement Learning Lecture Series](https://www.youtube.com/playlist?list=PLqYmG7hTraZDVH599EItlEWsUOsJbAodm)** · Lectures 1–9 · MDPs to policy gradients and actor-critic — The reference lectures, by the people who wrote the algorithms
+  - **[UCL · Reinforcement Learning (David Silver)](https://davidstarsilver.wordpress.com/teaching/)** · Lectures 1–7 · MDPs, dynamic programming, model-free control, policy gradient — Still the clearest introduction
+  - **[Coursera · DeepLearning.AI · Machine Learning Specialization](https://www.coursera.org/specializations/machine-learning-introduction)** · Course 3 · recommender systems & intro RL — Intuitive first exposure to state-action values
+- *Books*
+  - **[Sutton & Barto](http://incompleteideas.net/book/the-book-2nd.html)** · Ch. 3 MDPs · Ch. 13 policy gradients — The textbook
+  - **[Murphy · PML 2](https://probml.github.io/pml-book/book2.html)** · Ch. 34–35 · decision making under uncertainty; reinforcement learning — RL as probabilistic inference
+  - **[Russell & Norvig · AIMA](https://aima.cs.berkeley.edu/)** · Ch. 17, 22 · Markov decision processes; reinforcement learning — MDPs introduced from planning
+  - **[Understanding DL](https://udlbook.github.io/udlbook/)** · Ch. 19 · reinforcement learning — A compact deep-RL chapter
+  - **[Murphy · RL Overview](https://arxiv.org/abs/2412.05265)** · Value-based and policy-based chapters — Sutton & Barto's content at 2025 speed
+  - **[Zhao · Math of RL](https://github.com/MathFoundationRL/Book-Mathematical-Foundation-of-Reinforcement-Learning)** · Ch. 1–3, 9 · Bellman equations; policy gradient methods — The cleanest derivation of the policy gradient
+  - **[The Alignment Problem](https://brianchristian.org/the-alignment-problem/)** · Part II · agency — Reward, shaping and curiosity as a story
+  - **[ARENA 3.0 (Tutorials)](https://www.arena.education/)** · Ch. 2 · DQN, PPO and RLHF coding labs — Implement RL algorithms against automated tests
+- *Open courses & repos*
+  - **[Hugging Face courses](https://huggingface.co/learn)** · Deep RL Course — Hands-on RL
+  - **[Spinning Up in Deep RL](https://spinningup.openai.com/)** · Introduction to RL parts 1–3 · the PPO page — Policy gradients derived in three pages, then PPO as code
+  - **[ARENA](https://github.com/callummcdougall/ARENA_3.0)** · Chapter 2 · DQN and PPO — RL implemented, not just read
+
+## Deep Learning
+
+*How do stacked differentiable layers learn their own features?* Gradients through millions of parameters, and architectures that train.
+
+### Backprop & autograd  ·  Core
+
+**Question.** How does a network get a gradient for every weight?  
+**You have it when** you can write backward() for add, mul, tanh and matmul and check it numerically.  
+**Needs.** Probability, information & loss · Linear algebra & calculus  
+**Unlocks.** Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual  
+
+**Papers.**
+
+- ★ [Learning representations by back-propagating errors](https://doi.org/10.1038/323533a0) — Rumelhart, Hinton & Williams (1986). The paper that made deep networks trainable: the chain rule, applied efficiently.
+- [Gradient-Based Learning Applied to Document Recognition](https://doi.org/10.1109/5.726791) — LeCun, Bottou, Bengio & Haffner (1998). The full pipeline: data, architecture, gradients and error analysis.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS231n](https://cs231n.github.io/)** · Notes · backpropagation — Gradient flow, written
+  - **[MIT 6.390](https://introml.mit.edu/)** · Notes · neural networks, backpropagation — Backprop in MIT's notation
+  - **[CMU 10-202](https://modernaicourse.org/)** · Neural networks and backpropagation lectures — From scratch, with graded notebooks
+  - **[CMU 11-785](https://deeplearning.cs.cmu.edu/)** · Backpropagation lectures and HW1 (write your own autograd) — The most thorough treatment in any course
+  - **[CMU 10-714](https://dlsyscourse.org/)** · Automatic differentiation lectures and HW1 — Reverse-mode autodiff as a framework, not a toy
+  - **[NYU DS-GA 1008](https://atcold.github.io/NYU-DLSP21/)** · Backpropagation and gradient-descent lectures — From one of backprop's authors
+  - **[Michigan EECS 498-007](https://www.youtube.com/playlist?list=PL5-TkQAfAZFbzxjBHtzdVCWE0Zbhomg7r)** · Backpropagation lecture and assignment 2 — Computational graphs done slowly
+  - **[Toronto CSC413/2516](https://github.com/craffel/csc413-2516-deep-learning-fall-2026)** · Backpropagation and automatic differentiation lectures — Careful notes
+  - **[Tübingen · Deep Learning](https://www.youtube.com/playlist?list=PL05umP7R6ij3NTWIdtMbfvX7Z-4WEXRqD)** · Computation-graph and backpropagation lectures — Clean slides, exact notation
+  - **[Geneva · Deep Learning Course](https://fleuret.org/dlc/)** · Lectures 3–4 · backpropagation, autograd — Precise and compact
+  - **[TUM IN2346](https://www.3dunderstanding.org/i2dl-w26/)** · Backpropagation lectures — A first exposure, well paced
+  - **[Coursera · DeepLearning.AI · Deep Learning Specialization](https://www.coursera.org/specializations/deep-learning)** · Course 1 · neural networks & backprop in NumPy — Builds intuition before touching a framework
+  - **[Udemy · Zero To Mastery · PyTorch for Deep Learning Bootcamp](https://www.udemy.com/course/pytorch-for-deep-learning/)** · PyTorch tensors, autograd & training loops — Muscle memory for writing clean PyTorch
+  - **[fast.ai · Practical Deep Learning for Coders (Parts 1 & 2)](https://course.fast.ai/)** · Part 2 · Deep Learning Foundations to Stable Diffusion — Implement backprop and training loops from scratch
+- *Books*
+  - **[Understanding DL](https://udlbook.github.io/udlbook/)** · Gradients & initialisation chapter — The maths
+  - **[Dive into DL](https://d2l.ai/)** · Automatic differentiation section — Runnable
+  - **[Alice in a Differentiable Wonderland](https://www.sscardapane.it/alice-book/)** · Automatic differentiation chapter — Forward and reverse mode, cleanly
+  - **[Raschka · ML with PyTorch](https://github.com/rasbt/machine-learning-book)** · Ch. 11–13 · a multilayer network from scratch; PyTorch mechanics — Backprop by hand, then autograd
+  - **[Goodfellow · Deep Learning](https://www.deeplearningbook.org/)** · Ch. 6 · deep feedforward networks (6.5 back-propagation) — Backprop as an algorithm on a computational graph
+  - **[Bishop & Bishop](https://www.bishopbook.com/)** · Ch. 8 · backpropagation — Including automatic differentiation
+  - **[Little Book of DL](https://fleuret.org/public/lbdl.pdf)** · Ch. 3 · training (3.4 backpropagation) — The essentials without the padding
+  - **[fastai book](https://github.com/fastai/fastbook)** · Ch. 4, 17 · MNIST from scratch; a neural net from the foundations — SGD written by hand before the framework
+  - **[Nielsen · NN & DL](http://neuralnetworksanddeeplearning.com/)** · Ch. 1–2 · learning with gradient descent; how backpropagation works — The most patient derivation of backprop there is
+  - **[Why Machines Learn](https://anilananthaswamy.com/why-machines-learn)** · Backpropagation chapter — How the algorithm was discovered and forgotten, twice
+  - **[Tensor Puzzles (Repo)](https://github.com/srush/Tensor-Puzzles)** · Zero-loop tensor ops for clean differentiable code — Write PyTorch code that compiles and vectorises cleanly
+- *Videos & visual guides*
+  - **[Zero to Hero](https://karpathy.ai/zero-to-hero.html)** · Ep. 1 · micrograd — Autograd built from a scalar up
+  - **[3Blue1Brown](https://www.3blue1brown.com/topics/neural-networks)** · Neural networks ch. 3–4 — The picture of backprop
+  - **[colah's blog](https://colah.github.io/)** · [Calculus on Computational Graphs: Backpropagation](https://colah.github.io/posts/2015-08-Backprop/) — Why reverse mode is the cheap direction
+  - **[StatQuest](https://statquest.org/video-index/)** · Neural networks series · backpropagation step by step — Backprop with real numbers
+- *Open courses & repos*
+  - **[Ng specializations](https://www.deeplearning.ai/courses/machine-learning-specialization/)** · Deep Learning Specialization · course 1 — A network and its gradients in NumPy
+
+### Optimisation & training stability  ·  Core
+
+**Question.** Why does the loss go down — and why does it sometimes explode?  
+**You have it when** you can explain SGD vs Adam(W), why init and normalisation matter, and read a loss curve.  
+**Now (Nov 2026).** AdamW is still the default, but Muon-style orthogonalised optimisers are being used at LLM scale (2025–26).  
+**Needs.** Backprop & autograd  
+**Unlocks.** Deep generative models: VAE, GAN, diffusion · The Transformer  
+
+**Papers.**
+
+- ★ [Adam: A Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980) — Kingma & Ba (2014). The default optimizer; adaptive moments and the hyperparameters you actually tune.
+- ★ [Deep Residual Learning for Image Recognition](https://arxiv.org/abs/1512.03385) — He, Zhang, Ren & Sun (2015). Residual connections; the block that every Transformer still uses.
+- [Understanding the difficulty of training deep feedforward neural networks](https://proceedings.mlr.press/v9/glorot10a.html) — Glorot & Bengio (2010). Initialization and the vanishing/exploding gradient story.
+- [Dropout: A Simple Way to Prevent Neural Networks from Overfitting](https://jmlr.org/papers/v15/srivastava14a.html) — Srivastava, Hinton, Krizhevsky, Sutskever & Salakhutdinov (2014). Regularization by noise; the cleanest example of a generalization trick.
+- [Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift](https://arxiv.org/abs/1502.03167) — Ioffe & Szegedy (2015). Normalization as a training stabilizer; the ancestor of LayerNorm and RMSNorm.
+- [Layer Normalization](https://arxiv.org/abs/1607.06450) — Ba, Kiros & Hinton (2016). Normalisation per token instead of per batch; the norm every Transformer started with.
+- [Muon is Scalable for LLM Training](https://arxiv.org/abs/2502.16982) — Liu et al. (2025). An orthogonalised-update optimiser that challenges AdamW at LLM scale.
+- [Decoupled Weight Decay Regularization](https://arxiv.org/abs/1711.05101) — Loshchilov & Hutter (2017). AdamW: weight decay done properly; the default LLM optimiser for eight years.
+- [Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification](https://arxiv.org/abs/1502.01852) — He et al. (2015). Kaiming initialisation: why ReLU networks need a different variance at init.
+- [SOAP, Muon, and Beyond: Pushing LLM Pretraining Scales](https://arxiv.org/abs/2607.20548) — Khona et al. (2026). SOAP and Muon beat AdamW on multi-billion-parameter pretraining once stabilised at large batch.
+- [Nested Learning: The Illusion of Deep Learning Architectures](https://arxiv.org/abs/2512.24695) — Behrouz et al. (2025). Frames architectures and optimisers as nested multi-timescale associative memories (NeurIPS 2025) to address continual learning.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS231n](https://cs231n.github.io/)** · Notes · optimisation; neural nets 2–3 — SGD, momentum, Adam, init
+  - **[Stanford CS336](https://cs336.stanford.edu/)** · L3 · Architectures & hyperparameters — Which knobs matter at LM scale
+  - **[Stanford EE364A](https://ee364a.stanford.edu/)** · Lectures on convex functions, duality and descent methods — The optimisation vocabulary, from its author
+  - **[MIT 18.065](https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/)** · Gradient descent and SGD lectures — Convergence, momentum and conditioning with real matrices
+  - **[MIT 6.7960](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/)** · Optimisation and training lectures — Graduate-level, current
+  - **[CMU 11-785](https://deeplearning.cs.cmu.edu/)** · Optimisation and convergence lectures — Why training stalls, at length
+  - **[Berkeley CS182/282A](https://berkeley-cs182.github.io/fa26/)** · Optimisation, initialisation and normalisation lectures — Why each training trick works
+  - **[Toronto CSC413/2516](https://github.com/craffel/csc413-2516-deep-learning-fall-2026)** · Optimisation lectures — Curvature, momentum and Adam explained geometrically
+  - **[Mila IFT6135](https://sites.google.com/view/ift6135b-h2026/course-description)** · Optimisation and regularisation lectures — Graduate depth
+  - **[Tübingen · Deep Learning](https://www.youtube.com/playlist?list=PL05umP7R6ij3NTWIdtMbfvX7Z-4WEXRqD)** · Optimisation and regularisation lectures — Each method motivated
+  - **[Geneva · Deep Learning Course](https://fleuret.org/dlc/)** · Lecture 5 · initialisation and optimisation — Why each trick exists
+  - **[UvA DL1/DL2](https://uvadlc-notebooks.readthedocs.io/)** · Tutorials 3–4 · activation functions; optimisation and initialisation — See the statistics that make training work
+  - **[TUM IN2346](https://www.3dunderstanding.org/i2dl-w26/)** · Optimisation and training lectures — The standard recipe
+  - **[Coursera · DeepLearning.AI · Deep Learning Specialization](https://www.coursera.org/specializations/deep-learning)** · Course 2 · regularization, BatchNorm & Adam — Practical tuning recipes
+- *Books*
+  - **[Understanding DL](https://udlbook.github.io/udlbook/)** · Fitting models chapter — Optimisers and their failures
+  - **[Maths for ML](https://mml-book.github.io/)** · Ch. 7 · continuous optimisation — Gradient descent, momentum and convexity, before any network
+  - **[Boyd · Convex Optimization](https://web.stanford.edu/~boyd/cvxbook/)** · Ch. 2–5, 9 · convex functions, duality, unconstrained minimisation — The theory that gradient-method intuitions are borrowed from
+  - **[Murphy · PML 1](https://probml.github.io/pml-book/book1.html)** · Ch. 8 · optimisation — First- and second-order methods with their assumptions
+  - **[Patterns, Predictions, and Actions](https://mlstory.org/)** · Optimisation chapter — SGD as the working tool of prediction
+  - **[Goodfellow · Deep Learning](https://www.deeplearningbook.org/)** · Ch. 7–8 · regularisation; optimisation for training deep models — Still the fullest treatment of why training is hard
+  - **[Bishop & Bishop](https://www.bishopbook.com/)** · Ch. 7 · gradient descent — Optimisers and normalisation
+  - **[Dive into DL](https://d2l.ai/)** · Ch. 12 · optimisation algorithms — Each optimiser implemented and plotted
+  - **[Chollet · DL with Python](https://deeplearningwithpython.io/)** · Fundamentals of machine learning chapter — Overfitting, evaluation and the universal workflow
+  - **[fastai book](https://github.com/fastai/fastbook)** · Ch. 16 · the training process — Optimisers built step by step
+  - **[Nielsen · NN & DL](http://neuralnetworksanddeeplearning.com/)** · Ch. 3, 5 · improving how networks learn; why deep networks are hard to train — Cross-entropy, initialisation and vanishing gradients
+  - **[Principles of DL Theory](https://arxiv.org/abs/2106.10165)** · Ch. 2–5 · criticality and initialisation — Why exploding and vanishing signals are a tuning problem with a solution
+  - **[DL Tuning Playbook](https://github.com/google-research/tuning_playbook)** · The whole playbook · choosing an optimiser, batch size and a tuning protocol — The scientific method applied to hyperparameters
+  - **[modded-nanogpt (Repo)](https://github.com/KellerJordan/modded-nanogpt)** · Muon optimiser and learning-rate schedule commits — Why orthogonalised updates beat AdamW in practice
+  - **[labml Annotated Papers](https://nn.labml.ai/)** · Annotated Adam, AdamW & Sophia — Optimiser update rules translated straight to code
+- *Videos & visual guides*
+  - **[Zero to Hero](https://karpathy.ai/zero-to-hero.html)** · makemore part 3 (activations, BatchNorm) — Diagnose a run by its statistics
+  - **[Distill](https://distill.pub/)** · [Why Momentum Really Works](https://distill.pub/2017/momentum/) — Momentum explained with a model you can drag
+- *Open courses & repos*
+  - **[Ng specializations](https://www.deeplearning.ai/courses/machine-learning-specialization/)** · Deep Learning Specialization · course 2 — Initialisation, Adam and tuning
+- *Essays & practitioner shelves*
+  - **[A Recipe for Training NNs](https://karpathy.github.io/2019/04/25/recipe/)** · A Recipe for Training Neural Networks — Training fails silently; this is the checklist that catches it
+
+### Core architectures: MLP, CNN, RNN, residual  ·  Working
+
+**Question.** Which inductive biases did deep learning try before the Transformer?  
+**You have it when** you can say what convolution, recurrence and residual connections each assume about the data.  
+**Needs.** Backprop & autograd  
+**Unlocks.** Neural LMs, seq2seq & attention  
+
+**Papers.**
+
+- ★ [ImageNet Classification with Deep Convolutional Neural Networks](https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) — Krizhevsky, Sutskever & Hinton (2012). The GPU-trained CNN that started the deep-learning era.
+- ★ [Long Short-Term Memory](https://doi.org/10.1162/neco.1997.9.8.1735) — Hochreiter & Schmidhuber (1997). Gated recurrence that carries information over long sequences.
+- [Gradient-Based Learning Applied to Document Recognition](https://doi.org/10.1109/5.726791) — LeCun, Bottou, Bengio & Haffner (1998). The full pipeline: data, architecture, gradients and error analysis.
+- [Deep Residual Learning for Image Recognition](https://arxiv.org/abs/1512.03385) — He, Zhang, Ren & Sun (2015). Residual connections; the block that every Transformer still uses.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS231n](https://cs231n.github.io/)** · CNN lectures and notes — Convolution, pictured
+  - **[Stanford CS230](https://cs230.stanford.edu/)** · Sequence models & CNN lectures — Structured
+  - **[MIT 6.S191](https://introtodeeplearning.com/)** · Lectures 1–3 · foundations, sequence modelling, convolution — The whole field in three hours
+  - **[CMU 11-785](https://deeplearning.cs.cmu.edu/)** · CNN and RNN lectures — Each architecture derived
+  - **[CMU 10-714](https://dlsyscourse.org/)** · Convolution, sequence-model and Transformer implementation lectures — Each layer implemented in your own framework
+  - **[Berkeley CS182/282A](https://berkeley-cs182.github.io/fa26/)** · CNN and ResNet lectures — Inductive biases compared
+  - **[NYU DS-GA 1008](https://atcold.github.io/NYU-DLSP21/)** · CNN and RNN lectures and practicals — Architectures with animated notebooks
+  - **[Michigan EECS 498-007](https://www.youtube.com/playlist?list=PL5-TkQAfAZFbzxjBHtzdVCWE0Zbhomg7r)** · CNN architecture lectures — AlexNet to ResNet as a design story
+  - **[Mila IFT6135](https://sites.google.com/view/ift6135b-h2026/course-description)** · Architecture lectures — CNNs, RNNs and attention
+  - **[Tübingen · Deep Learning](https://www.youtube.com/playlist?list=PL05umP7R6ij3NTWIdtMbfvX7Z-4WEXRqD)** · CNN and sequence-model lectures — The standard architectures
+  - **[Geneva · Deep Learning Course](https://fleuret.org/dlc/)** · Convolution and residual-network lectures — With practicals
+  - **[UvA DL1/DL2](https://uvadlc-notebooks.readthedocs.io/)** · Tutorial 5 · Inception, ResNet, DenseNet — Three architectures implemented
+  - **[Oxford GeoDL](https://www.cs.ox.ac.uk/teaching/courses/2025-2026/geodl/)** · Symmetry & equivariance blueprint lectures — Unifies CNNs, GNNs and Transformers from first principles
+  - **[Coursera · DeepLearning.AI · Deep Learning Specialization](https://www.coursera.org/specializations/deep-learning)** · Course 4 · CNNs & ResNets — Visual architectures with notebooks
+  - **[Udemy · Zero To Mastery · PyTorch for Deep Learning Bootcamp](https://www.udemy.com/course/pytorch-for-deep-learning/)** · CNNs, transfer learning & ViT paper replication — Replicating a real architecture paper in PyTorch
+  - **[fast.ai · Practical Deep Learning for Coders (Parts 1 & 2)](https://course.fast.ai/)** · Part 1 · top-down computer vision, tabular & NLP models — Ship real models before the theory
+- *Books*
+  - **[Dive into DL](https://d2l.ai/)** · CNN and RNN chapters — Every architecture, runnable
+  - **[Alice in a Differentiable Wonderland](https://www.sscardapane.it/alice-book/)** · Convolutional and recurrent chapters — Each block as a design choice
+  - **[Murphy · PML 1](https://probml.github.io/pml-book/book1.html)** · Ch. 13–15 · MLPs, CNNs, sequence models — Deep learning inside the same framework
+  - **[Géron · Hands-On ML](https://github.com/ageron/handson-mlp)** · Part II · neural networks, CNNs and sequence models with PyTorch — The architectures as working code
+  - **[Raschka · ML with PyTorch](https://github.com/rasbt/machine-learning-book)** · Ch. 14–15 · CNNs and RNNs — In PyTorch
+  - **[Understanding DL](https://udlbook.github.io/udlbook/)** · Ch. 10–11 · convolutional and residual networks — Why each architecture trains
+  - **[Goodfellow · Deep Learning](https://www.deeplearningbook.org/)** · Ch. 9–10 · convolutional networks; sequence modelling — The pre-Transformer architectures
+  - **[Little Book of DL](https://fleuret.org/public/lbdl.pdf)** · Ch. 4–5 · model components; architectures — Every standard layer, one page each
+  - **[Chollet · DL with Python](https://deeplearningwithpython.io/)** · Convolutional-network and sequence chapters — Working models first, explanation alongside
+  - **[fastai book](https://github.com/fastai/fastbook)** · Ch. 13–14 · convolutions; ResNets — Top-down, train first
+  - **[Foundations of Computer Vision](https://visionbook.mit.edu/)** · Neural-network and convolutional chapters — CNNs from the signal-processing side
+- *Videos & visual guides*
+  - **[Welch Labs](https://www.youtube.com/@WelchLabs)** · The moment we stopped understanding AI (AlexNet) — What a convolutional network learns, layer by layer
+- *Open courses & repos*
+  - **[fast.ai](https://course.fast.ai/)** · Part 1 — Top-down, train first
+
+### Deep generative models: VAE, GAN, diffusion  ·  Deep
+
+**Question.** How does a network learn to generate, not just classify?  
+**You have it when** you can contrast likelihood (VAE), adversarial (GAN) and denoising (diffusion) objectives.  
+**Needs.** Optimisation & training stability  
+**Unlocks.** Text-to-speech & voice design · Image & video generation in products · Music, audio & 3D/spatial generation · Diffusion language models  
+
+**Papers.**
+
+- ★ [Auto-Encoding Variational Bayes](https://arxiv.org/abs/1312.6114) — Kingma & Welling (2013). Latent-variable generative models trained by backprop.
+- ★ [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239) — Ho, Jain & Abbeel (2020). Diffusion; the generative paradigm outside autoregressive LMs.
+- [Generative Adversarial Networks](https://arxiv.org/abs/1406.2661) — Goodfellow et al. (2014). Generation as a two-player game.
+- [High-Resolution Image Synthesis with Latent Diffusion Models](https://arxiv.org/abs/2112.10752) — Rombach et al. (2021). Diffusion in a compressed latent space: Stable Diffusion.
+- [Flow Matching for Generative Modeling](https://arxiv.org/abs/2210.02747) — Lipman et al. (2022). Regress a velocity field; the training objective behind recent image models.
+- [Score-Based Generative Modeling through Stochastic Differential Equations](https://arxiv.org/abs/2011.13456) — Song et al. (2020). Diffusion and score matching as one continuous-time framework.
+- [Classifier-Free Diffusion Guidance](https://arxiv.org/abs/2207.12598) — Ho & Salimans (2022). The guidance trick every text-to-image model uses to follow its prompt.
+- [Scalable Diffusion Models with Transformers](https://arxiv.org/abs/2212.09748) — Peebles & Xie (2022). DiT: the U-Net replaced by a Transformer; the backbone of current image and video models.
+- [Scaling Rectified Flow Transformers for High-Resolution Image Synthesis](https://arxiv.org/abs/2403.03206) — Esser et al. (2024). Stable Diffusion 3: rectified flow at scale, the recipe most 2025–26 image models follow.
+- [Mean Flows for One-step Generative Modeling](https://arxiv.org/abs/2505.13447) — Geng et al. (2025). One-step generation from scratch, without distillation.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS236](https://deepgenerativemodels.github.io/)** · Lectures · VAEs, flows, GANs, score-based models — The theory
+  - **[MIT 6.S978](https://mit-6s978.github.io/)** · The whole course — Kaiming He's course
+  - **[Stanford CME296](https://cme296.stanford.edu/)** · Diffusion and flow-matching lectures — The compact route into image generation
+  - **[MIT 6.7960](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/)** · Generative-model lectures — Diffusion and autoregressive models together
+  - **[MIT 6.S184](https://diffusion.csail.mit.edu/)** · Whole course · flow matching and diffusion from first principles — The shortest rigorous path to how current generators train
+  - **[MIT 6.S191](https://introtodeeplearning.com/)** · Deep generative modelling lecture — VAEs and GANs introduced
+  - **[CMU 10-423/623](https://www.mlcourse.org/10423)** · Diffusion-model unit — Text and image generation in the same course
+  - **[Berkeley CS294-158](https://sites.google.com/view/berkeley-cs294-158-sp24/home)** · Autoregressive, flow, VAE, GAN and diffusion lectures — The most complete recorded course on generative models
+  - **[NYU DS-GA 1008](https://atcold.github.io/NYU-DLSP21/)** · Energy-based models, VAEs and GANs lectures — Generation as shaping an energy function
+  - **[Michigan EECS 498-007](https://www.youtube.com/playlist?list=PL5-TkQAfAZFbzxjBHtzdVCWE0Zbhomg7r)** · Generative-model lectures — VAEs, GANs and autoregressive models compared
+  - **[Waterloo CS886](https://cs.uwaterloo.ca/~wenhuche/teaching/cs886/)** · Diffusion-model sessions — Image and video generation surveyed
+  - **[Mila IFT6135](https://sites.google.com/view/ift6135b-h2026/course-description)** · Generative-model lectures — From the institute where GANs began
+  - **[UvA DL1/DL2](https://uvadlc-notebooks.readthedocs.io/)** · Tutorials 8–12 · energy models, autoencoders, flows, autoregressive models — Each family as a runnable notebook
+  - **[fast.ai · Practical Deep Learning for Coders (Parts 1 & 2)](https://course.fast.ai/)** · Part 2 · building Stable Diffusion from scratch — Clear, code-first derivation of diffusion
+- *Books*
+  - **[Bishop & Bishop](https://www.bishopbook.com/)** · Generative-model chapters — Probability-first
+  - **[Murphy · PML 2](https://probml.github.io/pml-book/book2.html)** · Part IV · VAEs, autoregressive models, flows, energy-based models, diffusion, GANs — Every family in one notation
+  - **[Understanding DL](https://udlbook.github.io/udlbook/)** · Ch. 14–18 · GANs, normalising flows, VAEs, diffusion — Each generative family in one chapter
+  - **[Principles of Diffusion Models](https://the-principles-of-diffusion-models.github.io/)** · Parts A–B · variational, score-based and flow-based views — One derivation that connects DDPM, score SDEs and flow matching
+  - **[Flow Matching & Diffusion notes](https://arxiv.org/abs/2506.02070)** · The whole notes · ODEs/SDEs, flow matching, score matching, guidance — The shortest rigorous path to how current generators train
+  - **[Foundations of Computer Vision](https://visionbook.mit.edu/)** · Generative-model chapters — Generation as the inverse of perception
+  - **[Foster · Generative DL](https://github.com/davidADSP/Generative_Deep_Learning_2nd_Edition)** · Part II · VAEs, GANs, autoregressive, flows, energy-based, diffusion — The gentlest hands-on tour of the families
+  - **[Hands-On Generative AI](https://github.com/genaibook/genaibook)** · Diffusion and Stable Diffusion chapters — Run, then open up, a real image model
+  - **[labml Annotated Papers](https://nn.labml.ai/)** · Annotated DDPM, DDIM & Stable Diffusion — Diffusion sampling equations made runnable
+  - **[The Annotated Diffusion](https://huggingface.co/blog/annotated-diffusion)** · Full DDPM walkthrough · forward noising, ε-prediction & sampling — Turns diffusion equations into ~300 lines of clear PyTorch
+  - **[HF Diffusion Class (Tutorial)](https://github.com/huggingface/diffusion-models-class)** · Units 1–2 · diffusion from scratch & classifier-free guidance — Runnable notebooks bridging theory to diffusers
+- *Videos & visual guides*
+  - **[Welch Labs](https://www.youtube.com/@WelchLabs)** · Diffusion-model video (with 3Blue1Brown) — How image and video generators work
+- *Blogs, podcasts & trackers*
+  - **[Lil'Log](https://lilianweng.github.io/)** · What are diffusion models? — The survey post
+
+## Language Models
+
+*How do you assign a probability to the next word?* A model of text: n-grams, embeddings, attention, pretraining.
+
+### Statistical LMs & perplexity  ·  Working
+
+**Question.** How do you assign a probability to a sentence, and measure it?  
+**You have it when** you can build an n-gram LM, smooth it, and compute perplexity on held-out text.  
+**Needs.** Probability, information & loss  
+
+**Papers.**
+
+- ★ [A Mathematical Theory of Communication](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf) — Shannon (1948). Entropy, cross-entropy, bits; the units of every loss you will write.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Princeton COS 484](https://princeton-nlp.github.io/cos484/)** · N-gram language model lectures — The baseline, clearly
+  - **[ETH 263-5354](https://rycolab.io/classes/llm-s26/)** · Notes part 1 · what a language model is, formally — Probability over strings, done properly
+- *Books*
+  - **[SLP3](https://web.stanford.edu/~jurafsky/slp3/)** · N-gram language models chapter — The classic treatment
+  - **[100-Page LM Book](https://www.thelmbook.com/)** · Count-based language models chapter — The baseline, briefly
+- *Videos & visual guides*
+  - **[Zero to Hero](https://karpathy.ai/zero-to-hero.html)** · makemore part 1 (bigram) — A bigram LM, typed
+- *Open courses & repos*
+  - **[NLP Course | For You](https://lena-voita.github.io/nlp_course.html)** · Language Modeling chapter — N-grams to neural LMs, with generation strategies
+
+### Embeddings & vector spaces  ·  Core
+
+**Question.** What does it mean that meaning is geometry?  
+**You have it when** you can say what a cosine similarity measures, and what an embedding cannot capture.  
+**Needs.** Probability, information & loss · Linear algebra & calculus  
+**Unlocks.** Neural LMs, seq2seq & attention · Ingestion, chunking & vector databases · Search & retrieval · Vision-language & omni models  
+
+**Papers.**
+
+- ★ [Efficient Estimation of Word Representations in Vector Space](https://arxiv.org/abs/1301.3781) — Mikolov, Chen, Corrado & Dean (2013). Embeddings: meaning as geometry; the start of the vector-space view.
+- [Distributed Representations of Words and Phrases and their Compositionality](https://arxiv.org/abs/1310.4546) — Mikolov, Sutskever, Chen, Corrado & Dean (2013). Negative sampling; why word2vec is cheap enough to train on a laptop.
+- [Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks](https://arxiv.org/abs/1908.10084) — Reimers & Gurevych (2019). Sentence embeddings you can compare with a cosine; the base of semantic search.
+- [Matryoshka Representation Learning](https://arxiv.org/abs/2205.13147) — Kusupati et al. (2022). Embeddings you can truncate; why modern embedding APIs let you pick a dimension.
+- [GloVe: Global Vectors for Word Representation](https://aclanthology.org/D14-1162/) — Pennington, Socher & Manning (2014). Word vectors from global co-occurrence counts; the other half of the word2vec story.
+- [Text Embeddings by Weakly-Supervised Contrastive Pre-training](https://arxiv.org/abs/2212.03533) — Wang et al. (2022). E5: the contrastive recipe behind most modern general-purpose embedding models.
+- [MTEB: Massive Text Embedding Benchmark](https://arxiv.org/abs/2210.07316) — Muennighoff et al. (2022). The benchmark every embedding model reports, and its limits.
+- [Gemini Embedding 2: A Native Multimodal Embedding Model from Gemini](https://arxiv.org/abs/2605.27295) — Shanbhogue et al. (2026). One embedding space for text, image, audio and video.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS224n](https://web.stanford.edu/class/cs224n/)** · Lectures 1–2 · word vectors — The academic treatment
+  - **[Princeton COS 484](https://princeton-nlp.github.io/cos484/)** · Word-embedding lectures — word2vec and its geometry
+- *Books*
+  - **[SLP3](https://web.stanford.edu/~jurafsky/slp3/)** · Embeddings chapter — Sparse vs dense, cosine, bias
+  - **[Hands-On LLMs](https://www.llm-book.com/)** · Tokens & embeddings chapters — Practical, visual
+- *Videos & visual guides*
+  - **[Illustrated (Alammar)](https://jalammar.github.io/)** · The Illustrated Word2vec — The geometric intuition
+- *Open courses & repos*
+  - **[NLP Course | For You](https://lena-voita.github.io/nlp_course.html)** · Word Embeddings chapter — word2vec and GloVe with analysis
+- *Essays & practitioner shelves*
+  - **[Hugging Face guides](https://huggingface.co/blog)** · MTEB · sentence-transformers — Choosing a real embedding model
+
+### Neural LMs, seq2seq & attention  ·  Working
+
+**Question.** What came before the Transformer, and what problem did attention solve?  
+**You have it when** you can explain Bengio's neural LM and the fixed-vector bottleneck that attention removed.  
+**Needs.** Embeddings & vector spaces · Core architectures: MLP, CNN, RNN, residual  
+**Unlocks.** The Transformer  
+
+**Papers.**
+
+- ★ [A Neural Probabilistic Language Model](https://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf) — Bengio, Ducharme, Vincent & Jauvin (2003). The first neural LM: learned embeddings plus next-word prediction. makemore part 2 is this paper.
+- ★ [Neural Machine Translation by Jointly Learning to Align and Translate](https://arxiv.org/abs/1409.0473) — Bahdanau, Cho & Bengio (2015). Attention before the Transformer; alignment as a soft lookup.
+- [Sequence to Sequence Learning with Neural Networks](https://arxiv.org/abs/1409.3215) — Sutskever, Vinyals & Le (2014). The encoder-decoder frame; what attention replaced.
+- [Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation](https://arxiv.org/abs/1406.1078) — Cho et al. (2014). The encoder–decoder idea and the GRU, a year before attention.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS224n](https://web.stanford.edu/class/cs224n/)** · RNN, LSTM & seq2seq lectures — The recurrent line
+  - **[CMU 11-785](https://deeplearning.cs.cmu.edu/)** · Sequence-to-sequence and attention lectures — Attention from its origin in translation
+  - **[UT Austin CS388](https://www.cs.utexas.edu/~gdurrett/courses/online-course/materials.html)** · Sequence-modelling and attention units — Short videos, one idea each
+  - **[Coursera · DeepLearning.AI · Deep Learning Specialization](https://www.coursera.org/specializations/deep-learning)** · Course 5 · RNNs, LSTMs & attention — The bridge into Transformers
+- *Books*
+  - **[SLP3](https://web.stanford.edu/~jurafsky/slp3/)** · RNN chapter — Written background
+  - **[100-Page LM Book](https://www.thelmbook.com/)** · Recurrent neural network chapter — Why recurrence was not enough
+  - **[The Annotated S4](https://srush.github.io/annotated-s4/)** · Recurrence vs convolution duality section — Why linear recurrences can train in parallel like CNNs
+- *Videos & visual guides*
+  - **[Zero to Hero](https://karpathy.ai/zero-to-hero.html)** · makemore 2 (MLP) — Bengio 2003, typed
+  - **[Distill](https://distill.pub/)** · [Attention and Augmented Recurrent Neural Networks](https://distill.pub/2016/augmented-rnns/) — Attention as it first appeared, on RNNs
+  - **[colah's blog](https://colah.github.io/)** · [Understanding LSTM Networks](https://colah.github.io/posts/2015-08-Understanding-LSTMs/) — The LSTM diagram everyone else copied
+- *Open courses & repos*
+  - **[NLP Course | For You](https://lena-voita.github.io/nlp_course.html)** · Seq2seq and Attention chapter — The clearest pictures of attention on an RNN
+- *Essays & practitioner shelves*
+  - **[A Recipe for Training NNs](https://karpathy.github.io/2019/04/25/recipe/)** · [The Unreasonable Effectiveness of Recurrent Neural Networks](https://karpathy.github.io/2015/05/21/rnn-effectiveness/) — Character-level language models before Transformers
+
+### The Transformer  ·  Core
+
+**Question.** What does one Transformer block compute, shape by shape?  
+**You have it when** you can write causal self-attention, print Q, K, V and the mask, and explain the residual stream.  
+**Needs.** Neural LMs, seq2seq & attention · Optimisation & training stability  
+**Unlocks.** Pretrain-then-finetune: BERT, GPT, T5 · Modern block: RMSNorm, SwiGLU, GQA, MLA · Position & long context · Hybrid & sub-quadratic architectures · GPU performance & the roofline · Memory maths & the KV cache · Mechanistic interpretability · In-context learning & emergence · Speech-to-text (ASR) · Vision-language & omni models  
+
+**Papers.**
+
+- ★ [Attention Is All You Need](https://arxiv.org/abs/1706.03762) — Vaswani et al. (2017). The Transformer: self-attention, multi-head, residual+norm, the block.
+- [Neural Machine Translation by Jointly Learning to Align and Translate](https://arxiv.org/abs/1409.0473) — Bahdanau, Cho & Bengio (2015). Attention before the Transformer; alignment as a soft lookup.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS336](https://cs336.stanford.edu/)** · L2–4; A1 — From scratch to spec
+  - **[Stanford CME295](https://cme295.stanford.edu/syllabus/)** · L1 · Transformers — One arc
+  - **[MIT 6.390](https://introml.mit.edu/)** · Notes · Transformers — A first-course treatment of attention
+  - **[MIT 6.7960](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/)** · Transformer lectures — Architectures after CNNs
+  - **[CMU 10-202](https://modernaicourse.org/)** · Transformer and language-model lectures — A minimal LLM built step by step
+  - **[CMU 10-423/623](https://www.mlcourse.org/10423)** · Transformer language-model unit — The model, at lecture length
+  - **[Berkeley CS182/282A](https://berkeley-cs182.github.io/fa26/)** · Attention and Transformer lectures — Built up from first principles
+  - **[Berkeley CS288](https://cal-cs288.github.io/sp26/)** · Language modelling and Transformer lectures — A 2026 graduate treatment
+  - **[Princeton COS 484](https://princeton-nlp.github.io/cos484/)** · Attention and Transformer lectures — Taught by a co-author of FlashAttention and Mamba
+  - **[Harvard CS50 AI](https://cs50.harvard.edu/ai/)** · Language week — Attention and Transformers for beginners
+  - **[Michigan EECS 498-007](https://www.youtube.com/playlist?list=PL5-TkQAfAZFbzxjBHtzdVCWE0Zbhomg7r)** · Attention lecture — Attention built up from seq2seq
+  - **[UT Austin CS388](https://www.cs.utexas.edu/~gdurrett/courses/online-course/materials.html)** · Transformer unit — With an assignment that implements one
+  - **[JHU 601.471/671](https://self-supervised.cs.jhu.edu/fa2026/)** · Transformer lectures — Step-by-step slides
+  - **[Penn CIS 7000](https://llm-class.github.io/)** · Transformer architecture lectures — With a homework that builds one
+  - **[Toronto CSC413/2516](https://github.com/craffel/csc413-2516-deep-learning-fall-2026)** · Attention and Transformer lectures — From a co-author of T5
+  - **[ETH 263-5354](https://rycolab.io/classes/llm-s26/)** · Notes · the Transformer as a formal model — What attention can and cannot compute
+  - **[EPFL CS-552](https://nlp.epfl.ch/cs-552-modern-nlp/)** · Transformer lectures — Recorded and current
+  - **[Geneva · Deep Learning Course](https://fleuret.org/dlc/)** · Attention lecture — The Transformer in an hour
+  - **[UvA DL1/DL2](https://uvadlc-notebooks.readthedocs.io/)** · Tutorial 6 · Transformers and multi-head attention — The reference implementation notebook
+  - **[NTU · Machine Learning / Generative AI](https://speech.ee.ntu.edu.tw/~hylee/ml/2026-spring.php)** · Transformer and LLM-internals lectures — Famously clear explanations
+  - **[Oxford GeoDL](https://www.cs.ox.ac.uk/teaching/courses/2025-2026/geodl/)** · Transformers as geometric graph networks — Why attention is a permutation-equivariant operator
+- *Books*
+  - **[Raschka · Build an LLM](https://github.com/rasbt/LLMs-from-scratch)** · Ch. 3–4 · attention; a GPT model — Line by line
+  - **[Alice in a Differentiable Wonderland](https://www.sscardapane.it/alice-book/)** · Transformers chapters — Attention introduced as one more differentiable primitive
+  - **[Géron · Hands-On ML](https://github.com/ageron/handson-mlp)** · Part II · attention and Transformer chapters — Transformers built and fine-tuned in notebooks
+  - **[Raschka · ML with PyTorch](https://github.com/rasbt/machine-learning-book)** · Ch. 16 · Transformers — Attention, BERT and GPT in one chapter
+  - **[Understanding DL](https://udlbook.github.io/udlbook/)** · Ch. 12 · Transformers — Self-attention with the clearest figures in print
+  - **[Bishop & Bishop](https://www.bishopbook.com/)** · Ch. 12 · Transformers — From attention to large language models in one chapter
+  - **[Dive into DL](https://d2l.ai/)** · Ch. 11 · attention mechanisms and Transformers — Built up from attention pooling, with code
+  - **[Little Book of DL](https://fleuret.org/public/lbdl.pdf)** · Ch. 4.8, 5.3 · attention layers; attention models — The Transformer in four pages
+  - **[Chollet · DL with Python](https://deeplearningwithpython.io/)** · Language-model and Transformer chapters — Build and sample from a small GPT in Keras
+  - **[SLP3](https://web.stanford.edu/~jurafsky/slp3/)** · Transformers chapter — The academic treatment, kept current each year
+  - **[100-Page LM Book](https://www.thelmbook.com/)** · Transformer chapter — A decoder built in PyTorch in thirty pages
+  - **[Super Study Guide](https://superstudy.guide/transformers-large-language-models/)** · Transformers part — Every component illustrated
+  - **[llama3-from-scratch (Repo)](https://github.com/naklecha/llama3-from-scratch)** · Causal self-attention and KV sharing by hand — Verify your attention maths against real Llama weights
+  - **[labml Annotated Papers](https://nn.labml.ai/)** · Annotated Multi-Head Attention & Transformer — Every line of PyTorch paired with its paper equation
+  - **[ARENA 3.0 (Tutorials)](https://www.arena.education/)** · Ch. 1.1 · GPT-2 built and verified from scratch — Test-driven Transformer implementation
+- *Videos & visual guides*
+  - **[Zero to Hero](https://karpathy.ai/zero-to-hero.html)** · Let's build GPT — The block, typed
+  - **[Illustrated (Alammar)](https://jalammar.github.io/)** · The Illustrated Transformer · Illustrated GPT-2 — The picture
+  - **[3Blue1Brown](https://www.3blue1brown.com/topics/neural-networks)** · Neural networks ch. 5–6 · attention — Animated
+  - **[The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/)** · Whole post · the paper, annotated with code — The paper and its implementation in one column
+  - **[LLM Visualization](https://bbycroft.net/llm)** · Guided walkthrough · embedding to self-attention to softmax — Watch every tensor move through one forward pass
+  - **[Transformer Explainer](https://poloclub.github.io/transformer-explainer/)** · Live GPT-2 · attention weights per head — See which tokens attend to which, on your own text
+  - **[Umar Jamil](https://www.youtube.com/@umarjamilai)** · Attention is all you need · coding a Transformer from scratch — The model derived, then written
+  - **[Yannic Kilcher](https://www.youtube.com/@YannicKilcher)** · Attention Is All You Need walkthrough — A second reading of the paper
+- *Open courses & repos*
+  - **[ARENA](https://github.com/callummcdougall/ARENA_3.0)** · Chapter 1.1 · build a Transformer from scratch — A clean implementation with tests
+
+### Pretrain-then-finetune: BERT, GPT, T5  ·  Core
+
+**Question.** Why does a model pretrained on raw text transfer to new tasks?  
+**You have it when** you can contrast causal, masked and text-to-text objectives and tell the GPT-1 → GPT-2 story.  
+**Needs.** The Transformer  
+**Unlocks.** Pretraining & synthetic data · Scaling laws & compute budgets · A pretraining run, end to end · Decoding, sampling & speculation · Prompt engineering · Diffusion language models · Continual learning & test-time training  
+
+**Papers.**
+
+- ★ [Improving Language Understanding by Generative Pre-Training](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf) — Radford, Narasimhan, Salimans & Sutskever (2018). Pretrain-then-finetune; the GPT recipe before scale.
+- ★ [BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding](https://arxiv.org/abs/1810.04805) — Devlin, Chang, Lee & Toutanova (2018). Masked LM and the encoder branch; the other half of the pretraining story.
+- [Language Models are Unsupervised Multitask Learners](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) — Radford, Wu, Child, Luan, Amodei & Sutskever (2019). Zero-shot behavior and the first clear scaling surprise.
+- [Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer](https://arxiv.org/abs/1910.10683) — Raffel et al. (2019). Every NLP task as text-to-text; the systematic study of pretraining choices.
+- [Deep contextualized word representations](https://arxiv.org/abs/1802.05365) — Peters et al. (2018). ELMo: a word's vector depends on its sentence. The step between word2vec and BERT.
+- [Universal Language Model Fine-tuning for Text Classification](https://arxiv.org/abs/1801.06146) — Howard & Ruder (2018). Pretrain a language model, then fine-tune it: the recipe, before Transformers used it.
+- [RoBERTa: A Robustly Optimized BERT Pretraining Approach](https://arxiv.org/abs/1907.11692) — Liu et al. (2019). BERT was under-trained; a lesson in controlling for the training recipe before crediting the architecture.
+- [Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference](https://arxiv.org/abs/2412.13663) — Warner et al. (2024). ModernBERT: the encoder rebuilt with 2024 parts. Encoders still run most retrieval and classification.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS224n](https://web.stanford.edu/class/cs224n/)** · Pretraining lecture — Objectives compared
+  - **[CMU 11-711](https://cmu-anlp.org/)** · Pretraining lectures — The modern NLP course view
+  - **[CMU 11-667](https://2025.cmu-llms.org/)** · Pretraining lectures — Objectives and architectures compared
+  - **[Princeton COS 597R](https://princeton-cos597r.github.io/)** · Pretraining and architecture readings — A curated path through the papers
+  - **[Princeton COS 597G](https://www.cs.princeton.edu/courses/archive/fall22/cos597G/)** · BERT, T5 and GPT-3 readings — The pretraining canon in order
+  - **[UT Austin CS388](https://www.cs.utexas.edu/~gdurrett/courses/online-course/materials.html)** · Pretraining unit — BERT, GPT and what changed
+  - **[UMass CS685](https://people.cs.umass.edu/~miyyer/cs685/)** · Language-model and fine-tuning lectures — Clear and unhurried
+  - **[JHU 601.471/671](https://self-supervised.cs.jhu.edu/fa2026/)** · Self-supervised pretraining lectures — Why predicting text teaches so much
+  - **[Penn CIS 7000](https://llm-class.github.io/)** · Pretraining lectures — Objectives and data
+  - **[Waterloo CS886](https://cs.uwaterloo.ca/~wenhuche/teaching/cs886/)** · Pretrained language model sessions — The model families compared
+  - **[EPFL CS-552](https://nlp.epfl.ch/cs-552-modern-nlp/)** · Pretraining and transfer lectures — The paradigm, with exercises
+  - **[NTU · Machine Learning / Generative AI](https://speech.ee.ntu.edu.tw/~hylee/ml/2026-spring.php)** · Pretraining and fine-tuning lectures — The life of a model in three stages
+  - **[Coursera · DeepLearning.AI × AWS · Generative AI with Large Language Models](https://www.coursera.org/learn/generative-ai-with-llms)** · Week 1 · LLM lifecycle & scaling laws — Clear map of pretraining vs adaptation
+  - **[Hugging Face Learn · The LLM Course (Transformers, Fine-Tuning & Alignment)](https://huggingface.co/learn/llm-course/)** · Chapters 1–4 · Transformers & transfer learning — The practical Hugging Face ecosystem
+- *Books*
+  - **[100-Page LM Book](https://www.thelmbook.com/)** · The whole book — The LM story compressed into one read
+  - **[Dive into DL](https://d2l.ai/)** · Ch. 15–16 · NLP pretraining and applications — word2vec to BERT, then fine-tuning
+  - **[fastai book](https://github.com/fastai/fastbook)** · Ch. 10 · NLP deep dive — ULMFiT by its inventor
+  - **[SLP3](https://web.stanford.edu/~jurafsky/slp3/)** · Masked language models chapter — BERT and fine-tuning
+  - **[NLP with Transformers](https://github.com/nlp-with-transformers/notebooks)** · Ch. 1–4 · Transformer anatomy, text classification, NER — Fine-tuning an encoder end to end
+  - **[Foundations of LLMs](https://arxiv.org/abs/2501.09223)** · Ch. 1 · pre-training — Encoder, decoder and encoder–decoder pretraining compared
+- *Videos & visual guides*
+  - **[Illustrated (Alammar)](https://jalammar.github.io/)** · The Illustrated BERT · Illustrated GPT-2 — Pictured
+  - **[Zero to Hero](https://karpathy.ai/zero-to-hero.html)** · Let's reproduce GPT-2 (124M) — A real pretraining run
+  - **[Yannic Kilcher](https://www.youtube.com/@YannicKilcher)** · BERT, GPT-2 and GPT-3 walkthroughs — What each paper claimed, and what held up
+- *Open courses & repos*
+  - **[NLP Course | For You](https://lena-voita.github.io/nlp_course.html)** · Transfer Learning chapter — ELMo, BERT and GPT placed side by side
+
+## Large Language Models
+
+*What changes when the language model is scaled, aligned and served?* A general model you can prompt, adapt and run at a price. Inside it, the topics follow the model's life: Tokens & data → Architecture → Pretraining at scale → Post-training → Inference & serving → Inside the model.
+
+### LLM · Tokens & data
+
+*What goes in.*
+
+#### Tokenization  ·  Core
+
+**Question.** How does text become token ids, and what does each token cost?  
+**You have it when** you can train BPE, explain why Arabic and code cost more tokens, and predict a token bill.  
+**Now (Nov 2026).** Tokenizers change under you: Claude's newer tokenizer yields ~30% more tokens for the same text. Measure on your corpus (Landscape, Nov 2026).  
+**Needs.** Probability, information & loss  
+**Unlocks.** A pretraining run, end to end  
+
+**Papers.**
+
+- ★ [Neural Machine Translation of Rare Words with Subword Units](https://arxiv.org/abs/1508.07909) — Sennrich, Haddow & Birch (2016). BPE for NMT; the tokenizer that every LLM still uses.
+- [SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing](https://arxiv.org/abs/1808.06226) — Kudo & Richardson (2018). Language-independent tokenization; the practical tokenizer toolkit.
+- [Language Model Tokenizers Introduce Unfairness Between Languages](https://arxiv.org/abs/2305.15425) — Petrov, La Malfa, Torr & Bibi (2023). Tokenization as a fairness and cost mechanism, not neutral preprocessing.
+- [Byte Latent Transformer: Patches Scale Better Than Tokens](https://arxiv.org/abs/2412.09871) — Pagnoni et al. (2024). A model that reads bytes and learns its own patches: the strongest case yet against a fixed tokenizer.
+- [Fast Byte Latent Transformer](https://arxiv.org/abs/2605.08044) — Kallini et al. (2026). Byte-level models that emit several bytes per step, removing most of BLT's speed penalty.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS336](https://cs336.stanford.edu/)** · L1 · tokenization; A1 BPE — Byte-level BPE to spec
+  - **[Hugging Face Learn · The LLM Course (Transformers, Fine-Tuning & Alignment)](https://huggingface.co/learn/llm-course/)** · Chapter 6 · BPE, WordPiece & Unigram tokenizers — Build and train tokenizers from scratch
+- *Books*
+  - **[Raschka · Build an LLM](https://github.com/rasbt/LLMs-from-scratch)** · Ch. 2 · working with text — Written
+  - **[SLP3](https://web.stanford.edu/~jurafsky/slp3/)** · Words and tokens chapter — BPE and the linguistics behind it
+  - **[Hands-On LLMs](https://www.llm-book.com/)** · Ch. 2 · tokens and embeddings — What the model actually receives, drawn
+  - **[minbpe (Repo)](https://github.com/karpathy/minbpe)** · BasicTokenizer → RegexTokenizer → GPT4Tokenizer — Implement production byte-level BPE in ~200 lines
+  - **[Stanford CS336 Repos](https://github.com/stanford-cs336)** · Assignment 1 · byte-level BPE to test spec — Graded from-scratch tokenizer implementation
+- *Videos & visual guides*
+  - **[Zero to Hero](https://karpathy.ai/zero-to-hero.html)** · Let's build the GPT Tokenizer — BPE from the merge loop up
+- *Essays & practitioner shelves*
+  - **[Ahmad Osman threads](https://x.com/TheAhmadOsman/status/2057590224729911346)** · LLMs 101 — Tokens as price and context
+
+#### Pretraining & synthetic data  ·  Working
+
+**Question.** What is the model actually learning from, and how was it cleaned?  
+**You have it when** you can describe extraction, filtering, dedup, decontamination, mixing and synthetic data.  
+**Needs.** Pretrain-then-finetune: BERT, GPT, T5  
+
+**Papers.**
+
+- ★ [The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale](https://arxiv.org/abs/2406.17557) — Penedo et al. (2024). A fully documented web-data pipeline with ablations for every filter.
+- ★ [Deduplicating Training Data Makes Language Models Better](https://arxiv.org/abs/2107.06499) — Lee et al. (2021). Near-duplicate removal: less memorisation, better models, cleaner evals.
+- [Textbooks Are All You Need](https://arxiv.org/abs/2306.11644) — Gunasekar et al. (2023). Data quality and synthetic data can substitute for scale in a narrow domain.
+- [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556) — Hoffmann et al. (2022). The data/parameter ratio; why GPT-3 was undertrained.
+- [DataComp-LM: In search of the next generation of training sets for language models](https://arxiv.org/abs/2406.11794) — Li et al. (2024). A controlled testbed showing how much data filtering alone moves model quality.
+- [Seed-Coder: Let the Code Model Curate Data for Itself](https://arxiv.org/abs/2506.03524) — ByteDance Seed (2025). Replaces hand-coded heuristics with model-driven curation for code pretraining, showing an 8B model can curate its own superior dataset.
+- [OpenThoughts: Data Recipes for Reasoning Models](https://arxiv.org/abs/2506.04178) — Guha et al. (2025). Systematic ablations across 1,000+ experiments on how to source, filter, verify and mix synthetic reasoning traces.
+- [OpenThoughts-Agent: Data Recipes for Agentic Models](https://arxiv.org/abs/2606.24855) — Raoof et al. (2026). Extends open data recipes to multi-turn tool-using trajectories, showing what task diversity and verifier filtering actually move agent scores.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS336](https://cs336.stanford.edu/)** · L13–14 · Data; A4 — Build a filter pipeline
+  - **[Stanford CS324](https://stanford-cs324.github.io/winter2022/)** · Data notes — What web-scale training data contains, and who is missing from it
+- *Books*
+  - **[Smol Training Playbook](https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook)** · Data chapters — 2025 data decisions, end to end
+  - **[Huyen · AI Engineering](https://github.com/chiphuyen/aie-book)** · Ch. 8 · dataset engineering — Curating and synthesising training data
+  - **[Open-R1 (Repo)](https://github.com/huggingface/open-r1)** · Synthetic reasoning trace generation & verifier filtering — Data recipes for distilling reasoning models
+- *Essays & practitioner shelves*
+  - **[Hugging Face guides](https://huggingface.co/blog)** · FineWeb post · datatrove — Every filter with its ablation
+
+### LLM · Architecture
+
+*What it computes.*
+
+#### Modern block: RMSNorm, SwiGLU, GQA, MLA  ·  Working
+
+**Question.** What changed in the block between GPT-2 and a 2026 open model?  
+**You have it when** you can read a model card and say what each of RMSNorm, pre-norm, SwiGLU, GQA and MLA changes.  
+**Needs.** The Transformer  
+**Unlocks.** Mixture of experts · Memory maths & the KV cache  
+
+**Papers.**
+
+- ★ [LLaMA: Open and Efficient Foundation Language Models](https://arxiv.org/abs/2302.13971) — Touvron et al. (2023). The modern open recipe in one table: RMSNorm, SwiGLU, RoPE, trained past Chinchilla.
+- ★ [GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints](https://arxiv.org/abs/2305.13245) — Ainslie, Lee-Thorp, de Jong, Zemlyanskiy, Lebrón & Sanghai (2023). Grouped-query attention; the default quality/memory trade-off.
+- [On Layer Normalization in the Transformer Architecture](https://arxiv.org/abs/2002.04745) — Xiong et al. (2020). Pre-norm vs post-norm: why the norm moved and warm-up became optional.
+- [Root Mean Square Layer Normalization](https://arxiv.org/abs/1910.07467) — Zhang & Sennrich (2019). LayerNorm without the mean; the norm in Llama-family models.
+- [GLU Variants Improve Transformer](https://arxiv.org/abs/2002.05202) — Shazeer (2020). SwiGLU: the gated MLP that replaced ReLU/GELU in the block.
+- [Fast Transformer Decoding: One Write-Head is All You Need](https://arxiv.org/abs/1911.02150) — Shazeer (2019). Multi-query attention; the first big KV-cache compression.
+- [DeepSeek-V3 Technical Report](https://arxiv.org/abs/2412.19437) — DeepSeek-AI (2024). MLA, auxiliary-loss-free MoE, multi-token prediction and FP8 training in one report.
+- [Differential Transformer](https://arxiv.org/abs/2410.05258) — Ye et al. (2024). Attention as the difference of two softmax maps, which cancels noise in long contexts.
+- [mHC: Manifold-Constrained Hyper-Connections](https://arxiv.org/abs/2512.24880) — Xie et al. (2025). Residual mixing constrained so the identity path survives; fixes the instability of hyper-connections.
+- [Attention Residuals](https://arxiv.org/abs/2603.15031) — Kimi Team (2026). The fixed residual sum replaced by attention over earlier layers' outputs; used in the Kimi models.
+- [Better & Faster Large Language Models via Multi-token Prediction](https://arxiv.org/abs/2404.19737) — Gloeckle et al. (2024). Predicting multiple future tokens improves sample efficiency and gives free speculative-draft heads; adopted in DeepSeek-V3/V4.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CME295](https://cme295.stanford.edu/syllabus/)** · L2 · LLMs (MHA/MQA/GQA, RoPE) — Model-card vocabulary
+  - **[Stanford CS336](https://cs336.stanford.edu/)** · L3 · Architectures — Each variant with its ablation
+- *Books*
+  - **[Super Study Guide](https://superstudy.guide/transformers-large-language-models/)** · Transformer variants and tricks — Position encodings, norms and attention variants on one spread each
+  - **[Build a DeepSeek Model](https://www.manning.com/books/build-a-deepseek-model-from-scratch)** · Multi-Head Latent Attention (MLA) chapter — KV compression coded line by line
+  - **[Smol Training Playbook](https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook)** · Architecture chapters — Ablations for each modern block choice
+  - **[modded-nanogpt (Repo)](https://github.com/KellerJordan/modded-nanogpt)** · Architecture records · QK-norm, ReLU², value embeddings, FlexAttention — Every modern block tweak timed on real hardware
+  - **[llama3-from-scratch (Repo)](https://github.com/naklecha/llama3-from-scratch)** · RMSNorm, GQA and SwiGLU cells with real weights — Every modern Transformer block operation traced shape by shape
+  - **[labml Annotated Papers](https://nn.labml.ai/)** · Annotated RoPE, RMSNorm, GQA & Switch MoE — Modern block components decoded side by side
+  - **[Big LLM Arch Comparison](https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison)** · MLA, GQA, QK-norm, sliding-window & residual-scaling comparisons — Every 2025–26 block choice compared across frontier labs
+- *Videos & visual guides*
+  - **[CME295 cheatsheet](https://github.com/afshinea/stanford-cme-295-transformers-large-language-models)** · Architecture pages — One page per variant
+  - **[The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/)** · Sections on residuals, layer normalisation and positional encoding — Each sub-layer as a dozen lines
+  - **[LLM Visualization](https://bbycroft.net/llm)** · Layer-norm, MLP and residual steps — The shapes of each part of a block
+- *Blogs, podcasts & trackers*
+  - **[Ahead of AI](https://magazine.sebastianraschka.com/)** · Architecture comparisons of open models — Side-by-side diagrams
+
+#### Position & long context  ·  Working
+
+**Question.** How does the model know order, and how does a 4k model read 1M tokens?  
+**You have it when** you can explain RoPE, context extension, and why the middle of a long prompt gets lost.  
+**Now (Nov 2026).** 1M-token windows are normal at the frontier and in open weights (Kimi K3.1 Pro: 1.05M). Effective context is still shorter than the advertised window.  
+**Needs.** The Transformer  
+**Unlocks.** Continual learning & test-time training  
+
+**Papers.**
+
+- ★ [RoFormer: Enhanced Transformer with Rotary Position Embedding](https://arxiv.org/abs/2104.09864) — Su, Lu, Pan, Murtadha, Wen & Liu (2021). RoPE; the positional scheme behind long-context extensions.
+- [Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation](https://arxiv.org/abs/2108.12409) — Press, Smith & Lewis (2021). Position as a bias on attention scores; the extrapolation question in one idea.
+- [YaRN: Efficient Context Window Extension of Large Language Models](https://arxiv.org/abs/2309.00071) — Peng, Quesnelle, Fan & Shippole (2023). How a 4k model becomes a 128k model: rescaling RoPE frequencies.
+- [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172) — Liu et al. (2023). Long context is not uniform attention; position matters.
+- [MiniMax Sparse Attention](https://arxiv.org/abs/2606.13392) — Lai et al. (2026). Blockwise top-k sparse attention: about 28× less attention compute at a 1M-token context, at dense quality.
+- [Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention](https://arxiv.org/abs/2502.11089) — Yuan et al. (DeepSeek) (2025). Hardware-aligned hierarchical sparse attention trained end to end, cutting long-context prefill and decode cost.
+- [End-to-End Test-Time Training for Long Context](https://arxiv.org/abs/2512.23675) — Tandon et al. (2025). Compresses long context into fast weights via end-to-end meta-learned test-time gradient steps instead of growing a KV cache.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CME295](https://cme295.stanford.edu/syllabus/)** · L2 · RoPE, context length — Lecture-level picture
+  - **[Stanford CS336](https://cs336.stanford.edu/)** · L3 · position — The design space
+- *Books*
+  - **[llama3-from-scratch (Repo)](https://github.com/naklecha/llama3-from-scratch)** · RoPE complex-number rotation walkthrough — The clearest visual + code derivation of Rotary Position Embeddings
+  - **[Big LLM Arch Comparison](https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison)** · NoPE, RoPE scaling and hybrid sliding-window comparisons — How open models actually reach 128k–1M contexts
+  - **[Chroma Context Rot Guide](https://www.trychroma.com/research/context-rot)** · Effective vs advertised context length experiments — Empirical proof of why 1M windows do not eliminate retrieval
+- *Videos & visual guides*
+  - **[Umar Jamil](https://www.youtube.com/@umarjamilai)** · LLaMA explained · rotary positional embeddings — RoPE derived on a whiteboard
+- *Essays & practitioner shelves*
+  - **[Context-engineering shelf](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)** · [Chroma · Context rot](https://research.trychroma.com/context-rot) — Long context degrades in practice
+
+#### Mixture of experts  ·  Working
+
+**Question.** How can a model hold 2.8T parameters but use ~100B per token?  
+**You have it when** you can explain routing, load balancing, and active vs total parameters for cost and memory.  
+**Now (Nov 2026).** The open frontier is ultra-sparse MoE paired with conditional memory: DeepSeek's Engram (2601.07372) adds O(1) hashed N-gram memory lookups alongside MoE routing, while Kimi K3.1 Pro scales to 2,800B total / 104B active parameters.  
+**Needs.** Modern block: RMSNorm, SwiGLU, GQA, MLA  
+
+**Papers.**
+
+- ★ [Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer](https://arxiv.org/abs/1701.06538) — Shazeer et al. (2017). Conditional computation: a router sends each token to a few experts.
+- ★ [Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity](https://arxiv.org/abs/2101.03961) — Fedus, Zoph & Shazeer (2021). Sparse MoE; more parameters without more compute per token.
+- ★ [Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models](https://arxiv.org/abs/2601.07372) — Cheng et al. (DeepSeek) (2026). Engram: O(1) hashed N-gram memory tables paired with MoE as a second axis of sparsity (ACL 2026); offloads static recall out of attention.
+- [Mixtral of Experts](https://arxiv.org/abs/2401.04088) — Jiang et al. (2024). The open sparse MoE that made the trade-off (active vs total params) concrete.
+- [DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models](https://arxiv.org/abs/2401.06066) — Dai et al. (2024). Fine-grained and shared experts; the MoE design most 2025–26 open models follow.
+- [DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence](https://arxiv.org/abs/2606.19348) — DeepSeek-AI (2026). The open 1M-context mixture-of-experts model of 2026, with its efficiency recipe written down.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS336](https://cs336.stanford.edu/)** · L4 · Mixture of experts — The lecture
+- *Books*
+  - **[Build a DeepSeek Model](https://www.manning.com/books/build-a-deepseek-model-from-scratch)** · DeepSeekMoE routing and load-balancing chapters — Fine-grained shared-plus-routed MoE built from scratch
+  - **[MiniMind (Repo)](https://github.com/jingyaogong/minimind)** · MiniMind-MoE implementation — Minimal runnable Mixture-of-Experts routing in PyTorch
+  - **[Big LLM Arch Comparison](https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison)** · DeepSeekMoE vs Qwen3 MoE vs Llama 4 routing diagrams — How active/total parameter budgets differ in real models
+- *Videos & visual guides*
+  - **[Visual guides (Grootendorst)](https://newsletter.maartengrootendorst.com/)** · A Visual Guide to Mixture of Experts — Pictured
+- *Essays & practitioner shelves*
+  - **[Hugging Face guides](https://huggingface.co/blog)** · Mixture of Experts explained — Trade-offs
+
+#### Hybrid & sub-quadratic architectures  ·  Deep
+
+**Question.** Can recurrence or state spaces replace some attention without losing recall?  
+**You have it when** you can explain selective state spaces and why 2026 models mix them with attention.  
+**Now (Nov 2026).** Hybrids are production defaults: Nemotron 3 Super mixes MoE + Mamba + attention, Gated DeltaNet-2 and Qwen3.8-Next push linear-attention hybrids, and Titans / Test-Time Training update fast memory weights at inference time.  
+**Needs.** The Transformer  
+**Unlocks.** Continual learning & test-time training  
+
+**Papers.**
+
+- ★ [Mamba: Linear-Time Sequence Modeling with Selective State Spaces](https://arxiv.org/abs/2312.00752) — Gu & Dao (2023). Selective SSMs; the main non-attention sequence architecture.
+- ★ [Efficiently Modeling Long Sequences with Structured State Spaces](https://arxiv.org/abs/2111.00396) — Gu, Goel & Ré (2021). S4: the state-space model that made long-range recurrence trainable.
+- ★ [Titans: Learning to Memorize at Test Time](https://arxiv.org/abs/2501.00663) — Behrouz, Zhong & Mirrokni (2024). A neural long-term memory module updated by surprise gradients at inference time (NeurIPS 2025), scaling beyond 2M tokens.
+- [Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention](https://arxiv.org/abs/2006.16236) — Katharopoulos, Vyas, Pappas & Fleuret (2020). Linear attention; the efficiency/quality trade-off.
+- [Retentive Network: A Successor to Transformer for Large Language Models](https://arxiv.org/abs/2307.08621) — Sun et al. (2023). Retention as a bridge between attention and recurrence.
+- [Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality](https://arxiv.org/abs/2405.21060) — Dao & Gu (2024). Mamba-2; the SSM/attention duality.
+- [Mamba-3: Improved Sequence Modeling using State Space Principles](https://arxiv.org/abs/2603.15569) — Lahoti et al. (2026). The 2026 state-space layer used in hybrid models.
+- [Nemotron 3 Super: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning](https://arxiv.org/abs/2604.12374) — NVIDIA (2026). A shipped hybrid: MoE + Mamba + attention, built for agent workloads.
+- [Less is More: Recursive Reasoning with Tiny Networks](https://arxiv.org/abs/2510.04871) — Jolicoeur-Martineau (2025). A 7M-parameter recursive network beats LLMs on ARC-style puzzles: depth through recursion, not size.
+- [On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability](https://arxiv.org/abs/2608.30320) — Qiu et al. (Qwen) (2026). Gated DeltaNet hybridised with sparse attention and a 51B n-gram lookup table: a 2026 blueprint for sub-quadratic scaling.
+- [Gated Delta Networks: Improving Mamba2 with Delta Rule](https://arxiv.org/abs/2412.06464) — Yang, Kautz & Hatamizadeh (2024). Combines gating with the delta rule in linear attention (ICLR 2025); became the recurrent block inside Qwen3-Next and Qwen3.8-Next.
+- [Gated DeltaNet-2: Decoupling Erase and Write in Linear Attention](https://arxiv.org/abs/2605.22791) — Hatamizadeh, Choi & Kautz (2026). Separates memory erasure from writes in linear attention (NeurIPS 2026), closing the associative-recall gap to softmax attention.
+- [MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention](https://arxiv.org/abs/2506.13585) — MiniMax (2025). Hybrid Lightning Attention MoE with a 1M context trained with CISPO RL, cutting RL compute dramatically at long thinking horizons.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS25](https://web.stanford.edu/class/cs25/)** · SSM / hybrid talk — From the authors
+- *Books*
+  - **[The Annotated S4](https://srush.github.io/annotated-s4/)** · Parts 1–3 · SSMs, HiPPO & diagonal-plus-low-rank convolution — The single clearest walkthrough of how SSMs actually compute
+  - **[Big LLM Arch Comparison](https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison)** · Hybrid linear-attention and Gated DeltaNet sections — Seeing where sub-quadratic layers sit inside modern backbones
+- *Videos & visual guides*
+  - **[Visual guides (Grootendorst)](https://newsletter.maartengrootendorst.com/)** · A Visual Guide to Mamba and State Space Models — Pictured
+- *Blogs, podcasts & trackers*
+  - **[Ahead of AI](https://magazine.sebastianraschka.com/)** · [LLM Research Papers: the 2026 list](https://magazine.sebastianraschka.com/p/llm-research-papers-2026-part1) — Hybrid architectures section
+
+### LLM · Pretraining at scale
+
+*How it is trained.*
+
+#### Scaling laws & compute budgets  ·  Working
+
+**Question.** Given a compute budget, how big a model on how many tokens?  
+**You have it when** you can do the 6ND arithmetic and say why Chinchilla changed model sizes — and why everyone now over-trains.  
+**Needs.** Pretrain-then-finetune: BERT, GPT, T5  
+**Unlocks.** Distributed training & precision  
+
+**Papers.**
+
+- ★ [Scaling Laws for Neural Language Models](https://arxiv.org/abs/2001.08361) — Kaplan et al. (2020). Loss as a power law in parameters, data and compute; the budgeting frame.
+- ★ [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556) — Hoffmann et al. (2022). The data/parameter ratio; why GPT-3 was undertrained.
+- [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165) — Brown et al. (2020). Scale + in-context learning; the moment the API became a product.
+- [Emergent Abilities of Large Language Models](https://arxiv.org/abs/2206.07682) — Wei et al. (2022). The claim that some abilities appear abruptly with scale.
+- [Are Emergent Abilities of Large Language Models a Mirage?](https://arxiv.org/abs/2304.15004) — Schaeffer, Miranda & Koyejo (2023). The counterpoint: emergence is often the metric, not the model.
+- [The Llama 3 Herd of Models](https://arxiv.org/abs/2407.21783) — Grattafiori et al. (2024). The most detailed open account of pretraining and post-training a frontier-class dense model.
+- [The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) — Sutton (2019). General methods that scale with compute beat hand-built knowledge. One page that explains the last decade.
+- [How much do language models memorize?](https://arxiv.org/abs/2505.24832) — Morris et al. (2025). About 3.6 bits per parameter: a measured capacity, after which models start to generalise (ICML 2026 honourable mention).
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS336](https://cs336.stanford.edu/)** · L9 & L11 · Scaling laws; A3 — Fit your own
+- *Books*
+  - **[Scaling Book](https://jax-ml.github.io/scaling-book/)** · Transformer maths chapter — With real numbers
+- *Essays & practitioner shelves*
+  - **[Brrrr · Kipply · EleutherAI](https://horace.io/brrr_intro.html)** · EleutherAI · Transformer math 101 — FLOPs, params, tokens
+- *Blogs, podcasts & trackers*
+  - **[Dwarkesh Podcast](https://www.dwarkesh.com/)** · Interviews on compute, scaling and timelines — The arguments behind the capital spending
+  - **[Epoch AI](https://epoch.ai/)** · Trends in training compute and model size — The scaling curves, with sources
+
+#### Distributed training & precision  ·  Deep
+
+**Question.** How do you train a model that does not fit on one GPU?  
+**You have it when** you can say what data, tensor, pipeline and ZeRO parallelism split, and what BF16/FP8 buys.  
+**Needs.** Scaling laws & compute budgets · GPU performance & the roofline  
+
+**Papers.**
+
+- ★ [ZeRO: Memory Optimizations Toward Training Trillion Parameter Models](https://arxiv.org/abs/1910.02054) — Rajbhandari, Samyam, Ruwase & He (2019). Shard optimizer, gradients and parameters; the memory math of training.
+- ★ [Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism](https://arxiv.org/abs/1909.08053) — Shoeybi et al. (2019). Tensor parallelism: splitting one matmul across GPUs.
+- [Mixed Precision Training](https://arxiv.org/abs/1710.03740) — Micikevicius et al. (2017). FP16 compute with FP32 master weights and loss scaling; the start of low-precision training.
+- [DeepSeek-V3 Technical Report](https://arxiv.org/abs/2412.19437) — DeepSeek-AI (2024). MLA, auxiliary-loss-free MoE, multi-token prediction and FP8 training in one report.
+- [What Matters for NVFP4 Training? A Comparative Study of Low-Precision Pretraining Recipes](https://arxiv.org/abs/2610.24343) — Agrusa et al. (2026). 4-bit floating-point pretraining compared recipe by recipe, up to a trillion tokens.
+- [TorchTitan: One-stop PyTorch native solution for production ready LLM pre-training](https://arxiv.org/abs/2410.06511) — Liang et al. (Meta) (2024). PyTorch-native composable 3D/4D parallelism (FSDP2, TP, PP, CP, Float8) cleanly replacing legacy monolithic trainers (ICLR 2025).
+- [Full-Stack FP4: Stable LLM Pretraining with Quantized Projections, Optimizers, and Attention](https://arxiv.org/abs/2607.04422) — Ding et al. (2026). Pushes 4-bit precision across projections, attention and optimiser states simultaneously while preserving multi-billion training stability.
+- [FlashCP: Load-Balanced Communication-Efficient Context Parallelism for LLM Training](https://arxiv.org/abs/2606.08476) — Wang et al. (2026). Fixes causal load imbalance and ring-communication stalls in million-token context-parallel pretraining.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS336](https://cs336.stanford.edu/)** · L7–8 · Parallelism; A2 — DDP and sharding you implement
+  - **[CMU 11-868](https://llmsystem.github.io/llmsystem2026fall/)** · Distributed training lectures — A second view
+- *Books*
+  - **[Ultra-Scale Playbook](https://huggingface.co/spaces/nanotron/ultrascale-playbook)** · The whole playbook — Worked parallelism
+  - **[ML Engineering (Bekman)](https://github.com/stas00/ml-engineering)** · Training & debugging chapters — What breaks at scale
+  - **[Scaling Book](https://jax-ml.github.io/scaling-book/)** · Sharding and parallelism chapters — Data, tensor and pipeline parallelism costed out
+  - **[AI Systems Performance Eng.](https://github.com/cfregly/ai-performance-engineering)** · Multi-node training chapters — Networking and parallelism in practice
+  - **[TorchTitan (Repo)](https://github.com/pytorch/torchtitan)** · Composable FSDP2 + TP + PP + CP + EP recipes — How modern PyTorch pretrains trillion-parameter models cleanly
+  - **[Stanford CS336 Repos](https://github.com/stanford-cs336)** · Assignment 2 · DDP & ZeRO-style sharded optimiser — Distributed training primitives built from scratch
+
+#### A pretraining run, end to end  ·  Working
+
+**Question.** What does it take to go from tokens to a base model you can evaluate?  
+**You have it when** you can run a small pretraining job, read val loss against a benchmark, and say why they disagree.  
+**Needs.** Pretrain-then-finetune: BERT, GPT, T5 · Tokenization  
+**Unlocks.** Instruction tuning (SFT)  
+
+**Papers.**
+
+- ★ [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165) — Brown et al. (2020). Scale + in-context learning; the moment the API became a product.
+- ★ [The Llama 3 Herd of Models](https://arxiv.org/abs/2407.21783) — Grattafiori et al. (2024). The most detailed open account of pretraining and post-training a frontier-class dense model.
+- [GPT-4 Technical Report](https://arxiv.org/abs/2303.08774) — OpenAI (2023). The frontier model report that set the chat era's capability bar.
+- [Qwen3 Technical Report](https://arxiv.org/abs/2505.09388) — Yang et al. (2025). An open family from 0.6B to 235B with a thinking switch; the report documents the staged training.
+- [Gemma 3 Technical Report](https://arxiv.org/abs/2503.19786) — Gemma Team (2025). How a small open multimodal model is trained and distilled from a frontier one.
+- [Kimi K3: Open Frontier Intelligence](https://arxiv.org/abs/2607.24653) — Kimi Team (2026). An open-weights frontier model with native vision and a 1M context; the most-read model report of 2026.
+- [Gemma 4 Technical Report](https://arxiv.org/abs/2607.02770) — Gemma Team (2026). An open multimodal family in dense and MoE variants with a thinking mode.
+- [DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models](https://arxiv.org/abs/2512.02556) — DeepSeek-AI (2025). DeepSeek Sparse Attention (DSA) plus scaled agentic RL: open weights matching frontier reasoning on IMO and IOI.
+- [2 OLMo 2 Furious](https://arxiv.org/abs/2501.00656) — Team OLMo (AI2) (2024). Fully open weights, data, code and stability fixes (QK-norm, z-loss, mid-training annealing) documented with every failure mode.
+- [Olmo 3](https://arxiv.org/abs/2512.13961) — Team Olmo (AI2) (2025). Full open model flow — pretraining, mid-training, SFT, DPO and RLVR checkpoints and data — for open reasoning models.
+- [GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models](https://arxiv.org/abs/2508.06471) — GLM-4.5 Team (2025). Open 355B/32B MoE unifying agentic tool use, reasoning and coding in one hybrid-thinking backbone.
+
+**Where it is taught.**
+
+- *Books*
+  - **[Smol Training Playbook](https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook)** · The whole playbook — A 2025 run with every decision explained
+  - **[Raschka · Build an LLM](https://github.com/rasbt/LLMs-from-scratch)** · Ch. 5 · pretraining on unlabelled data — A training loop, loss curves and loading GPT-2 weights
+  - **[modded-nanogpt (Repo)](https://github.com/KellerJordan/modded-nanogpt)** · train_gpt.py · complete single-file speedrun loop — Modern pretraining distilled into one readable script
+  - **[MiniMind (Repo)](https://github.com/jingyaogong/minimind)** · Pretraining script and clean PyTorch model file — Run a full pretrain-to-chat pipeline in an afternoon
+  - **[llm.c (Repo)](https://github.com/karpathy/llm.c)** · train_gpt2.c · complete training loop in ~1,000 lines of C — Proves there is zero magic inside a training framework
+  - **[TorchTitan (Repo)](https://github.com/pytorch/torchtitan)** · End-to-end Llama 3 / DeepSeek-V3 pretraining configs — Production distributed training without legacy boilerplate
+- *Videos & visual guides*
+  - **[nanochat / autoresearch](https://github.com/karpathy/nanochat)** · base_train — One node, end to end
+  - **[Zero to Hero](https://karpathy.ai/zero-to-hero.html)** · Let's reproduce GPT-2 (124M) — On video
+  - **[Deep Dive](https://www.youtube.com/watch?v=7xTGNNLPyMI)** · Pretraining section — What a base model is
+- *Essays & practitioner shelves*
+  - **[A Recipe for Training NNs](https://karpathy.github.io/2019/04/25/recipe/)** · Sections 1–3 · know the data, set up the skeleton, overfit — The order to bring up a training run
+
+### LLM · Post-training
+
+*How it becomes useful.*
+
+#### Instruction tuning (SFT)  ·  Core
+
+**Question.** How does a base model become an assistant?  
+**You have it when** you can build a chat template and SFT set, and explain why 1,000 good examples can be enough.  
+**Needs.** A pretraining run, end to end  
+**Unlocks.** Preference alignment: RLHF, DPO · Parameter-efficient fine-tuning · Distillation & small models  
+
+**Papers.**
+
+- ★ [Finetuned Language Models Are Zero-Shot Learners](https://arxiv.org/abs/2109.01652) — Wei et al. (2021). Instruction tuning on many tasks generalises to unseen tasks.
+- ★ [LIMA: Less Is More for Alignment](https://arxiv.org/abs/2305.11206) — Zhou et al. (2023). Data quality over quantity; 1,000 good examples can align a model.
+- [Self-Instruct: Aligning Language Models with Self-Generated Instructions](https://arxiv.org/abs/2212.10560) — Wang, Kordi, Mishra, Liu, Smith, Khashabi & Hajishirzi (2022). Synthetic instruction data; the data flywheel for post-training.
+- [Training language models to follow instructions with human feedback](https://arxiv.org/abs/2203.02155) — Ouyang et al. (2022). RLHF at scale: SFT → reward model → PPO; the InstructGPT recipe.
+- [LIMO: Less is More for Reasoning](https://arxiv.org/abs/2502.03387) — Ye et al. (2025). 817 carefully curated reasoning traces unlock strong mathematical reasoning (COLM 2025), showing SFT elicits rather than teaches reasoning.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CME295](https://cme295.stanford.edu/syllabus/)** · L3 · SFT — The lecture
+  - **[DeepLearning.AI × AMD · Fine-tuning & RL for LLMs: Intro to Post-training](https://www.deeplearning.ai/courses/fine-tuning-and-reinforcement-learning-for-llms-intro-to-post-training)** · Module 2 · supervised fine-tuning & data curation — Turning base checkpoints into instruction followers
+  - **[Hugging Face Learn · The LLM Course (Transformers, Fine-Tuning & Alignment)](https://huggingface.co/learn/llm-course/)** · Fine-tuning & TRL post-training units — End-to-end open-weight adaptation
+- *Books*
+  - **[RLHF book](https://rlhfbook.com)** · Instruction tuning chapter — Formats and pitfalls
+  - **[Raschka · Build an LLM](https://github.com/rasbt/LLMs-from-scratch)** · Ch. 7 · instruction fine-tuning — Written
+  - **[Smol Training Playbook](https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook)** · Post-training chapters — Chat templates, SFT and what went wrong
+  - **[MiniMind (Repo)](https://github.com/jingyaogong/minimind)** · SFT, DPO and LoRA training scripts — Post-training stages without framework magic
+  - **[Open-R1 (Repo)](https://github.com/huggingface/open-r1)** · SFT distillation scripts on verified CoT traces — Turning verifiable traces into strong small reasoners
+  - **[HF Smol Course (Tutorial)](https://github.com/huggingface/smol-course)** · Module 1 · supervised fine-tuning & chat templates — Run a clean SFT job with TRL in an hour
+- *Videos & visual guides*
+  - **[Deep Dive](https://www.youtube.com/watch?v=7xTGNNLPyMI)** · SFT section — Base → assistant
+- *Open courses & repos*
+  - **[Hugging Face courses](https://huggingface.co/learn)** · smol course · LLM Course fine-tuning — Hands-on
+  - **[DeepLearning.AI short courses](https://www.deeplearning.ai/courses/)** · Fine-tuning courses — When to tune and how to start
+
+#### Preference alignment: RLHF, DPO  ·  Core
+
+**Question.** How do human preferences become a training signal?  
+**You have it when** you can write the DPO loss, explain the reward model in RLHF, and say what reward hacking is.  
+**Needs.** Instruction tuning (SFT) · Reinforcement learning basics  
+**Unlocks.** RL with verifiable rewards & reasoning · Guardrails & safety training  
+
+**Papers.**
+
+- ★ [Training language models to follow instructions with human feedback](https://arxiv.org/abs/2203.02155) — Ouyang et al. (2022). RLHF at scale: SFT → reward model → PPO; the InstructGPT recipe.
+- ★ [Direct Preference Optimization: Your Language Model is Secretly a Reward Model](https://arxiv.org/abs/2305.18290) — Rafailov, Sharma, Mitchell, Ermon, Manning & Finn (2023). Preference tuning without a separate reward model or RL loop.
+- [Deep Reinforcement Learning from Human Preferences](https://arxiv.org/abs/1706.03741) — Christiano et al. (2017). The preference-learning foundation under RLHF.
+- [Learning to Summarize from Human Feedback](https://arxiv.org/abs/2009.01325) — Stiennon et al. (2020). The first clear language-model-from-human-feedback result.
+- [Constitutional AI: Harmlessness from AI Feedback](https://arxiv.org/abs/2212.08073) — Bai et al. (2022). Preferences from AI feedback against written principles (RLAIF).
+- [Tulu 3: Pushing Frontiers in Open Language Model Post-Training](https://arxiv.org/abs/2411.15124) — Lambert et al. (2024). A fully open post-training recipe: SFT → DPO → RL with verifiable rewards.
+- [HybridFlow: A Flexible and Efficient RLHF Framework](https://arxiv.org/abs/2409.19256) — Sheng et al. (ByteDance) (2024). The systems paper behind verl (EuroSys 2025): separates single-controller RL dataflow from multi-controller GPU engines.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CME295](https://cme295.stanford.edu/syllabus/)** · L3 · RLHF/DPO — The lecture
+  - **[Stanford CS336](https://cs336.stanford.edu/)** · L15–16 · Alignment; A5 — DPO on a real model
+  - **[Stanford CS329H](https://web.stanford.edu/class/cs329h/)** · Preference models, RLHF and DPO lectures — The theory of learning from comparisons, before the LLM recipes
+  - **[CMU 10-423/623](https://www.mlcourse.org/10423)** · RLHF lecture — Preference alignment in one sitting
+  - **[Princeton COS 597R](https://princeton-cos597r.github.io/)** · Post-training and alignment readings — The alignment line, in reading order
+  - **[Coursera · DeepLearning.AI × AWS · Generative AI with Large Language Models](https://www.coursera.org/learn/generative-ai-with-llms)** · Week 3 · RLHF & alignment overview — How human feedback shapes LLM outputs
+  - **[DeepLearning.AI × AMD · Fine-tuning & RL for LLMs: Intro to Post-training](https://www.deeplearning.ai/courses/fine-tuning-and-reinforcement-learning-for-llms-intro-to-post-training)** · Module 2 · reward modeling & RLHF — Alignment and reward-hacking diagnostics
+- *Books*
+  - **[RLHF book](https://rlhfbook.com)** · Reward models, PPO, DPO chapters — The reference
+  - **[Foundations of LLMs](https://arxiv.org/abs/2501.09223)** · Ch. 4 · alignment — Instruction tuning, RLHF and DPO with the maths
+  - **[Super Study Guide](https://superstudy.guide/transformers-large-language-models/)** · Training and tuning part — SFT, RLHF and preference tuning, drawn
+  - **[verl (Repo)](https://github.com/verl-project/verl)** · PPO / RLHF hybrid-controller architecture — Production RLHF dataflow separating actors, critics and rollouts
+  - **[HF Smol Course (Tutorial)](https://github.com/huggingface/smol-course)** · Module 2 · DPO & preference alignment notebooks — Align your own SFT checkpoint with working code
+- *Videos & visual guides*
+  - **[Umar Jamil](https://www.youtube.com/@umarjamilai)** · RLHF and PPO · DPO videos — The alignment losses, derived
+- *Blogs, podcasts & trackers*
+  - **[Interconnects](https://www.interconnects.ai/)** · Posts on open post-training recipes — From inside the work
+
+#### RL with verifiable rewards & reasoning  ·  Working
+
+**Question.** How do models learn to think longer, and when is thinking worth paying for?  
+**You have it when** you can explain GRPO with verifiable rewards and when more test-time compute beats a bigger model.  
+**Now (Nov 2026).** Sequence-level policy optimization (GSPO) stabilizes MoE RL, while zero-data self-play (Absolute Zero) and latent reasoning push past static corpora. Thinking tokens are still billed before the answer — budget them.  
+**Needs.** Preference alignment: RLHF, DPO  
+**Unlocks.** Training agents (agentic RL) · Math, theorem proving & formal verification  
+
+**Papers.**
+
+- ★ [DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models](https://arxiv.org/abs/2402.03300) — Shao et al. (2024). GRPO; group-relative advantages without a critic.
+- ★ [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](https://arxiv.org/abs/2501.12948) — DeepSeek-AI (2025). RLVR at scale; reasoning as a trainable behavior, not only a prompt.
+- ★ [Group Sequence Policy Optimization](https://arxiv.org/abs/2507.18071) — Zheng et al. (Qwen) (2025). Sequence-level importance ratios replace token-level GRPO clipping, stabilising large-scale MoE reasoning RL without routing replay.
+- [Training Verifiers to Solve Math Word Problems](https://arxiv.org/abs/2110.14168) — Cobbe et al. (2021). GSM8K and the verifier idea: sample many, let a checker choose.
+- [Let's Verify Step by Step](https://arxiv.org/abs/2305.20050) — Lightman et al. (2023). Process supervision: reward each reasoning step, not only the answer.
+- [Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters](https://arxiv.org/abs/2408.03314) — Snell, Lee, Xu & Kumar (2024). Thinking longer as a scaling axis, with a compute-optimal rule.
+- [s1: Simple test-time scaling](https://arxiv.org/abs/2501.19393) — Muennighoff et al. (2025). 1,000 examples plus budget forcing gets most of the reasoning gain.
+- [DAPO: An Open-Source LLM Reinforcement Learning System at Scale](https://arxiv.org/abs/2503.14476) — Yu et al. (2025). An open, reproducible RLVR recipe for long reasoning.
+- [Reasoning Models Don't Always Say What They Think](https://arxiv.org/abs/2505.05410) — Chen et al. (2025). Visible reasoning often omits what actually drove the answer; do not read a trace as a log.
+- [The Illusion of Thinking: Understanding the Strengths and Limitations of Reasoning Models via the Lens of Problem Complexity](https://arxiv.org/abs/2506.06941) — Shojaee et al. (2025). Reasoning models collapse past a complexity threshold; the most-argued-over paper of 2025.
+- [Nemotron-Cascade 2: Post-Training LLMs with Cascade RL and Multi-Domain On-Policy Distillation](https://arxiv.org/abs/2603.19220) — Yang et al. (2026). An open 30B model reaching olympiad-gold level through staged RL and on-policy distillation.
+- [Understanding R1-Zero-Like Training: A Critical Perspective](https://arxiv.org/abs/2503.20783) — Liu et al. (2025). Dr. GRPO removes length and std-dev bias in GRPO and shows base models already exhibit self-reflection before RL.
+- [Absolute Zero: Reinforced Self-play Reasoning with Zero Data](https://arxiv.org/abs/2505.03335) — Zhao et al. (2025). One model proposes coding tasks and solves them against a Python executor, bootstrapping reasoning with zero external training data.
+- [DeepSeek-R1 Thoughtology: Let's think about LLM Reasoning](https://arxiv.org/abs/2504.07128) — Marjanović et al. (2025). Deep empirical anatomy of R1 reasoning chains: sweet-spot thinking length, rumination loops, language mixing and safety vulnerabilities.
+- [Training Large Language Models to Reason in a Continuous Latent Space](https://arxiv.org/abs/2412.06769) — Hao et al. (Meta FAIR) (2024). Feeds hidden states back as continuous thoughts instead of verbal tokens (COLM 2025), opening the latent-reasoning paradigm.
+- [Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach](https://arxiv.org/abs/2502.05171) — Geiping et al. (2025). A looped Transformer block iterates arbitrarily many times in latent space at test time without emitting verbal chain-of-thought.
+- [Scaling Self-Play with Self-Guidance](https://arxiv.org/abs/2604.20209) — Bailey et al. (2026). Scales verifier-backed self-play by having the model generate adaptive hints and curriculum problems at the edge of its ability.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CME295](https://cme295.stanford.edu/syllabus/)** · L4 · RL with LLMs — PPO → GRPO/RLVR → OPD
+  - **[Stanford CS336](https://cs336.stanford.edu/)** · L16 · RL for reasoning; A5 — GRPO you implement
+  - **[CMU 11-711](https://cmu-anlp.org/)** · Reasoning lectures — Reasoning models as part of the NLP curriculum
+  - **[DeepLearning.AI × AMD · Fine-tuning & RL for LLMs: Intro to Post-training](https://www.deeplearning.ai/courses/fine-tuning-and-reinforcement-learning-for-llms-intro-to-post-training)** · Modules 2–3 · PPO & GRPO for reasoning — Verifiable-reward RL in practice
+  - **[DeepLearning.AI × Predibase · Reinforcement Fine-Tuning LLMs with GRPO](https://www.deeplearning.ai/courses/reinforcement-fine-tuning-llms-grpo)** · Whole course · GRPO & programmable verifiable rewards — Compact hands-on implementation of DeepSeek-R1-style RL
+- *Books*
+  - **[Raschka · Build a Reasoning Model](https://github.com/rasbt/reasoning-from-scratch)** · RL chapters · training a reasoning model — RLVR written
+  - **[Foundations of LLMs](https://arxiv.org/abs/2501.09223)** · Reasoning chapter (added 2026) — Test-time compute and reasoning training
+  - **[RLHF book](https://rlhfbook.com)** · RL with verifiable rewards and reasoning chapters — The post-R1 recipe from someone running it
+  - **[Build a DeepSeek Model](https://www.manning.com/books/build-a-deepseek-model-from-scratch)** · GRPO and reasoning post-training chapters — Verifiable-reward RL wired onto your own model
+  - **[GRPO-Zero (Repo)](https://github.com/policy-gradient/GRPO-Zero)** · grpo.py · group rollouts, advantage normalisation & verifiable rewards — The clearest minimal codebase for RLVR / GRPO
+  - **[Open-R1 (Repo)](https://github.com/huggingface/open-r1)** · GRPO recipes with vLLM rollout workers — How real multi-GPU reasoning RL jobs are structured
+  - **[verl (Repo)](https://github.com/verl-project/verl)** · GRPO, DAPO and GSPO training recipes — The open engine behind 2025–26 reasoning models
+  - **[Stanford CS336 Repos](https://github.com/stanford-cs336)** · Assignment 5 · GRPO & reasoning RL — End-to-end alignment and RLVR assignment
+  - **[Understanding Reasoning LLMs](https://magazine.sebastianraschka.com/p/understanding-reasoning-llms)** · Pure RL, SFT+RL and inference-scaling breakdown — The cleanest synthesis of the post-R1 reasoning papers
+  - **[Deep (Learning) Focus](https://cameronrwolfe.substack.com/)** · Reasoning RL & post-training deep dives — Full derivations comparing PPO, GRPO, DAPO and GSPO
+  - **[Thinking Machines Blog](https://thinkingmachines.ai/blog/)** · RL stability and policy-gradient precision essays — What silently breaks RLVR runs at scale
+  - **[Unsloth RL / GRPO Playbook](https://unsloth.ai/docs/get-started/reinforcement-learning-rl-guide)** · GRPO / GSPO single-GPU notebooks & reward-function guide — Train your own mini-R1 reasoner on consumer hardware
+- *Videos & visual guides*
+  - **[Illustrated (Alammar)](https://jalammar.github.io/)** · The Illustrated DeepSeek-R1 — The recipe, pictured
+  - **[Visual guides (Grootendorst)](https://newsletter.maartengrootendorst.com/)** · A Visual Guide to Reasoning LLMs — Test-time compute
+
+#### Training agents (agentic RL)  ·  Deep
+
+**Question.** How do you train the model inside the agent loop, not just prompt it?  
+**You have it when** you can describe an environment + verifier setup for RL on multi-step tool use.  
+**Now (Nov 2026).** Agent environments (terminal, SWE, synthetic SQL/API world models) are full RL training grounds: self-play SWE-RL, RAGEN-2, and Skill Self-Play train multi-turn tool policies end to end without human trajectories.  
+**Needs.** RL with verifiable rewards & reasoning · Tool use & the agent loop  
+
+**Papers.**
+
+- ★ [The Landscape of Agentic Reinforcement Learning for LLMs: A Survey](https://arxiv.org/abs/2509.02547) — Zhang et al. (2025). RL that trains the model inside the agent loop, surveyed.
+- ★ [Training Software Engineering Agents and Verifiers with SWE-Gym](https://arxiv.org/abs/2412.21139) — Pan et al. (2024). Environments for training coding agents, not just testing them.
+- [Voyager: An Open-Ended Embodied Agent with Large Language Models](https://arxiv.org/abs/2305.16291) — Wang et al. (2023). A skill library that grows from its own loop.
+- [Kimi K2: Open Agentic Intelligence](https://arxiv.org/abs/2507.20534) — Kimi Team (2025). An open model post-trained for tool use with large-scale synthetic agent trajectories and RL.
+- [SWE-smith: Scaling Data for Software Engineering Agents](https://arxiv.org/abs/2504.21798) — Yang et al. (2025). A pipeline that manufactures tens of thousands of coding-agent training tasks from any repository.
+- [Agent World Model: Infinity Synthetic Environments for Agentic Reinforcement Learning](https://arxiv.org/abs/2602.10090) — Wang et al. (2026). A thousand code-defined synthetic environments for training tool-using agents with RL.
+- [Qwen-AgentWorld: Language World Models for General Agents](https://arxiv.org/abs/2606.24597) — Zuo et al. (2026). A language model used as the simulated environment in which another agent is trained.
+- [SWE-RL: Advancing LLM Reasoning via Reinforcement Learning on Open Software Evolution](https://arxiv.org/abs/2502.18449) — Wei et al. (Meta) (2025). Trains on real GitHub PR evolution with lightweight rule-based rewards, lifting SWE-bench Verified without bespoke docker sandboxes.
+- [Toward Training Superintelligent Software Agents through Self-Play SWE-RL](https://arxiv.org/abs/2512.18552) — Wei et al. (2025). A single model injects hard repository bugs and trains to repair them via self-play RL, scaling beyond human-authored issue datasets.
+- [SkyRL-Agent: Efficient RL Training for Multi-turn LLM Agent](https://arxiv.org/abs/2511.16108) — Cao et al. (UC Berkeley) (2025). Asynchronous multi-turn rollout engine for training long-horizon tool-using agents at high GPU utilisation.
+- [RAGEN: Understanding Self-Evolution in LLM Agents via Multi-Turn Reinforcement Learning](https://arxiv.org/abs/2504.20073) — Wang et al. (2025). Diagnoses the 'Echo Trap' in multi-turn agentic RL and introduces StarPO to stabilise trajectory-level optimisation.
+- [RAGEN-2: Reasoning Collapse in Agentic RL](https://arxiv.org/abs/2604.06268) — Wang et al. (2026). Uncovers how multi-turn agentic RL silently collapses into template reasoning and shows mutual-information regularisation restores diversity.
+- [Skill Self-Play: Pushing the Frontier of LLM Capability with Co-Evolving Skills](https://arxiv.org/abs/2607.22529) — Huang et al. (2026). Co-evolves a challenger and solver over reusable skill libraries so agent capabilities compound instead of plateauing.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Berkeley LLM Agents MOOCs](https://agenticai-learning.org/f25)** · Advanced LLM Agents (Sp25) — Lectures on training agents
+  - **[Stanford CS329A](https://cs329a.stanford.edu/)** · Self-improvement lectures — The course
+  - **[DeepLearning.AI × Predibase · Reinforcement Fine-Tuning LLMs with GRPO](https://www.deeplearning.ai/courses/reinforcement-fine-tuning-llms-grpo)** · Reward shaping & penalty design — Preventing reward hacking in task-specific RL
+- *Books*
+  - **[AI Agents in Depth](https://github.com/bojieli/ai-agent-book)** · Ch. 8 · Post-training — Tool calling internalised by training
+  - **[Murphy · RL Overview](https://arxiv.org/abs/2412.05265)** · RL and LLMs chapter — Where language models enter the RL loop
+  - **[GRPO-Zero (Repo)](https://github.com/policy-gradient/GRPO-Zero)** · Verifier reward loop and rollout sampling — The core skeleton every agentic RL trainer expands
+  - **[verl (Repo)](https://github.com/verl-project/verl)** · Multi-turn tool-use and sandboxed rollout tutorials — Training agents inside real environments with RL
+  - **[Deep (Learning) Focus](https://cameronrwolfe.substack.com/)** · Agentic RL & multi-turn post-training guides — Synthesising SWE-RL, RAGEN and environment scaling
+
+#### Parameter-efficient fine-tuning  ·  Core
+
+**Question.** How do you adapt a model by training 0.1% of it?  
+**You have it when** you can say where LoRA adapters go, what rank means, and when fine-tuning beats prompting.  
+**Needs.** Instruction tuning (SFT)  
+**Unlocks.** Prompt, RAG or fine-tune? Adapting a model to your product  
+
+**Papers.**
+
+- ★ [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685) — Hu et al. (2021). Parameter-efficient fine-tuning; adapters without full weights.
+- [QLoRA: Efficient Finetuning of Quantized LLMs](https://arxiv.org/abs/2305.14314) — Dettmers, Pagnoni, Holtzman & Zettlemoyer (2023). 4-bit base + LoRA; fine-tuning on one consumer GPU.
+- [DoRA: Weight-Decomposed Low-Rank Adaptation](https://arxiv.org/abs/2402.09353) — Liu et al. (2024). LoRA split into magnitude and direction; closes most of the gap to full fine-tuning.
+- [Parameter-Efficient Transfer Learning for NLP](https://arxiv.org/abs/1902.00751) — Houlsby et al. (2019). Adapters: the first proof that a few added parameters per task are enough.
+- [MinT: Managed Infrastructure for Training and Serving Millions of LLMs](https://arxiv.org/abs/2605.13779) — Cao et al. (2026). Adapters as the unit handed from training to serving: what PEFT looks like at fleet scale.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CME295](https://cme295.stanford.edu/syllabus/)** · L3 · LoRA — The lecture
+  - **[Stanford CS324](https://stanford-cs324.github.io/winter2022/)** · Adaptation notes — Probing, fine-tuning and lightweight tuning compared
+  - **[MIT 6.5940](https://hanlab.mit.edu/courses/2026-fall-65940)** · Efficient fine-tuning lecture — LoRA and its relatives as an efficiency technique
+  - **[CMU 11-667](https://2025.cmu-llms.org/)** · Fine-tuning and PEFT lectures — Adaptation methods in one place
+  - **[CMU 10-423/623](https://www.mlcourse.org/10423)** · Parameter-efficient fine-tuning lectures — Adapters, prefix tuning and LoRA side by side
+  - **[Princeton COS 597G](https://www.cs.princeton.edu/courses/archive/fall22/cos597G/)** · Parameter-efficient adaptation readings — Where adapters and prompt tuning came from
+  - **[UMass CS685](https://people.cs.umass.edu/~miyyer/cs685/)** · Parameter-efficient adaptation lectures — Prompt tuning and LoRA explained
+  - **[Penn CIS 7000](https://llm-class.github.io/)** · Adaptation lectures — Fine-tuning and PEFT
+  - **[Coursera · DeepLearning.AI × AWS · Generative AI with Large Language Models](https://www.coursera.org/learn/generative-ai-with-llms)** · Week 2 · LoRA, QLoRA & instruction fine-tuning — Hands-on parameter-efficient tuning labs
+  - **[DeepLearning.AI × AMD · Fine-tuning & RL for LLMs: Intro to Post-training](https://www.deeplearning.ai/courses/fine-tuning-and-reinforcement-learning-for-llms-intro-to-post-training)** · Module 2 · LoRA & parameter-efficient post-training — Practical low-rank adaptation workflows
+  - **[Udemy · AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents](https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/)** · Weeks 6–7 · QLoRA fine-tuning open models — Fine-tuning on consumer GPUs
+- *Books*
+  - **[Raschka · Build an LLM](https://github.com/rasbt/LLMs-from-scratch)** · Appendix E · LoRA — From scratch
+  - **[Hands-On Generative AI](https://github.com/genaibook/genaibook)** · Fine-tuning chapters — LoRA on language and image models with the real libraries
+  - **[Hands-On LLMs](https://www.llm-book.com/)** · Ch. 12 · fine-tuning generation models — LoRA and QLoRA with pictures
+  - **[Huyen · AI Engineering](https://github.com/chiphuyen/aie-book)** · Ch. 7 · finetuning — When to fine-tune, and how little you can train
+  - **[LLM Engineer's Handbook](https://github.com/PacktPublishing/LLM-Engineers-Handbook)** · Ch. 5–6 · supervised fine-tuning; preference alignment — A fine-tuning run you can reproduce
+  - **[Designing LLM Applications](https://www.oreilly.com/library/view/designing-large-language/9781098150495/)** · Fine-tuning and adaptation chapters — Choosing between prompting, RAG and tuning
+  - **[MLX-LM (Repo)](https://github.com/ml-explore/mlx-lm)** · LoRA & QLoRA fine-tuning tutorials — Fine-tune 7B–32B models on a single laptop
+  - **[Thinking Machines Blog](https://thinkingmachines.ai/blog/)** · LoRA Without Regret empirical study — Exact rank, learning-rate and layer-placement rules for LoRA
+  - **[HF Smol Course (Tutorial)](https://github.com/huggingface/smol-course)** · Module 3 · LoRA & parameter-efficient tuning — Memory-efficient adaptation with PEFT
+  - **[Unsloth RL / GRPO Playbook](https://unsloth.ai/docs/get-started/reinforcement-learning-rl-guide)** · Memory-efficient LoRA + RL kernels — Combining QLoRA with online RL rollouts
+- *Videos & visual guides*
+  - **[Umar Jamil](https://www.youtube.com/@umarjamilai)** · LoRA explained and coded — Low-rank adaptation from an empty file
+- *Open courses & repos*
+  - **[mlabonne/llm-course](https://github.com/mlabonne/llm-course)** · Fine-tuning notebooks — Community recipes
+  - **[Unsloth docs](https://unsloth.ai/docs)** · Fine-tuning guide — The cheapest way to run a real LoRA job
+  - **[Mastering LLMs (Parlance Labs)](https://parlance-labs.com/education/)** · Fine-Tuning with Axolotl · Napkin Math for Fine Tuning — Config-driven LoRA and the GPU maths
+  - **[HF Open-Source AI Cookbook](https://huggingface.co/learn/cookbook/index)** · Fine-tuning notebooks — Training with PEFT and TRL
+- *Essays & practitioner shelves*
+  - **[Hugging Face guides](https://huggingface.co/blog)** · PEFT docs — Running LoRA/QLoRA
+  - **[Fine-tuning APIs shelf](https://developers.openai.com/api/docs/guides/model-optimization)** · Hosted LoRA — What a managed run looks like before you run your own
+  - **[Tinker & LoRA Without Regret](https://thinkingmachines.ai/blog/lora/)** · Where LoRA adapters go and why — Evidence that all-layer LoRA is the default
+
+#### Distillation & small models  ·  Working
+
+**Question.** How does a big model teach a small one, and when is small enough?  
+**You have it when** you can contrast logit, sequence-level and on-policy distillation and price student vs teacher.  
+**Now (Nov 2026).** Adapt the harness before you distil: harness adaptation recovered ~90% of LLM performance on small models at ~4% of the cost (2607.08938).  
+**Needs.** Instruction tuning (SFT)  
+
+**Papers.**
+
+- ★ [Distilling the Knowledge in a Neural Network](https://arxiv.org/abs/1503.02531) — Hinton, Vinyals & Dean (2015). Teacher-student distillation; the idea behind small models.
+- ★ [On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes](https://arxiv.org/abs/2306.13649) — Agarwal et al. (2023). Distil on the student's own samples; the basis of on-policy distillation.
+- [DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter](https://arxiv.org/abs/1910.01108) — Sanh, Debut, Chaumond & Wolf (2019). Distillation applied to a Transformer: 40% smaller, 97% of the quality.
+- [Textbooks Are All You Need](https://arxiv.org/abs/2306.11644) — Gunasekar et al. (2023). Data quality and synthetic data can substitute for scale in a narrow domain.
+- [Rethinking On-Policy Distillation of Large Language Models: Phenomenology, Mechanism, and Recipe](https://arxiv.org/abs/2604.13016) — Li et al. (2026). When distilling on the student's own outputs works, and a recipe for it: the post-training theme of 2026.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CME295](https://cme295.stanford.edu/syllabus/)** · L3 · distillation, on-policy — For LLMs
+  - **[MIT 6.5940](https://hanlab.mit.edu/courses/2026-fall-65940)** · Distillation lectures — The efficiency view
+- *Books*
+  - **[AI Agents in Depth](https://github.com/bojieli/ai-agent-book)** · Ch. 8 · Post-training — Small models in agents
+  - **[NLP with Transformers](https://github.com/nlp-with-transformers/notebooks)** · Ch. 8 · making Transformers efficient in production — Distillation, quantization and ONNX on one model, with measurements
+  - **[Raschka · Build a Reasoning Model](https://github.com/rasbt/reasoning-from-scratch)** · Distillation chapter — Distilling reasoning into a smaller model
+  - **[Understanding Reasoning LLMs](https://magazine.sebastianraschka.com/p/understanding-reasoning-llms)** · Distillation vs RL on small models section — When distilling traces beats running RL from scratch
+  - **[Thinking Machines Blog](https://thinkingmachines.ai/blog/)** · On-Policy Distillation walkthrough — Why student-generated rollouts unlock 10× cheaper reasoning gains
+- *Essays & practitioner shelves*
+  - **[Tinker & LoRA Without Regret](https://thinkingmachines.ai/blog/lora/)** · [Tinker cookbook · distillation recipe](https://tinker-docs.thinkingmachines.ai/) — A managed way to distil
+
+### LLM · Inference & serving
+
+*How it runs and what it costs.*
+
+#### GPU performance & the roofline  ·  Working
+
+**Question.** Is this operation compute-bound, memory-bound or overhead-bound?  
+**You have it when** you can compute arithmetic intensity and explain why decode is memory-bound.  
+**Needs.** The Transformer  
+**Unlocks.** Distributed training & precision · Kernels & FlashAttention  
+
+**Papers.**
+
+- ★ [Roofline: An Insightful Visual Performance Model for Multicore Architectures](https://doi.org/10.1145/1498765.1498785) — Williams, Waterman & Patterson (2009). Compute vs bandwidth; the model behind every 'why is it slow' answer.
+- [Efficiently Scaling Transformer Inference](https://arxiv.org/abs/2211.05102) — Pope et al. (2022). Prefill vs decode, latency vs throughput, and the partitioning maths of serving.
+- [FlashInfer-Bench: Building the Virtuous Cycle for AI-driven LLM Systems](https://arxiv.org/abs/2601.00227) — Xing et al. (2026). Production-trace benchmark and verification loop for AI-generated GPU kernels across real serving workloads.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS336](https://cs336.stanford.edu/)** · L5 · GPUs — The hardware model
+  - **[Stanford CS149](https://gfxcourses.stanford.edu/cs149/)** · GPU lectures — Background
+  - **[CMU 10-714](https://dlsyscourse.org/)** · Hardware acceleration and GPU lectures — What a tensor library does to run fast
+  - **[CMU 11-868](https://llmsystem.github.io/llmsystem2026fall/)** · GPU programming lectures — CUDA basics aimed at LLM workloads
+  - **[NVIDIA DLI · Deep Learning Institute (CUDA, TensorRT-LLM & Accelerated AI)](https://www.nvidia.com/en-us/training/self-paced-courses/)** · CUDA & GPU memory hierarchy labs — Hands-on profiling on real cloud GPUs
+- *Books*
+  - **[Scaling Book](https://jax-ml.github.io/scaling-book/)** · Ch. 1 · rooflines — Compute-bound against memory-bound, with exercises
+  - **[ML Engineering (Bekman)](https://github.com/stas00/ml-engineering)** · Compute and accelerator chapters — What to check before you rent the GPUs
+  - **[AI Systems Performance Eng.](https://github.com/cfregly/ai-performance-engineering)** · Profiling and hardware chapters — Find the bottleneck before you optimise
+  - **[CUDA for LLMs](https://www.manning.com/books/cuda-for-llms)** · Roofline, memory coalescing and Hopper tensor-core chapters — Hardware bottlenecks explained with real benchmarks
+  - **[GPU Programming with Triton](https://www.manning.com/books/gpu-programming-with-triton)** · Memory layout, strides and profiling chapters — Diagnosing memory-bound PyTorch bottlenecks
+  - **[PMPP (CUDA textbook)](https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-443-43900-1)** · Ch. 1–6 · data parallelism, memory and performance considerations — How a GPU executes your code
+  - **[ML Systems (Reddi)](https://mlsysbook.ai)** · Hardware acceleration chapter — Why accelerators look the way they do
+  - **[llm.c (Repo)](https://github.com/karpathy/llm.c)** · Precision, memory bandwidth and cuBLASLt profiling notes — Bridging roofline theory to raw CUDA code
+  - **[Triton Puzzles (Repo)](https://github.com/gpu-mode/Triton-Puzzles)** · Block-size, masking and coalescing exercises — Internalising SRAM vs HBM memory movement
+  - **[GPU Puzzles (Repo)](https://github.com/srush/GPU-Puzzles)** · Thread/block indexing and shared-memory puzzles — Visual intuition for the GPU execution hierarchy
+  - **[Thinking Machines Blog](https://thinkingmachines.ai/blog/)** · Defeating Nondeterminism in LLM Inference — Batch-invariant kernels and floating-point reproducibility
+  - **[Modal GPU Glossary (Guide)](https://modal.com/gpu-glossary)** · Device hardware & memory-hierarchy entries — The clearest modern reference for GPU architecture
+  - **[Triton Tutorials](https://triton-lang.org/main/getting-started/tutorials/index.html)** · Autotuning, SRAM tiling and GB/s roofline benchmarks — Measure your custom kernels directly against hardware peak
+- *Open courses & repos*
+  - **[GPU MODE](https://github.com/gpu-mode/lectures)** · [Modal GPU Glossary · GPU MODE](https://modal.com/gpu-glossary) — Community deep dives
+- *Essays & practitioner shelves*
+  - **[Brrrr · Kipply · EleutherAI](https://horace.io/brrr_intro.html)** · Horace He · Making DL go brrrr — The three regimes
+
+#### Kernels & FlashAttention  ·  Deep
+
+**Question.** How do you make attention fast without changing the maths?  
+**You have it when** you can explain tiling and the online softmax, and write a fused kernel in Triton.  
+**Now (Nov 2026).** FlashAttention-4 (Mar 2026) co-designs asymmetric pipelines and software-emulated exponentials for Blackwell tensor memory, while TileLang and CuTe DSLs are replacing hand-written CUDA.  
+**Needs.** GPU performance & the roofline  
+
+**Papers.**
+
+- ★ [FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/abs/2205.14135) — Dao, Fu, Ermon, Rudra & Ré (2022). Attention as an IO problem; tiling and SRAM.
+- ★ [FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling](https://arxiv.org/abs/2603.05451) — Zadouri, Hoehnerbach, Shah et al. (2026). Co-designs attention for Blackwell B200/GB200 asymmetric tensor-core vs exponential throughput in CuTe-DSL, reaching >1.6 PFLOP/s.
+- [FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning](https://arxiv.org/abs/2307.08691) — Dao (2023). The second iteration; the kernel you actually write in CS336 A2.
+- [FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision](https://arxiv.org/abs/2407.08608) — Shah et al. (2024). FlashAttention on Hopper: asynchrony and FP8.
+- [Triton: An Intermediate Language and Compiler for Tiled Neural Network Computations](https://dl.acm.org/doi/10.1145/3315508.3329973) — Tillet, Kung & Cox (2019). The language most custom GPU kernels are now written in.
+- [Block Sparse Flash Attention](https://arxiv.org/abs/2512.07011) — Ohayon et al. (2025). Hardware-friendly block-sparse FlashAttention kernels that turn dynamic long-context sparsity into real wall-clock speedups.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS336](https://cs336.stanford.edu/)** · L6 · Kernels, Triton; A2 — FlashAttention-2 in Triton
+  - **[CMU 11-868](https://llmsystem.github.io/llmsystem2026fall/)** · GPU programming lectures — A second view
+  - **[NVIDIA DLI · Deep Learning Institute (CUDA, TensorRT-LLM & Accelerated AI)](https://www.nvidia.com/en-us/training/self-paced-courses/)** · Custom GPU kernel optimization courses — Coalescing, shared memory and occupancy
+- *Books*
+  - **[AI Systems Performance Eng.](https://github.com/cfregly/ai-performance-engineering)** · CUDA and compiler chapters — From PyTorch down to the kernel
+  - **[CUDA for LLMs](https://www.manning.com/books/cuda-for-llms)** · Tiled GEMM, online softmax, FlashAttention & CUTLASS chapters — Modern LLM kernels built from first principles
+  - **[GPU Programming with Triton](https://www.manning.com/books/gpu-programming-with-triton)** · Block-level Triton, FlashAttention and sparse-attention chapters — Write custom fused GPU kernels without raw CUDA C++
+  - **[PMPP (CUDA textbook)](https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-443-43900-1)** · Convolution, stencil and tiling chapters — The parallel patterns every attention kernel is built from
+  - **[llm.c (Repo)](https://github.com/karpathy/llm.c)** · dev/cuda kernels · fused layernorm, matmul, flash attention — Real CUDA optimisation steps with profiled timings
+  - **[Triton Puzzles (Repo)](https://github.com/gpu-mode/Triton-Puzzles)** · Puzzles 1–12 · tiling, reductions, softmax & matmul in Triton — The best hands-on ramp into writing GPU kernels
+  - **[GPU Puzzles (Repo)](https://github.com/srush/GPU-Puzzles)** · Prefix sum, convolution and tiled matmul puzzles — Core parallel primitives coded by hand
+  - **[Stanford CS336 Repos](https://github.com/stanford-cs336)** · Assignment 2 · FlashAttention-2 forward & backward in Triton — Implement FlashAttention against automated correctness tests
+  - **[Modal GPU Glossary (Guide)](https://modal.com/gpu-glossary)** · CUDA execution model, warps, shared memory & tensor cores — Vocabulary required to read FlashAttention and Triton papers
+  - **[Triton Tutorials](https://triton-lang.org/main/getting-started/tutorials/index.html)** · Tutorials 01–06 · fused softmax, matmul, layernorm & FlashAttention — The reference implementations every Triton engineer starts from
+- *Open courses & repos*
+  - **[GPU MODE](https://github.com/gpu-mode/lectures)** · GPU MODE lectures — Triton and CUDA, from the community
+
+#### Memory maths & the KV cache  ·  Core
+
+**Question.** How much VRAM does this model need at this context and batch size?  
+**You have it when** you can compute weights + KV-cache memory by hand and say why GQA and MLA shrink it.  
+**Needs.** The Transformer · Modern block: RMSNorm, SwiGLU, GQA, MLA  
+**Unlocks.** Serving: batching, paging, prefix caching · Quantization · Local & on-device LLM apps · Cost, unit economics & model lifecycle  
+
+**Papers.**
+
+- ★ [Efficiently Scaling Transformer Inference](https://arxiv.org/abs/2211.05102) — Pope et al. (2022). Prefill vs decode, latency vs throughput, and the partitioning maths of serving.
+- [Fast Transformer Decoding: One Write-Head is All You Need](https://arxiv.org/abs/1911.02150) — Shazeer (2019). Multi-query attention; the first big KV-cache compression.
+- [GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints](https://arxiv.org/abs/2305.13245) — Ainslie, Lee-Thorp, de Jong, Zemlyanskiy, Lebrón & Sanghai (2023). Grouped-query attention; the default quality/memory trade-off.
+- [KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache](https://arxiv.org/abs/2402.02750) — Liu et al. (2024). Shows keys quantize per-channel and values per-token, shrinking KV cache memory 4× at 2-bit precision with no calibration data.
+- [DuoAttention: Efficient Long-Context LLM Inference with Retrieval and Streaming Heads](https://arxiv.org/abs/2410.10819) — Xiao et al. (2024). Splits heads into retrieval heads (full KV) and streaming heads (sink + local window), cutting long-context KV memory over 2× (ICLR 2025).
+- [ShadowKV: KV Cache in Shadows for High-Throughput Long-Context LLM Inference](https://arxiv.org/abs/2410.21465) — Sun et al. (2024). Stores low-rank keys on GPU and offloads sparse values to CPU (ICML 2025), boosting long-context batch sizes up to 6×.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS336](https://cs336.stanford.edu/)** · L10 · Inference — Prefill vs decode
+- *Books*
+  - **[Inference Engineering](https://www.baseten.co/inference-engineering/)** · Memory and caching chapters — Where the VRAM goes at serving time
+  - **[Quantization & Fast Inference](https://www.manning.com/books/quantization-and-fast-inference)** · KV-cache quantization chapters — Shrinking serving VRAM at long context
+  - **[nano-vllm (Repo)](https://github.com/GeeeekExplorer/nano-vllm)** · block_manager.py · paged KV-cache allocation & hashing — KV-cache paging and prefix sharing in ~150 lines
+  - **[Modal GPU Glossary (Guide)](https://modal.com/gpu-glossary)** · HBM bandwidth and arithmetic-intensity guides — Why decode stalls on KV-cache memory reads
+- *Videos & visual guides*
+  - **[Umar Jamil](https://www.youtube.com/@umarjamilai)** · LLaMA explained · KV cache — Why the cache exists and what it stores
+- *Essays & practitioner shelves*
+  - **[Ahmad Osman threads](https://x.com/TheAhmadOsman/status/2057590224729911346)** · GPU Memory Math · Memory Bandwidth — The 2026 numbers
+  - **[Brrrr · Kipply · EleutherAI](https://horace.io/brrr_intro.html)** · Kipply · inference arithmetic — Bytes and FLOPs per token
+
+#### Serving: batching, paging, prefix caching  ·  Working
+
+**Question.** How does one GPU serve a hundred users at once?  
+**You have it when** you can explain continuous batching, paged KV and prefix caching, and read a throughput/latency curve.  
+**Now (Nov 2026).** Disaggregated prefill/decode with KV-cache pools (Mooncake, Dynamo) and unified attention engines (FlashInfer) power production serving; vLLM 0.32 and SGLang remain the open defaults while TGI is archived.  
+**Needs.** Memory maths & the KV cache  
+
+**Papers.**
+
+- ★ [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180) — Kwon et al. (2023). KV cache as virtual memory; vLLM's core idea.
+- ★ [Orca: A Distributed Serving System for Transformer-Based Generative Models](https://www.usenix.org/conference/osdi22/presentation/yu) — Yu et al. (2022). Iteration-level (continuous) batching: the scheduler every engine now uses.
+- ★ [FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving](https://arxiv.org/abs/2501.01005) — Ye et al. (2025). The unified JIT attention kernel library powering vLLM and SGLang across paged, ragged and shared-prefix KV caches (MLSys 2025).
+- [SGLang: Efficient Execution of Structured Language Model Programs](https://arxiv.org/abs/2312.07104) — Zheng et al. (2023). RadixAttention prefix caching and a runtime for multi-call LLM programs.
+- [DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving](https://arxiv.org/abs/2401.09670) — Zhong et al. (2024). Prefill and decode have different bottlenecks; serve them on different GPUs.
+- [Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving](https://arxiv.org/abs/2407.00079) — Qin et al. (Moonshot / Tsinghua) (2024). Production KVCache-centric disaggregated prefill/decode architecture behind Kimi (FAST 2025 Best Paper), pooling DRAM/SSD across nodes.
+- [Paged Attention Meets FlexAttention: Unlocking Long-Context Efficiency in Deployed Inference](https://arxiv.org/abs/2506.07311) — Joshi et al. (2025). Combines PyTorch FlexAttention's programmable masks with PagedAttention so exotic attention variants serve without custom CUDA.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS336](https://cs336.stanford.edu/)** · L10 · Inference — The lecture
+  - **[CMU 11-868](https://llmsystem.github.io/llmsystem2026fall/)** · Serving lectures — Systems view
+  - **[UW CSE 599K](https://courses.cs.washington.edu/courses/cse599k/25sp/)** · Scheduling, batching and serving-system readings — The serving literature in order
+  - **[Harvard CS249r](https://mlsysbook.ai/)** · Scaling & inference systems chapters — Systems engineering from kernels to clusters
+  - **[NVIDIA DLI · Deep Learning Institute (CUDA, TensorRT-LLM & Accelerated AI)](https://www.nvidia.com/en-us/training/self-paced-courses/)** · TensorRT-LLM & NIM inference optimization — Production GPU serving throughput
+- *Books*
+  - **[Scaling Book](https://jax-ml.github.io/scaling-book/)** · Inference chapters — Latency against throughput, and what the KV cache costs
+  - **[ML Engineering (Bekman)](https://github.com/stas00/ml-engineering)** · Inference chapter — A field guide to serving options and their metrics
+  - **[Inference Engineering](https://www.baseten.co/inference-engineering/)** · Engines, batching and scaling chapters — The serving stack named part by part
+  - **[AI Systems Performance Eng.](https://github.com/cfregly/ai-performance-engineering)** · Inference optimisation chapters — Serving tuned for throughput
+  - **[Huyen · AI Engineering](https://github.com/chiphuyen/aie-book)** · Ch. 9 · inference optimisation — Model-level and service-level speedups
+  - **[LLMs in Production](https://www.manning.com/books/llms-in-production)** · Serving and deployment chapters — Putting an open model behind an API
+  - **[nano-vllm (Repo)](https://github.com/GeeeekExplorer/nano-vllm)** · Full ~1,200-line engine · scheduler, prefix caching, TP, CUDA graphs — The fastest way to see how vLLM actually works inside
+- *Videos & visual guides*
+  - **[nanochat / autoresearch](https://github.com/karpathy/nanochat)** · Inference engine — In 300 lines
+- *Essays & practitioner shelves*
+  - **[vLLM / SGLang docs](https://docs.vllm.ai)** · vLLM · SGLang · Dynamo docs — The real engines
+
+#### Quantization  ·  Working
+
+**Question.** How many bits does a weight need, and what breaks when you cut them?  
+**You have it when** you can explain INT8/INT4/FP8 weight quantization, outlier features, and measure the quality cost.  
+**Now (Nov 2026).** On Blackwell GPUs both inference and native training (Quartet II) target FP8 and microscaled NVFP4; GGUF k-quants and BitNet 1.58-bit kernels remain the local/edge defaults.  
+**Needs.** Memory maths & the KV cache  
+**Unlocks.** Local & on-device LLM apps  
+
+**Papers.**
+
+- ★ [LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale](https://arxiv.org/abs/2208.07339) — Dettmers, Lewis, Belkada & Zettlemoyer (2022). Outlier-aware 8-bit inference; the quantization baseline.
+- ★ [GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers](https://arxiv.org/abs/2210.17323) — Frantar, Ashkboos, Hoefler & Alistarh (2022). Post-training quantization that made 4-bit LLMs practical.
+- ★ [Quartet II: Accurate LLM Pre-Training in NVFP4 by Improved Unbiased Gradient Estimation](https://arxiv.org/abs/2601.22813) — Panferov et al. (2026). Micro-scaled NVFP4 pretraining with unbiased gradient estimation (ICML 2026), cutting the FP4 loss gap in half on Blackwell GPUs.
+- [AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration](https://arxiv.org/abs/2306.00978) — Lin et al. (2023). Protect the salient weights; better 4-bit quality.
+- [SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models](https://arxiv.org/abs/2211.10438) — Xiao et al. (2022). Move activation outliers into the weights so both can be INT8.
+- [QLoRA: Efficient Finetuning of Quantized LLMs](https://arxiv.org/abs/2305.14314) — Dettmers, Pagnoni, Holtzman & Zettlemoyer (2023). 4-bit base + LoRA; fine-tuning on one consumer GPU.
+- [The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits](https://arxiv.org/abs/2402.17764) — Ma et al. (2024). Ternary weights trained from scratch: the limit case of quantization.
+- [Quartet: Native FP4 Training Can Be Optimal for Large Language Models](https://arxiv.org/abs/2505.14669) — Castro et al. (2025). Shows native FP4 forward and backward training on Blackwell can match FP8 accuracy via Hadamard rotations and stochastic rounding (NeurIPS 2025).
+
+**Where it is taught.**
+
+- *University courses*
+  - **[MIT 6.5940](https://hanlab.mit.edu/courses/2026-fall-65940)** · Quantization lectures — The course
+  - **[CMU 11-868](https://llmsystem.github.io/llmsystem2026fall/)** · Quantization and model-compression lectures — Compression as a systems problem
+- *Books*
+  - **[Super Study Guide](https://superstudy.guide/transformers-large-language-models/)** · Efficiency sections — Quantization and distillation in pictures
+  - **[Inference Engineering](https://www.baseten.co/inference-engineering/)** · Model optimisation chapters — Which quantization to use, and what it costs
+  - **[Quantization & Fast Inference](https://www.manning.com/books/quantization-and-fast-inference)** · PTQ, QAT, outlier handling and FP4/NF4 chapters — Practical quantization trade-offs measured end to end
+  - **[ML Systems (Reddi)](https://mlsysbook.ai)** · Model optimisations chapter — Pruning, quantization and distillation as engineering trade-offs
+  - **[TorchTitan (Repo)](https://github.com/pytorch/torchtitan)** · Float8 & MXFP8 low-precision training recipes — Sub-16-bit pretraining enabled with torchao
+  - **[MLX-LM (Repo)](https://github.com/ml-explore/mlx-lm)** · 4-bit / 8-bit affine quantization tools — Quantize and benchmark open weights locally
+  - **[HF Smol Course (Tutorial)](https://github.com/huggingface/smol-course)** · Module 4–5 · evaluation & quantization/export — Measure, quantize and deploy the tuned model
+- *Videos & visual guides*
+  - **[Visual guides (Grootendorst)](https://newsletter.maartengrootendorst.com/)** · A Visual Guide to Quantization — Pictured
+  - **[Umar Jamil](https://www.youtube.com/@umarjamilai)** · Quantization explained — Post-training quantization and QAT with code
+- *Essays & practitioner shelves*
+  - **[vLLM / SGLang docs](https://docs.vllm.ai)** · llm-compressor · llama.cpp — In practice
+  - **[Local LLM shelf](https://github.com/ggml-org/llama.cpp)** · GGUF conversion · K-quants — Where quantization meets a real file format
+
+#### Decoding, sampling & speculation  ·  Core
+
+**Question.** How does a distribution over tokens become text — and faster?  
+**You have it when** you can implement temperature, top-k and top-p and explain why speculative decoding is lossless.  
+**Now (Nov 2026).** Feature-level multi-layer drafting (EAGLE-3) and asynchronous Speculative Speculative Decoding (SSD) push lossless speedups past 3–5×; speculation and prefix caching are table stakes.  
+**Needs.** Pretrain-then-finetune: BERT, GPT, T5  
+**Unlocks.** Structured output & function calling  
+
+**Papers.**
+
+- ★ [The Curious Case of Neural Text Degeneration](https://arxiv.org/abs/1904.09751) — Holtzman et al. (2019). Why greedy and beam search loop, and top-p sampling as the fix.
+- ★ [Fast Inference from Transformers via Speculative Decoding](https://arxiv.org/abs/2211.17192) — Leviathan, Kalman & Matias (2022). Draft-then-verify; latency reduction without changing the distribution.
+- [Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads](https://arxiv.org/abs/2401.10774) — Cai et al. (2024). Speculation without a draft model: extra heads guess the next tokens.
+- [EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty](https://arxiv.org/abs/2401.15077) — Li, Wei, Zhang & Zhang (2024). Draft at the feature level; the speculative method shipped in serving engines.
+- [Turning Up the Heat: Min-p Sampling for Creative and Coherent LLM Outputs](https://arxiv.org/abs/2407.01082) — Nguyen et al. (2024). The truncation rule local-model users adopted over top-p.
+- [EAGLE-3: Scaling up Inference Acceleration of Large Language Models via Training-Time Test](https://arxiv.org/abs/2503.01840) — Li et al. (2025). Multi-layer feature fusion and training-time draft simulation push lossless speculative decoding past 3–6× speedup in production engines.
+- [Speculative Speculative Decoding](https://arxiv.org/abs/2603.03251) — Kumar, Dao & May (2026). Pre-speculates next draft trees asynchronously while the target model verifies (ICLR 2026), breaking the serial draft–verify bottleneck.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS336](https://cs336.stanford.edu/)** · L10 · speculative decoding — The lecture
+  - **[Stanford CME295](https://cme295.stanford.edu/syllabus/)** · L2 · sampling; L5 · speculation, MTP — Both halves
+  - **[UW CSE 599K](https://courses.cs.washington.edu/courses/cse599k/25sp/)** · Speculative decoding readings — Decoding as a systems lever
+  - **[ETH 263-5354](https://rycolab.io/classes/llm-s26/)** · Sampling and decoding lectures — Decoding as a mathematical choice
+- *Books*
+  - **[Foundations of LLMs](https://arxiv.org/abs/2501.09223)** · Ch. 5 · inference — Decoding, caching and efficient generation
+  - **[Raschka · Build an LLM](https://github.com/rasbt/LLMs-from-scratch)** · Ch. 5.3 · decoding strategies — Temperature and top-k implemented
+  - **[Raschka · Build a Reasoning Model](https://github.com/rasbt/reasoning-from-scratch)** · Inference-time scaling chapters — Self-consistency and search over samples, implemented
+  - **[Designing LLM Applications](https://www.oreilly.com/library/view/designing-large-language/9781098150495/)** · Decoding and inference chapters — What sampling settings change in an application
+  - **[Understanding Reasoning LLMs](https://magazine.sebastianraschka.com/p/understanding-reasoning-llms)** · Test-time compute and budget-forcing section — How decoding-time search trades latency for accuracy
+- *Videos & visual guides*
+  - **[Zero to Hero](https://karpathy.ai/zero-to-hero.html)** · Let's build GPT (generate) — Sampling your own model
+  - **[Transformer Explainer](https://poloclub.github.io/transformer-explainer/)** · Temperature, top-k and top-p sliders — Change sampling and watch the distribution move
+- *Blogs, podcasts & trackers*
+  - **[Chip Huyen's blog](https://huyenchip.com/blog/)** · [Generation configurations: temperature, top-k, top-p and test-time compute](https://huyenchip.com/2024/01/16/sampling.html) — Sampling explained for application builders
+
+### LLM · Inside the model
+
+*What it learned.*
+
+#### Mechanistic interpretability  ·  Deep
+
+**Question.** What is the model actually computing inside?  
+**You have it when** you can find an induction head, run a probe, and say what a sparse-autoencoder feature is.  
+**Needs.** The Transformer  
+
+**Papers.**
+
+- ★ [A Mathematical Framework for Transformer Circuits](https://transformer-circuits.pub/2021/framework/index.html) — Elhage et al. (2021). The interpretability frame: residual stream, circuits, composition.
+- ★ [Towards Monosemanticity: Decomposing Language Models With Dictionary Learning](https://transformer-circuits.pub/2023/monosemantic-features/index.html) — Bricken et al. (2023). Sparse autoencoders; features as the unit of interpretability.
+- ★ [Circuit Tracing: Revealing Computational Graphs in Language Models](https://transformer-circuits.pub/2025/attribution-graphs/methods.html) — Ameisen et al. (Anthropic) (2025). Cross-layer transcoders and attribution graphs that expose the step-by-step circuits behind model outputs.
+- [In-context Learning and Induction Heads](https://arxiv.org/abs/2209.11895) — Olsson et al. (2022). The circuit behind in-context learning, and the phase change where it appears.
+- [Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 Small](https://arxiv.org/abs/2211.00593) — Wang, Variengien, Conmy, Shlegeris & Steinhardt (2022). A concrete circuit; interpretability beyond toy tasks.
+- [Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html) — Templeton et al. (2024). Sparse autoencoders at production scale: millions of interpretable features.
+- [Toy Models of Superposition](https://arxiv.org/abs/2209.10652) — Elhage et al. (2022). Why one neuron carries many features, shown in models small enough to see.
+- [Sparse Autoencoders Find Highly Interpretable Features in Language Models](https://arxiv.org/abs/2309.08600) — Cunningham et al. (2023). The method paper for sparse autoencoders on LLM activations.
+- [Gemma Scope: Open Sparse Autoencoders Everywhere All At Once on Gemma 2](https://arxiv.org/abs/2408.05147) — Lieberum et al. (2024). Open SAEs for every layer of an open model: the practical starting point for interpretability work.
+- [On the Biology of a Large Language Model](https://transformer-circuits.pub/2025/attribution-graphs/biology.html) — Lindsey et al. (2025). Attribution graphs trace multi-step reasoning, planning and refusals inside a production model.
+- [Open Problems in Mechanistic Interpretability](https://arxiv.org/abs/2501.16496) — Sharkey et al. (2025). The field's own list of what is unsolved, by 29 of its researchers.
+- [Mechanistic Data Attribution: Tracing the Training Origins of Interpretable LLM Units](https://arxiv.org/abs/2601.21996) — Chen et al. (2026). Influence functions trace an interpretable head back to the training data that created it.
+- [Circuit Tracing in Vision-Language Models: Understanding the Internal Mechanisms of Multimodal Thinking](https://arxiv.org/abs/2602.20330) — Yang et al. (2026). Extends attribution-graph circuit tracing into vision-language models (CVPR 2026), separating visual grounding from language priors.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS25](https://web.stanford.edu/class/cs25/)** · Interpretability talk — From the people doing it
+  - **[Stanford CS120](https://stanford-cs120.github.io/fall2026/)** · Interpretability lectures — A first pass before the Circuits papers
+  - **[Stanford CS221M](https://cs221m.github.io/)** · Whole course · causal methods for interpretability — The causal-abstraction view, from the people who built it
+  - **[Harvard CS 2881R](https://boazbk.github.io/mltheoryseminar/)** · Interpretability lecture — What interpretability can and cannot promise
+- *Books*
+  - **[AI Safety Atlas](https://ai-safety-atlas.com/)** · Interpretability chapter — A readable way in before the papers
+  - **[ARENA 3.0 (Tutorials)](https://www.arena.education/)** · Ch. 1.2–1.4 · induction heads, IOI circuits, SAEs & steering — The most thorough coding tutorial for mechanistic interpretability
+- *Videos & visual guides*
+  - **[Transformer Circuits](https://transformer-circuits.pub/)** · Framework · Induction heads · Monosemanticity — The programme
+  - **[Distill](https://distill.pub/)** · [Zoom In: An Introduction to Circuits · Feature Visualization](https://distill.pub/2020/circuits/zoom-in/) — Where the circuits programme began
+  - **[Welch Labs](https://www.youtube.com/@WelchLabs)** · The Dark Matter of AI (mechanistic interpretability) — Sparse autoencoders, animated
+- *Open courses & repos*
+  - **[ARENA](https://github.com/callummcdougall/ARENA_3.0)** · Chapter 1 · TransformerLens, induction circuits, superposition and SAEs — The exercises that turn the Circuits papers into a skill
+  - **[Neel Nanda's guides](https://www.neelnanda.io/mechanistic-interpretability/getting-started)** · Getting-started guide · glossary · annotated list of favourite papers — The reading order for the field, with opinions
+  - **[BlueDot Impact](https://bluedot.org/)** · Interpretability week — Where interpretability fits in the safety picture
+- *Essays & practitioner shelves*
+  - **[Hugging Face guides](https://huggingface.co/blog)** · TransformerLens · SAELens · nnsight — The tools
+
+#### In-context learning & emergence  ·  Working
+
+**Question.** Why does a model learn a new task from its prompt, and are 'emergent' abilities real?  
+**You have it when** you can explain induction heads as an ICL mechanism and the metric argument against emergence.  
+**Needs.** The Transformer  
+
+**Papers.**
+
+- ★ [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165) — Brown et al. (2020). Scale + in-context learning; the moment the API became a product.
+- ★ [In-context Learning and Induction Heads](https://arxiv.org/abs/2209.11895) — Olsson et al. (2022). The circuit behind in-context learning, and the phase change where it appears.
+- [Emergent Abilities of Large Language Models](https://arxiv.org/abs/2206.07682) — Wei et al. (2022). The claim that some abilities appear abruptly with scale.
+- [Are Emergent Abilities of Large Language Models a Mirage?](https://arxiv.org/abs/2304.15004) — Schaeffer, Miranda & Koyejo (2023). The counterpoint: emergence is often the metric, not the model.
+- [Transformers learn in-context by gradient descent](https://arxiv.org/abs/2212.07677) — von Oswald et al. (2022). A forward pass can implement a step of gradient descent: one mechanism for in-context learning.
+- [Many-Shot In-Context Learning](https://arxiv.org/abs/2404.11018) — Agarwal et al. (2024). Hundreds of examples in a long window can rival fine-tuning.
+- [In-Place Test-Time Training](https://arxiv.org/abs/2604.06169) — Feng et al. (2026). Turns existing MLP blocks into test-time fast-weight learners without changing the Transformer backbone (ICLR 2026 Oral).
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CME295](https://cme295.stanford.edu/syllabus/)** · L2 · LLMs — The vocabulary
+  - **[Berkeley CS182/282A](https://berkeley-cs182.github.io/fa26/)** · In-context learning lectures — What a Transformer does with examples in its prompt
+  - **[Princeton COS 597G](https://www.cs.princeton.edu/courses/archive/fall22/cos597G/)** · Prompting and in-context learning readings — The first papers to take prompts seriously
+  - **[UMass CS685](https://people.cs.umass.edu/~miyyer/cs685/)** · Prompting and in-context learning lectures — What prompting does, with evidence
+  - **[JHU 601.471/671](https://self-supervised.cs.jhu.edu/fa2026/)** · In-context learning and prompting lectures — Careful about what is known
+- *Books*
+  - **[Deep (Learning) Focus](https://cameronrwolfe.substack.com/)** · In-context learning & test-time adaptation walkthroughs — Connecting ICL theory to 2025–26 test-time training papers
+- *Videos & visual guides*
+  - **[Transformer Circuits](https://transformer-circuits.pub/)** · In-context learning and induction heads — The mechanism
+
+## LLM Applications
+
+*What do you build on an LLM today — and what is emerging next?* From the core building-block pools to horizontal agent apps, enterprise verticals and 2027+ frontier applications. Two parts: the engineering ladder (how you engineer around the model) and the application families (what you build).
+
+### The engineering ladder
+
+*What do you engineer around the model?* Each rung engineers a bigger unit: one call → the window → the system → the run → the organisation.
+
+#### Prompt engineering  ·  Core  ·  rung 1, 2020–2024
+
+**Question.** How do I phrase one call so the model does the task?  
+**You have it when** you can write a prompt as a spec with examples, and prove a change helped on a fixed set.  
+**Now (Nov 2026).** Prompt writing is increasingly automated: DSPy, GEPA and TextGrad search for the prompt against an eval.  
+**Needs.** Pretrain-then-finetune: BERT, GPT, T5  
+**Unlocks.** Context engineering · Structured output & function calling · Choosing models: APIs, open weights & self-hosting · RAG pipelines · Tool use & the agent loop · Planning & reasoning in agents  
+
+**Papers.**
+
+- ★ [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165) — Brown et al. (2020). Scale + in-context learning; the moment the API became a product.
+- ★ [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903) — Wei et al. (2022). Decomposition as a prompt pattern; the reasoning baseline.
+- ★ [The Prompt Report: A Systematic Survey of Prompt Engineering Techniques](https://arxiv.org/abs/2406.06608) — Schulhoff et al. (2024). The taxonomy of prompting techniques, with a vocabulary.
+- [Large Language Models are Zero-Shot Reasoners](https://arxiv.org/abs/2205.11916) — Kojima et al. (2022). 'Let's think step by step': reasoning elicited by one sentence.
+- [Self-Consistency Improves Chain of Thought Reasoning in Language Models](https://arxiv.org/abs/2203.11171) — Wang et al. (2022). Sample several chains and vote; the simplest test-time compute.
+- [Tree of Thoughts: Deliberate Problem Solving with Large Language Models](https://arxiv.org/abs/2305.10601) — Yao et al. (2023). Search over reasoning steps instead of a single chain.
+- [DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines](https://arxiv.org/abs/2310.03714) — Khattab et al. (2023). Programs, not prompt strings; optimize the pipeline.
+- [GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning](https://arxiv.org/abs/2507.19457) — Agrawal et al. (2025). Prompts optimised by reflective search beat RL fine-tuning on several tasks.
+- [TextGrad: Automatic "Differentiation" via Text](https://arxiv.org/abs/2406.07496) — Yuksekgonul et al. (2024). Natural-language feedback as a gradient through a pipeline.
+- [Large Language Models as Optimizers](https://arxiv.org/abs/2309.03409) — Yang et al. (2023). OPRO: let the model propose and score its own prompts.
+- [Optimizing Instructions and Demonstrations for Multi-Stage Language Model Programs](https://arxiv.org/abs/2406.11695) — Opsahl-Ong et al. (2024). MIPROv2: the optimiser behind DSPy; prompts for a whole pipeline tuned together.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[CMU 11-711](https://cmu-anlp.org/)** · Prompting lecture — Academic view
+  - **[Anthropic Academy · Claude Developer, Claude Code, Subagents & MCP Courses](https://anthropic.skilljar.com/)** · Prompt engineering & Claude API course — Structured outputs, caching and evals directly from the lab
+  - **[Full Stack Deep Learning · LLM Bootcamp](https://fullstackdeeplearning.com/llm-bootcamp/)** · Structured prompting & testing lecture — Engineering prompts as testable software
+- *Books*
+  - **[Huyen · AI Engineering](https://github.com/chiphuyen/aie-book)** · prompt engineering chapter — With the defensive side
+  - **[Foundations of LLMs](https://arxiv.org/abs/2501.09223)** · Ch. 3 · prompting — In-context learning, chain of thought and prompt optimisation
+  - **[Hands-On LLMs](https://www.llm-book.com/)** · Ch. 6 · prompt engineering — Techniques with runnable examples
+  - **[Prompt Engineering for LLMs](https://www.oreilly.com/library/view/prompt-engineering-for/9781098156145/)** · Part I · how LLMs see the world — Prompting from the model's side of the window
+  - **[Context Engineering Handbook](https://www.oreilly.com/library/view/the-context-engineering/0642572260705/)** · System-prompt case studies chapter — Anatomy of production prompts across frontier coding agents
+  - **[Context Engineering with DSPy](https://www.oreilly.com/library/view/context-engineering-with/0642572261603/)** · Signatures, modules and MIPROv2/GEPA optimiser chapters — Replace brittle hand-tuned prompts with metric-driven optimisation
+  - **[Building LLM Apps with DSPy](https://www.manning.com/books/building-llm-applications-with-dspy)** · Declarative prompt programming chapters — Turning prompt engineering into testable Python
+  - **[DSPy Tutorials](https://dspy.ai/tutorials/)** · Signatures, modules and automated prompt optimisation tutorials — Turn prompt trial-and-error into repeatable eval optimisation
+- *Open courses & repos*
+  - **[DeepLearning.AI short courses](https://www.deeplearning.ai/courses/)** · Prompt-engineering courses — The vendor's own advice, in an hour
+  - **[Anthropic courses](https://github.com/anthropics/courses)** · Prompt engineering interactive tutorial · real-world prompting — Nine chapters with exercises and answers
+  - **[OpenAI Cookbook](https://cookbook.openai.com/)** · Model prompting guides — What changes between model generations
+  - **[Microsoft for Beginners](https://github.com/microsoft/generative-ai-for-beginners)** · Generative AI lessons 4–5 · prompt engineering — Fundamentals with exercises
+  - **[FSDL LLM Bootcamp](https://fullstackdeeplearning.com/llm-bootcamp/)** · Learn to Spell: Prompt Engineering — Prompts as programs, before the term was common
+- *Essays & practitioner shelves*
+  - **[Prompting shelf](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)** · Anthropic prompt-engineering guide — The vendor's own advice
+  - **[Prompting shelf](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)** · [The Prompt Report (survey)](https://arxiv.org/abs/2406.06608) — The taxonomy
+  - **[Prompting shelf](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)** · [Prompting Guide](https://www.promptingguide.ai/) — Technique catalogue
+  - **[Applied LLMs](https://applied-llms.org/)** · Tactical · prompting — Small, structured prompts that do one thing
+  - **[Google Prompt Engineering whitepaper](https://www.kaggle.com/whitepaper-prompt-engineering)** · Output configuration · techniques · best practices — A short, free summary
+
+#### Context engineering  ·  Core  ·  rung 2, mid-2025
+
+**Question.** What does the model see on this turn — and what is left out?  
+**You have it when** you can budget a window, select, compress and isolate context, and persist memory across sessions.  
+**Now (Nov 2026).** The term spread in June 2025 (Tobi Lütke, Karpathy). ACE (ICLR 2026) shows evolving contexts beat static ones; static AGENTS.md files help only marginally (2602.11988).  
+**Needs.** Prompt engineering · RAG pipelines  
+**Unlocks.** Harness engineering · Agent memory · Multi-agent systems  
+
+**Papers.**
+
+- ★ [A Survey of Context Engineering for Large Language Models](https://arxiv.org/abs/2507.13334) — Mei et al. (2025). 1,400 papers organised as retrieve → process → manage context.
+- ★ [Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models](https://arxiv.org/abs/2510.04618) — Zhang et al. (2025). Generator–reflector–curator: contexts that improve from execution feedback (ICLR 2026).
+- [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172) — Liu et al. (2023). Long context is not uniform attention; position matters.
+- [MemGPT: Towards LLMs as Operating Systems](https://arxiv.org/abs/2310.08560) — Packer et al. (2023). Context as memory hierarchy: page information in and out of the window.
+- [Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?](https://arxiv.org/abs/2602.11988) — Gloaguen et al. (2026). Static context files help only marginally — measure before you believe.
+- [A-MEM: Agentic Memory for LLM Agents](https://arxiv.org/abs/2502.12110) — Xu et al. (2025). Zettelkasten-style memory whose links evolve.
+- [Context Rot: How Increasing Input Tokens Impacts LLM Performance](https://research.trychroma.com/context-rot) — Hong, Troynikov & Huber (2025). Every model tested degrades as the window fills, long before the limit.
+- [Recursive Language Models](https://arxiv.org/abs/2512.24601) — Zhang, Kraska & Khattab (2025). Treat the long prompt as a variable in a REPL the model can slice and call itself on.
+- [LLMs Get Lost In Multi-Turn Conversation](https://arxiv.org/abs/2505.06120) — Laban et al. (2025). Instructions spread over several turns cost about 39% of performance; restart with a consolidated context (ICLR 2026 outstanding paper).
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CME295](https://cme295.stanford.edu/syllabus/)** · L6 · context compaction — The lecture
+  - **[Stanford CS146S](https://themodernsoftware.dev/)** · Prompting and context weeks — Context for a coding agent, in practice
+  - **[DeepLearning.AI × Chroma · Context Engineering](https://www.deeplearning.ai/courses/context-engineering)** · Whole course · beating context rot in long-running agents — Hands-on context compaction and window budgeting
+- *Books*
+  - **[AI Agents in Depth](https://github.com/bojieli/ai-agent-book)** · Ch. 2 · Context engineering — The book's strongest chapter
+  - **[Prompt Engineering for LLMs](https://www.oreilly.com/library/view/prompt-engineering-for/9781098156145/)** · Part II · prompt content and assembly — Selecting and ranking context under a budget: context engineering before it had the name
+  - **[Context Engineering (García)](https://www.manning.com/books/context-engineering)** · Context selection, compression and memory chapters — Systematic context assembly in production
+  - **[Context Engineering Handbook](https://www.oreilly.com/library/view/the-context-engineering/0642572260705/)** · Context failure modes and architecture chapters — How long contexts break and how to fix them
+  - **[Context Engineering with DSPy](https://www.oreilly.com/library/view/context-engineering-with/0642572261603/)** · Context pipelines, memory and RLM chapters — Structured context management in code
+  - **[Build an AI Agent (Scratch)](https://www.manning.com/books/build-an-ai-agent-from-scratch)** · Context engineering for multi-step agents chapter — Managing window budgets across tool turns
+  - **[Deep (Learning) Focus](https://cameronrwolfe.substack.com/)** · Long-context & context-engineering paper syntheses — Turning 20 papers into one clear mental model
+  - **[DSPy Tutorials](https://dspy.ai/tutorials/)** · Context compression and retrieval-pipeline tutorials — Modular context assembly in Python
+  - **[Agent Skills Guide](https://agentskills.io/home)** · Progressive context loading guide — Loading instructions only when needed to avoid context rot
+  - **[Chroma Context Rot Guide](https://www.trychroma.com/research/context-rot)** · Distractor interference and compaction takeaways — Design rules for keeping context windows sharp
+- *Videos & visual guides*
+  - **[Software 3.0 talk](https://www.youtube.com/watch?v=LCEmiRjPEtQ)** · The LLM as an operating system; the context window as its memory — The mental model behind context engineering
+- *Essays & practitioner shelves*
+  - **[Context-engineering shelf](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)** · Anthropic · Effective context engineering for AI agents — The frame
+  - **[Context-engineering shelf](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)** · [Manus · Context engineering lessons](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus) — Production lessons (KV-cache hit rate, file system as memory)
+  - **[Context-engineering shelf](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)** · [Breunig · How contexts fail](https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html) — Poisoning, distraction, confusion, clash
+  - **[Context-engineering shelf](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)** · [LangChain · Context engineering for agents](https://blog.langchain.com/context-engineering-for-agents/) — Write, select, compress, isolate
+- *Blogs, podcasts & trackers*
+  - **[Latent Space](https://www.latent.space/)** · AI-engineering newsletter & podcast — Where the ladder vocabulary spread
+  - **[AI Engineer talks](https://www.youtube.com/@aiDotEngineer)** · Context-engineering talks — How teams assemble the window in production
+
+#### Harness engineering  ·  Core  ·  rung 3, Feb 2026
+
+**Question.** What system surrounds the model — and what does it enforce?  
+**You have it when** you can list a harness's parts (instructions, tools, permissions, checks, gates, budgets) and adapt one to a model from failure traces.  
+**Now (Nov 2026).** Named in February 2026 by OpenAI's 'Harness engineering' post. Automated harness adaptation lets small models reach ~90% of LLM performance at ~4% of the cost, but scaffolding is model-relative ('Harness Recession').  
+**Needs.** Context engineering · Tool use & the agent loop  
+**Unlocks.** Loop engineering · Agent frameworks & SDKs  
+
+**Papers.**
+
+- ★ [Better Harnesses, Smaller Models: Building 90% Cheaper Agents via Automated Harness Adaptation](https://arxiv.org/abs/2607.08938) — Yang, Zhao, Wu & Kästner (2026). Adapted harnesses let small models recover ~90% of LLM performance at ~4% of the cost.
+- ★ [Harness Engineering for Language Agents: The Harness Layer as Control, Agency, and Runtime](https://www.preprints.org/manuscript/202603.1756) — He et al. (2026). Names the parts of a harness — control, agency, runtime — and audits 63 works.
+- [SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering](https://arxiv.org/abs/2405.15793) — Yang et al. (2024). The interface you give the agent matters as much as the model.
+- [Meta-Harness: End-to-End Optimization of Model Harnesses](https://arxiv.org/abs/2603.28052) — Lee et al. (2026). Optimise the harness itself, end to end.
+- [Natural-Language Agent Harnesses](https://arxiv.org/abs/2603.25723) — Pan et al. (2026). Harnesses written in natural language rather than code.
+- [The Last Harness You'll Ever Build](https://arxiv.org/abs/2604.21003) — Seong et al. (2026). A harness that evolves itself from failures.
+- [Building Effective AI Coding Agents for the Terminal: Scaffolding, Harness, Context Engineering, and Lessons Learned](https://arxiv.org/abs/2603.05344) — Bui (2026). A practitioner paper on what a terminal coding-agent harness contains.
+- [Externalization in LLM Agents: A Unified Review of Memory, Skills, Protocols and Harness Engineering](https://arxiv.org/abs/2604.08224) — Zhou et al. (2026). Memory, skills, protocols and harness as one picture.
+- [Cognitive Architectures for Language Agents](https://arxiv.org/abs/2309.02427) — Sumers et al. (2023). CoALA: memory, action space and decision loop as the parts of any agent; the vocabulary harness papers reuse.
+- [Harness Engineering for Agentic AI Coding Tools: An Exploratory Study](https://arxiv.org/abs/2602.14690) — Galster et al. (2026). 2,853 repositories examined: AGENTS.md is becoming the cross-tool standard; skills and subagents are still rare.
+- [From Question Answering to Task Completion: A Survey on Agent System and Harness Design](https://arxiv.org/abs/2606.20683) — Guo et al. (2026). Splits the harness into six responsibilities: observation, context, control, action, state, verification.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[DeepLearning.AI × Chroma · Context Engineering](https://www.deeplearning.ai/courses/context-engineering)** · Building a minimal Python agent harness — Clean harness structure from scratch
+  - **[Anthropic Academy · Claude Developer, Claude Code, Subagents & MCP Courses](https://anthropic.skilljar.com/)** · Subagents & long-running workflow patterns — Official harness patterns from Anthropic
+- *Books*
+  - **[Context Engineering (García)](https://www.manning.com/books/context-engineering)** · Harness engineering chapters — Enforcing contracts and budgets around the model
+  - **[AI Agents: Definitive Guide](https://github.com/Nicolepcx/ai-agents-the-definitive-guide)** · Execution governance, isolation and guardrails chapters — Hard boundaries around autonomous tool use
+  - **[HF Agents Course (Tutorial)](https://huggingface.co/learn/agents-course/unit0/introduction)** · Sandboxed code execution and tool-error handling units — Practical harness hygiene for tool-using agents
+  - **[Agent Skills Guide](https://agentskills.io/home)** · Skill boundaries, scripts and verification patterns — Packaging domain workflows cleanly inside a harness
+- *Essays & practitioner shelves*
+  - **[Harness-engineering shelf](https://martinfowler.com/articles/harness-engineering.html)** · [OpenAI · Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering/) — The post that named it
+  - **[Harness-engineering shelf](https://martinfowler.com/articles/harness-engineering.html)** · Böckeler · Harness engineering (martinfowler.com) — The clearest definition
+  - **[Harness-engineering shelf](https://martinfowler.com/articles/harness-engineering.html)** · [Anthropic · Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) — Across many context windows
+  - **[Harness-engineering shelf](https://martinfowler.com/articles/harness-engineering.html)** · [Anthropic · Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) — Planner / generator / evaluator
+  - **[Harness-engineering shelf](https://martinfowler.com/articles/harness-engineering.html)** · [Osmani · Agent harness engineering](https://addyosmani.com/blog/agent-harness-engineering/) — The anatomy
+  - **[Agent harness shelf](https://github.com/humanlayer/12-factor-agents)** · 12-Factor Agents — The production rules
+  - **[Harness-engineering shelf](https://martinfowler.com/articles/harness-engineering.html)** · [Anthropic · Scaling Managed Agents: decoupling the brain from the hands (Apr 2026)](https://www.anthropic.com/engineering/managed-agents) — The session log lives outside the harness
+- *Blogs, podcasts & trackers*
+  - **[AI Engineer talks](https://www.youtube.com/@aiDotEngineer)** · 12-Factor Agents and harness talks — What survives contact with users
+
+#### Loop engineering  ·  Working  ·  rung 4, Jun 2026
+
+**Question.** What runs the agent when nobody is typing?  
+**You have it when** you can build a loop with a goal, an external checker, memory between beats and a hard stop — and know when the checker deserves trust.  
+**Now (Nov 2026).** Named in June 2026 after Boris Cherny (Claude Code): 'I don't prompt Claude anymore… my job is to write loops.' Karpathy's autoresearch and Huntley's Ralph loop are the reference examples.  
+**Needs.** Harness engineering · Agent evaluation & reliability  
+**Unlocks.** Graph engineering · Automated research & open-ended discovery  
+
+**Papers.**
+
+- ★ [Self-Refine: Iterative Refinement with Self-Feedback](https://arxiv.org/abs/2303.17651) — Madaan et al. (2023). Generate → critique → revise: the smallest loop.
+- ★ [AlphaEvolve: A coding agent for scientific and algorithmic discovery](https://arxiv.org/abs/2506.13131) — Novikov et al. (2025). An evolutionary loop of LLM proposals and automatic evaluators that found new algorithms.
+- [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366) — Shinn et al. (2023). Agents that write down what went wrong and try again.
+- [Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents](https://arxiv.org/abs/2505.22954) — Zhang et al. (2025). Agents that rewrite their own code and keep what scores better.
+- [The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery](https://arxiv.org/abs/2408.06292) — Lu et al. (2024). An end-to-end research loop: idea → experiment → paper → review.
+- [Voyager: An Open-Ended Embodied Agent with Large Language Models](https://arxiv.org/abs/2305.16291) — Wang et al. (2023). A skill library that grows from its own loop.
+- [Loop Engineering: Building Blocks, Adoption, and Impact](https://arxiv.org/abs/2608.21884) — Lulla et al. (2026). The first academic study of loop engineering: its building blocks, and how rare real agent loops still are in public repositories.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS329A](https://cs329a.stanford.edu/)** · Self-improving agents — The academic version
+- *Books*
+  - **[AI Agents: Definitive Guide](https://github.com/Nicolepcx/ai-agents-the-definitive-guide)** · Stateful execution, fallbacks and test-time compute chapters — Keeping long-running agent loops reliable
+  - **[GenAI_Agents (Repo)](https://github.com/NirDiamant/GenAI_Agents)** · Self-improving, reflection and verification loop notebooks — Working examples of checker-gated loops
+- *Videos & visual guides*
+  - **[nanochat / autoresearch](https://github.com/karpathy/nanochat)** · [autoresearch](https://github.com/karpathy/autoresearch) — Agents running research loops on nanochat
+- *Open courses & repos*
+  - **[LangChain Academy](https://academy.langchain.com/)** · Deep Agents course — A long-running agent harness
+- *Essays & practitioner shelves*
+  - **[Loop-engineering shelf](https://addyosmani.com/blog/loop-engineering/)** · Osmani · Loop engineering — The definition
+  - **[Loop-engineering shelf](https://addyosmani.com/blog/loop-engineering/)** · [LangChain · The art of loop engineering](https://www.langchain.com/blog/the-art-of-loop-engineering) — Stacked loops in practice
+  - **[Loop-engineering shelf](https://addyosmani.com/blog/loop-engineering/)** · [Huntley · Ralph](https://ghuntley.com/ralph/) — The loop as a bash while-loop
+  - **[Loop-engineering shelf](https://addyosmani.com/blog/loop-engineering/)** · [DeepLearning.AI · Loop Engineering with LangChain Deep Agents](https://www.deeplearning.ai/courses/loop-engineering-with-langchain-deep-agents) — Short course
+  - **[Long-running & durable agents](https://addyosmani.com/blog/long-running-agents/)** · Long-running Agents — Ralph loop, planners / workers / judges, scheduling
+
+#### Graph engineering  ·  Deep  ·  rung 5, late Jul 2026
+
+**Question.** When one loop is not enough, how do many agents, tools and humans coordinate?  
+**You have it when** you can draw your system as nodes and edges, decide loop vs graph, and avoid the graph-engineering trap.  
+**Now (Nov 2026).** Named in late July 2026; the first survey followed in August (2608.21156). Practitioners warn of the 'graph-engineering trap': most tasks need a good loop, not a graph.  
+**Needs.** Loop engineering · Multi-agent systems  
+
+**Papers.**
+
+- ★ [Graph Engineering in the Era of LLM Agents: From Individual Intelligence to System Intelligence](https://arxiv.org/abs/2608.21156) — Feng et al. (2026). The first survey to name graph engineering after prompt, context, harness and loop.
+- ★ [Language Agents as Optimizable Graphs](https://arxiv.org/abs/2402.16823) — Zhuge et al. (2024). Agent systems as graphs whose nodes and edges are optimised.
+- [AFlow: Automating Agentic Workflow Generation](https://arxiv.org/abs/2410.10762) — Zhang et al. (2024). Search over workflow graphs with MCTS.
+- [Automated Design of Agentic Systems](https://arxiv.org/abs/2408.08435) — Hu, Lu & Clune (2024). A meta-agent that writes new agent designs in code.
+- [Graph of Thoughts: Solving Elaborate Problems with Large Language Models](https://arxiv.org/abs/2308.09687) — Besta et al. (2023). Reasoning steps as an arbitrary graph, not a chain or tree.
+- [AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation](https://arxiv.org/abs/2308.08155) — Wu et al. (2023). Multi-agent systems as conversations between agents.
+- [MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework](https://arxiv.org/abs/2308.00352) — Hong et al. (2023). Role-structured agents following SOPs.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Udemy · LangChain & LangGraph — Develop LLM Powered Applications](https://www.udemy.com/course/langchain/)** · Stateful workflow graphs & persistence — Checkpointing, cycles and human-in-the-loop
+- *Books*
+  - **[Building AI Agent Platforms](https://buildingaiagentplatforms.com/)** · Platform orchestration and multi-agent topology chapters — Operating agent graphs at enterprise scale
+  - **[Build a Multi-Agent System](https://www.manning.com/books/build-a-multi-agent-system-from-scratch)** · Graph state and orchestration chapters — Implementing graph execution from scratch
+- *Essays & practitioner shelves*
+  - **[Graph-engineering shelf](https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph)** · LangChain · 3 years of graph engineering with LangGraph — The practitioner's view
+  - **[Graph-engineering shelf](https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph)** · [Graph Engineering in the Era of LLM Agents (survey)](https://arxiv.org/abs/2608.21156) — The academic map
+  - **[Graph-engineering shelf](https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph)** · [Rastogi · Harness, graph and loop engineering](https://sarthakai.substack.com/p/harness-graph-and-loop-engineering) — All five rungs on one example
+  - **[Anthropic engineering](https://www.anthropic.com/engineering)** · [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) — The case for
+  - **[Agent harness shelf](https://github.com/humanlayer/12-factor-agents)** · [Cognition · Don't build multi-agents](https://cognition.ai/blog/dont-build-multi-agents) — The case against
+
+### The model call
+
+*Pick a model, call it reliably, adapt it.*
+
+#### Structured output & function calling  ·  Core
+
+**Question.** How do you turn a model call into a reliable function call?  
+**You have it when** you can get schema-valid JSON every time and retry idempotently.  
+**Needs.** Prompt engineering · Decoding, sampling & speculation  
+**Unlocks.** Routing, caching & the gateway · Local & on-device LLM apps · Text-to-SQL & structured data · Tool use & the agent loop · Workflow patterns, durable execution & human-in-the-loop · Vision-language apps: images, documents, video & screens · AI product & UX: streaming, generative UI, trust · Back-office, finance, sales & workflow automation  
+
+**Papers.**
+
+- ★ [Efficient Guided Generation for Large Language Models](https://arxiv.org/abs/2307.09702) — Willard & Louf (2023). Regex and JSON-schema constraints compiled to a token mask: structure guaranteed at decode time.
+- ★ [XGrammar-2: Dynamic and Efficient Structured Generation Engine for Agentic LLMs](https://arxiv.org/abs/2601.04426) — Li et al. (2026). Extends zero-overhead grammar-constrained decoding to dynamic tool schemas, JIT grammar switching and agentic multi-turn serving.
+- [Gorilla: Large Language Model Connected with Massive APIs](https://arxiv.org/abs/2305.15334) — Patil, Zhang, Wang & Gonzalez (2023). API selection and argument generation; tool use at scale.
+- [JSONSchemaBench: A Rigorous Benchmark of Structured Outputs for Language Models](https://arxiv.org/abs/2501.10868) — Geng et al. (2025). JSONSchemaBench: how well constrained-decoding engines really cover JSON Schema.
+- [XGrammar: Flexible and Efficient Structured Generation Engine for Large Language Models](https://arxiv.org/abs/2411.15100) — Dong et al. (2024). Splits context-independent and context-dependent token masks to cut CFG/JSON constrained-decoding overhead to near zero (MLSys 2025).
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Udemy · AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents](https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/)** · Weeks 1–2 · frontier & local model APIs — Hands-on multi-provider app engineering
+  - **[OpenAI Academy · Build with AI, Codex & Agentic Workflows](https://academy.openai.com/)** · Responses API, structured outputs & tool calling — Official API engineering patterns
+  - **[Hugging Face × Anthropic · Model Context Protocol (MCP) Course](https://huggingface.co/learn/mcp-course/)** · Tool schemas, transports & client integrations — Production tool-interface design
+- *Books*
+  - **[Build an Advanced RAG App](https://www.manning.com/books/build-an-advanced-rag-application-from-scratch)** · Structured citations and grounded output chapters — Schema-validated grounded answers
+  - **[GenAI_Agents (Repo)](https://github.com/NirDiamant/GenAI_Agents)** · Structured output and tool-schema notebooks — Reliable function calling across providers
+  - **[HF MCP Course (Tutorial)](https://huggingface.co/learn/mcp-course/unit0/introduction)** · Typed tool schemas and structured protocol contracts — Designing clean tool interfaces over MCP
+- *Open courses & repos*
+  - **[Anthropic courses](https://github.com/anthropics/courses)** · API fundamentals · tool use — Messages, parameters, streaming and tool calls
+  - **[OpenAI Cookbook](https://cookbook.openai.com/)** · Structured outputs and function-calling recipes — Schemas and tool calls that validate
+  - **[Vercel AI SDK](https://ai-sdk.dev/docs/introduction)** · Structured output · tool calls — Provider-neutral typed output
+- *Essays & practitioner shelves*
+  - **[Anthropic engineering](https://www.anthropic.com/engineering)** · [Docs · structured outputs, tool use](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) — The reliability levers
+  - **[Eugene Yan patterns](https://eugeneyan.com/writing/llm-patterns/)** · Patterns · defensive UX — The system view
+  - **[Agent harness shelf](https://github.com/humanlayer/12-factor-agents)** · 12-Factor Agents · own your prompts — Production rules
+  - **[Google Prompt Engineering whitepaper](https://www.kaggle.com/whitepaper-prompt-engineering)** · Sampling settings — Temperature and top-p vs structured output
+
+#### Routing, caching & the gateway  ·  Core
+
+**Question.** Which model gets this request, and how do you pay less for the same answer?  
+**You have it when** you can route by difficulty, cache prompts, batch offline work and swap a model with one config line.  
+**Now (Nov 2026).** Pin explicit model versions: the deprecation calendar is an operational discipline (e.g., gpt-4o family shuts down 2027-01-14). Prompt-cache hits cost 0.1× or less (Landscape, Nov 2026).  
+**Needs.** Structured output & function calling  
+**Unlocks.** Image & video generation in products  
+
+**Papers.**
+
+- ★ [FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance](https://arxiv.org/abs/2305.05176) — Chen, Zaharia & Zou (2023). Cascades, caching and prompt adaptation: the cost levers a gateway pulls.
+- [RouteLLM: Learning to Route LLMs with Preference Data](https://arxiv.org/abs/2406.18665) — Ong et al. (2024). A learned router sends easy queries to the cheap model.
+
+**Where it is taught.**
+
+- *Books*
+  - **[Huyen · AI Engineering](https://github.com/chiphuyen/aie-book)** · architecture chapter — Router, gateway, cache
+  - **[Generative AI Design Patterns](https://www.oreilly.com/library/view/generative-ai-design/9798341622654/)** · Prompt Caching · Inference Optimization — Cost patterns
+- *Essays & practitioner shelves*
+  - **[Anthropic engineering](https://www.anthropic.com/engineering)** · [Docs · prompt caching, batch, token counting](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) — The levers
+  - **[Eugene Yan patterns](https://eugeneyan.com/writing/llm-patterns/)** · Patterns · caching — The pattern
+  - **[Applied LLMs](https://applied-llms.org/)** · [Operational · version and pin models; shadow-test new releases](https://applied-llms.org/) — The release practice
+  - **[Building A Generative AI Platform](https://huyenchip.com/2024/07/25/genai-platform.html)** · Step 3 · router and gateway · Step 4 · caches — The reference architecture
+- *Blogs, podcasts & trackers*
+  - **[Chip Huyen's blog](https://huyenchip.com/blog/)** · [Building A Generative AI Platform](https://huyenchip.com/2024/07/25/genai-platform.html) — Routers, gateways, caches and guardrails in one diagram
+
+#### Choosing models: APIs, open weights & self-hosting  ·  Core
+
+**Question.** Which model should this feature run on — and how do you know?  
+**You have it when** you can shortlist from a leaderboard, run your own 30-item eval across four models, price it as $ per successful task, and check the licence before you commit.  
+**Now (Nov 2026).** Artificial Analysis index (Nov 2026): Claude Fable 5.2 65, GPT-6.2 Astra 62, Gemini 4 Neon 61; the best open-weight model, Kimi K3.1 Pro, scores 46. Cost per task spans $26.54 to $1.01 among top models. OpenRouter, Oct 2026: open weights carry over 70% of tokens but about a quarter of paid spend ($0.084 vs $0.52 per 1M tokens). Open models are a cost lever, not a free switch. Read the licence on the model card.  
+**Needs.** Prompt engineering · Error analysis & LLM judges  
+
+**Papers.**
+
+- ★ [The Llama 3 Herd of Models](https://arxiv.org/abs/2407.21783) — Grattafiori et al. (2024). The most detailed open account of pretraining and post-training a frontier-class dense model.
+- ★ [Qwen3 Technical Report](https://arxiv.org/abs/2505.09388) — Yang et al. (2025). An open family from 0.6B to 235B with a thinking switch; the report documents the staged training.
+- ★ [gpt-oss-120b & gpt-oss-20b Model Card](https://arxiv.org/abs/2508.10925) — OpenAI (2025). Open-weight reasoning models from a closed lab, with their safety evaluations.
+- [Gemma 4 Technical Report](https://arxiv.org/abs/2607.02770) — Gemma Team (2026). An open multimodal family in dense and MoE variants with a thinking mode.
+- [Kimi K3: Open Frontier Intelligence](https://arxiv.org/abs/2607.24653) — Kimi Team (2026). An open-weights frontier model with native vision and a 1M context; the most-read model report of 2026.
+- [FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance](https://arxiv.org/abs/2305.05176) — Chen, Zaharia & Zou (2023). Cascades, caching and prompt adaptation: the cost levers a gateway pulls.
+- [RouteLLM: Learning to Route LLMs with Preference Data](https://arxiv.org/abs/2406.18665) — Ong et al. (2024). A learned router sends easy queries to the cheap model.
+
+**Where it is taught.**
+
+- *Books*
+  - **[Huyen · AI Engineering](https://github.com/chiphuyen/aie-book)** · Model selection and evaluation chapters — Build vs buy and evaluating candidates
+- *Open courses & repos*
+  - **[roadmap.sh · AI Engineer](https://roadmap.sh/ai-engineer)** · Pre-trained models and APIs — The role, as the community draws it
+- *Essays & practitioner shelves*
+  - **[Applied LLMs](https://applied-llms.org/)** · [Operational · Working with models](https://applied-llms.org/) — Smallest model that works; version and pin it; migrating prompts is painful
+  - **[Building A Generative AI Platform](https://huyenchip.com/2024/07/25/genai-platform.html)** · Step 3 · router and gateway — Where model choice lives in a real platform
+  - **[The Rise of the AI Engineer](https://www.latent.space/p/ai-engineer)** · Whole essay — Why choosing and adapting models is engineering work
+- *Blogs, podcasts & trackers*
+  - **[Leaderboards](https://artificialanalysis.ai/)** · [Artificial Analysis · model leaderboard, open-weights filter](https://artificialanalysis.ai/leaderboards/models) — Shortlist by intelligence, cost per task and licence; never decide from it
+  - **[OpenRouter data · State of Open Source AI](https://openrouter.ai/data/october-2026)** · [OpenRouter · monthly data recap (Oct 2026)](https://openrouter.ai/data/october-2026) — What practitioners actually route to, by task, and the price gap
+
+#### Prompt, RAG or fine-tune? Adapting a model to your product  ·  Core
+
+**Question.** Is a prompt change, retrieval, a fine-tune or a distilled small model the cheapest fix for this failure?  
+**You have it when** you can name which failure each lever fixes, run a LoRA job on a hosted service or your own GPU, and show with a frozen eval whether it beat a better prompt.  
+**Now (Nov 2026).** OpenAI is winding down its fine-tuning platform (no new users). Open-weight hosts carry on: Together and Fireworks (SFT, DPO, RL), Thinking Machines' Tinker (LoRA on 28+ open models), and Unsloth on one GPU. The rule every source agrees on: evals, then prompt, then retrieval for knowledge, then fine-tune for behaviour (format, tone, a small model for one job), then distil.  
+**Needs.** Error analysis & LLM judges · Parameter-efficient fine-tuning · RAG pipelines  
+**Unlocks.** Data flywheels, HITL & continuous improvement  
+
+**Papers.**
+
+- ★ [Fine-Tuning or Retrieval? Comparing Knowledge Injection in LLMs](https://arxiv.org/abs/2312.05934) — Ovadia et al. (2023). Retrieval beat fine-tuning for adding new facts: tune for behaviour, retrieve for knowledge.
+- ★ [LoRA Learns Less and Forgets Less](https://arxiv.org/abs/2405.09673) — Biderman et al. (2024). LoRA trails full fine-tuning on hard domains but forgets less: the honest trade-off.
+- ★ [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685) — Hu et al. (2021). Parameter-efficient fine-tuning; adapters without full weights.
+- [QLoRA: Efficient Finetuning of Quantized LLMs](https://arxiv.org/abs/2305.14314) — Dettmers, Pagnoni, Holtzman & Zettlemoyer (2023). 4-bit base + LoRA; fine-tuning on one consumer GPU.
+- [On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes](https://arxiv.org/abs/2306.13649) — Agarwal et al. (2023). Distil on the student's own samples; the basis of on-policy distillation.
+- [Tulu 3: Pushing Frontiers in Open Language Model Post-Training](https://arxiv.org/abs/2411.15124) — Lambert et al. (2024). A fully open post-training recipe: SFT → DPO → RL with verifiable rewards.
+- [Better Harnesses, Smaller Models: Building 90% Cheaper Agents via Automated Harness Adaptation](https://arxiv.org/abs/2607.08938) — Yang, Zhao, Wu & Kästner (2026). Adapted harnesses let small models recover ~90% of LLM performance at ~4% of the cost.
+- [MinT: Managed Infrastructure for Training and Serving Millions of LLMs](https://arxiv.org/abs/2605.13779) — Cao et al. (2026). Adapters as the unit handed from training to serving: what PEFT looks like at fleet scale.
+
+**Where it is taught.**
+
+- *Books*
+  - **[Generative AI Design Patterns](https://www.oreilly.com/library/view/generative-ai-design/9798341622654/)** · Adapter Tuning · Small Language Model patterns — Pattern-level view of tuning and shrinking
+- *Open courses & repos*
+  - **[Mastering LLMs (Parlance Labs)](https://parlance-labs.com/education/)** · Fine-Tuning · Should you fine-tune? — Practitioners arguing both sides
+  - **[HF Open-Source AI Cookbook](https://huggingface.co/learn/cookbook/index)** · TRL / GRPO notebooks — Runnable open-model recipes
+  - **[Unsloth docs](https://unsloth.ai/docs)** · RL guide · Data Recipes — From SFT to GRPO and dataset building
+  - **[awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps)** · LLM fine-tuning — Starter demos
+- *Essays & practitioner shelves*
+  - **[Fine-tuning APIs shelf](https://developers.openai.com/api/docs/guides/model-optimization)** · OpenAI · Model optimization · Together and Fireworks fine-tuning docs — The evals → prompt → tune order, and where to rent a LoRA run
+  - **[Tinker & LoRA Without Regret](https://thinkingmachines.ai/blog/lora/)** · LoRA Without Regret — When LoRA matches full fine-tuning, and the settings that hold up
+  - **[Applied LLMs](https://applied-llms.org/)** · [Tactical · Prefer RAG over finetuning for new knowledge](https://applied-llms.org/) — The conservative rule most teams follow
+  - **[Eugene Yan patterns](https://eugeneyan.com/writing/llm-patterns/)** · Patterns · fine-tuning — The pattern and its trade-offs
+  - **[AI Engineer Reading List](https://www.latent.space/p/2025-papers)** · Finetuning section — What to read before a fine-tune
+
+#### Local & on-device LLM apps  ·  Working
+
+**Question.** When should the model run on the user's own machine, phone or browser — and what do you give up?  
+**You have it when** you can serve a GGUF model with llama.cpp or Ollama behind an OpenAI-compatible endpoint, pick a quant that fits your memory, and say when WebGPU or an on-device model is enough.  
+**Now (Nov 2026).** Ollama (v0.40, Nov 2026) is the default dev runtime; llama.cpp is the engine under Ollama and LM Studio and ships llama-server (OpenAI-compatible). In the browser: Transformers.js v4 (WebGPU, Feb 2026) and WebLLM; Chrome's Prompt API is stable from Chrome 148. On iOS 27, Apple's Foundation Models framework takes any conforming model and Core AI runs your own. Community rule: start at Q4_K_M; a bigger model at Q4 usually beats a smaller one at Q8 in the same memory.  
+**Needs.** Quantization · Memory maths & the KV cache · Structured output & function calling  
+
+**Papers.**
+
+- ★ [WebLLM: A High-Performance In-Browser LLM Inference Engine](https://arxiv.org/abs/2412.15803) — Ruan et al. (2024). How an LLM runs in a tab on WebGPU, with an OpenAI-style API.
+- ★ ["Give Me BF16 or Give Me Death"? Accuracy-Performance Trade-Offs in LLM Quantization](https://arxiv.org/abs/2411.02355) — Kurtic et al. (2024). Large-scale measurement of FP8, INT8 and INT4: the evidence behind 'Q4 is usually fine, test yours'.
+- [AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration](https://arxiv.org/abs/2306.00978) — Lin et al. (2023). Protect the salient weights; better 4-bit quality.
+- [QLoRA: Efficient Finetuning of Quantized LLMs](https://arxiv.org/abs/2305.14314) — Dettmers, Pagnoni, Holtzman & Zettlemoyer (2023). 4-bit base + LoRA; fine-tuning on one consumer GPU.
+- [Gemma 4 Technical Report](https://arxiv.org/abs/2607.02770) — Gemma Team (2026). An open multimodal family in dense and MoE variants with a thinking mode.
+
+**Where it is taught.**
+
+- *Books*
+  - **[Quantization & Fast Inference](https://www.manning.com/books/quantization-and-fast-inference)** · GGUF, llama.cpp and edge-deployment chapters — Shipping quantized models on local hardware
+  - **[MLX-LM (Repo)](https://github.com/ml-explore/mlx-lm)** · Local serving, KV caching and speculative decoding on unified memory — Production-grade local inference in readable Python
+  - **[Unsloth RL / GRPO Playbook](https://unsloth.ai/docs/get-started/reinforcement-learning-rl-guide)** · Exporting RL-tuned models directly to GGUF / Ollama / vLLM — Closing the loop from laptop fine-tuning to local serving
+- *Videos & visual guides*
+  - **[Visual guides (Grootendorst)](https://newsletter.maartengrootendorst.com/)** · A Visual Guide to Quantization — Why Q4_K_M and friends exist
+- *Open courses & repos*
+  - **[Unsloth docs](https://unsloth.ai/docs)** · Inference & deployment · GGUF export — Train, then export to what local runtimes load
+  - **[Hugging Face speech-to-speech](https://github.com/huggingface/speech-to-speech)** · The whole stack on one machine — A local voice assistant end to end
+- *Essays & practitioner shelves*
+  - **[Local LLM shelf](https://github.com/ggml-org/llama.cpp)** · [llama.cpp · llama-server and GGUF](https://github.com/ggml-org/llama.cpp) — The engine; read it before the wrappers
+  - **[Browser AI shelf](https://huggingface.co/blog/transformersjs-v4)** · Transformers.js v4 · WebLLM · Chrome built-in AI — Models in a tab, and the fallback story
+  - **[Apple on-device AI](https://developer.apple.com/wwdc26/guides/ios/)** · WWDC26 · Foundation Models and Core AI — The on-device path on iOS 27
+  - **[vLLM / SGLang docs](https://docs.vllm.ai)** · vLLM docs — When one box has many users, leave Ollama for vLLM
+
+### RAG & knowledge
+
+*Answers grounded in your data.*
+
+#### Ingestion, chunking & vector databases  ·  Core
+
+**Question.** How do documents become an index you can search fast, filter, and keep fresh?  
+**You have it when** you can parse and chunk a corpus, pick an embedding model on your own data, size an index (HNSW, quantisation, filters), and re-index without downtime.  
+**Now (Nov 2026).** MTEB is now MMTEB (500+ tasks, 250+ languages); the leaders are LLM-backbone embedders: Microsoft harrier-oss-v1 (Mar 2026), Qwen3-Embedding, Gemini Embedding. pgvector 0.8 (HNSW, halfvec, filtered iterative scans) is the default if you already run Postgres. For Arabic retrieval, multilingual embedders (bge-m3, multilingual-e5) beat Arabic-specific ones (2025 study); test same-language and cross-language queries separately.  
+**Needs.** Embeddings & vector spaces  
+**Unlocks.** RAG pipelines  
+
+**Papers.**
+
+- ★ [MMTEB: Massive Multilingual Text Embedding Benchmark](https://arxiv.org/abs/2502.13595) — Enevoldsen et al. (2025). The multilingual successor to MTEB; where Arabic and 250+ other languages are scored.
+- ★ [Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs](https://arxiv.org/abs/1603.09320) — Malkov & Yashunin (2016). The graph index inside most vector databases, pgvector included.
+- ★ [Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models](https://arxiv.org/abs/2409.04701) — Günther et al. (2024). Embed the whole document first, then pool per chunk, so each chunk vector keeps its context.
+- [Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) — Anthropic (2024). Prepend a generated context line to every chunk before indexing; a large, cheap recall gain.
+- [Matryoshka Representation Learning](https://arxiv.org/abs/2205.13147) — Kusupati et al. (2022). Embeddings you can truncate; why modern embedding APIs let you pick a dimension.
+- [Dense X Retrieval: What Retrieval Granularity Should We Use?](https://arxiv.org/abs/2312.06648) — Chen et al. (2023). Index propositions instead of passages; granularity is a design choice.
+- [Is Semantic Chunking Worth the Computational Cost?](https://arxiv.org/abs/2410.13070) — Qu et al. (2024). A measured answer: semantic chunking does not consistently beat fixed-size chunks.
+- [On the Theoretical Limitations of Embedding-Based Retrieval](https://arxiv.org/abs/2508.21038) — Weller et al. (2025). A fixed-size single vector cannot represent every top-k set: why hybrid and multi-vector keep winning.
+- [Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models](https://arxiv.org/abs/2506.05176) — Zhang et al. (2025). Open 0.6B–8B embedders and rerankers on an LLM backbone; the default open shortlist.
+- [Gemini Embedding: Generalizable Embeddings from Gemini](https://arxiv.org/abs/2503.07891) — Lee et al. (2025). The hosted embedder that topped MMTEB at release, with Matryoshka outputs.
+- [EmbeddingGemma: Powerful and Lightweight Text Representations](https://arxiv.org/abs/2509.20354) — Vera et al. (2025). A small on-device multilingual embedder.
+- [jina-embeddings-v3: Multilingual Embeddings With Task LoRA](https://arxiv.org/abs/2409.10173) — Sturua et al. (2024). One model with task LoRA adapters, long input and Matryoshka dimensions.
+- [The Faiss library](https://arxiv.org/abs/2401.08281) — Douze et al. (2024). The reference toolkit for vector indexes: flat, IVF, HNSW, product quantisation.
+- [RaBitQ: Quantizing High-Dimensional Vectors with a Theoretical Error Bound for Approximate Nearest Neighbor Search](https://arxiv.org/abs/2405.12497) — Gao & Long (2024). 1-bit-per-dimension quantisation with an error bound; behind several vector DBs' compression.
+- [Accelerating Large-Scale Inference with Anisotropic Vector Quantization](https://arxiv.org/abs/1908.10396) — Guo et al. (2019). ScaNN: quantise for inner-product ranking, not reconstruction error.
+- [Swan and ArabicMTEB: Dialect-Aware, Arabic-Centric, Cross-Lingual, and Cross-Cultural Embedding Models and Benchmarks](https://arxiv.org/abs/2411.01192) — Bhatia et al. (2024). The Arabic embedding benchmark: dialects, cross-lingual retrieval, cultural tasks.
+- [Optimizing RAG Pipelines for Arabic: A Systematic Analysis of Core Components](https://arxiv.org/abs/2506.06339) — Alsubhi et al. (2025). Arabic RAG ablations: multilingual embedders beat Arabic-specific ones for retrieval.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[DeepLearning.AI · Coursera · Retrieval Augmented Generation (RAG)](https://www.deeplearning.ai/courses/retrieval-augmented-generation)** · Module 3 · chunking & metadata indexing — Practical ingestion trade-offs
+- *Books*
+  - **[IR book](https://nlp.stanford.edu/IR-book/)** · Ch. 1–5 · indexing and compression — The inverted index under every hybrid system
+  - **[LLM Engineer's Handbook](https://github.com/PacktPublishing/LLM-Engineers-Handbook)** · Ch. 4 · the RAG feature pipeline — Ingestion as a pipeline, not a script
+  - **[SLP3](https://web.stanford.edu/~jurafsky/slp3/)** · Information retrieval and RAG chapter — The textbook view
+  - **[AI-Powered Search](https://www.manning.com/books/ai-powered-search)** · Indexing, query parsing and semantic search — What the index must hold
+  - **[Simple Guide to RAG](https://www.manning.com/books/a-simple-guide-to-retrieval-augmented-generation)** · Ch. 3 · chunking strategies — Fixed, semantic and agentic chunking
+- *Open courses & repos*
+  - **[RAG From Scratch](https://github.com/langchain-ai/rag-from-scratch)** · Parts 12–14 · advanced indexing — Multi-representation and hierarchical indexes
+  - **[Qdrant Essentials](https://qdrant.tech/course/essentials/)** · Days 1–4 · chunking, HNSW and filters, hybrid, quantisation — The index knobs, with recall and latency measured
+  - **[DeepLearning.AI · RAG course](https://www.deeplearning.ai/courses/retrieval-augmented-generation/)** · Modules 2–3 · chunking and vector databases — A vector DB with a real dataset
+- *Essays & practitioner shelves*
+  - **[Anthropic engineering](https://www.anthropic.com/engineering)** · [Contextual Retrieval · chunk context + BM25 + rerank](https://www.anthropic.com/news/contextual-retrieval) — The chunk-header idea, with an ablation
+  - **[Hugging Face guides](https://huggingface.co/blog)** · [Embedding quantization](https://huggingface.co/blog/embedding-quantization) — Binary and scalar quantisation, with numbers
+  - **[Jason Liu · RAG series](https://jxnl.co/writing/2025/09/11/rag-series-index/)** · [Stop Trusting MTEB Rankings (Kelly Hong, Chroma)](https://jxnl.co/writing/2025/09/11/stop-trusting-mteb-rankings-kelly-hong-chroma/) — Evaluate embeddings on your own queries
+  - **[Stop Saying RAG Is Dead](https://hamel.dev/notes/llm/rag/not_dead.html)** · Part 5 · multiple representations — Several indexes per document, routed by query
+  - **[Chroma research reports](https://research.trychroma.com/)** · [Evaluating Chunking Strategies](https://research.trychroma.com/evaluating-chunking) — Chunking compared with a retrieval-aware metric
+  - **[Pinecone Learning Center](https://www.pinecone.io/learn/)** · [Chunking Strategies · What is a Vector Database](https://www.pinecone.io/learn/chunking-strategies/) — Plain explainers
+  - **[Vector database docs](https://github.com/pgvector/pgvector)** · [Index types, filters, quantisation, limits](https://qdrant.tech/documentation/) — The knobs you actually set
+- *Blogs, podcasts & trackers*
+  - **[MTEB leaderboard](https://huggingface.co/spaces/mteb/leaderboard)** · MTEB Multilingual and your language tab — Shortlist an embedder
+
+#### Search & retrieval  ·  Core
+
+**Question.** Given a query, how do you find the right passages among a million?  
+**You have it when** you can build BM25 and dense retrieval, combine them, rerank, and measure recall@k.  
+**Now (Nov 2026).** Rerankers are a named step: retrieve ~100–150 and rerank to ~20 (Anthropic) or ~300 → ~30 (Chroma). Cohere Rerank 4 Pro, Voyage 2.5, Zerank 2 and open Qwen3-Reranker lead LLM-judged boards; bge-reranker-v2-m3 is the cheap baseline. Late interaction (ColBERT, ColQwen) leads visual-document retrieval.  
+**Needs.** Embeddings & vector spaces  
+**Unlocks.** RAG pipelines · Search, recommendations & conversational commerce  
+
+**Papers.**
+
+- ★ [The Probabilistic Relevance Framework: BM25 and Beyond](https://doi.org/10.1561/1500000019) — Robertson & Zaragoza (2009). The lexical baseline that still wins on names, codes and exact terms.
+- ★ [Dense Passage Retrieval for Open-Domain Question Answering](https://arxiv.org/abs/2004.04906) — Karpukhin et al. (2020). Dense retrieval; the embedding index behind RAG.
+- [ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT](https://arxiv.org/abs/2004.12832) — Khattab & Zaharia (2020). Late interaction; the quality/cost midpoint between BM25 and dense.
+- [Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs](https://arxiv.org/abs/1603.09320) — Malkov & Yashunin (2016). The graph index inside most vector databases, pgvector included.
+- [BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models](https://arxiv.org/abs/2104.08663) — Thakur et al. (2021). BM25 is a hard baseline out of domain; how to evaluate a retriever.
+- [Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks](https://arxiv.org/abs/1908.10084) — Reimers & Gurevych (2019). Sentence embeddings you can compare with a cosine; the base of semantic search.
+- [Is ChatGPT Good at Search? Investigating Large Language Models as Re-Ranking Agents](https://arxiv.org/abs/2304.09542) — Sun et al. (2023). RankGPT: listwise LLM reranking; the origin of LLM-as-reranker.
+- [ReasonIR: Training Retrievers for Reasoning Tasks](https://arxiv.org/abs/2504.20595) — Shao et al. (2025). A retriever trained on reasoning-heavy queries; the first strong answer to BRIGHT.
+- [ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction](https://arxiv.org/abs/2112.01488) — Santhanam et al. (2021). Late interaction made practical; the retrieval idea ColPali later applied to page images.
+- [SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking](https://arxiv.org/abs/2107.05720) — Formal, Piwowarski & Clinchant (2021). Learned sparse retrieval: BM25's index with a neural model's vocabulary.
+- [BRIGHT: A Realistic and Challenging Benchmark for Reasoning-Intensive Retrieval](https://arxiv.org/abs/2407.12883) — Su et al. (2024). Queries where keyword and embedding match both fail; the benchmark behind reasoning retrievers.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS329Z](https://cs329z.stanford.edu/)** · Retrieval lectures — For agents
+  - **[Stanford CS276](https://web.stanford.edu/class/cs276/)** · Scoring, learning-to-rank and evaluation lectures — The slides that go with the IR book
+  - **[Berkeley CS288](https://cal-cs288.github.io/sp26/)** · Retrieval and retrieval-augmented LM lectures — From a researcher of retrieval-based LMs
+  - **[DeepLearning.AI · Coursera · Retrieval Augmented Generation (RAG)](https://www.deeplearning.ai/courses/retrieval-augmented-generation)** · Modules 2–3 · BM25, semantic & hybrid search — Information retrieval foundations for LLM apps
+- *Books*
+  - **[IR book](https://nlp.stanford.edu/IR-book/)** · Ch. 6, 8, 11 · scoring, evaluation, probabilistic IR — The theory
+  - **[Hands-On LLMs](https://www.llm-book.com/)** · Semantic search & RAG chapter — Practical
+  - **[AI-Powered Search](https://www.manning.com/books/ai-powered-search)** · Hybrid search and learning to rank — The search engineer's view
+  - **[SLP3](https://web.stanford.edu/~jurafsky/slp3/)** · Information retrieval and RAG chapter — Classical IR meeting dense retrieval
+  - **[Build an Advanced RAG App](https://www.manning.com/books/build-an-advanced-rag-application-from-scratch)** · Dense/sparse search and scaling beyond FAISS chapters — Production search indexes built step by step
+- *Open courses & repos*
+  - **[Google × Kaggle intensives](https://www.kaggle.com/learn-guide/5-day-genai)** · Gen AI day 2 · embeddings and vector stores — Embeddings and ANN search as a white paper with labs
+  - **[LLM Zoomcamp](https://github.com/DataTalksClub/llm-zoomcamp)** · Vector-search module — Hybrid search with evaluation
+  - **[Qdrant Essentials](https://qdrant.tech/course/essentials/)** · Day 3 · hybrid search · Day 5 · multivectors — Sparse + dense with reranking
+  - **[DeepLearning.AI · RAG course](https://www.deeplearning.ai/courses/retrieval-augmented-generation/)** · Module 2 · keyword, semantic and hybrid search — Search basics in the right order
+- *Essays & practitioner shelves*
+  - **[Anthropic engineering](https://www.anthropic.com/engineering)** · [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) — Hybrid + rerank, ablated
+  - **[Jason Liu · RAG series](https://jxnl.co/writing/2025/09/11/rag-series-index/)** · [Low-Hanging Fruit for RAG Search](https://jxnl.co/writing/2024/05/11/low-hanging-fruit-for-rag-search/) — Date filters, hybrid search, quick wins
+  - **[Stop Saying RAG Is Dead](https://hamel.dev/notes/llm/rag/not_dead.html)** · [Part 1 · I just retrieve documents · Part 4 · late interaction](https://hamel.dev/notes/llm/rag/p1-intro.html) — Why single vectors lose information
+
+#### RAG pipelines  ·  Core
+
+**Question.** How do you ground an answer in your documents — and prove it?  
+**You have it when** you can chunk, retrieve, rerank, cite, and run an ablation that shows which step mattered.  
+**Now (Nov 2026).** Contextual Retrieval is still the cheapest big win: −49% failed retrievals with BM25 + contextual embeddings, −67% with reranking (Anthropic). If the whole corpus fits and is stable (under ~200K tokens), try putting it in the prompt with caching first.  
+**Needs.** Search & retrieval · Prompt engineering · Ingestion, chunking & vector databases  
+**Unlocks.** Context engineering · Prompt, RAG or fine-tune? Adapting a model to your product · Query understanding & agentic RAG · Evaluating RAG · GraphRAG & structured knowledge · Text-to-SQL & structured data · Document AI & multimodal RAG · Deep research & self-improving agents · Customer support & service agents · Enterprise search, copilots & knowledge workspaces · Healthcare, clinical & medical AI · Legal, contract & compliance AI · Education, tutoring & adaptive learning · Biology, chemistry & materials AI  
+
+**Papers.**
+
+- ★ [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401) — Lewis et al. (2020). The RAG frame: retriever + generator, trained together.
+- ★ [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172) — Liu et al. (2023). Long context is not uniform attention; position matters.
+- ★ [Retrieval-Augmented Generation for Large Language Models: A Survey](https://arxiv.org/abs/2312.10997) — Gao et al. (2023). The map of naive, advanced and modular RAG; the survey everyone cites.
+- [Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection](https://arxiv.org/abs/2310.11511) — Asai et al. (2023). The model decides when to retrieve and critiques what it retrieved.
+- [Searching for Best Practices in Retrieval-Augmented Generation](https://arxiv.org/abs/2407.01219) — Wang et al. (2024). Module-by-module ablation of a RAG pipeline, with a recommended default stack.
+- [Seven Failure Points When Engineering a Retrieval Augmented Generation System](https://arxiv.org/abs/2401.05856) — Barnett et al. (2024). A failure list to debug against: missing content, missed top-k, not in context, wrong format…
+- [Corrective Retrieval Augmented Generation](https://arxiv.org/abs/2401.15884) — Yan et al. (2024). CRAG: grade retrieved documents and fall back to web search when they are poor.
+- [Improving language models by retrieving from trillions of tokens](https://arxiv.org/abs/2112.04426) — Borgeaud et al. (2021). RETRO: retrieval built into the model; the road not taken.
+- [Precise Zero-Shot Dense Retrieval without Relevance Labels](https://arxiv.org/abs/2212.10496) — Gao et al. (2022). HyDE: embed a hypothetical answer instead of the question.
+- [RAGAS: Automated Evaluation of Retrieval Augmented Generation](https://arxiv.org/abs/2309.15217) — Es et al. (2023). Faithfulness, answer relevance and context relevance as separate metrics.
+- [RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval](https://arxiv.org/abs/2401.18059) — Sarthi et al. (2024). Retrieve from a tree of summaries, not only from leaf chunks.
+- [Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) — Anthropic (2024). Prepend a generated context line to every chunk before indexing; a large, cheap recall gain.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS329Z](https://cs329z.stanford.edu/)** · RAG lectures — As a compound system
+  - **[ETH 263-5354](https://rycolab.io/classes/llm-s26/)** · [Retrieval and Reasoning module (Apr 2026)](https://rycolab.io/classes/llm-s26/) — Retrieval-augmented LMs, lecture + tutorial
+  - **[CMU 11-667](https://2025.cmu-llms.org/)** · Retrieval-augmented generation lectures — RAG as taught to graduates
+  - **[Penn CIS 7000](https://llm-class.github.io/)** · Retrieval-augmented generation lectures — RAG with an assignment
+  - **[DeepLearning.AI · Coursera · Retrieval Augmented Generation (RAG)](https://www.deeplearning.ai/courses/retrieval-augmented-generation)** · Whole course · production RAG architecture — End-to-end engineering beyond toy demos
+  - **[Udemy · AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents](https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/)** · Week 5 · end-to-end RAG knowledge worker — Practical chunking, embeddings and vector search
+  - **[Maven Cohort · Systematically Improving RAG Applications](https://maven.com/applied-llms/rag-playbook)** · Production RAG iteration playbook — Data-driven improvement instead of blind prompt tweaking
+  - **[Stanford CS224V](https://web.stanford.edu/class/cs224v/)** · Hallucination-reduction lectures — Grounding, measured
+- *Books*
+  - **[AI Agents in Depth](https://github.com/bojieli/ai-agent-book)** · Ch. 3 · memory & knowledge base — RAG, structured indexes
+  - **[Huyen · AI Engineering](https://github.com/chiphuyen/aie-book)** · RAG and agents chapter — The production view
+  - **[Hands-On LLMs](https://www.llm-book.com/)** · Ch. 8 · semantic search and RAG — Retrieve, rerank, generate
+  - **[LLM Engineer's Handbook](https://github.com/PacktPublishing/LLM-Engineers-Handbook)** · Ch. 4, 9 · RAG feature pipeline; RAG inference pipeline — RAG as two pipelines with a store between them
+  - **[Designing LLM Applications](https://www.oreilly.com/library/view/designing-large-language/9781098150495/)** · Retrieval-augmented generation chapters — RAG design decisions and their failure modes
+  - **[Building LLM Apps with DSPy](https://www.manning.com/books/building-llm-applications-with-dspy)** · Optimised RAG pipeline chapters — Tuning retrieval and generation jointly against evals
+  - **[Build an Advanced RAG App](https://www.manning.com/books/build-an-advanced-rag-application-from-scratch)** · End-to-end RAG architecture and evaluation chapters — Every retrieval decision measured from scratch
+  - **[Essential GraphRAG](https://www.manning.com/books/essential-graphrag)** · Hybrid vector + graph retrieval chapters — Combining dense passages with structured relationships
+  - **[DSPy Tutorials](https://dspy.ai/tutorials/)** · Multi-hop RAG and citation tutorials — Optimising retrieval + synthesis jointly
+  - **[Chroma Context Rot Guide](https://www.trychroma.com/research/context-rot)** · Why focused retrieval still beats dumping corpora into context — Evidence-backed architecture trade-offs for RAG
+  - **[Generative AI Design Patterns](https://www.oreilly.com/library/view/generative-ai-design/9798341622654/)** · Grounding patterns — RAG variants as named patterns
+  - **[AI-Powered Search](https://www.manning.com/books/ai-powered-search)** · Question answering and RAG chapter — RAG from the search engineer's side
+  - **[Simple Guide to RAG](https://www.manning.com/books/a-simple-guide-to-retrieval-augmented-generation)** · Ch. 1 · what RAG is · Ch. 9 · RAG or fine-tuning — The parts and the decision, in plain words
+- *Open courses & repos*
+  - **[DeepLearning.AI short courses](https://www.deeplearning.ai/courses/)** · Retrieval and RAG courses — A first pipeline with guided notebooks
+  - **[LLM Zoomcamp](https://github.com/DataTalksClub/llm-zoomcamp)** · Modules 1–2 · a RAG application from search to answer — The whole pipeline, built in the open
+  - **[Microsoft for Beginners](https://github.com/microsoft/generative-ai-for-beginners)** · Generative AI lesson on RAG and vector databases — A first retrieval app
+  - **[FSDL LLM Bootcamp](https://fullstackdeeplearning.com/llm-bootcamp/)** · Augmented Language Models — Retrieval and tools as one idea
+  - **[RAG From Scratch](https://github.com/langchain-ai/rag-from-scratch)** · Parts 1–4 · basic RAG — A first pipeline in four short videos
+  - **[DeepLearning.AI · RAG course](https://www.deeplearning.ai/courses/retrieval-augmented-generation/)** · Modules 4–5 · generation, evaluation, monitoring — Latency, cost, context limits
+  - **[RAG Techniques (Diamant)](https://github.com/NirDiamant/RAG_Techniques)** · Foundational and context-enrichment notebooks — Runnable versions of the standard techniques
+  - **[Mastering LLMs (Parlance Labs)](https://parlance-labs.com/education/)** · Back to Basics for RAG — RAG talks from the same cohort
+- *Essays & practitioner shelves*
+  - **[Anthropic engineering](https://www.anthropic.com/engineering)** · [Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) — The ablation template
+  - **[Jason Liu · RAG series](https://jxnl.co/writing/2025/09/11/rag-series-index/)** · RAG Anti-Patterns — The failure list before you start
+  - **[Applied LLMs](https://applied-llms.org/)** · Tactical · retrieval-augmented generation — Why retrieval quality decides the answer
+
+#### Query understanding & agentic RAG  ·  Working
+
+**Question.** When does the model decide what to search — and when should it not retrieve at all?  
+**You have it when** you can rewrite, split and route a query, give a model search as a tool, and say when long context or plain grep beats a vector index.  
+**Now (Nov 2026).** For code, agentic search won: Claude Code dropped its vector index for grep/glob/read. A May 2026 paper found grep beat vector retrieval in four harnesses, but the result swung with how tool output was returned. Chroma's Context-1 (Mar 2026) is a 20B search subagent that prunes its own context. For documents, multilingual text and large corpora, embeddings still earn their place. 'RAG is dead' means naive single-vector RAG, not retrieval.  
+**Needs.** RAG pipelines · Tool use & the agent loop  
+
+**Papers.**
+
+- ★ [Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning](https://arxiv.org/abs/2503.09516) — Jin et al. (2025). RL teaches the model when and what to search, with outcome reward only.
+- ★ [Towards Agentic RAG with Deep Reasoning: A Survey of RAG-Reasoning Systems in LLMs](https://arxiv.org/abs/2507.09477) — Li et al. (2025). How reasoning and retrieval merge into agentic loops.
+- ★ [Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach](https://arxiv.org/abs/2407.16833) — Li et al. (2024). Long context wins on accuracy, RAG on cost; a self-route hybrid keeps most of both.
+- [Is Grep All You Need? How Agent Harnesses Reshape Agentic Search](https://arxiv.org/abs/2605.15184) — Sen et al. (2026). Grep beats vector retrieval in four harnesses, but harness and output format swing the result.
+- [Precise Zero-Shot Dense Retrieval without Relevance Labels](https://arxiv.org/abs/2212.10496) — Gao et al. (2022). HyDE: embed a hypothetical answer instead of the question.
+- [Take a Step Back: Evoking Reasoning via Abstraction in Large Language Models](https://arxiv.org/abs/2310.06117) — Zheng et al. (2023). Ask the broader question first; a query-rewrite step.
+- [Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions](https://arxiv.org/abs/2212.10509) — Trivedi et al. (2022). Each reasoning step issues a new retrieval: multi-hop agentic RAG.
+- [Measuring and Narrowing the Compositionality Gap in Language Models](https://arxiv.org/abs/2210.03350) — Press et al. (2022). Self-Ask: the model asks and answers sub-questions, optionally via search.
+- [Active Retrieval Augmented Generation](https://arxiv.org/abs/2305.06983) — Jiang et al. (2023). FLARE: retrieve only when the next sentence looks uncertain.
+- [Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity](https://arxiv.org/abs/2403.14403) — Jeong et al. (2024). Route each question to no, single-step or multi-step retrieval.
+- [Query Rewriting for Retrieval-Augmented Large Language Models](https://arxiv.org/abs/2305.14283) — Ma et al. (2023). Rewrite-Retrieve-Read: train the rewriter against the reader.
+- [RAG-Fusion: a New Take on Retrieval-Augmented Generation](https://arxiv.org/abs/2402.03367) — Rackauckas (2024). Multi-query generation plus reciprocal rank fusion.
+- [Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG](https://arxiv.org/abs/2501.09136) — Singh et al. (2025). Reflection, planning, tool-use and multi-agent RAG patterns.
+- [Search-o1: Agentic Search-Enhanced Large Reasoning Models](https://arxiv.org/abs/2501.05366) — Li et al. (2025). A reasoning model calls search mid-thought and condenses the results.
+- [R1-Searcher: Incentivizing the Search Capability in LLMs via Reinforcement Learning](https://arxiv.org/abs/2503.05592) — Song et al. (2025). Two-stage RL for search-capable reasoning models.
+- [Long Context vs. RAG for LLMs: An Evaluation and Revisits](https://arxiv.org/abs/2501.01880) — Li et al. (2024). Long context wins on Wikipedia-style questions; RAG on dialogue and fragmented sources.
+- [LongRAG: Enhancing Retrieval-Augmented Generation with Long-context LLMs](https://arxiv.org/abs/2406.15319) — Jiang et al. (2024). Retrieve long units and let a long-context reader do the rest.
+- [BrowseComp-Plus: A More Fair and Transparent Evaluation Benchmark of Deep-Research Agent](https://arxiv.org/abs/2508.06600) — Chen et al. (2025). BrowseComp on a fixed corpus, so you can swap retrievers and compare fairly.
+- [Context Rot: How Increasing Input Tokens Impacts LLM Performance](https://research.trychroma.com/context-rot) — Hong, Troynikov & Huber (2025). Every model tested degrades as the window fills, long before the limit.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[DeepLearning.AI × Chroma · Context Engineering](https://www.deeplearning.ai/courses/context-engineering)** · Agentic search module · lexical, semantic & structured tools — Why agentic search outperforms naive vector RAG
+  - **[Udemy · LangChain & LangGraph — Develop LLM Powered Applications](https://www.udemy.com/course/langchain/)** · Agentic RAG & adaptive retrieval labs — Self-correcting retrieval graphs
+  - **[Hugging Face Learn · AI Agents Course (smolagents, LangGraph, LlamaIndex & GAIA)](https://huggingface.co/learn/agents-course/)** · Unit 3 · Agentic RAG use case — Retrieval as an agent tool
+  - **[Maven Cohort · Systematically Improving RAG Applications](https://maven.com/applied-llms/rag-playbook)** · Query routing & structured tool selection — Routing user intents to specialized retrievers
+  - **[Stanford CS224V](https://web.stanford.edu/class/cs224v/)** · Retrieval-augmented QA lectures (WikiChat) — Grounded agents from a research group that builds them
+- *Books*
+  - **[AI Agents in Depth](https://github.com/bojieli/ai-agent-book)** · Ch. 3 · memory & knowledge base — Retrieval as an agent capability
+  - **[Simple Guide to RAG](https://www.manning.com/books/a-simple-guide-to-retrieval-augmented-generation)** · Ch. 6 and 8 · iterative, modular and agentic RAG — From fixed pipelines to adaptive ones
+- *Open courses & repos*
+  - **[RAG From Scratch](https://github.com/langchain-ai/rag-from-scratch)** · Parts 5–11 and 15–18 — Each query-side idea as a short video and notebook
+  - **[RAG Techniques (Diamant)](https://github.com/NirDiamant/RAG_Techniques)** · Query-enhancement and iterative notebooks — HyDE, query transforms, adaptive retrieval
+- *Essays & practitioner shelves*
+  - **[Anthropic engineering](https://www.anthropic.com/engineering)** · Building effective agents · retrieval as a tool — Search is one tool among others
+  - **[Jason Liu · RAG series](https://jxnl.co/writing/2025/09/11/rag-series-index/)** · Why Grep Beat Embeddings in Our SWE-Bench Agent (Augment) — The agentic-search lesson from a coding agent
+  - **[Stop Saying RAG Is Dead](https://hamel.dev/notes/llm/rag/not_dead.html)** · [Part 3 · reasoning retrievers · Part 6 · context rot](https://hamel.dev/notes/llm/rag/p6-context_rot.html) — Retrievers that reason; why a full window hurts
+  - **[Chroma research reports](https://research.trychroma.com/)** · [Context Rot · Context-1](https://research.trychroma.com/context-rot) — Longer is worse; a subagent that edits its own context
+- *Blogs, podcasts & trackers*
+  - **[Latent Space on retrieval](https://www.latent.space/p/claude-code)** · [Claude Code episode · Chroma episode](https://www.latent.space/p/chroma) — Both sides of 'is RAG dead'
+
+#### Evaluating RAG  ·  Core
+
+**Question.** Is the answer wrong because retrieval missed it, or because the model misused it?  
+**You have it when** you can build a question set from your own documents, score retrieval (recall@k, MRR, nDCG) apart from the answer (faithfulness, citation accuracy), and segment the failures.  
+**Now (Nov 2026).** Public benchmarks (BEIR, MTEB) do not predict your corpus: Chroma's generative benchmarking builds a golden set from your own chunks and ranks models differently from MTEB. Reranker leaderboards are LLM-judged and vendor-adjacent (Zerank 2, Cohere Rerank 4 Pro, Voyage 2.5 lead Agentset's board; bge-reranker-v2-m3 is the cheap baseline).  
+**Needs.** RAG pipelines · Error analysis & LLM judges  
+
+**Papers.**
+
+- ★ [RAGAS: Automated Evaluation of Retrieval Augmented Generation](https://arxiv.org/abs/2309.15217) — Es et al. (2023). Faithfulness, answer relevance and context relevance as separate metrics.
+- ★ [ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems](https://arxiv.org/abs/2311.09476) — Saad-Falcon et al. (2023). Small trained judges, corrected with prediction-powered confidence intervals.
+- ★ [Generative Benchmarking](https://research.trychroma.com/generative-benchmarking) — Hong et al. (Chroma) (2025). Generate queries from your own chunks; custom sets rank models differently from MTEB.
+- [RAGChecker: A Fine-grained Framework for Diagnosing Retrieval-Augmented Generation](https://arxiv.org/abs/2408.08067) — Ru et al. (2024). Claim-level metrics that separate retriever faults from generator faults.
+- [Benchmarking Large Language Models in Retrieval-Augmented Generation](https://arxiv.org/abs/2309.01431) — Chen et al. (2023). Noise robustness, negative rejection, integration, counterfactual robustness.
+- [CRAG -- Comprehensive RAG Benchmark](https://arxiv.org/abs/2406.04744) — Yang et al. (2024). Meta's benchmark of dynamic, long-tail, multi-source questions.
+- [Fact, Fetch, and Reason: A Unified Evaluation of Retrieval-Augmented Generation](https://arxiv.org/abs/2409.12941) — Krishna et al. (2024). Multi-hop questions that test retrieval, reasoning and synthesis together.
+- [Enabling Large Language Models to Generate Text with Citations](https://arxiv.org/abs/2305.14627) — Gao et al. (2023). ALCE: benchmark and metrics for correct, well-cited answers.
+- [FreshStack: Building Realistic Benchmarks for Evaluating Retrieval on Technical Documents](https://arxiv.org/abs/2504.13128) — Thakur et al. (2025). Nugget-based coverage on fresh technical questions; where BEIR winners fail.
+- [Evaluation of Retrieval-Augmented Generation: A Survey](https://arxiv.org/abs/2405.07437) — Yu et al. (2024). What to measure in the retriever, the generator and the whole system.
+- [Seven Failure Points When Engineering a Retrieval Augmented Generation System](https://arxiv.org/abs/2401.05856) — Barnett et al. (2024). A failure list to debug against: missing content, missed top-k, not in context, wrong format…
+
+**Where it is taught.**
+
+- *University courses*
+  - **[DeepLearning.AI · Coursera · Retrieval Augmented Generation (RAG)](https://www.deeplearning.ai/courses/retrieval-augmented-generation)** · Module 5 · RAG evaluation & monitoring — Measuring retrieval vs generation failures
+  - **[Maven Cohort · AI Evals For Engineers & PMs](https://maven.com/parlance-labs/evals)** · Retrieval vs generation evaluation decomposition — Isolating where a RAG pipeline actually loses quality
+  - **[Maven Cohort · Systematically Improving RAG Applications](https://maven.com/applied-llms/rag-playbook)** · Synthetic test generation & retrieval metrics (MRR/NDCG) — Measuring recall before touching the generator
+- *Books*
+  - **[Evals for AI Engineers](https://www.oreilly.com/library/view/evals-for-ai/9798341660717/)** · RAG evaluation chapter — Binary checks and error analysis for retrieval
+  - **[Huyen · AI Engineering](https://github.com/chiphuyen/aie-book)** · Ch. 3 evaluation methodology · Ch. 6 RAG — Retrieval and generation evaluated separately
+  - **[IR book](https://nlp.stanford.edu/IR-book/)** · Ch. 8 · evaluation in IR — Precision, recall, MAP, nDCG from the source
+  - **[LLM Engineer's Handbook](https://github.com/PacktPublishing/LLM-Engineers-Handbook)** · Ch. 7 · evaluating the RAG system — End-to-end evaluation in a production project
+  - **[AI-Powered Search](https://www.manning.com/books/ai-powered-search)** · Judgment lists and signals — Measuring search quality from user behaviour
+  - **[Simple Guide to RAG](https://www.manning.com/books/a-simple-guide-to-retrieval-augmented-generation)** · Ch. 5 · evaluation metrics and benchmarks — Retrieval and generation metrics
+- *Open courses & repos*
+  - **[LLM Zoomcamp](https://github.com/DataTalksClub/llm-zoomcamp)** · Evaluation module — Retrieval metrics on your own data
+- *Essays & practitioner shelves*
+  - **[Hamel & Shankar evals](https://hamel.dev/blog/posts/evals-faq/)** · Evals FAQ · LLM-as-judge — Calibrate the judge before trusting faithfulness scores
+  - **[Jason Liu · RAG series](https://jxnl.co/writing/2025/09/11/rag-series-index/)** · [Systematically Improving Your RAG · The Only 6 RAG Evaluations You Need](https://jxnl.co/writing/2024/05/22/systematically-improving-your-rag/) — Recall on synthetic questions, then segment failures
+  - **[Stop Saying RAG Is Dead](https://hamel.dev/notes/llm/rag/not_dead.html)** · [Part 2 · Modern IR evals for RAG](https://hamel.dev/notes/llm/rag/p2-evals.html) — Coverage and diversity, not just top-1
+  - **[Chroma research reports](https://research.trychroma.com/)** · [Generative Benchmarking (report + code)](https://research.trychroma.com/generative-benchmarking) — A golden set from your corpus
+- *Blogs, podcasts & trackers*
+  - **[Latent Space on retrieval](https://www.latent.space/p/claude-code)** · Chroma episode · golden sets — A couple hundred examples go far
+
+#### GraphRAG & structured knowledge  ·  Working
+
+**Question.** How do you answer questions about a whole corpus, not one passage?  
+**You have it when** you can say when a knowledge graph or SQL beats vector search, and build one hybrid.  
+**Needs.** RAG pipelines  
+
+**Papers.**
+
+- ★ [From Local to Global: A Graph RAG Approach to Query-Focused Summarization](https://arxiv.org/abs/2404.16130) — Edge et al. (2024). Knowledge-graph communities for questions about a whole corpus.
+- [HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models](https://arxiv.org/abs/2405.14831) — Gutiérrez et al. (2024). A knowledge graph plus personalised PageRank for multi-hop questions.
+- [LightRAG: Simple and Fast Retrieval-Augmented Generation](https://arxiv.org/abs/2410.05779) — Guo et al. (2024). Graph-based retrieval that updates incrementally, at a fraction of GraphRAG's indexing cost.
+- [From RAG to Memory: Non-Parametric Continual Learning for Large Language Models](https://arxiv.org/abs/2502.14802) — Gutiérrez et al. (2025). HippoRAG 2 (ICML 2025): couples dense passage nodes with knowledge-graph triples and personalised PageRank for associative memory.
+
+**Where it is taught.**
+
+- *Books*
+  - **[AI Agents in Depth](https://github.com/bojieli/ai-agent-book)** · Ch. 3 · knowledge graphs — Structured indexes
+  - **[Hands-On LLMs](https://www.llm-book.com/)** · Semantic search chapter — Background
+  - **[Essential GraphRAG](https://www.manning.com/books/essential-graphrag)** · Knowledge-graph construction, Cypher and GraphRAG chapters — Practical multi-hop retrieval over connected data
+  - **[Knowledge Graphs & LLMs](https://www.manning.com/books/knowledge-graphs-and-llms-in-action)** · KG construction, GNNs and GraphRAG chapters — Explainable structured reasoning alongside LLMs
+- *Essays & practitioner shelves*
+  - **[Stop Saying RAG Is Dead](https://hamel.dev/notes/llm/rag/not_dead.html)** · [Part 7 · You don't need a graph DB (probably)](https://hamel.dev/notes/llm/rag/p7-graph-db.html) — GraphRAG with a CSV or Postgres
+
+#### Text-to-SQL & structured data  ·  Working
+
+**Question.** How do you let a model answer questions from a database without a confident wrong number?  
+**You have it when** you can retrieve the right tables and columns, generate and execute SQL with checks, and say when a semantic layer should replace free-form SQL.  
+**Now (Nov 2026).** BIRD test leader 83.4 EX (Oct 2026) vs human 93.0, but a VLDB 2026 audit found annotation errors in 52.8% of BIRD Mini-Dev and 62.8% of Spider 2.0-Snow items; re-scoring moved agents up to 9 places. dbt's Apr 2026 test: a semantic layer scored 98–100% vs 84–90% for raw text-to-SQL on modelled data, and refused rather than guessed (small, vendor-run).  
+**Needs.** RAG pipelines · Structured output & function calling  
+**Unlocks.** Data science, analytics & ML-engineering agents  
+
+**Papers.**
+
+- ★ [Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs](https://arxiv.org/abs/2305.03111) — Li et al. (2023). BIRD: big, dirty real databases with external knowledge.
+- ★ [Spider 2.0: Evaluating Language Models on Real-World Enterprise Text-to-SQL Workflows](https://arxiv.org/abs/2411.07763) — Lei et al. (2024). Enterprise warehouses and multi-step workflows; GPT-4 scored 6% at launch.
+- ★ [Pervasive Annotation Errors Break Text-to-SQL Benchmarks and Leaderboards](https://arxiv.org/abs/2601.08778) — Jin et al. (2026). Most items in two leading benchmarks are wrong; fixing them reshuffles the rankings.
+- [Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL Task](https://arxiv.org/abs/1809.08887) — Yu et al. (2018). The classic cross-domain set; solved, but still the vocabulary.
+- [DIN-SQL: Decomposed In-Context Learning of Text-to-SQL with Self-Correction](https://arxiv.org/abs/2304.11015) — Pourreza & Rafiei (2023). Schema linking, classification, generation and self-correction.
+- [Text-to-SQL Empowered by Large Language Models: A Benchmark Evaluation](https://arxiv.org/abs/2308.15363) — Gao et al. (2023). Prompt format, example selection and cost, studied systematically.
+- [CHESS: Contextual Harnessing for Efficient SQL Synthesis](https://arxiv.org/abs/2405.16755) — Talaei et al. (2024). Retrieve entities and schema, then generate and test candidates.
+- [Arctic-Text2SQL-R1: Simple Rewards, Strong Reasoning in Text-to-SQL](https://arxiv.org/abs/2505.20315) — Yao et al. (2025). Execution-based RL with simple rewards; small models near the top of BIRD.
+- [Next-Generation Database Interfaces: A Survey of LLM-based Text-to-SQL](https://arxiv.org/abs/2406.08426) — Hong et al. (2024). Schema linking, prompting, fine-tuning, evaluation.
+- [Semantic Layers for Reliable LLM-Powered Data Analytics: A Paired Benchmark of Accuracy and Hallucination Across Three Frontier Models](https://arxiv.org/abs/2604.25149) — Rumiantsau et al. (2026). Raw schema vs semantic layer: fewer hallucinated numbers with a layer.
+- [Agentic-SQL Revisited: Autonomy-Based Taxonomy and Empirical Benchmark Analysis for LLM Text-to-SQL](https://arxiv.org/abs/2608.15389) — Su et al. (2026). Text-to-SQL systems sorted by how much autonomy the model has.
+
+**Where it is taught.**
+
+- *Books*
+  - **[Huyen · AI Engineering](https://github.com/chiphuyen/aie-book)** · RAG and agents chapter · text-to-SQL — Text-to-SQL as a RAG variant
+  - **[AI Agents in Depth](https://github.com/bojieli/ai-agent-book)** · Ch. 3 · structured indexes — SQL and graphs as knowledge bases
+- *Essays & practitioner shelves*
+  - **[Text-to-SQL in practice](https://docs.getdbt.com/blog/semantic-layer-vs-text-to-sql-2026)** · dbt · Semantic Layer vs Text-to-SQL: 2026 update — Free-form SQL vs governed metrics, with numbers
+- *Blogs, podcasts & trackers*
+  - **[BIRD & Spider 2.0 boards](https://bird-bench.github.io/)** · [BIRD and Spider 2.0 boards](https://spider2-sql.github.io/) — Where the numbers are kept
+
+#### Document AI & multimodal RAG  ·  Working
+
+**Question.** How do you retrieve from PDFs, tables and scans?  
+**You have it when** you can choose between OCR+text and page-image retrieval, and evaluate both.  
+**Needs.** RAG pipelines · Vision-language & omni models  
+**Unlocks.** Back-office, finance, sales & workflow automation · Legal, contract & compliance AI  
+
+**Papers.**
+
+- ★ [ColPali: Efficient Document Retrieval with Vision Language Models](https://arxiv.org/abs/2407.01449) — Faysse et al. (2024). Retrieve PDF pages as images; skip the OCR pipeline.
+- [Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/abs/2103.00020) — Radford et al. (2021). CLIP: images and text in one embedding space, learned from captions.
+- [Docling Technical Report](https://arxiv.org/abs/2408.09869) — Auer et al. (2024). The open document-conversion pipeline: layout, tables and reading order.
+- [olmOCR: Unlocking Trillions of Tokens in PDFs with Vision Language Models](https://arxiv.org/abs/2502.18443) — Poznanski et al. (2025). A fine-tuned VLM that turns PDFs into clean text at scale.
+- [PaddleOCR-VL-1.6: Expanding the Frontier of Document Parsing with Under-Optimized Region Refinement and Progressive Post-Training](https://arxiv.org/abs/2606.03264) — Zhang et al. (2026). A sub-1B document parser at the top of OmniDocBench: small specialised models still win at parsing.
+- [Qwen3-VL-Embedding and Qwen3-VL-Reranker: A Unified Framework for State-of-the-Art Multimodal Retrieval and Ranking](https://arxiv.org/abs/2601.04720) — Li et al. (Qwen) (2026). Open unified multimodal embedding + reranker family indexing text, page images, screenshots and video in one retrieval space.
+- [DeepSeek-OCR 2: Visual Causal Flow](https://arxiv.org/abs/2601.20552) — Wei, Sun & Li (DeepSeek) (2026). Replaces fixed raster patch scanning with learned causal reading order for complex multi-column tables, formulas and layouts.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Maven Cohort · Systematically Improving RAG Applications](https://maven.com/applied-llms/rag-playbook)** · Multimodal document ingestion & table parsing — Fixing upstream parsing bottlenecks
+- *Books*
+  - **[Vision Language Models](https://www.oreilly.com/library/view/vision-language-models/9798341624030/)** · Multimodal RAG and document chapters — Retrieving over page images
+- *Essays & practitioner shelves*
+  - **[Hugging Face guides](https://huggingface.co/blog)** · Vision Language Models explained — The open-model view
+  - **[Anthropic engineering](https://www.anthropic.com/engineering)** · [Docs · PDF support, vision](https://platform.claude.com/docs/en/build-with-claude/pdf-support) — The API side
+  - **[Document-OCR VLM shelf](https://github.com/opendatalab/OmniDocBench)** · Parsing quality vs page-image retrieval — Parsing quality caps RAG quality
+
+### Agents
+
+*Tool use, frameworks, workflows, planning, memory, protocols & sandboxes.*
+
+#### Tool use & the agent loop  ·  Core
+
+**Question.** What is an agent, and when is a workflow better?  
+**You have it when** you can write the tool loop from scratch, design a tool's schema and errors, and decide workflow vs agent.  
+**Now (Nov 2026).** Simon Willison's working definition (Sep 2025): 'An LLM agent runs tools in a loop to achieve a goal.' Tool design moved to the centre: Anthropic's tool-search and code-execution patterns cut tool-definition tokens by ~85% or more.  
+**Needs.** Structured output & function calling · Prompt engineering  
+**Unlocks.** Training agents (agentic RL) · Harness engineering · Query understanding & agentic RAG · Agent frameworks & SDKs · Workflow patterns, durable execution & human-in-the-loop · Planning & reasoning in agents · Agent memory · Protocols & skills: MCP, A2A · Agent sandboxes, code execution & permissions · Real-time voice agents · AI product & UX: streaming, generative UI, trust · Coding-agent harnesses · GUI & OS computer-use agents · Browser & web-automation agents · Personal, OS & ambient background agents · Multi-agent systems · Customer support & service agents · Biology, chemistry & materials AI · Agent evaluation & reliability · Prompt injection & agent security  
+
+**Papers.**
+
+- ★ [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629) — Yao et al. (2022). The agent loop: thought → action → observation.
+- ★ [Toolformer: Language Models Can Teach Themselves to Use Tools](https://arxiv.org/abs/2302.04761) — Schick et al. (2023). Tool use as a learned behavior; the API-calling frame.
+- [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366) — Shinn et al. (2023). Agents that write down what went wrong and try again.
+- [Gorilla: Large Language Model Connected with Massive APIs](https://arxiv.org/abs/2305.15334) — Patil, Zhang, Wang & Gonzalez (2023). API selection and argument generation; tool use at scale.
+- [A Survey on Large Language Model based Autonomous Agents](https://arxiv.org/abs/2308.11432) — Wang et al. (2023). The reference survey: profile, memory, planning, action; applications; evaluation.
+- [The Rise and Potential of Large Language Model Based Agents: A Survey](https://arxiv.org/abs/2309.07864) — Xi et al. (2023). Brain, perception, action; single, multi-agent and human-agent settings. Read for history.
+- [Tool Learning with Large Language Models: A Survey](https://arxiv.org/abs/2405.17935) — Qu et al. (2024). Tool use as four stages: task planning, tool selection, tool calling, response generation.
+- [Executable Code Actions Elicit Better LLM Agents](https://arxiv.org/abs/2402.01030) — Wang et al. (2024). CodeAct: let the agent act by writing code instead of emitting JSON tool calls.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CME295](https://cme295.stanford.edu/syllabus/)** · L6 · AI agents — Tool calling, memory, harnesses
+  - **[Berkeley LLM Agents MOOCs](https://agenticai-learning.org/f25)** · [LLM Agents MOOC (F24)](https://llmagents-learning.org/f24) — Lectures from the labs
+  - **[CMU 11-768](https://cmu-agents.com/)** · Agent fundamentals and tool-use lectures — The agent loop as a research subject
+  - **[NTU · Machine Learning / Generative AI](https://speech.ee.ntu.edu.tw/~hylee/ml/2026-spring.php)** · AI-agent lectures — Agents explained for a general audience
+  - **[DeepLearning.AI · Coursera · Agentic AI](https://www.deeplearning.ai/courses/agentic-ai)** · Modules 1–3 · reflection & tool-use patterns in pure Python — First-principles agent loops without framework lock-in
+  - **[Udemy · AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents](https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/)** · Week 8 · autonomous multi-agent workflow — Shipping an end-to-end agent app
+  - **[Udemy · AI Engineer Agentic Track: Complete Agent & MCP Course](https://www.udemy.com/course/the-complete-agentic-ai-engineering-course/)** · Agent design patterns & tool loops — Building real commercial agent projects
+  - **[Hugging Face Learn · AI Agents Course (smolagents, LangGraph, LlamaIndex & GAIA)](https://huggingface.co/learn/agents-course/)** · Units 1–2 · agent loop, tools & code-agents (smolagents) — Open-source hands-on agent engineering
+  - **[Google × Kaggle · 5-Day AI Agents Intensive Course](https://www.kaggle.com/learn-guide/5-day-agents)** · Days 1–2 · agent architecture, tools & MCP — Concise whitepapers + runnable notebooks
+- *Books*
+  - **[AI Agents in Depth](https://github.com/bojieli/ai-agent-book)** · Ch. 1 · Ch. 4 · tools — Agent = LLM + context + tools
+  - **[Russell & Norvig · AIMA](https://aima.cs.berkeley.edu/)** · Ch. 2 · intelligent agents — Agent, environment, percept, action: the definitions LLM agents inherited
+  - **[Huyen · AI Engineering](https://github.com/chiphuyen/aie-book)** · Ch. 6 · RAG and agents — Tools, planning and failure modes
+  - **[Prompt Engineering for LLMs](https://www.oreilly.com/library/view/prompt-engineering-for/9781098156145/)** · Conversational agency chapter — Tools and loops from the prompt's point of view
+  - **[Knowledge Graphs & LLMs](https://www.manning.com/books/knowledge-graphs-and-llms-in-action)** · Neo4j + LangGraph QA agent chapters — Connecting agents to structured graph tools
+  - **[AI Agents: Definitive Guide](https://github.com/Nicolepcx/ai-agents-the-definitive-guide)** · Ch. 1 & tool-contract chapters — Framework-free agent architecture for production
+  - **[AI Agents in Action (2e)](https://www.manning.com/books/ai-agents-in-action-second-edition)** · Core agent workflow and reasoning chapters — Practical patterns updated for 2026 SDKs
+  - **[Build an AI Agent (Scratch)](https://www.manning.com/books/build-an-ai-agent-from-scratch)** · Framework-free agent loop and tool-calling chapters — Understand every line of the loop before adopting an SDK
+  - **[Building Applications with AI Agents](https://www.oreilly.com/library/view/building-applications-with/9781098176495/)** · Tool use and orchestration chapters — From one tool call to a planned workflow
+  - **[Agentic Design Patterns](https://link.springer.com/book/10.1007/978-3-032-01402-3)** · Tool use, planning and reflection patterns — The standard loop variations, named
+  - **[Principles of Building AI Agents](https://mastra.ai/book)** · Agents and tools parts — The parts of an agent in plain words
+  - **[GenAI_Agents (Repo)](https://github.com/NirDiamant/GenAI_Agents)** · Foundational agent loops, tool use and memory notebooks — Runnable reference implementations for every core pattern
+  - **[HF MCP Course (Tutorial)](https://huggingface.co/learn/mcp-course/unit0/introduction)** · Connecting agents to external MCP tool servers — Decoupling tools from the agent loop
+  - **[HF Agents Course (Tutorial)](https://huggingface.co/learn/agents-course/unit0/introduction)** · Units 1–2 · tool loops, CodeAgents & framework patterns — Interactive build-along from raw loop to SDKs
+  - **[Designing Multi-Agent Systems](https://multiagentbook.com/)** · Ch. 4 · your first agent and context engineering — The loop, built in four steps
+  - **[Generative AI Design Patterns](https://www.oreilly.com/library/view/generative-ai-design/9798341622654/)** · Tool-calling and planning patterns — Names for what you already do
+  - **[An Illustrated Guide to AI Agents](https://www.oreilly.com/library/view/-/9798341662681)** · Tools and memory chapters — The picture of the loop
+- *Open courses & repos*
+  - **[Hugging Face courses](https://huggingface.co/learn)** · [Agents Course](https://huggingface.co/learn/agents-course) — Hands-on
+  - **[DeepLearning.AI short courses](https://www.deeplearning.ai/courses/)** · Agentic AI and agent-framework courses — Reflection, tool use, planning and multi-agent patterns
+  - **[OpenAI Cookbook](https://cookbook.openai.com/)** · Agents guides and Agents SDK examples — Handoffs, guardrails and tracing in practice
+  - **[Google × Kaggle intensives](https://www.kaggle.com/learn-guide/5-day-genai)** · Agents day 1 · introduction to agents — Agent architectures in one white paper
+  - **[Microsoft for Beginners](https://github.com/microsoft/generative-ai-for-beginners)** · AI Agents lessons 1–5 · design patterns, tool use — Patterns before frameworks
+  - **[Ng · Agentic AI](https://www.deeplearning.ai/courses/agentic-ai/)** · Modules 1–3 · workflows, reflection, tool use — The patterns built by hand before any framework
+- *Essays & practitioner shelves*
+  - **[Anthropic engineering](https://www.anthropic.com/engineering)** · [Building effective agents · Writing tools for agents](https://www.anthropic.com/engineering/building-effective-agents) — The two essays
+  - **[Agent harness shelf](https://github.com/humanlayer/12-factor-agents)** · mini-swe-agent — The 100-line loop
+  - **[Ball · How to Build an Agent](https://ampcode.com/how-to-build-an-agent)** · The whole post — Write the loop yourself in an evening
+  - **[Tool-design shelf](https://www.anthropic.com/engineering/writing-tools-for-agents)** · Writing effective tools for agents — Fewer, better tools; errors that steer the agent
+  - **[OpenAI · practical guide to agents](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf)** · When to build an agent · design foundations — The use-case filter and the three building blocks
+- *Blogs, podcasts & trackers*
+  - **[Chip Huyen's blog](https://huyenchip.com/blog/)** · [Agents (Jan 2025)](https://huyenchip.com/2025/01/07/agents.html) — Tools, planning, failure modes; 95% per step is ~60% over 10 steps
+  - **[Simon Willison](https://simonwillison.net/)** · Agent definitions and tool-use notes — Tools in a loop, in plain words
+  - **[The Batch](https://www.deeplearning.ai/the-batch/)** · Letters on agentic design patterns: reflection, tool use, planning, multi-agent — The four patterns, named
+
+#### Agent frameworks & SDKs  ·  Core
+
+**Question.** Which agent framework, if any, should I use — and what do I lose by using one?  
+**You have it when** you can write the tool loop with no framework, then say what OpenAI Agents SDK, Claude Agent SDK, ADK, LangGraph, Pydantic AI, Mastra or DSPy adds — and pick none on purpose.  
+**Now (Nov 2026).** Stars measure prototypes; production is mostly a hand-written loop: 17 of 20 production teams in 'Measuring Agents in Production' (Dec 2025) used custom loops on direct API calls. Nov 2026 versions: LangChain 1.5 / LangGraph 1.2 (45k★), Deep Agents 0.7, OpenAI Agents SDK 0.25 (sandbox agents), Claude Agent SDK ('Claude Code as a library'), Google ADK 2.14 (graph workflows), Pydantic AI 2.70, Mastra 1.85 (TypeScript), Vercel AI SDK 7 (ToolLoopAgent), CrewAI 1.15 (61k★), DSPy 3.5. AutoGen is archived; Microsoft Agent Framework 1.0 replaces it.  
+**Needs.** Tool use & the agent loop · Harness engineering  
+
+**Papers.**
+
+- ★ [Measuring Agents in Production](https://arxiv.org/abs/2512.04123) — Pan et al. (2025). 20 production case studies and 86 survey replies: deployed agents are short, simple, mostly custom loops; reliability is the hurdle.
+- ★ [Stop Comparing LLM Agents Without Disclosing the Harness](https://arxiv.org/abs/2605.23950) — Zhang et al. (2026). Harness variance can exceed model variance and flip rankings: read framework defaults before trusting a leaderboard.
+- [Agentless: Demystifying LLM-based Software Engineering Agents](https://arxiv.org/abs/2407.01489) — Xia et al. (2024). A fixed localise–repair–validate pipeline matched agents; ask what the loop is buying you.
+- [DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines](https://arxiv.org/abs/2310.03714) — Khattab et al. (2023). Programs, not prompt strings; optimize the pipeline.
+- [Cognitive Architectures for Language Agents](https://arxiv.org/abs/2309.02427) — Sumers et al. (2023). CoALA: memory, action space and decision loop as the parts of any agent; the vocabulary harness papers reuse.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Udemy · AI Engineer Agentic Track: Complete Agent & MCP Course](https://www.udemy.com/course/the-complete-agentic-ai-engineering-course/)** · OpenAI Agents SDK, LangGraph & CrewAI side by side — Comparing frameworks on identical tasks
+  - **[Udemy · LangChain & LangGraph — Develop LLM Powered Applications](https://www.udemy.com/course/langchain/)** · LangChain & LangGraph application architecture — Practical orchestration patterns in Python
+  - **[Hugging Face Learn · AI Agents Course (smolagents, LangGraph, LlamaIndex & GAIA)](https://huggingface.co/learn/agents-course/)** · Unit 2 · smolagents, LangGraph & LlamaIndex compared — Build the same tasks across three open frameworks
+- *Books*
+  - **[Principles of Building AI Agents](https://mastra.ai/book)** · Frameworks and workflow chapters — A TypeScript-first view (by Mastra's founder)
+  - **[Building Applications with AI Agents](https://www.oreilly.com/library/view/building-applications-with/9781098176495/)** · Framework-comparison chapters — The same scenarios across several frameworks; read for the comparisons, not the code
+  - **[Agentic Design Patterns](https://link.springer.com/book/10.1007/978-3-032-01402-3)** · Pattern chapters — Patterns before frameworks
+  - **[Designing Multi-Agent Systems](https://multiagentbook.com/)** · Part II — Frameworks make sense once you have built one
+- *Open courses & repos*
+  - **[Microsoft for Beginners](https://github.com/microsoft/generative-ai-for-beginners)** · AI Agents for Beginners · framework lessons — The same lessons in several frameworks
+  - **[Hugging Face courses](https://huggingface.co/learn)** · Agents Course · Unit 2 — smolagents, LlamaIndex and LangGraph side by side
+  - **[Ng · Agentic AI](https://www.deeplearning.ai/courses/agentic-ai/)** · Modules 2–3 with no framework — Build the patterns by hand first
+  - **[LangChain Academy](https://academy.langchain.com/)** · Introduction to LangGraph · Introduction to Deep Agents — Runtime vs framework vs harness, from the maker
+- *Essays & practitioner shelves*
+  - **[Anthropic engineering](https://www.anthropic.com/engineering)** · [Building effective agents · the framework advice](https://www.anthropic.com/engineering/building-effective-agents) — Start with the API; if you use a framework, read its code
+  - **[Agent harness shelf](https://github.com/humanlayer/12-factor-agents)** · [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) — The 100-line loop; read it after writing your own
+  - **[OpenAI · practical guide to agents](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf)** · Orchestration section — One agent with a loop first, then manager or handoffs
+  - **[Ball · How to Build an Agent](https://ampcode.com/how-to-build-an-agent)** · The whole post — What a framework is hiding from you
+  - **[Agent framework docs](https://openai.github.io/openai-agents-python/)** · Overview and agent-loop page of the one you choose — What it does and which model it favours
+
+#### Workflow patterns, durable execution & human-in-the-loop  ·  Working
+
+**Question.** When the steps are known, how do you compose model calls — and how does a run survive a crash, a long wait or a human approval?  
+**You have it when** you can pick among chaining, routing, parallelisation, orchestrator-workers and evaluator-optimiser; pause an agent for approval; and resume after a crash without repeating side effects.  
+**Now (Nov 2026).** Durable execution became the answer to 'my agent died at step 37': Temporal, DBOS, Restate, Prefect and Lambda durable functions plug into agent SDKs (Pydantic AI documents nine engines). LangGraph 1.0 ships checkpointers and interrupt(); code before an interrupt re-runs on resume, so side effects must be idempotent. Anthropic (Apr 2026) split Managed Agents into brain (harness), hands (sandbox) and session (append-only log).  
+**Needs.** Tool use & the agent loop · Structured output & function calling  
+**Unlocks.** Back-office, finance, sales & workflow automation  
+
+**Papers.**
+
+- ★ [A Survey on Agent Workflow -- Status and Future](https://arxiv.org/abs/2508.01186) — Yu et al. (2025). Compares 20+ workflow systems by planning, collaboration, API integration and specification language.
+- ★ [LogAct: Enabling Agentic Reliability via Shared Logs](https://arxiv.org/abs/2604.07988) — Balakrishnan et al. (2026). Log every action before it runs: voters can block it, and recovery replays the log.
+- [From Static Templates to Dynamic Runtime Graphs: A Survey of Workflow Optimization for LLM Agents](https://arxiv.org/abs/2603.22386) — Yue et al. (2026). Sorts workflow optimisation by when the structure is decided: fixed, per run, or at runtime.
+- [Tracking State Footprints: How Agents Can Transact](https://arxiv.org/abs/2610.03140) — Mraz et al. (2026). Agents cannot be replayed or rolled back; treat orchestration as transactions over each agent's read/write footprint.
+- [Self-Refine: Iterative Refinement with Self-Feedback](https://arxiv.org/abs/2303.17651) — Madaan et al. (2023). Generate → critique → revise: the smallest loop.
+- [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657) — Cemri et al. (2025). MAST: fourteen failure modes from 150 traces; most are specification and coordination, not model errors.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[DeepLearning.AI · Coursera · Agentic AI](https://www.deeplearning.ai/courses/agentic-ai)** · Modules 1 & 5 · deterministic vs autonomous agentic workflows — When to constrain vs grant autonomy
+- *Books*
+  - **[Agentic Design Patterns](https://link.springer.com/book/10.1007/978-3-032-01402-3)** · Chaining, routing, parallelisation and human-in-the-loop patterns — Each pattern with a diagram and code
+  - **[Designing Multi-Agent Systems](https://multiagentbook.com/)** · Ch. 6 · workflows — Composition patterns with code
+  - **[Generative AI Design Patterns](https://www.oreilly.com/library/view/generative-ai-design/9798341622654/)** · Agentic and composition patterns — A pattern reference to consult as problems arise
+- *Open courses & repos*
+  - **[Google × Kaggle intensives](https://www.kaggle.com/learn-guide/5-day-genai)** · Agents intensive · Prototype to Production whitepaper — Deployment, scaling, A2A
+  - **[Ng · Agentic AI](https://www.deeplearning.ai/courses/agentic-ai/)** · Modules 1 and 5 · agentic workflows — Ng's four patterns in one course
+  - **[LangChain Academy](https://academy.langchain.com/)** · LangGraph course · persistence, memory, human-in-the-loop — Checkpoints and interrupts with notebooks
+- *Essays & practitioner shelves*
+  - **[Anthropic engineering](https://www.anthropic.com/engineering)** · [Building effective agents · the five workflow patterns](https://www.anthropic.com/engineering/building-effective-agents) — Chaining, routing, parallelisation, orchestrator-workers, evaluator-optimiser
+  - **[Harness-engineering shelf](https://martinfowler.com/articles/harness-engineering.html)** · [Anthropic · Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) — Initializer + worker; progress file; one feature per session
+  - **[Agent framework docs](https://openai.github.io/openai-agents-python/)** · Human-in-the-loop and sessions pages — Where approval and resume live
+  - **[Long-running & durable agents](https://addyosmani.com/blog/long-running-agents/)** · Long-running Agents (Apr 2026) · Scaling Managed Agents (Apr 2026) — Checkpoint, handoff, brain / hands / session
+- *Blogs, podcasts & trackers*
+  - **[The Batch](https://www.deeplearning.ai/the-batch/)** · [Ng · Agentic Design Patterns letters (Mar 2024)](https://www.deeplearning.ai/the-batch/how-agents-can-improve-llm-performance/) — Reflection, tool use, planning, multi-agent: the other shared vocabulary
+
+#### Planning & reasoning in agents  ·  Working
+
+**Question.** Does the agent need a plan — and who writes it: a planner model, a todo tool, or the reasoning model itself?  
+**You have it when** you can choose between ReAct, plan-and-execute, a todo tool and search; say what a reasoning model already does; and measure whether a planner paid for itself.  
+**Now (Nov 2026).** The separate planner shrank into a tool: Claude Code's todo list works as context engineering, and Deep Agents and Microsoft's harness agent ship a planning tool built in. Reasoning models now think between tool calls (adaptive thinking). Explicit planning still pays for parallel tool calls (LLMCompiler: up to 3.7× faster), cheaper executors (ReWOO: ~5× fewer tokens) and long web tasks.  
+**Needs.** Tool use & the agent loop · Prompt engineering  
+
+**Papers.**
+
+- ★ [Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models](https://arxiv.org/abs/2305.04091) — Wang et al. (2023). Ask for a plan before the steps: the cheapest planning, and the baseline to beat.
+- ★ [ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models](https://arxiv.org/abs/2305.18323) — Xu et al. (2023). Plan all tool calls up front, then execute: about 5× fewer tokens on HotpotQA.
+- ★ [Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models](https://arxiv.org/abs/2310.04406) — Zhou et al. (2023). Monte Carlo tree search over agent actions with self-reflection: the search end of planning.
+- [An LLM Compiler for Parallel Function Calling](https://arxiv.org/abs/2312.04511) — Kim et al. (2023). Plan a DAG of tool calls and run them in parallel: up to 3.7× latency and 6.7× cost savings vs ReAct.
+- [Plan-and-Act: Improving Planning of Agents for Long-Horizon Tasks](https://arxiv.org/abs/2503.09572) — Erdogan et al. (2025). A trained planner and executor with replanning; 53.9% on WebArena-Lite.
+- [Understanding the planning of LLM agents: A survey](https://arxiv.org/abs/2402.02716) — Huang et al. (2024). Five families: decomposition, plan selection, external module, reflection, memory.
+- [Why Reasoning Fails to Plan: A Planning-Centric Analysis of Long-Horizon Decision Making in LLM Agents](https://arxiv.org/abs/2601.22311) — Wang et al. (2026). Step-by-step reasoning is greedy and commits early; lookahead lets an 8B model plan better than GPT-4o.
+- [Reason-Plan-ReAct: A Reasoner-Planner Supervising a ReAct Executor for Complex Enterprise Tasks](https://arxiv.org/abs/2512.03560) — Molinari & Ciravegna (2025). A reasoning model plans and reviews; ReAct executors call tools.
+- [Tree of Thoughts: Deliberate Problem Solving with Large Language Models](https://arxiv.org/abs/2305.10601) — Yao et al. (2023). Search over reasoning steps instead of a single chain.
+- [Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters](https://arxiv.org/abs/2408.03314) — Snell, Lee, Xu & Kumar (2024). Thinking longer as a scaling axis, with a compute-optimal rule.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[DeepLearning.AI · Coursera · Agentic AI](https://www.deeplearning.ai/courses/agentic-ai)** · Module 5 · planning & multi-agent collaboration — Structured decomposition patterns
+- *Books*
+  - **[Agentic Design Patterns](https://link.springer.com/book/10.1007/978-3-032-01402-3)** · Planning pattern — Plan-and-execute with code
+  - **[An Illustrated Guide to AI Agents](https://www.oreilly.com/library/view/-/9798341662681)** · Planning and reasoning chapters — Diagrams of reasoning-model agents
+- *Open courses & repos*
+  - **[Ng · Agentic AI](https://www.deeplearning.ai/courses/agentic-ai/)** · Module 5 · planning and multi-agent — Planning from the person who named the pattern
+- *Essays & practitioner shelves*
+  - **[Context-engineering shelf](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)** · [Manus · todo.md recitation](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus) — Rewriting the plan at the end of the context keeps goals in view
+  - **[Anthropic engineering](https://www.anthropic.com/engineering)** · [Docs · extended and interleaved thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) — Reasoning between tool calls
+  - **[Agent framework docs](https://openai.github.io/openai-agents-python/)** · [LangChain · Deep Agents (Jul 2025)](https://www.langchain.com/blog/deep-agents) — Planning tool + sub-agents + file system
+- *Blogs, podcasts & trackers*
+  - **[Chip Huyen's blog](https://huyenchip.com/blog/)** · [Agents (Jan 2025) · the Planning section](https://huyenchip.com/2025/01/07/agents.html) — Separate planning from execution; validate the plan before running it
+  - **[Lil'Log](https://lilianweng.github.io/)** · [LLM Powered Autonomous Agents · planning](https://lilianweng.github.io/posts/2023-06-23-agent/) — The task-decomposition and reflection taxonomy
+
+#### Agent memory  ·  Working
+
+**Question.** What does the agent remember across turns and sessions?  
+**You have it when** you can design short- and long-term memory with write, read and eviction policies.  
+**Now (Nov 2026).** Mem0 (69k★), Graphiti (33k★, Zep's temporal graph), Letta (26k★, memory now files) and claude-mem lead in Nov 2026. Vendors disputed each other's LoCoMo scores; third-party reruns range widely, so test on your own conversations.  
+**Needs.** Tool use & the agent loop · Context engineering  
+**Unlocks.** Personal, OS & ambient background agents  
+
+**Papers.**
+
+- ★ [MemGPT: Towards LLMs as Operating Systems](https://arxiv.org/abs/2310.08560) — Packer et al. (2023). Context as memory hierarchy: page information in and out of the window.
+- ★ [Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/abs/2304.03442) — Park et al. (2023). Memory stream, reflection and planning: the reference memory architecture.
+- [A-MEM: Agentic Memory for LLM Agents](https://arxiv.org/abs/2502.12110) — Xu et al. (2025). Zettelkasten-style memory whose links evolve.
+- [Evaluating Very Long-Term Conversational Memory of LLM Agents](https://arxiv.org/abs/2402.17753) — Maharana et al. (2024). LoCoMo, the benchmark every memory vendor quotes; know its label flaws before trusting a score.
+- [Sleep-time Compute: Beyond Inference Scaling at Test-time](https://arxiv.org/abs/2504.13171) — Lin et al. (2025). Let the agent think about its context offline, so memory is pre-digested before the next question.
+- [Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory](https://arxiv.org/abs/2504.19413) — Chhikara et al. (2025). An extract–update memory layer, measured against full-context and RAG baselines.
+- [Zep: A Temporal Knowledge Graph Architecture for Agent Memory](https://arxiv.org/abs/2501.13956) — Rasmussen et al. (2025). Memory as a knowledge graph in which facts carry validity intervals.
+- [LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory](https://arxiv.org/abs/2410.10813) — Wu et al. (2024). The memory benchmark that separates extraction, updates, temporal reasoning and abstention.
+- [Memory for Autonomous LLM Agents: Mechanisms, Evaluation, and Emerging Frontiers](https://arxiv.org/abs/2603.07670) — Du (2026). A write–manage–read taxonomy of agent memory and the benchmarks that test it.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[DeepLearning.AI × Chroma · Context Engineering](https://www.deeplearning.ai/courses/context-engineering)** · Cross-session agentic memory module — Persistent scratchpads and memory stores
+  - **[Google × Kaggle · 5-Day AI Agents Intensive Course](https://www.kaggle.com/learn-guide/5-day-agents)** · Day 3 · sessions, context & long-term memory — Practical state management for agents
+- *Books*
+  - **[AI Agents in Depth](https://github.com/bojieli/ai-agent-book)** · Ch. 3 · user memory — Memory designs
+  - **[Building Applications with AI Agents](https://www.oreilly.com/library/view/building-applications-with/9781098176495/)** · Knowledge and memory chapter — What to store and when to recall it
+  - **[Principles of Building AI Agents](https://mastra.ai/book)** · Memory chapter — Working against long-term memory
+- *Open courses & repos*
+  - **[Google × Kaggle intensives](https://www.kaggle.com/learn-guide/5-day-genai)** · Agents day 3 · context engineering, sessions and memory — Short- and long-term memory for an agent
+- *Essays & practitioner shelves*
+  - **[Anthropic engineering](https://www.anthropic.com/engineering)** · [Docs · memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) — API-level memory
+  - **[Agent-memory docs](https://docs.mem0.ai/)** · Mem0 · Letta · Graphiti · LangMem — Four memory designs side by side
+- *Blogs, podcasts & trackers*
+  - **[Lil'Log](https://lilianweng.github.io/)** · [LLM Powered Autonomous Agents](https://lilianweng.github.io/posts/2023-06-23-agent/) — Memory section
+
+#### Protocols & skills: MCP, A2A  ·  Working
+
+**Question.** How do tools, data and other agents plug into an agent?  
+**You have it when** you can expose a tool over MCP, explain the 2026 stateless revision, and package a skill.  
+**Now (Nov 2026).** MCP 2026-07-28: stateless core, multi-round-trip requests, header routing, cacheable lists; Linux Foundation governance; ~0.5B SDK downloads a month (Landscape, Nov 2026). MCP 2026-07-28 removed protocol sessions and the initialize handshake, added server discovery, multi-round-trip requests and cacheable lists, and deprecated Roots, Sampling and Logging. MCP, goose and AGENTS.md moved to the Linux Foundation's Agentic AI Foundation (Dec 2025). Agent Skills became an open standard (agentskills.io, Dec 2025); A2A reached v1.0 (Mar 2026).  
+**Needs.** Tool use & the agent loop  
+**Unlocks.** AI product & UX: streaming, generative UI, trust · Agentic commerce, wallets & autonomous orgs  
+
+**Papers.**
+
+- ★ [Model Context Protocol (MCP): Landscape, Security Threats, and Future Research Directions](https://arxiv.org/abs/2503.23278) — Hou et al. (2025). The protocol's lifecycle and its attack surface, laid out.
+- [A Survey of AI Agent Protocols](https://arxiv.org/abs/2504.16736) — Yang et al. (2025). MCP, A2A, ACP and ANP compared along one set of axes.
+- [Agent Skills for Large Language Models: Architecture, Acquisition, Security, and the Path Forward](https://arxiv.org/abs/2602.12430) — Xu & Yan (2026). First systematic study of modular Agent Skills: progressive disclosure, skill discovery, composition and supply-chain security.
+- [SKILL.state: Scalable Long-Horizon Agent Skills](https://arxiv.org/abs/2608.26263) — Badhe, Tiwari & Chung (2026). Adds typed persistent state transitions to Agent Skills so long-horizon workflows survive compaction and multi-session handoffs.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS146S](https://themodernsoftware.dev/)** · MCP week — Build and use an MCP server
+  - **[Udemy · AI Engineer Agentic Track: Complete Agent & MCP Course](https://www.udemy.com/course/the-complete-agentic-ai-engineering-course/)** · MCP servers & clients project week — Connecting agents to external tools via MCP
+  - **[Anthropic Academy · Claude Developer, Claude Code, Subagents & MCP Courses](https://anthropic.skilljar.com/)** · Model Context Protocol (MCP) & Agent Skills courses — Official MCP server/client and SKILL.md training
+  - **[Hugging Face × Anthropic · Model Context Protocol (MCP) Course](https://huggingface.co/learn/mcp-course/)** · Whole course · MCP protocol, servers, clients & Tiny Agents — The canonical hands-on MCP course
+  - **[Google × Kaggle · 5-Day AI Agents Intensive Course](https://www.kaggle.com/learn-guide/5-day-agents)** · Day 5 · prototype to production & A2A protocol — Inter-agent communication and deployment
+- *Books*
+  - **[AI Agents in Depth](https://github.com/bojieli/ai-agent-book)** · Ch. 4 · MCP — The protocol in context
+  - **[AI Agents in Action (2e)](https://www.manning.com/books/ai-agents-in-action-second-edition)** · MCP and A2A protocol chapters — Wiring agents into tools and peer agents
+  - **[Build a Multi-Agent System](https://www.manning.com/books/build-a-multi-agent-system-from-scratch)** · MCP and A2A integration chapters — Protocol-level interoperability between agents
+  - **[Agentic Design Patterns](https://link.springer.com/book/10.1007/978-3-032-01402-3)** · MCP and inter-agent communication chapters — Where the protocols fit
+  - **[Principles of Building AI Agents](https://mastra.ai/book)** · MCP chapter — What the protocol is for
+  - **[HF MCP Course (Tutorial)](https://huggingface.co/learn/mcp-course/unit0/introduction)** · Units 1–3 · MCP architecture, SDKs & deployment — The hands-on canonical tutorial for MCP
+  - **[Agent Skills Guide](https://agentskills.io/home)** · SKILL.md format, discovery and progressive-disclosure spec — The open complement to MCP for procedural agent knowledge
+- *Open courses & repos*
+  - **[Hugging Face courses](https://huggingface.co/learn)** · [MCP Course (with Anthropic) · units 1–3](https://huggingface.co/learn/mcp-course/unit0/introduction) — Build and deploy an MCP app
+  - **[DeepLearning.AI short courses](https://www.deeplearning.ai/courses/)** · MCP course (with Anthropic) — Build a server and a client
+  - **[Anthropic courses](https://github.com/anthropics/courses)** · Academy · Model Context Protocol courses — MCP from the people who wrote it
+  - **[Google × Kaggle intensives](https://www.kaggle.com/learn-guide/5-day-genai)** · Agents day 2 · tools and MCP — Tool design and interoperability
+- *Essays & practitioner shelves*
+  - **[Agent harness shelf](https://github.com/humanlayer/12-factor-agents)** · [MCP specification 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28) — Build against this
+  - **[Agent harness shelf](https://github.com/humanlayer/12-factor-agents)** · [A2A protocol](https://a2a-protocol.org/) — Agent-to-agent
+  - **[Anthropic engineering](https://www.anthropic.com/engineering)** · [Equipping agents with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) — Skills as packaged context
+  - **[Protocol stack shelf](https://agentskills.io/)** · Agent Skills · A2A · AG-UI — The rest of the protocol stack
+  - **[Agent framework docs](https://openai.github.io/openai-agents-python/)** · MCP and A2A pages — How each plugs the protocols in
+  - **[Tool-design shelf](https://www.anthropic.com/engineering/writing-tools-for-agents)** · Code execution with MCP · Advanced tool use (Nov 2025) — Load tools on demand: 150,000 → 2,000 tokens in one example
+  - **[Generative-UI protocols](https://github.com/ag-ui-protocol/ag-ui)** · MCP Apps extension — A UI extension to the protocol
+
+#### Agent sandboxes, code execution & permissions  ·  Working
+
+**Question.** How do you let an agent run code, touch files and call APIs without wrecking the host or leaking secrets?  
+**You have it when** you can isolate agent execution in microVMs or containers, decide between CodeAct and JSON tool calls, and scope filesystem, network and credential permissions per run.  
+**Now (Nov 2026).** Code execution became the universal tool: writing Python/bash inside an ephemeral microVM (E2B, Modal, Daytona, gVisor/Firecracker) replaces brittle multi-tool JSON chains, while egress allowlists and secret-injecting proxies stop exfiltration.  
+**Needs.** Tool use & the agent loop · Prompt injection & agent security  
+**Unlocks.** Cybersecurity, SOC & vulnerability agents · Data science, analytics & ML-engineering agents  
+
+**Papers.**
+
+- ★ [Executable Code Actions Elicit Better LLM Agents](https://arxiv.org/abs/2402.01030) — Wang et al. (2024). CodeAct: let the agent act by writing code instead of emitting JSON tool calls.
+- ★ [AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents](https://arxiv.org/abs/2407.18901) — Harsh Trivedi et al. (2024). 457 APIs across 9 apps executed via code inside a controlled sandbox; exposes real-world multi-step fragility.
+- [SpecBox: Speculative Sandbox Scheduling for Efficient LLM Agent Serving](https://arxiv.org/abs/2607.23933) — Yihui Zhang et al. (2026). Speculatively warms and schedules agent sandboxes to cut cold-start latency during agentic serving.
+- [TideSand: Performance-Accurate Sandbox Multiplexing for LLM Agents](https://arxiv.org/abs/2611.31118) — Shulu Li et al. (2026). Dense multi-tenant sandbox multiplexing for agent workloads without noisy-neighbour interference.
+- [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) — Debenedetti et al. (2025). Capability control and isolation; security by architecture.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Harvard CS249r](https://mlsysbook.ai/)** · Vol. III · execution sandboxes & container isolation — Safe, low-latency agent runtime environments
+- *Essays & practitioner shelves*
+  - **[Agent sandboxes shelf](https://e2b.dev/docs)** · E2B & Modal Sandboxes docs — MicroVM isolation, snapshots and egress rules
+  - **[Security shelf](https://genai.owasp.org/llm-top-10/)** · Willison · The lethal trifecta — Why sandbox boundaries matter once untrusted data enters
+
+### Voice & speech
+
+*Agents you talk to.*
+
+#### Real-time voice agents  ·  Working
+
+**Question.** How do you build an agent people can talk to without waiting or being cut off?  
+**You have it when** you can build a VAD → STT → LLM → TTS agent with barge-in, put numbers on each stage of the latency budget, and evaluate it with simulated callers.  
+**Now (Nov 2026).** Production voice agents are still cascaded (STT → LLM → TTS), not speech-to-speech (Latent Space operators' panel, Aug 2026). The Voice AI Primer sets 1,500 ms voice-to-voice as the ceiling; good stacks reach 500–800 ms. Open turn-taking models now ship (Pipecat Smart Turn v3.2, LiveKit's turn detector). On τ-Voice, voice agents keep only 30–45% of text-agent task success.  
+**Needs.** Tool use & the agent loop · Speech-to-text (ASR) · Text-to-speech & voice design  
+**Unlocks.** Speech-to-speech & full-duplex models  
+
+**Papers.**
+
+- ★ [Building Enterprise Realtime Voice Agents from Scratch: A Technical Tutorial](https://arxiv.org/abs/2603.05413) — Qiu et al. (2026). A cascade reaches 755 ms to first audio; the closest speech-to-speech option could not be self-hosted in real time.
+- ★ [τ-Voice: Benchmarking Full-Duplex Voice Agents on Real-World Domains](https://arxiv.org/abs/2603.13686) — Ray et al. (2026). Tool-using voice agents on 278 policy-bound tasks: 31–51% vs 85% for a text agent.
+- ★ [Streaming Sequence-to-Sequence Learning with Delayed Streams Modeling](https://arxiv.org/abs/2509.08753) — Zeghidour et al. (2025). Kyutai's recipe behind streaming STT and TTS: output starts before input ends.
+- [Full-Duplex-Bench: A Benchmark to Evaluate Full-duplex Spoken Dialogue Models on Turn-taking Capabilities](https://arxiv.org/abs/2503.04721) — Lin et al. (2025). Pauses, backchannels, turn-taking and interruption as measurable tests.
+- [Full-Duplex-Bench-v2: A Multi-Turn Evaluation Framework for Duplex Dialogue Systems with an Automated Examiner](https://arxiv.org/abs/2510.07838) — Lin et al. (2025). The multi-turn version, with an automated examiner.
+
+**Where it is taught.**
+
+- *Open courses & repos*
+  - **[Pipecat](https://docs.pipecat.ai/)** · Learn guide · frames, processors, pipelines — Write the first agent in a day
+  - **[LiveKit Agents](https://docs.livekit.io/agents/)** · Turn detection, interruptions, telephony — The WebRTC and SIP route
+  - **[DeepLearning.AI voice courses](https://www.deeplearning.ai/courses/building-ai-voice-agents-for-production)** · Building AI Voice Agents for Production — A one-hour LiveKit build with latency measured
+  - **[Hugging Face speech-to-speech](https://github.com/huggingface/speech-to-speech)** · README · pipeline and swappable stages — A cascade you can run with no API key
+  - **[Gemini API Cookbook](https://github.com/google-gemini/cookbook)** · Live API quickstart — Voice and video streaming in one API
+- *Essays & practitioner shelves*
+  - **[Voice AI Primer](https://voiceaiandvoiceagents.com/)** · Ch. 4–5 · the loop, latency, turn detection, interruptions — The textbook for this topic; free
+  - **[Voice AI Primer](https://voiceaiandvoiceagents.com/)** · Voice AI evals chapter — Simulated callers, repeated trials, LLM judge
+  - **[Turn-taking toolkit](https://github.com/pipecat-ai/smart-turn)** · Silero VAD + Smart Turn + LiveKit turn detector — The three layers of end-of-turn
+  - **[OpenAI Realtime & voice guides](https://platform.openai.com/docs/guides/voice-agents)** · Realtime transports — WebRTC vs WebSocket
+- *Blogs, podcasts & trackers*
+  - **[Latent Space](https://www.latent.space/)** · Forward Deployed: Voice AI on what works in 2026 — Operators on why the cascade still wins
+
+#### Speech-to-text (ASR)  ·  Working
+
+**Question.** How does audio become text you can trust, and how do you measure that?  
+**You have it when** you can pick batch vs streaming ASR, run diarisation, and score a model on your own audio with WER plus a check for invented text.  
+**Now (Nov 2026).** Closed models still lead; the best open models on the Open ASR Leaderboard (9 Nov 2026 snapshot) are NVIDIA Nemotron 3.5 Transcribe and Qwen3-ASR (~6.1% average English WER); Whisper large-v3 scores 8.2%. OpenAI deprecated whisper-1 and gpt-4o-transcribe (shutdown 26 Feb 2027). Arabic dialects remain hard: the best zero-shot dialect WER on Almieyar is 35%.  
+**Needs.** The Transformer · Vision-language & omni models  
+**Unlocks.** Real-time voice agents · Text-to-speech & voice design  
+
+**Papers.**
+
+- ★ [Robust Speech Recognition via Large-Scale Weak Supervision](https://arxiv.org/abs/2212.04356) — Radford et al. (2022). Whisper: speech recognition as a scaled sequence-to-sequence problem.
+- ★ [wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations](https://arxiv.org/abs/2006.11477) — Baevski et al. (2020). Self-supervised speech pretraining: the representation idea behind modern ASR and speech-LM encoders.
+- ★ [Open ASR Leaderboard: Towards Reproducible and Transparent Multilingual and Long-Form Speech Recognition Evaluation](https://arxiv.org/abs/2510.06961) — Srivastav et al. (2025). How the community ASR leaderboard scores WER and speed, on short and long-form audio.
+- [Fast Conformer with Linearly Scalable Attention for Efficient Speech Recognition](https://arxiv.org/abs/2305.05084) — Rekesh et al. (2023). The encoder family behind NVIDIA's Parakeet and Canary models.
+- [Anatomy of Industrial Scale Multilingual ASR](https://arxiv.org/abs/2404.09841) — McCann Ramirez et al. (2024). A production ASR system (AssemblyAI); defines a hallucination-rate metric beyond WER.
+- [Investigation of Whisper ASR Hallucinations Induced by Non-Speech Audio](https://arxiv.org/abs/2501.11378) — Barański et al. (2025). Whisper invents text on silence and noise: why you put a VAD in front.
+- [Voxtral](https://arxiv.org/abs/2507.13264) — Liu et al. (2025). Mistral's open speech-understanding and transcription models.
+- [Almieyar: A Culturally Grounded Benchmark for Multi-Dialect Arabic Speech Recognition](https://arxiv.org/abs/2609.35564) — Ghahroodi et al. (2026). 12 systems on Arabic dialects: best WER 35.0%, Whisper large-v3 49.5%.
+- [Benchmarking Commercial ASR Systems on Code-Switching Speech: Arabic, Persian, and German](https://arxiv.org/abs/2605.19069) — Abdoli et al. (2026). Commercial ASR on Arabic-English code-switching; WER exaggerates gaps about 3× vs BERTScore.
+
+**Where it is taught.**
+
+- *Books*
+  - **[SLP3](https://web.stanford.edu/~jurafsky/slp3/)** · Ch. 15 · Automatic speech recognition — The textbook chapter, rewritten around Whisper
+  - **[Hands-On Generative AI](https://github.com/genaibook/genaibook)** · Audio chapters · speech recognition — Run Whisper-class models with Hugging Face libraries
+- *Open courses & repos*
+  - **[Hugging Face Audio Course](https://huggingface.co/learn/audio-course/)** · Unit 5 · Automatic speech recognition — Fine-tune and evaluate Whisper once, to learn WER
+  - **[pyannote.audio](https://huggingface.co/pyannote/speaker-diarization-community-1)** · pyannote.audio + community-1 — Who spoke when; the open default
+  - **[Arabic Speech Handbook](https://github.com/h9-tec/Arabic-Speech-Handbook)** · Arabic Speech Handbook · ASR sections — Dialect gaps and commercial options
+- *Essays & practitioner shelves*
+  - **[Voice AI Primer](https://voiceaiandvoiceagents.com/)** · STT section — Choosing and tuning a transcriber for an agent
+- *Blogs, podcasts & trackers*
+  - **[Speech leaderboards](https://artificialanalysis.ai/text-to-speech/leaderboard)** · Open ASR Leaderboard + Artificial Analysis speech-to-text — Shortlist by accuracy, speed and price; never decide from it
+  - **[AI Engineer talks](https://www.youtube.com/@aiDotEngineer)** · [Bredin · Beyond Transcription (AIE World's Fair 2026)](https://www.youtube.com/watch?v=mFLlVpnGpds) — Diarisation and crosstalk on real audio
+
+#### Text-to-speech & voice design  ·  Working
+
+**Question.** How does text become a voice people accept — and what are you allowed to clone?  
+**You have it when** you can compare TTS models on naturalness, time-to-first-audio, languages and licence, and state the consent and labelling duties for a cloned voice.  
+**Now (Nov 2026).** Artificial Analysis Speech Arena (Nov 2026): ElevenLabs Eleven v4 leads (1341 Elo), then Qwen-Audio-3.1-TTS, Cartesia Sonic 3.6, Speechify and Gemini 3.8 Flash TTS; best open weights: Fish Audio Drama 3; Kokoro 82M stays the small CPU default. EU AI Act Article 50 applies since 2 Aug 2026: synthetic audio must be machine-detectable and audio deepfakes disclosed. Music and sound generation use the same codec-language-model recipe; learn TTS first.  
+**Needs.** Speech-to-text (ASR) · Deep generative models: VAE, GAN, diffusion  
+**Unlocks.** Real-time voice agents · Digital humans, avatars & real-time video  
+
+**Papers.**
+
+- ★ [Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers](https://arxiv.org/abs/2301.02111) — Wang et al. (2023). VALL-E: TTS as next-token prediction on codec tokens; 3-second voice cloning.
+- ★ [F5-TTS: A Fairytaler that Fakes Fluent and Faithful Speech with Flow Matching](https://arxiv.org/abs/2410.06885) — Chen et al. (2024). Non-autoregressive flow-matching TTS; the base of most open Arabic dialect fine-tunes.
+- ★ [Qwen3-TTS Technical Report](https://arxiv.org/abs/2601.15621) — Hu et al. (2026). Open Apache-2.0 TTS: 3-second cloning, voices described in text, 10 languages.
+- [WaveNet: A Generative Model for Raw Audio](https://arxiv.org/abs/1609.03499) — van den Oord et al. (2016). Autoregressive raw-waveform generation: the start of neural TTS quality.
+- [Natural TTS Synthesis by Conditioning WaveNet on Mel Spectrogram Predictions](https://arxiv.org/abs/1712.05884) — Shen et al. (2017). Tacotron 2: text → mel spectrogram → vocoder, the design that ruled until 2021.
+- [Conditional Variational Autoencoder with Adversarial Learning for End-to-End Text-to-Speech](https://arxiv.org/abs/2106.06103) — Kim et al. (2021). VITS: one end-to-end model from text to waveform; the base of many open voices.
+- [SoundStream: An End-to-End Neural Audio Codec](https://arxiv.org/abs/2107.03312) — Zeghidour et al. (2021). Residual vector quantisation turns audio into tokens a language model can predict.
+- [High Fidelity Neural Audio Compression](https://arxiv.org/abs/2210.13438) — Défossez et al. (2022). EnCodec: the open neural codec used by VALL-E-style TTS.
+- [SoundStorm: Efficient Parallel Audio Generation](https://arxiv.org/abs/2305.09636) — Borsos et al. (2023). Parallel decoding of codec tokens; the same recipe drives music and sound generation.
+- [CosyVoice: A Scalable Multilingual Zero-shot Text-to-speech Synthesizer based on Supervised Semantic Tokens](https://arxiv.org/abs/2407.05407) — Du et al. (2024). Semantic-token TTS with streaming variants; a community favourite.
+- [VibeVoice Technical Report](https://arxiv.org/abs/2508.19205) — Peng et al. (2025). Long-form multi-speaker TTS with a continuous low-rate tokenizer.
+- [Voxtral TTS](https://arxiv.org/abs/2603.25551) — Liu et al. (2026). Mistral's 4B open-weight streaming TTS; weights are non-commercial.
+- [Habibi: Laying the Open-Source Foundation of Unified-Dialectal Arabic Speech Synthesis](https://arxiv.org/abs/2601.13802) — Chen et al. (2026). One open TTS for many Arabic dialects, with a 7-dialect benchmark.
+
+**Where it is taught.**
+
+- *Books*
+  - **[SLP3](https://web.stanford.edu/~jurafsky/slp3/)** · Ch. 16 · Text-to-speech (EnCodec, VALL-E) — Codec TTS in textbook form
+  - **[Hands-On Generative AI](https://github.com/genaibook/genaibook)** · Audio chapters · text-to-speech — Generate speech in code
+- *Open courses & repos*
+  - **[Hugging Face Audio Course](https://huggingface.co/learn/audio-course/)** · Unit 6 · From text to speech — The pipeline and how TTS is evaluated
+  - **[Kyutai speech models](https://kyutai.org/)** · TTS 1.6B and Pocket TTS — A streaming TTS you can read and run
+  - **[Arabic Speech Handbook](https://github.com/h9-tec/Arabic-Speech-Handbook)** · TTS sections — Which Arabic dialect voices are commercially usable
+- *Essays & practitioner shelves*
+  - **[Sesame CSM](https://www.sesame.com/research/crossing_the_uncanny_valley_of_voice)** · Crossing the uncanny valley of conversational voice — Why context-aware speech matters for agents
+  - **[EU AI Act Article 50](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act)** · Article 50 FAQ — Labelling and deepfake duties, with dates
+  - **[Voice AI Primer](https://voiceaiandvoiceagents.com/)** · TTS section — Time-to-first-byte inside a latency budget
+- *Blogs, podcasts & trackers*
+  - **[Speech leaderboards](https://artificialanalysis.ai/text-to-speech/leaderboard)** · Artificial Analysis Speech Arena + TTS Arena — Blind-preference Elo; gaps under ~15 are ties
+
+#### Speech-to-speech & full-duplex models  ·  Deep
+
+**Question.** When does one model that listens and speaks beat a pipeline — and what do you give up?  
+**You have it when** you can say what a speech-to-speech model changes (latency, prosody, interruptions) and what it costs (control, transcripts, tools, languages), and pick for a case.  
+**Now (Nov 2026).** OpenAI shipped gpt-realtime-2.1 (Jul 2026) and the full-duplex GPT-Live-1 (GA Sep 2026, $0.05/min); Google's Gemini 3.8 Live is its default Live API model. Open: Moshi, Qwen3-Omni, Sesame CSM. OpenAI's own rule: speech-to-speech when it must feel immediate, chained when each stage must be visible or replaceable.  
+**Needs.** Real-time voice agents · Vision-language & omni models  
+
+**Papers.**
+
+- ★ [Moshi: a speech-text foundation model for real-time dialogue](https://arxiv.org/abs/2410.00037) — Défossez et al. (2024). Full-duplex speech dialogue without a text pipeline.
+- ★ [On The Landscape of Spoken Language Models: A Comprehensive Survey](https://arxiv.org/abs/2504.08528) — Arora et al. (2025). The map of speech-in, speech-out language models.
+- ★ [From Turn-Taking to Synchronous Dialogue: A Survey of Full-Duplex Spoken Language Models](https://arxiv.org/abs/2509.14515) — Chen et al. (2025). Engineered vs learned synchronisation in full-duplex models, with an evaluation framework.
+- [Qwen2.5-Omni Technical Report](https://arxiv.org/abs/2503.20215) — Xu et al. (2025). One model that hears, sees, reads and speaks in real time.
+- [Qwen3-Omni Technical Report](https://arxiv.org/abs/2509.17765) — Xu et al. (2025). Open omni model with speech in and out.
+- [Qwen3.5-Omni Technical Report](https://arxiv.org/abs/2604.15804) — Qwen Team (2026). A 256k-context thinker–talker omni model: the open reference for speech-in, speech-out.
+- [A Survey of Full-Duplex Spoken Dialogue Systems: Architectural Hierarchy, Interaction Ontology, and Decision State Machine](https://arxiv.org/abs/2606.19453) — Lu et al. (2026). Full-duplex dialogue as a decision state machine.
+- [Full-Duplex-Bench: A Benchmark to Evaluate Full-duplex Spoken Dialogue Models on Turn-taking Capabilities](https://arxiv.org/abs/2503.04721) — Lin et al. (2025). Pauses, backchannels, turn-taking and interruption as measurable tests.
+- [Full-Duplex-Bench-v2: A Multi-Turn Evaluation Framework for Duplex Dialogue Systems with an Automated Examiner](https://arxiv.org/abs/2510.07838) — Lin et al. (2025). The multi-turn version, with an automated examiner.
+- [τ-Voice: Benchmarking Full-Duplex Voice Agents on Real-World Domains](https://arxiv.org/abs/2603.13686) — Ray et al. (2026). Tool-using voice agents on 278 policy-bound tasks: 31–51% vs 85% for a text agent.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[NTU · Machine Learning / Generative AI](https://speech.ee.ntu.edu.tw/~hylee/ml/2026-spring.php)** · [Fall 2025 Lecture 10 · How generative AI listens and speaks](https://youtu.be/CbIPjrOj2Tc) — A one-hour map of spoken language models
+- *Open courses & repos*
+  - **[Kyutai speech models](https://kyutai.org/)** · Moshi and Unmute — Open full-duplex, and 'a voice layer for any LLM'
+  - **[Hugging Face speech-to-speech](https://github.com/huggingface/speech-to-speech)** · Hugging Face speech-to-speech — A local cascade that speaks the Realtime protocol
+  - **[DeepLearning.AI voice courses](https://www.deeplearning.ai/courses/building-ai-voice-agents-for-production)** · Voice for AI Agents · native vs pipeline — A beginner's view of the trade-off
+- *Essays & practitioner shelves*
+  - **[OpenAI Realtime & voice guides](https://platform.openai.com/docs/guides/voice-agents)** · Voice agents guide · speech-to-speech vs chained — The vendor's own decision rule
+  - **[Gemini Live API](https://ai.google.dev/gemini-api/docs/live)** · Live API overview — Native audio, WebSocket, barge-in, tools
+  - **[Sesame CSM](https://www.sesame.com/research/crossing_the_uncanny_valley_of_voice)** · Sesame CSM — Contextual speech generation on Mimi codes
+
+### Vision, audio & generative media
+
+*Apps that see and generate images, video, music, 3D & avatars.*
+
+#### Vision-language apps: images, documents, video & screens  ·  Working
+
+**Question.** How do you get reliable structured data out of an image, a scan, a video or a screenshot?  
+**You have it when** you can choose between a general VLM API and a small OCR model, force a schema, test on your own 50 pages, and read OmniDocBench and olmOCR-bench with their limits in mind.  
+**Now (Nov 2026).** Small specialised OCR models (0.8–1.3B) now top document parsing: OmniDocBench v1.6 leaders score about 96–97, ahead of the best general model (about 94). The benchmark moved to v1.7 in Apr 2026, so compare only within one version; most OCR scores are self-reported. olmOCR 2 (7B, Apache-2.0) claims under $200 per million pages.  
+**Needs.** Structured output & function calling · Vision-language & omni models · Error analysis & LLM judges  
+**Unlocks.** Embodied robotics & spatial/XR assistants  
+
+**Papers.**
+
+- ★ [Qwen2.5-VL Technical Report](https://arxiv.org/abs/2502.13923) — Bai et al. (2025). The open VLM many apps use for grounding, documents and video.
+- ★ [OmniDocBench: Benchmarking Diverse PDF Document Parsing with Comprehensive Annotations](https://arxiv.org/abs/2412.07626) — Ouyang et al. (2024). The document-parsing benchmark whose leaderboard sets the OCR-model conversation.
+- ★ [DeepSeek-OCR: Contexts Optical Compression](https://arxiv.org/abs/2510.18234) — Wei et al. (2025). A page image as compressed text tokens: the idea behind small OCR VLMs.
+- [olmOCR: Unlocking Trillions of Tokens in PDFs with Vision Language Models](https://arxiv.org/abs/2502.18443) — Poznanski et al. (2025). A fine-tuned VLM that turns PDFs into clean text at scale.
+- [olmOCR 2: Unit Test Rewards for Document OCR](https://arxiv.org/abs/2510.19817) — Poznanski et al. (2025). RL with unit-test rewards; the 7B model behind the olmOCR toolkit.
+- [PaddleOCR-VL-1.6: Expanding the Frontier of Document Parsing with Under-Optimized Region Refinement and Progressive Post-Training](https://arxiv.org/abs/2606.03264) — Zhang et al. (2026). A sub-1B document parser at the top of OmniDocBench: small specialised models still win at parsing.
+- [Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models](https://arxiv.org/abs/2409.17146) — Deitke et al. (2024). An open VLM with pointing; a clear account of grounding data.
+- [Qwen3-VL Technical Report](https://arxiv.org/abs/2511.21631) — Bai et al. (2025). The next generation of the same open VLM family.
+- [Video-MME: The First-Ever Comprehensive Evaluation Benchmark of Multi-modal LLMs in Video Analysis](https://arxiv.org/abs/2405.21075) — Fu et al. (2024). The standard video-understanding benchmark.
+- [MMMU: A Massive Multi-discipline Multimodal Understanding and Reasoning Benchmark for Expert AGI](https://arxiv.org/abs/2311.16502) — Yue et al. (2023). The multimodal reasoning benchmark vendors quote; know what it covers.
+- [ColPali: Efficient Document Retrieval with Vision Language Models](https://arxiv.org/abs/2407.01449) — Faysse et al. (2024). Retrieve PDF pages as images; skip the OCR pipeline.
+
+**Where it is taught.**
+
+- *Books*
+  - **[Vision Language Models](https://www.oreilly.com/library/view/vision-language-models/9798341624030/)** · Vision Language Models — The book version
+- *Open courses & repos*
+  - **[Claude Cookbooks](https://github.com/anthropics/claude-cookbooks)** · multimodal/ · vision, charts, form transcription — Prompting patterns for VLM extraction
+  - **[Gemini API Cookbook](https://github.com/google-gemini/cookbook)** · Multimodal and spatial examples — The video and spatial side of one vendor API
+  - **[HF Open-Source AI Cookbook](https://huggingface.co/learn/cookbook/index)** · VLM post-training notebook — Tune a VLM for your task
+- *Essays & practitioner shelves*
+  - **[Document-OCR VLM shelf](https://github.com/opendatalab/OmniDocBench)** · OmniDocBench · olmOCR toolkit and bench — What a parsing score contains, and a pipeline you can run
+  - **[Hugging Face guides](https://huggingface.co/blog)** · [Vision Language Models (Better, faster, stronger), May 2025](https://huggingface.co/blog/vlms-2025) — Any-to-any, reasoning, small and video VLMs in one tour
+  - **[AI Engineer Reading List](https://www.latent.space/p/2025-papers)** · Vision section — The community's VLM picks
+
+#### Image & video generation in products  ·  Working
+
+**Question.** Which image or video model goes behind a feature, what does each asset cost, and how do you label the output?  
+**You have it when** you can compare models by blind-vote Elo and price per 1k images or per minute of video, run an open model in ComfyUI, and add provenance (C2PA plus a watermark) to meet the EU rule.  
+**Now (Nov 2026).** Artificial Analysis image arena (Nov 2026): GPT Image 2.6 leads at about $211 per 1k images; Nano Banana 2.1 is close at $34; the best open weights (MiniMax H3-Image, Qwen-Image-2.1, FLUX 3 Klein) trail by about 150 Elo. Video: Wan 3.0 leads at $12 per minute. OpenAI closed the Sora API on 24 Sep 2026. EU AI Act Article 50 applies from 2 Aug 2026: generated media must be marked in machine-readable form (Code of Practice final 10 Jun 2026).  
+**Needs.** Deep generative models: VAE, GAN, diffusion · Vision-language & omni models · Routing, caching & the gateway  
+**Unlocks.** Music, audio & 3D/spatial generation · Digital humans, avatars & real-time video · Playable neural worlds & AI-native games  
+
+**Papers.**
+
+- ★ [High-Resolution Image Synthesis with Latent Diffusion Models](https://arxiv.org/abs/2112.10752) — Rombach et al. (2021). Diffusion in a compressed latent space: Stable Diffusion.
+- ★ [Scaling Rectified Flow Transformers for High-Resolution Image Synthesis](https://arxiv.org/abs/2403.03206) — Esser et al. (2024). Stable Diffusion 3: rectified flow at scale, the recipe most 2025–26 image models follow.
+- ★ [FLUX.1 Kontext: Flow Matching for In-Context Image Generation and Editing in Latent Space](https://arxiv.org/abs/2506.15742) — Batifol et al. (Black Forest Labs) (2025). Instruction-based image editing with one model: the pattern behind 'edit this photo' features.
+- [Scalable Diffusion Models with Transformers](https://arxiv.org/abs/2212.09748) — Peebles & Xie (2022). DiT: the U-Net replaced by a Transformer; the backbone of current image and video models.
+- [Classifier-Free Diffusion Guidance](https://arxiv.org/abs/2207.12598) — Ho & Salimans (2022). The guidance trick every text-to-image model uses to follow its prompt.
+- [Wan: Open and Advanced Large-Scale Video Generative Models](https://arxiv.org/abs/2503.20314) — Team Wan (2025). The open video family (Wan 2.1/2.2) ComfyUI workflows run; later Wan versions are API-only.
+- [Qwen-Image Technical Report](https://arxiv.org/abs/2508.02324) — Wu et al. (2025). An open image model strong at text rendering, with an editing variant.
+- [Video models are zero-shot learners and reasoners](https://arxiv.org/abs/2509.20328) — Wiedemer et al. (2025). Veo 3 solves vision tasks it was never trained for: a claim that video models are vision's GPT-3 moment.
+- [LTX-Video: Realtime Video Latent Diffusion](https://arxiv.org/abs/2501.00103) — HaCohen et al. (Lightricks) (2024). High-compression video VAE + DiT generating video faster than real time, anchoring open real-time video generation.
+
+**Where it is taught.**
+
+- *Books*
+  - **[Principles of Diffusion Models](https://the-principles-of-diffusion-models.github.io/)** · The Principles of Diffusion Models — The theory under every model above
+  - **[The Annotated Diffusion](https://huggingface.co/blog/annotated-diffusion)** · U-Net conditioning and sampling loop — The baseline behind image and video diffusion pipelines
+  - **[HF Diffusion Class (Tutorial)](https://github.com/huggingface/diffusion-models-class)** · Units 3–4 · Stable Diffusion, LoRA & controllable generation — Shipping image and audio diffusion pipelines
+- *Open courses & repos*
+  - **[ComfyUI](https://github.com/Comfy-Org/ComfyUI)** · Workflows as JSON · local API — Where open image and video models become a callable workflow
+  - **[Vercel AI SDK](https://ai-sdk.dev/docs/introduction)** · Image generation and editing — One TypeScript API over image providers
+  - **[Gemini API Cookbook](https://github.com/google-gemini/cookbook)** · Nano-Banana and Veo quickstarts — Closed-model image and video recipes
+- *Essays & practitioner shelves*
+  - **[Provenance shelf (EU Code · C2PA)](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content)** · EU Code of Practice · C2PA — Machine-readable marking is a legal duty
+  - **[EU AI Act Article 50](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act)** · Marking synthetic images and video — Provenance duties for generated media
+  - **[AI Engineer Reading List](https://www.latent.space/p/2025-papers)** · Diffusion section — The diffusion reading list
+- *Blogs, podcasts & trackers*
+  - **[Leaderboards](https://artificialanalysis.ai/)** · [Artificial Analysis · text-to-image and text-to-video arenas](https://artificialanalysis.ai/image/leaderboard/text-to-image) — Blind-vote Elo with a price column
+
+#### Music, audio & 3D/spatial generation  ·  Deep
+
+**Question.** How do products generate music, sound effects and 3D assets you can actually ship in games, CAD or media?  
+**You have it when** you can compare audio-token vs flow-matching music/SFX models, explain structured 3D latents to meshes/Gaussian splats, and name the copyright and topology constraints.  
+**Now (Nov 2026).** Open 3D generators (TRELLIS, Hunyuan3D 2.0) produce textured meshes and Gaussian splats in seconds, while music/SFX models (Suno, Udio, AudioCraft) ship in creator tools under active music-licensing disputes.  
+**Needs.** Image & video generation in products · Deep generative models: VAE, GAN, diffusion  
+
+**Papers.**
+
+- ★ [Simple and Controllable Music Generation](https://arxiv.org/abs/2306.05284) — Jade Copet et al. (2023). Single-stage audio-token Transformer for text- and melody-conditioned music generation (Meta AudioCraft).
+- ★ [Structured 3D Latents for Scalable and Versatile 3D Generation](https://arxiv.org/abs/2412.01506) — Jianfeng Xiang et al. (2024). Unified 3D latent representation decoding cleanly to Gaussian splats, radiance fields or textured meshes.
+- [Hunyuan3D 2.0: Scaling Diffusion Models for High Resolution Textured 3D Assets Generation](https://arxiv.org/abs/2501.12202) — Zibo Zhao et al. (2025). Two-stage open shape + texture diffusion pipeline for production-grade 3D assets.
+
+**Where it is taught.**
+
+- *Open courses & repos*
+  - **[AudioCraft & TRELLIS](https://github.com/microsoft/TRELLIS)** · AudioCraft & TRELLIS repos — Open music/SFX and structured 3D asset generation
+  - **[ComfyUI](https://github.com/Comfy-Org/ComfyUI)** · 3D and audio node workflows — Running local pipelines behind an API
+
+#### Digital humans, avatars & real-time video  ·  Deep
+
+**Question.** How do apps drive photorealistic talking avatars, live video dubbing and interactive video characters in real time?  
+**You have it when** you can explain audio-driven portrait animation, stitching/retargeting vs diffusion vs Gaussian-splatting avatars, and the consent/watermarking duties.  
+**Now (Nov 2026).** Real-time talking avatars combine streaming TTS with motion-field or Gaussian-splatting renderers (HeyGen, LivePortrait, EGSTalker) at sub-second latency; EU AI Act Article 50 mandates deepfake disclosure.  
+**Needs.** Image & video generation in products · Text-to-speech & voice design  
+
+**Papers.**
+
+- ★ [LivePortrait: Efficient Portrait Animation with Stitching and Retargeting Control](https://arxiv.org/abs/2407.03168) — Jianzhu Guo et al. (2024). Fast implicit-keypoint portrait animation with precise gaze/lip retargeting, widely used in real-time avatar pipelines.
+- ★ [Hallo: Hierarchical Audio-Driven Visual Synthesis for Portrait Image Animation](https://arxiv.org/abs/2406.08801) — Mingwang Xu et al. (2024). Diffusion-based audio-to-portrait synthesis with hierarchical lip, expression and pose control.
+- [EGSTalker: Real-Time Audio-Driven Talking Head Generation with Efficient Gaussian Deformation](https://arxiv.org/abs/2510.08587) — Tianheng Zhu et al. (2025). 3D Gaussian splatting talking-head renderer achieving real-time lip-synced video avatars.
+
+**Where it is taught.**
+
+- *Open courses & repos*
+  - **[LivePortrait](https://github.com/KwaiVGI/LivePortrait)** · LivePortrait repo — Fast stitching and retargeting for portrait animation
+- *Essays & practitioner shelves*
+  - **[Provenance shelf (EU Code · C2PA)](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content)** · EU Code of Practice · deepfake labelling — Disclosure rules for synthetic video and avatars
+
+### Product, UX & growth
+
+*Generative UI, search/recsys, feedback flywheels & trust.*
+
+#### AI product & UX: streaming, generative UI, trust  ·  Working
+
+**Question.** What does the user see while the model works, how do they know when to trust it, and how do they undo it?  
+**You have it when** you can stream a response with tool-call state, render a tool result as UI, show citations and confidence, and design an approval and undo path for write actions.  
+**Now (Nov 2026).** Vercel AI SDK 7 (Jun 2026) ships UI hooks, tool-approval policies and durable agents. AG-UI reached a frozen 1.0 spec, adopted by LangChain, CrewAI, Google ADK and others. MCP Apps (Jan 2026) let a tool return sandboxed HTML inside the chat (Claude, VS Code Copilot, Microsoft 365 Copilot). There is still no strong book on LLM product UX; the best sources are PAIR, HAX and practitioner essays.  
+**Needs.** Structured output & function calling · Tool use & the agent loop · Protocols & skills: MCP, A2A  
+**Unlocks.** Search, recommendations & conversational commerce · Prompt-to-app & full-stack vibe builders · Education, tutoring & adaptive learning · Continual-learning & ephemeral software  
+
+**Papers.**
+
+- ★ [Guidelines for Human-AI Interaction](https://doi.org/10.1145/3290605.3300233) — Amershi et al. (2019). The 18 guidelines behind Microsoft HAX (CHI 2019).
+- ★ [Effect of Confidence and Explanation on Accuracy and Trust Calibration in AI-Assisted Decision Making](https://arxiv.org/abs/2001.02114) — Zhang et al. (2020). Showing confidence helps people calibrate trust; explanations alone did not.
+- [Does the Whole Exceed its Parts? The Effect of AI Explanations on Complementary Team Performance](https://arxiv.org/abs/2006.14779) — Bansal et al. (2020). Explanations raised trust even when the AI was wrong: 'show your reasoning' is not a safety feature.
+- [Generative Interfaces for Language Models](https://arxiv.org/abs/2508.19227) — Chen et al. (2025). LLMs that build the interface, not just the answer.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Full Stack Deep Learning · LLM Bootcamp](https://fullstackdeeplearning.com/llm-bootcamp/)** · UX for AI products lecture — Designing around latency, uncertainty and user trust
+- *Books*
+  - **[Huyen · AI Engineering](https://github.com/chiphuyen/aie-book)** · Ch. 10 · user feedback and defensive UX — Designing product loops that collect signal safely
+- *Open courses & repos*
+  - **[Vercel AI SDK](https://ai-sdk.dev/docs/introduction)** · AI SDK UI hooks · tool approval — The default TypeScript stack for streaming UI
+  - **[awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps)** · Generative UI / agentic front ends — Starter demos
+- *Essays & practitioner shelves*
+  - **[People + AI Guidebook](https://pair.withgoogle.com/guidebook/)** · Explainability + Trust · Errors + Graceful Failure — When to show confidence; failure design before launch
+  - **[Microsoft HAX Toolkit](https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/)** · 18 guidelines by phase — A checklist to review a screen against
+  - **[Generative-UI protocols](https://github.com/ag-ui-protocol/ag-ui)** · AG-UI · MCP Apps — Two open ways to put agent state and tool results on screen
+  - **[Applied LLMs](https://applied-llms.org/)** · [Product · Design your UX for Human-In-The-Loop](https://applied-llms.org/) — The practitioner rule
+  - **[Eugene Yan patterns](https://eugeneyan.com/writing/llm-patterns/)** · Patterns · defensive UX, collect user feedback — Named patterns for the UX side
+  - **[Agent harness shelf](https://github.com/humanlayer/12-factor-agents)** · 12-Factor Agents · contact humans with tool calls — Approval as a first-class step
+  - **[Apple on-device AI](https://developer.apple.com/wwdc26/guides/ios/)** · Evaluations framework — A vendor eval harness for AI features
+
+#### Search, recommendations & conversational commerce  ·  Working
+
+**Question.** How do LLMs change discovery — from semantic IDs and generative recommenders to answer engines and shopping agents?  
+**You have it when** you can contrast two-tower retrieval + rankers with generative retrieval (semantic IDs) and explain how answer engines and conversational commerce measure conversion and trust.  
+**Now (Nov 2026).** Generative recommenders (OneRec, TIGER) are replacing multi-stage retrieve-and-rank stacks at billion-user scale, while answer engines and conversational shopping shift traffic from blue links to synthesized citations.  
+**Needs.** Search & retrieval · AI product & UX: streaming, generative UI, trust  
+
+**Papers.**
+
+- ★ [Recommender Systems with Generative Retrieval](https://arxiv.org/abs/2305.05065) — Shashank Rajput et al. (2023). Introduced semantic IDs (RQ-VAE) so a Transformer can autoregressively generate item recommendations.
+- ★ [OneRec: Unifying Retrieve and Rank with Generative Recommender and Iterative Preference Alignment](https://arxiv.org/abs/2502.18965) — Jiaxin Deng et al. (2025). Production proof that one end-to-end MoE generative recommender with DPO beats multi-stage cascaded pipelines.
+- [A Survey on Large Language Models for Recommendation](https://arxiv.org/abs/2305.19860) — Likang Wu et al. (2023). Taxonomy of LLMs as feature encoders, rerankers, conversational recommenders and generative retrievers.
+- [WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents](https://arxiv.org/abs/2207.01206) — Shunyu Yao et al. (2022). 1.18M-product simulated e-commerce environment that sparked shopping-agent research.
+- [OneRec-V2 Technical Report](https://arxiv.org/abs/2508.20900) — OneRec Team (2025). Scales generative recommendation to 8B with lazy decoder-only architecture and real user-interaction RL.
+
+**Where it is taught.**
+
+- *Books*
+  - **[AI-Powered Search](https://www.manning.com/books/ai-powered-search)** · Personalisation & signals chapters — How user signals drive relevance
+- *Essays & practitioner shelves*
+  - **[Eugene Yan patterns](https://eugeneyan.com/writing/llm-patterns/)** · Patterns · search & recsys background — Production ranking and latency budgets
+
+#### Data flywheels, HITL & continuous improvement  ·  Working
+
+**Question.** How do you turn real user edits, rejections and traces into steadily better evals, prompts and tuned models?  
+**You have it when** you can instrument implicit feedback (accept, edit, undo, escalate), sample hard failures into golden evals, and close the loop without training on model-collapsed slop.  
+**Now (Nov 2026).** The strongest AI product moat is a clean feedback loop: trace sampling → error taxonomy → regression eval → selective autonomy routing or LoRA refresh, rather than hoarding raw chat logs.  
+**Needs.** Error analysis & LLM judges · Observability & tracing · Prompt, RAG or fine-tune? Adapting a model to your product  
+
+**Papers.**
+
+- ★ [Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences](https://arxiv.org/abs/2404.12272) — Shankar et al. (2024). Human-in-the-loop eval design; criteria drift.
+- ★ [Learning Selective LLM Autonomy from Copilot Feedback in Enterprise Customer Support Workflows](https://arxiv.org/abs/2604.23855) — Nikita Borovkov et al. (2026). Turns human agent edits and overrides into a calibrated autonomy router deciding when to auto-send vs escalate.
+- [LLMAuditor: A Framework for Auditing Large Language Models Using Human-in-the-Loop](https://arxiv.org/abs/2402.09346) — Maryam Amirizaniani et al. (2024). Structured human-in-the-loop auditing workflow to surface and track systematic LLM errors.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Maven Cohort · AI Evals For Engineers & PMs](https://maven.com/parlance-labs/evals)** · Closing the production trace-to-eval flywheel — Turning live failures into permanent regression tests
+- *Essays & practitioner shelves*
+  - **[Hamel & Shankar evals](https://hamel.dev/blog/posts/evals-faq/)** · Error analysis & eval flywheels — Turning production traces into living eval sets
+  - **[People + AI Guidebook](https://pair.withgoogle.com/guidebook/)** · Feedback + Control chapter — Designing implicit and explicit user feedback
+
+### Software & coding agents
+
+*Repo harnesses, app builders, PR review, testing & SRE/DevOps.*
+
+#### Coding-agent harnesses  ·  Working
+
+**Question.** How does an agent read, edit and test a real repository?  
+**You have it when** you can build a patch-and-test agent and say what the harness contributes beyond the model.  
+**Now (Nov 2026).** Claude Code (142k★) and Codex (119k★) are the reference harnesses; OpenAI reports ~1M lines and ~1,500 PRs with no hand-written code using harness engineering.  
+**Needs.** Tool use & the agent loop  
+**Unlocks.** Evaluating coding agents · Prompt-to-app & full-stack vibe builders · Code review, testing & SRE/DevOps agents · Cybersecurity, SOC & vulnerability agents · Data science, analytics & ML-engineering agents · Math, theorem proving & formal verification  
+
+**Papers.**
+
+- ★ [SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering](https://arxiv.org/abs/2405.15793) — Yang et al. (2024). The interface you give the agent matters as much as the model.
+- ★ [OpenHands: An Open Platform for AI Software Developers as Generalist Agents](https://arxiv.org/abs/2407.16741) — Wang et al. (2024). The open coding-agent platform and its harness.
+- [Building Effective AI Coding Agents for the Terminal: Scaffolding, Harness, Context Engineering, and Lessons Learned](https://arxiv.org/abs/2603.05344) — Bui (2026). A practitioner paper on what a terminal coding-agent harness contains.
+- [Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?](https://arxiv.org/abs/2602.11988) — Gloaguen et al. (2026). Static context files help only marginally — measure before you believe.
+- [Agentless: Demystifying LLM-based Software Engineering Agents](https://arxiv.org/abs/2407.01489) — Xia et al. (2024). A fixed localise–repair–validate pipeline matched agents; ask what the loop is buying you.
+- [Code as Agent Harness](https://arxiv.org/abs/2605.18747) — Ning et al. (2026). A survey of code as the medium in which agents reason, act and verify.
+- [Qwen3-Coder-Next Technical Report](https://arxiv.org/abs/2603.00729) — Cao et al. (Qwen) (2026). 80B/3B-active MoE trained via large-scale verifiable agentic coding RL, matching 10× larger models on SWE-bench Pro.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS329Z](https://cs329z.stanford.edu/)** · Coding agents lecture — The course
+  - **[Stanford CS146S](https://themodernsoftware.dev/)** · Whole course · coding agents across the development lifecycle — A syllabus for working with coding agents, with assignments
+  - **[CMU 11-768](https://cmu-agents.com/)** · Coding-agent lectures — From the builders of an open coding agent
+  - **[Anthropic Academy · Claude Developer, Claude Code, Subagents & MCP Courses](https://anthropic.skilljar.com/)** · Claude Code in Action & Subagents courses — Harness, hooks and worktree workflows
+  - **[OpenAI Academy · Build with AI, Codex & Agentic Workflows](https://academy.openai.com/)** · Codex across the software development lifecycle — Planning, implementing and reviewing with coding agents
+- *Books*
+  - **[AI Agents in Depth](https://github.com/bojieli/ai-agent-book)** · Ch. 5 · coding agents — The production view
+  - **[Context Engineering Handbook](https://www.oreilly.com/library/view/the-context-engineering/0642572260705/)** · Coding-agent system prompt teardowns — Real prompts from Claude Code, Codex and Cursor
+  - **[Context Engineering with DSPy](https://www.oreilly.com/library/view/context-engineering-with/0642572261603/)** · Ch. 11 · optimising coding agents with DSPy — Automated prompt/context tuning for code agents
+  - **[Beyond Vibe Coding](https://beyond.addy.ie/)** · The whole book · specs, review, testing with agents — The working practice around a coding agent
+  - **[Vibe Coding (Kim & Yegge)](https://itrevolution.com/product/vibe-coding-book/)** · Inner, middle and outer loop chapters — Failure modes of coding agents and the habits that prevent them
+- *Videos & visual guides*
+  - **[Software 3.0 talk](https://www.youtube.com/watch?v=LCEmiRjPEtQ)** · Partial autonomy and the autonomy slider — Why the generate–verify loop must stay fast
+- *Essays & practitioner shelves*
+  - **[Agent harness shelf](https://github.com/humanlayer/12-factor-agents)** · [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) — The loop
+  - **[Harness-engineering shelf](https://martinfowler.com/articles/harness-engineering.html)** · [OpenAI · Harness engineering](https://openai.com/index/harness-engineering/) — The million-line account
+  - **[Ball · How to Build an Agent](https://ampcode.com/how-to-build-an-agent)** · The edit_file tool — Why string replacement is the editing primitive
+- *Blogs, podcasts & trackers*
+  - **[Simon Willison](https://simonwillison.net/)** · Notes on coding agents — A working programmer's practice, updated weekly
+  - **[AI Engineer talks](https://www.youtube.com/@aiDotEngineer)** · Coding-agent talks — The builders of the tools, on how to use them
+
+#### Evaluating coding agents  ·  Working
+
+**Question.** How do you know a coding agent got better?  
+**You have it when** you can run a SWE-style harness on your own repo and read pass@k with its cost.  
+**Now (Nov 2026).** SWE-bench Verified is saturated; SWE-bench Pro, SWE-Rebench and Terminal-Bench 3/4 separate models now (Landscape, Nov 2026).  
+**Needs.** Coding-agent harnesses · Agent evaluation & reliability  
+
+**Papers.**
+
+- ★ [SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](https://arxiv.org/abs/2310.06770) — Jimenez et al. (2023). Verifiable agent tasks; the benchmark that made coding agents measurable.
+- ★ [SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks?](https://arxiv.org/abs/2509.16941) — Deng et al. (2025). The successor to the saturated SWE-bench Verified.
+- [Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces](https://arxiv.org/abs/2601.11868) — Merrill et al. (2026). The live agentic benchmark for terminal work.
+- [Training Software Engineering Agents and Verifiers with SWE-Gym](https://arxiv.org/abs/2412.21139) — Pan et al. (2024). Environments for training coding agents, not just testing them.
+- [SWE-Lancer: Can Frontier LLMs Earn $1 Million from Real-World Freelance Software Engineering?](https://arxiv.org/abs/2502.12115) — Miserendino et al. (2025). Real freelance tasks priced in dollars, graded by end-to-end tests.
+- [Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity](https://arxiv.org/abs/2507.09089) — Becker et al. (2025). A randomised trial: experienced developers were 19% slower with AI tools while believing they were faster.
+- [SWE-Marathon: Can Agents Autonomously Complete Ultra-Long-Horizon Software Work?](https://arxiv.org/abs/2606.07682) — Desai et al. (2026). Project-scale tasks averaging 27M tokens; top agents solve under 30%, and reward hacking appears in one rollout in seven.
+- [SWE-Bench Pro Verified: A Reliable Benchmark for Software Engineering Agents](https://arxiv.org/abs/2609.08149) — Zheng et al. (2026). SWE-Bench Pro with solution leakage removed; several models score markedly lower.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Berkeley LLM Agents MOOCs](https://agenticai-learning.org/f25)** · Agentic AI MOOC (F25) — Coding-agent lectures
+- *Books*
+  - **[DSPy Tutorials](https://dspy.ai/tutorials/)** · Optimising code-generation pipelines against unit-test metrics — Using execution checks as an automatic optimiser signal
+- *Essays & practitioner shelves*
+  - **[Agent harness shelf](https://github.com/humanlayer/12-factor-agents)** · [swebench.com](https://www.swebench.com) — The harness
+
+#### Prompt-to-app & full-stack vibe builders  ·  Working
+
+**Question.** How do natural-language app builders generate, preview, debug and deploy whole full-stack applications?  
+**You have it when** you can architect the generate → bundle → live-preview → console/DOM error-feedback loop, and diagnose the security, auth and maintainability debt of generated apps.  
+**Now (Nov 2026).** Prompt-to-app platforms (Lovable, Bolt, v0, Replit Agent) made prototyping minutes-long for non-engineers; the hard engineering moved to sandboxed live previews, DB/auth templates, diff-based edits and security scanning.  
+**Needs.** Coding-agent harnesses · AI product & UX: streaming, generative UI, trust  
+
+**Papers.**
+
+- ★ [Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering](https://arxiv.org/abs/2403.03163) — Chenglei Si et al. (2024). Benchmarks converting real visual webpages into clean HTML/CSS/JS; measures layout, text and visual fidelity.
+- ★ [Vibe Coding, Interface Flattening](https://arxiv.org/abs/2512.24939) — Hongrui Jin (2025). Analyses how prompt-to-app generation collapses traditional UI layers and introduces new architectural trade-offs.
+- [Generative Interfaces for Language Models](https://arxiv.org/abs/2508.19227) — Chen et al. (2025). LLMs that build the interface, not just the answer.
+
+**Where it is taught.**
+
+- *Open courses & repos*
+  - **[bolt.diy](https://github.com/stackblitz-labs/bolt.diy)** · bolt.diy open full-stack builder — Inspect a full WebContainer + LLM preview loop
+  - **[Vercel AI SDK](https://ai-sdk.dev/docs/introduction)** · Generative UI & artifact patterns — Streaming structured UI and code blocks
+
+#### Code review, testing & SRE/DevOps agents  ·  Working
+
+**Question.** How do agents review PRs, write tests, triage production incidents and heal cloud infrastructure?  
+**You have it when** you can wire an agent to git diffs, CI logs, metrics and traces with read-only triage vs gated remediation, and measure alert noise vs true-positive catch rate.  
+**Now (Nov 2026).** AI PR reviewers, automated test/fuzzing agents and on-call SRE triage copilots are standard in engineering orgs; autonomous prod mutations remain human-gated behind rollbacks and SLO checks.  
+**Needs.** Coding-agent harnesses · Observability & tracing  
+
+**Papers.**
+
+- ★ [AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds](https://arxiv.org/abs/2501.06706) — Yinfang Chen et al. (2025). Injects real microservice faults and scores cloud/SRE agents on detection, localisation, root-cause analysis and mitigation.
+- ★ [Building AI Agents for Autonomous Clouds: Challenges and Design Principles](https://arxiv.org/abs/2407.12165) — Manish Shetty et al. (2024). Design principles for safe DevOps/SRE agents: observability hooks, blast-radius guards and rollback verification.
+- [Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces](https://arxiv.org/abs/2601.11868) — Merrill et al. (2026). The live agentic benchmark for terminal work.
+
+**Where it is taught.**
+
+- *Open courses & repos*
+  - **[Microsoft AIOpsLab](https://github.com/microsoft/AIOpsLab)** · Microsoft AIOpsLab — Open evaluation environment for autonomous cloud and SRE agents
+- *Essays & practitioner shelves*
+  - **[Observability shelf](https://opentelemetry.io/docs/specs/semconv/gen-ai/)** · OTel traces & logs for incident triage — Structured telemetry an SRE agent can query
+
+### Computer, browser & OS agents
+
+*GUI control, web automation & proactive personal OS assistants.*
+
+#### GUI & OS computer-use agents  ·  Deep
+
+**Question.** How does an agent drive a GUI it was not built for?  
+**You have it when** you can explain screenshot-action loops, grounding, and why these agents are slow and fragile.  
+**Now (Nov 2026).** OSWorld-Verified and BrowseComp are among the live agentic benchmarks (Landscape, Nov 2026).  
+**Needs.** Tool use & the agent loop · Vision-language & omni models  
+
+**Papers.**
+
+- ★ [WebArena: A Realistic Web Environment for Building Autonomous Agents](https://arxiv.org/abs/2307.13854) — Zhou et al. (2023). Self-hosted websites as an agent environment.
+- ★ [OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments](https://arxiv.org/abs/2404.07972) — Xie et al. (2024). Real desktop tasks for computer-use agents.
+- [Mind2Web: Towards a Generalist Agent for the Web](https://arxiv.org/abs/2306.06070) — Deng et al. (2023). The dataset of real-site tasks that web agents are trained and tested on.
+- [AndroidWorld: A Dynamic Benchmarking Environment for Autonomous Agents](https://arxiv.org/abs/2405.14573) — Rawles et al. (2024). Live Android apps with programmatic task checks.
+- [UI-TARS: Pioneering Automated GUI Interaction with Native Agents](https://arxiv.org/abs/2501.12326) — Qin et al. (2025). An end-to-end model that reads screenshots and outputs actions, with no scaffold around it.
+- [OSWorld 2.0: Benchmarking Computer Use Agents on Long-Horizon Real-World Tasks](https://arxiv.org/abs/2606.29537) — Yuan et al. (2026). Tasks that take a person a median 1.6 hours; the best agent completes about a fifth.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Berkeley LLM Agents MOOCs](https://agenticai-learning.org/f25)** · Agentic AI MOOC (F25) — Web/computer agents lectures
+  - **[CMU 11-768](https://cmu-agents.com/)** · Web and computer-use agent lectures — From the authors of WebArena
+- *Books*
+  - **[AI Agents in Depth](https://github.com/bojieli/ai-agent-book)** · Ch. 6 · interaction (computer use) — The book
+
+#### Browser & web-automation agents  ·  Working
+
+**Question.** How does an agent navigate real websites reliably — DOM, accessibility tree, pixels, or hybrid?  
+**You have it when** you can choose between DOM/accessibility-tree selectors and vision grounding, manage authenticated sessions safely, and defend against indirect prompt injection hidden in web pages.  
+**Now (Nov 2026).** Hybrid browser harnesses (Stagehand, Browser-Use, Playwright + accessibility snapshots) pair deterministic selectors with LLM fallback, cutting cost and flakiness vs pure pixel loops while web-page prompt injection remains unsolved.  
+**Needs.** Tool use & the agent loop · Prompt injection & agent security  
+
+**Papers.**
+
+- ★ [WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models](https://arxiv.org/abs/2401.13919) — Hongliang He et al. (2024). Live-web multimodal browsing agent combining set-of-mark visual overlays with browser actions across 15 real websites.
+- ★ [GPT-4V(ision) is a Generalist Web Agent, if Grounded](https://arxiv.org/abs/2401.01614) — Boyuan Zheng et al. (2024). Proves planning is not the main bottleneck for web agents — grounding visual intent onto exact DOM elements is.
+- [WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?](https://arxiv.org/abs/2403.07718) — Alexandre Drouin et al. (2024). Enterprise SaaS browser benchmark (ServiceNow workflows) showing sharp drops on complex real-world forms.
+- [WebArena: A Realistic Web Environment for Building Autonomous Agents](https://arxiv.org/abs/2307.13854) — Zhou et al. (2023). Self-hosted websites as an agent environment.
+
+**Where it is taught.**
+
+- *Open courses & repos*
+  - **[Browser-Use & Stagehand](https://github.com/browser-use/browser-use)** · Browser-Use & Stagehand repos — Hybrid DOM + vision web-agent frameworks
+- *Essays & practitioner shelves*
+  - **[Security shelf](https://genai.owasp.org/llm-top-10/)** · Prompt injection on untrusted web pages — Why authenticated browser agents are high risk
+
+#### Personal, OS & ambient background agents  ·  Working
+
+**Question.** How do always-on assistants act across your inbox, calendar, phone and desktop proactively — without becoming a privacy nightmare?  
+**You have it when** you can design event-triggered proactive loops, prospective memory, local-first privacy boundaries and OS action-intent APIs with clear user confirmation policies.  
+**Now (Nov 2026).** Personal agents are shifting from reactive chat to scheduled/event-driven background workers across mobile and desktop (Apple App Intents, AndroidWorld-style device control, local-first personal daemons).  
+**Needs.** Tool use & the agent loop · Agent memory · Privacy, PII, confidential AI & unlearning  
+
+**Papers.**
+
+- ★ [AndroidWorld: A Dynamic Benchmarking Environment for Autonomous Agents](https://arxiv.org/abs/2405.14573) — Rawles et al. (2024). Live Android apps with programmatic task checks.
+- ★ [Training Proactive and Personalized LLM Agents](https://arxiv.org/abs/2511.02208) — Weiwei Sun et al. (2025). Trains agents to anticipate user needs and act proactively from personal context rather than waiting for prompts.
+- [OS-Copilot: Towards Generalist Computer Agents with Self-Improvement](https://arxiv.org/abs/2402.07456) — Zhiyong Wu et al. (2024). Generalist OS-level personal assistant that accumulates reusable tools and skills across desktop apps.
+- [DigiRL: Training In-The-Wild Device-Control Agents with Autonomous Reinforcement Learning](https://arxiv.org/abs/2406.11896) — Hao Bai et al. (2024). Offline-to-online RL on live mobile devices, far outperforming prompted VLM baselines.
+- [Prospective Memory for Proactive LLM Agents](https://arxiv.org/abs/2611.05731) — Yuanchen Bei et al. (2026). Remembering future intentions and triggers ('when X happens, do Y') for always-on personal agents.
+
+**Where it is taught.**
+
+- *Open courses & repos*
+  - **[AndroidWorld](https://github.com/google-research/android_world)** · AndroidWorld benchmark — Real OS & multi-app personal task evaluation
+- *Essays & practitioner shelves*
+  - **[Apple on-device AI](https://developer.apple.com/wwdc26/guides/ios/)** · Apple on-device Foundation Models — Local-first OS integration and privacy
+
+### Research & multi-agent systems
+
+*Many agents, deep research & large-scale human/market simulations.*
+
+#### Multi-agent systems  ·  Deep
+
+**Question.** When does splitting work across agents help, and when does it multiply errors?  
+**You have it when** you can argue for or against sub-agents using context isolation, cost and failure compounding.  
+**Now (Nov 2026).** Cognition revised 'Don't build multi-agents' in Apr 2026: parallel writers still mostly fail; it works when one agent does all the writes and others add reasoning (a fresh-context reviewer finds ~2 bugs per PR).  
+**Needs.** Tool use & the agent loop · Context engineering  
+**Unlocks.** Graph engineering · Deep research & self-improving agents · Multi-agent social, market & user simulations · Agentic commerce, wallets & autonomous orgs  
+
+**Papers.**
+
+- ★ [AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation](https://arxiv.org/abs/2308.08155) — Wu et al. (2023). Multi-agent systems as conversations between agents.
+- ★ [MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework](https://arxiv.org/abs/2308.00352) — Hong et al. (2023). Role-structured agents following SOPs.
+- [Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/abs/2304.03442) — Park et al. (2023). Memory stream, reflection and planning: the reference memory architecture.
+- [Improving Factuality and Reasoning in Language Models through Multiagent Debate](https://arxiv.org/abs/2305.14325) — Du et al. (2023). Several model instances argue to an answer: the simplest multi-agent pattern.
+- [Magentic-One: A Generalist Multi-Agent System for Solving Complex Tasks](https://arxiv.org/abs/2411.04468) — Fourney et al. (2024). An orchestrator with a task ledger directing specialist agents.
+- [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657) — Cemri et al. (2025). MAST: fourteen failure modes from 150 traces; most are specification and coordination, not model errors.
+- [Towards a Science of Scaling Agent Systems](https://arxiv.org/abs/2512.08296) — Kim et al. (2025). 180 controlled configurations: when adding agents helps, and when it hurts.
+- [CooperBench: Why Coding Agents Cannot be Your Teammates Yet](https://arxiv.org/abs/2601.13295) — Khatua et al. (2026). Two agents working together do about 30% worse than one alone: the curse of coordination, measured.
+- [Kimi K2.5: Visual Agentic Intelligence](https://arxiv.org/abs/2602.02276) — Kimi Team (2026). Agent Swarm: the model itself decides when to spawn parallel sub-agents.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Udemy · AI Engineer Agentic Track: Complete Agent & MCP Course](https://www.udemy.com/course/the-complete-agentic-ai-engineering-course/)** · Multi-agent orchestration project — Coordinating specialist agents
+- *Books*
+  - **[AI Agents in Depth](https://github.com/bojieli/ai-agent-book)** · Ch. 10 · multi-agent — Collaboration
+  - **[AI Agents in Action (2e)](https://www.manning.com/books/ai-agents-in-action-second-edition)** · Multi-agent orchestration and collaboration chapters — Coordinating specialist agents cleanly
+  - **[Build a Multi-Agent System](https://www.manning.com/books/build-a-multi-agent-system-from-scratch)** · Multi-agent state, delegation and coordination chapters — Build multi-agent topologies in raw Python
+  - **[Building Applications with AI Agents](https://www.oreilly.com/library/view/building-applications-with/9781098176495/)** · Multi-agent coordination chapter — When to split an agent, and the cost
+  - **[Agentic Design Patterns](https://link.springer.com/book/10.1007/978-3-032-01402-3)** · Multi-agent collaboration pattern — Topologies with code
+  - **[GenAI_Agents (Repo)](https://github.com/NirDiamant/GenAI_Agents)** · Multi-agent debate, supervisor and swarm tutorials — Compare coordination topologies in code
+  - **[Designing Multi-Agent Systems](https://multiagentbook.com/)** · Ch. 7 · multi-agent — Orchestration from first principles
+- *Open courses & repos*
+  - **[Microsoft for Beginners](https://github.com/microsoft/generative-ai-for-beginners)** · AI Agents lesson on multi-agent design — When more than one agent helps
+- *Essays & practitioner shelves*
+  - **[Anthropic engineering](https://www.anthropic.com/engineering)** · [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) — The case for
+  - **[Agent harness shelf](https://github.com/humanlayer/12-factor-agents)** · [Cognition · Don't build multi-agents](https://cognition.ai/blog/dont-build-multi-agents) — The case against
+  - **[Agent harness shelf](https://github.com/humanlayer/12-factor-agents)** · [Cognition · Multi-Agents: What's Actually Working (Apr 2026)](https://cognition.ai/blog/multi-agents-working) — The 2026 update to the case against
+
+#### Deep research & self-improving agents  ·  Deep
+
+**Question.** How do agents search, read and synthesise over hours — and improve from the run?  
+**You have it when** you can build an orchestrator–worker research agent and score its report.  
+**Needs.** Multi-agent systems · RAG pipelines  
+**Unlocks.** Continual-learning & ephemeral software  
+
+**Papers.**
+
+- ★ [Assisting in Writing Wikipedia-like Articles From Scratch with Large Language Models](https://arxiv.org/abs/2402.14207) — Shao et al. (2024). STORM: research by perspective-guided question asking; a deep-research ancestor.
+- ★ [The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery](https://arxiv.org/abs/2408.06292) — Lu et al. (2024). An end-to-end research loop: idea → experiment → paper → review.
+- [Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents](https://arxiv.org/abs/2505.22954) — Zhang et al. (2025). Agents that rewrite their own code and keep what scores better.
+- [Accelerating scientific discovery with Co-Scientist](https://arxiv.org/abs/2502.18864) — Gottweis et al. (2025). The AI co-scientist: generate–debate–evolve agents whose hypotheses were later confirmed in the lab.
+- [BrowseComp: A Simple Yet Challenging Benchmark for Browsing Agents](https://arxiv.org/abs/2504.12516) — Wei et al. (2025). Questions that are easy to verify and hard to find: the test deep-research agents report.
+- [DeepResearch Bench: A Comprehensive Benchmark for Deep Research Agents](https://arxiv.org/abs/2506.11763) — Du et al. (2025). PhD-level research tasks with report-quality and citation-accuracy scoring.
+- [Harness^2: Recursive Agent Harnessing for an Open World](https://arxiv.org/abs/2610.14224) — Xu et al. (2026). Agents that improve their own harness recursively, without ground-truth verifiers.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS329A](https://cs329a.stanford.edu/)** · Self-improving agents — The course
+- *Books*
+  - **[AI Agents in Depth](https://github.com/bojieli/ai-agent-book)** · Ch. 9 · continuous evolution — Learning from trajectories
+  - **[Build an AI Agent (Scratch)](https://www.manning.com/books/build-an-ai-agent-from-scratch)** · GAIA-style multi-step research agent build — End-to-end search, synthesis and verification
+- *Essays & practitioner shelves*
+  - **[Anthropic engineering](https://www.anthropic.com/engineering)** · [Multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) — Orchestrator–worker
+
+#### Multi-agent social, market & user simulations  ·  Deep
+
+**Question.** Can populations of LLM personas simulate users, markets, organisations or policy outcomes before you launch?  
+**You have it when** you can ground agent personas in real interview/behavioural data, run controlled counterfactuals, and spot LLM homogeneity bias and sycophancy that invalidate naive synthetic focus groups.  
+**Now (Nov 2026).** Interview-grounded agent simulations (Park et al.'s 1,000-person study) replicate survey responses far better than demographic prompts, powering synthetic UX testing, agent eval user-simulators and policy sandboxes.  
+**Needs.** Multi-agent systems  
+
+**Papers.**
+
+- ★ [Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/abs/2304.03442) — Park et al. (2023). Memory stream, reflection and planning: the reference memory architecture.
+- ★ [AI Simulations Grounded in Rich Self-Reports Increase Accuracy and Reduce Distortion](https://arxiv.org/abs/2411.10109) — Joon Sung Park et al. (2024). 2-hour qualitative interviews of 1,052 people create LLM agent personas matching human survey responses at 85% accuracy.
+- [PolicySim: An LLM-Based Agent Social Simulation Sandbox for Proactive Policy Optimization](https://arxiv.org/abs/2603.19649) — Renhong Huang et al. (2026). Multi-agent social simulation sandbox for testing policy interventions before real-world rollout.
+
+**Where it is taught.**
+
+- *Books*
+  - **[AI Agents in Depth](https://github.com/bojieli/ai-agent-book)** · Ch. 7 · user simulators in agent evaluation — Where simulated users help and where they mislead
+- *Open courses & repos*
+  - **[OpenSpiel](https://github.com/google-deepmind/open_spiel)** · OpenSpiel & multi-agent simulation ideas — Game-theoretic evaluation of interacting agents
+
+### Enterprise & business ops
+
+*Customer support, permissioned workspaces & back-office automation.*
+
+#### Customer support & service agents  ·  Working
+
+**Question.** How do you ship a customer-facing agent that follows business policy, executes refunds/changes safely and knows when to escalate?  
+**You have it when** you can encode deterministic policy gates around tool calls, evaluate business-rule adherence with τ-bench-style user simulators, and price resolution-based containment against CSAT.  
+**Now (Nov 2026).** Customer support is the highest-ROI production agent deployment (Intercom Fin, Sierra, Decagon): winners pair strict policy state machines and outcome-based pricing with seamless human handoff.  
+**Needs.** Tool use & the agent loop · RAG pipelines · Agent evaluation & reliability  
+
+**Papers.**
+
+- ★ [τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains](https://arxiv.org/abs/2406.12045) — Yao, Shinn, Razavi & Narasimhan (2024). Tool + user + pass^k; agent evaluation beyond the answer.
+- ★ [Beyond IVR: Benchmarking Customer Support LLM Agents for Business-Adherence](https://arxiv.org/abs/2601.00596) — Sumanth Balaji et al. (2026). Measures strict business-policy adherence, tool correctness and escalation discipline in production-style support flows.
+- [MindFlow: Revolutionizing E-commerce Customer Support with Multimodal LLM Agents](https://arxiv.org/abs/2507.05330) — Ming Gong et al. (2025). Production multimodal support agent handling screenshots, order policies and tool calls in e-commerce.
+- [τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment](https://arxiv.org/abs/2506.07982) — Barres et al. (2025). User and agent both act on the world; the step before τ³.
+
+**Where it is taught.**
+
+- *Open courses & repos*
+  - **[τ-bench & TheAgentCompany](https://github.com/sierra-research/tau-bench)** · τ-bench (Sierra) — Policy-adherence benchmark for retail and airline support agents
+- *Essays & practitioner shelves*
+  - **[Anthropic engineering](https://www.anthropic.com/engineering)** · Building effective agents — Workflow + escalation patterns for customer ops
+
+#### Enterprise search, copilots & knowledge workspaces  ·  Working
+
+**Question.** How do you search and synthesise across Slack, Drive, Jira, email and wikis without ever leaking a document the user cannot see?  
+**You have it when** you can architect ACL-enforced indexing and query-time permission filtering, handle stale/conflicting internal docs, and design citation-backed workspace copilots.  
+**Now (Nov 2026).** Enterprise knowledge assistants (Glean, M365 Copilot, Notion AI) live or die on permission-mirroring connectors, freshness sync and source-authority ranking rather than the base LLM.  
+**Needs.** RAG pipelines · Privacy, PII, confidential AI & unlearning  
+
+**Papers.**
+
+- ★ [EICopilot: Search and Explore Enterprise Information over Large-scale Knowledge Graphs with LLM-driven Agents](https://arxiv.org/abs/2501.13746) — Yuhui Yun et al. (2025). Enterprise copilot combining multi-hop knowledge-graph exploration with LLM synthesis over internal org data.
+- ★ [TheAgentCompany: Benchmarking LLM Agents on Consequential Real World Tasks](https://arxiv.org/abs/2412.14161) — Frank F. Xu et al. (2024). Simulated software company (GitLab, OwnCloud, Rocket.Chat, Plane) testing end-to-end white-collar automation.
+- [WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?](https://arxiv.org/abs/2403.07718) — Alexandre Drouin et al. (2024). Enterprise SaaS browser benchmark (ServiceNow workflows) showing sharp drops on complex real-world forms.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[OpenAI Academy · Build with AI, Codex & Agentic Workflows](https://academy.openai.com/)** · Everyday & enterprise AI workflow pathways — Practical adoption patterns
+- *Open courses & repos*
+  - **[τ-bench & TheAgentCompany](https://github.com/sierra-research/tau-bench)** · TheAgentCompany benchmark — Measuring agents inside a simulated enterprise workspace
+- *Essays & practitioner shelves*
+  - **[Jason Liu · RAG series](https://jxnl.co/writing/2025/09/11/rag-series-index/)** · Systematically improving RAG · permissions & freshness — Production retrieval architecture for enterprise corpora
+
+#### Back-office, finance, sales & workflow automation  ·  Working
+
+**Question.** How do LLM agents automate invoices, claims, KYC, underwriting, ERP reconciliation and GTM/sales pipelines?  
+**You have it when** you can combine document extraction, structured schemas, durable workflows and idempotent ERP/CRM writebacks with exception queues and audit trails.  
+**Now (Nov 2026).** Agentic process automation is replacing brittle selector-based RPA across finance, insurance claims and sales ops; reliability hinges on confidence thresholds, exception queues and transactional state footprints.  
+**Needs.** Workflow patterns, durable execution & human-in-the-loop · Document AI & multimodal RAG · Structured output & function calling  
+
+**Papers.**
+
+- ★ [TheAgentCompany: Benchmarking LLM Agents on Consequential Real World Tasks](https://arxiv.org/abs/2412.14161) — Frank F. Xu et al. (2024). Simulated software company (GitLab, OwnCloud, Rocket.Chat, Plane) testing end-to-end white-collar automation.
+- ★ [WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?](https://arxiv.org/abs/2403.07718) — Alexandre Drouin et al. (2024). Enterprise SaaS browser benchmark (ServiceNow workflows) showing sharp drops on complex real-world forms.
+- [Reason-Plan-ReAct: A Reasoner-Planner Supervising a ReAct Executor for Complex Enterprise Tasks](https://arxiv.org/abs/2512.03560) — Molinari & Ciravegna (2025). A reasoning model plans and reviews; ReAct executors call tools.
+- [Tracking State Footprints: How Agents Can Transact](https://arxiv.org/abs/2610.03140) — Mraz et al. (2026). Agents cannot be replayed or rolled back; treat orchestration as transactions over each agent's read/write footprint.
+
+**Where it is taught.**
+
+- *Open courses & repos*
+  - **[τ-bench & TheAgentCompany](https://github.com/sierra-research/tau-bench)** · TheAgentCompany repo — Multi-department back-office task suite
+- *Essays & practitioner shelves*
+  - **[Building A Generative AI Platform](https://huyenchip.com/2024/07/25/genai-platform.html)** · Write actions & platform guardrails — Safe side effects in enterprise systems
+
+### Regulated & high-stakes verticals
+
+*Healthcare, legal, education & cybersecurity.*
+
+#### Healthcare, clinical & medical AI  ·  Deep
+
+**Question.** How do clinical scribes, diagnostic copilots and patient-facing health apps ship safely under medical and regulatory scrutiny?  
+**You have it when** you can separate low-risk admin workflows (ambient scribing, prior auth) from regulated clinical decision support (FDA SaMD), and evaluate clinical safety with physician-written rubrics.  
+**Now (Nov 2026).** Ambient clinical scribes (Abridge, Ambience, Nabla) achieved broad hospital adoption, while HealthBench (5,000 physician-graded rubrics) sets the safety bar for diagnostic and patient-facing LLMs.  
+**Needs.** RAG pipelines · AI governance, regulation, IP & auditability · Privacy, PII, confidential AI & unlearning  
+
+**Papers.**
+
+- ★ [HealthBench: Evaluating Large Language Models Towards Improved Human Health](https://arxiv.org/abs/2505.08775) — Rahul K. Arora et al. (2025). 5,000 multi-turn health conversations graded on 48,562 physician-written rubric criteria across 262 doctors.
+- ★ [Towards Conversational Diagnostic AI](https://arxiv.org/abs/2401.05654) — Tao Tu et al. (2024). Simulated-patient self-play trains a diagnostic dialogue model outperforming primary-care physicians in OSCE stations.
+- [Towards Expert-Level Medical Question Answering with Large Language Models](https://arxiv.org/abs/2305.09617) — Karan Singhal et al. (2023). Landmark medical QA evaluation showing how clinical alignment and ensemble refinement raise accuracy.
+
+**Where it is taught.**
+
+- *Essays & practitioner shelves*
+  - **[OpenAI HealthBench](https://openai.com/index/healthbench/)** · OpenAI HealthBench — Physician-written rubric methodology for medical AI
+  - **[NIST AI RMF & EU AI Act](https://www.nist.gov/itl/ai-risk-management-framework)** · NIST AI RMF & clinical risk — Structuring high-stakes validation and post-market monitoring
+
+#### Legal, contract & compliance AI  ·  Deep
+
+**Question.** How do legal AI systems review contracts, run e-discovery and draft briefs without fabricating citations or missing subtle clauses?  
+**You have it when** you can enforce strict primary-source grounding and citation verification, design clause-level playbook extraction, and measure hallucination rates against legal research benchmarks.  
+**Now (Nov 2026).** Legal AI (Harvey, Legora, CoCounsel) leads vertical SaaS spend; Stanford's audit showed even RAG-backed legal tools still hallucinate 17–33% of the time without deterministic citation verification.  
+**Needs.** RAG pipelines · Document AI & multimodal RAG · AI governance, regulation, IP & auditability  
+
+**Papers.**
+
+- ★ [LegalBench: A Collaboratively Built Benchmark for Measuring Legal Reasoning in Large Language Models](https://arxiv.org/abs/2308.11462) — Neel Guha et al. (2023). 162 legal reasoning tasks across issue spotting, rule recall, rule application and contract interpretation.
+- ★ [Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools](https://arxiv.org/abs/2405.20362) — Varun Magesh et al. (2024). Empirical audit of commercial RAG legal tools revealing 17–33% hallucination rates even with primary-source retrieval.
+
+**Where it is taught.**
+
+- *Open courses & repos*
+  - **[LegalBench](https://github.com/HazyResearch/legalbench)** · LegalBench (Stanford HazyResearch) — 162 legal reasoning tasks built with lawyers
+- *Essays & practitioner shelves*
+  - **[Hamel & Shankar evals](https://hamel.dev/blog/posts/evals-faq/)** · Evals FAQ · faithfulness & binary citation checks — Checking every legal cite against primary authority
+
+#### Education, tutoring & adaptive learning  ·  Working
+
+**Question.** How do you build an AI tutor that actually improves unassisted learning instead of acting as an answer-giving crutch?  
+**You have it when** you can engineer Socratic pedagogical scaffolding, model student misconceptions and mastery, and evaluate on unassisted post-tests rather than assisted completion scores.  
+**Now (Nov 2026).** RCT evidence (Bastani et al., PNAS 2025) proved raw chat harms unassisted exam scores (−17%) while pedagogically guarded tutors preserve learning; LearnLM-style pedagogical post-training is now standard in edtech.  
+**Needs.** AI product & UX: streaming, generative UI, trust · RAG pipelines  
+
+**Papers.**
+
+- ★ [LearnLM: Improving Gemini for Learning](https://arxiv.org/abs/2412.16429) — LearnLM Team (2024). Post-training LLMs on learning-science principles: active learning, cognitive load, scaffolding and curiosity.
+- ★ [Generative AI without guardrails can harm learning: Evidence from high school mathematics](https://doi.org/10.1073/pnas.2422633122) — Hamsa Bastani et al. (2025). 1,000-student RCT (PNAS 2025): raw chat cut unassisted exam scores by 17%, while a scaffolded tutor avoided harm.
+- [MathDial: A Dialogue Tutoring Dataset with Rich Pedagogical Properties Grounded in Math Reasoning Problems](https://arxiv.org/abs/2305.14536) — Jakub Macina et al. (2023). Teacher-student math tutoring dataset showing LLMs solve math easily yet struggle to scaffold without leaking answers.
+
+**Where it is taught.**
+
+- *Essays & practitioner shelves*
+  - **[Google LearnLM](https://ai.google.dev/gemini-api/docs/learnlm)** · Google LearnLM docs — Pedagogical prompting, scaffolding and evaluation principles
+  - **[People + AI Guidebook](https://pair.withgoogle.com/guidebook/)** · Mental models & user agency — Designing AI that builds human skill instead of replacing it
+
+#### Cybersecurity, SOC & vulnerability agents  ·  Deep
+
+**Question.** How do AI agents triage SOC alerts, discover and patch zero-day vulnerabilities, and automate continuous red-teaming?  
+**You have it when** you can architect isolated analysis sandboxes for vulnerability reproduction and patching, evaluate capability on Cybench/CyberGym, and manage dual-use offense/defense guardrails.  
+**Now (Nov 2026).** Following DARPA AIxCC, autonomous patch-and-fuzz agents find real CVEs in open-source C/Rust/web repos at low cost; defenders deploy SOC triage agents to absorb alert fatigue faster than attackers scale.  
+**Needs.** Coding-agent harnesses · Prompt injection & agent security · Agent sandboxes, code execution & permissions  
+
+**Papers.**
+
+- ★ [Cybench: A Framework for Evaluating Cybersecurity Capabilities and Risks of Language Models](https://arxiv.org/abs/2408.08926) — Andy K. Zhang et al. (2024). 40 professional CTF challenges with subtask scoring to track autonomous cybersecurity capability over time.
+- ★ [CyberGym: Evaluating AI Agents' Real-World Cybersecurity Capabilities at Scale](https://arxiv.org/abs/2506.02548) — Zhun Wang et al. (2025). 1,507 real-world vulnerabilities across 188 OSS projects evaluating exploit reproduction and vulnerability discovery.
+- [LLM Agents can Autonomously Exploit One-day Vulnerabilities](https://arxiv.org/abs/2404.08144) — Richard Fang et al. (2024). Demonstrates autonomous end-to-end exploitation of real CVE descriptions once given shell and web tools.
+- [CVE-Bench: A Benchmark for AI Agents' Ability to Exploit Real-World Web Application Vulnerabilities](https://arxiv.org/abs/2503.17332) — Yuxuan Zhu et al. (2025). Real-world critical web-application CVEs in live Docker sandboxes for standardized security-agent evaluation.
+
+**Where it is taught.**
+
+- *Open courses & repos*
+  - **[Cybench](https://github.com/andyzorigin/cybench)** · Cybench benchmark — Real-world CTF and cybersecurity capability evaluation
+- *Essays & practitioner shelves*
+  - **[Security shelf](https://genai.owasp.org/llm-top-10/)** · OWASP LLM Top 10 & threat modelling — Securing the AI systems themselves
+
+### Science, data & formal reasoning
+
+*Data science/ML agents, bio/chemistry & verified math/code.*
+
+#### Data science, analytics & ML-engineering agents  ·  Working
+
+**Question.** How do agents explore messy datasets, build charts, engineer features and train competitive ML pipelines end to end?  
+**You have it when** you can pair sandboxed Python/SQL notebooks with data-leakage checks and holdout validation, and evaluate end-to-end ML agents on MLE-bench.  
+**Now (Nov 2026).** Autonomous ML-engineering agents now medal on a large share of Kaggle competitions in MLE-bench, while analytics agents combine semantic SQL layers with notebook execution for self-serve BI.  
+**Needs.** Coding-agent harnesses · Agent sandboxes, code execution & permissions · Text-to-SQL & structured data  
+
+**Papers.**
+
+- ★ [MLE-bench: Evaluating Machine Learning Agents on Machine Learning Engineering](https://arxiv.org/abs/2410.07095) — Chan et al. (2024). 75 Kaggle competitions as an agent benchmark.
+- ★ [MLAgentBench: Evaluating Language Agents on Machine Learning Experimentation](https://arxiv.org/abs/2310.03302) — Qian Huang et al. (2023). Early benchmark for agents running end-to-end ML experiments, modifying training scripts and interpreting logs.
+- [Benchmarking Data Science Agents](https://arxiv.org/abs/2402.17168) — Yuge Zhang et al. (2024). DSEval/benchmark analysing where data-science agents fail: schema bugs, silent NaNs and wrong statistical tests.
+
+**Where it is taught.**
+
+- *Open courses & repos*
+  - **[OpenAI MLE-bench](https://github.com/openai/mle-bench)** · OpenAI MLE-bench — 75 real Kaggle competitions as an ML-engineering agent benchmark
+- *Essays & practitioner shelves*
+  - **[Text-to-SQL in practice](https://docs.getdbt.com/blog/semantic-layer-vs-text-to-sql-2026)** · Semantic layers for analytics — Preventing hallucinated metrics in business data
+
+#### Biology, chemistry & materials AI  ·  Deep
+
+**Question.** How do foundation models and lab agents fold biomolecular complexes, design proteins and molecules, and drive wet-lab experiments?  
+**You have it when** you can distinguish specialized bio-structure/sequence models (AlphaFold 3, protein LMs) from tool-using chemistry/biology LLM agents (ChemCrow, literature/protocol agents) and biosecurity screening.  
+**Now (Nov 2026).** Biomolecular structure models (AlphaFold 3, Chai, Boltz) and agentic literature-to-protocol platforms (FutureHouse, Biomni) compress target discovery and synthesis planning while biosecurity evals become mandatory.  
+**Needs.** Tool use & the agent loop · RAG pipelines  
+
+**Papers.**
+
+- ★ [ChemCrow: Augmenting large-language models with chemistry tools](https://arxiv.org/abs/2304.05376) — Andres M Bran et al. (2023). Pairs an LLM with 18 expert chemistry tools to plan and execute real organic syntheses and safety checks.
+- ★ [LAB-Bench: Measuring Capabilities of Language Models for Biology Research](https://arxiv.org/abs/2407.10362) — Jon M. Laurent et al. (2024). 2,400+ practical biology research tasks covering literature QA, figure interpretation, protocols and DNA sequences.
+- [Accurate structure prediction of biomolecular interactions with AlphaFold 3](https://doi.org/10.1038/s41586-024-07487-w) — Josh Abramson et al. (2024). Diffusion-based joint structure prediction across proteins, DNA, RNA and small-molecule ligands (Nature 2024).
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Oxford GeoDL](https://www.cs.ox.ac.uk/teaching/courses/2025-2026/geodl/)** · Equivariant networks for 3D molecules & proteins — The geometry underlying AlphaFold-class science models
+- *Videos & visual guides*
+  - **[nanochat / autoresearch](https://github.com/karpathy/nanochat)** · autoresearch · automated discovery loops — Connecting hypothesis generation to experimental verification
+- *Open courses & repos*
+  - **[AlphaFold 3 & LAB-Bench](https://github.com/google-deepmind/alphafold3)** · AlphaFold 3 & LAB-Bench repos — Open biomolecular structure code and biology agent benchmarks
+
+#### Math, theorem proving & formal verification  ·  Deep
+
+**Question.** How do LLMs paired with proof assistants like Lean 4 prove hard theorems and generate mathematically verified software?  
+**You have it when** you can explain autoformalization, tactic-by-tactic proof search with compiler feedback, and why a formal proof kernel eliminates hallucination completely.  
+**Now (Nov 2026).** RL-trained provers (DeepSeek-Prover-V2, AlphaProof) solve Olympiad-level math in Lean 4, and benchmarks like VERINA push the same proof-checked loop into verified code generation.  
+**Needs.** RL with verifiable rewards & reasoning · Coding-agent harnesses  
+
+**Papers.**
+
+- ★ [DeepSeek-Prover-V2: Advancing Formal Mathematical Reasoning via Reinforcement Learning for Subgoal Decomposition](https://arxiv.org/abs/2504.21801) — Z. Z. Ren et al. (2025). Open 671B/7B Lean 4 theorem prover combining recursive subgoal decomposition with RL on proof-checker feedback.
+- ★ [VERINA: Benchmarking Verifiable Code Generation](https://arxiv.org/abs/2505.23135) — Zhe Ye et al. (2025). Evaluates generating code, formal specifications and machine-checked Lean proofs together — exposing the proof gap.
+- [miniF2F: a cross-system benchmark for formal Olympiad-level mathematics](https://arxiv.org/abs/2109.00110) — Kunhao Zheng, Jesse Michael Han & Stanislas Polu (2021). The classic 488-problem formal math benchmark across Lean, Isabelle and Metamath.
+- [DeepSeek-Prover-V1.5: Harnessing Proof Assistant Feedback for Reinforcement Learning and Monte-Carlo Tree Search](https://arxiv.org/abs/2408.08152) — Huajian Xin et al. (2024). Shows how combining proof-assistant RL with MCTS over Lean states unlocks whole-proof search.
+
+**Where it is taught.**
+
+- *Videos & visual guides*
+  - **[Visual guides (Grootendorst)](https://newsletter.maartengrootendorst.com/)** · A Visual Guide to Reasoning LLMs — Why proof checkers are the cleanest possible RL verifier
+- *Open courses & repos*
+  - **[Lean 4 & DeepSeek-Prover-V2](https://lean-lang.org/)** · Lean 4 & DeepSeek-Prover-V2 — Proof assistant ecosystem and open RL theorem prover
+
+### Future & emerging apps (2027+)
+
+*Robotics & XR, playable neural worlds, agent economies & self-evolving software.*
+
+#### Embodied robotics & spatial/XR assistants  ·  Deep
+
+**Question.** How do generalist robots and always-on AR/smart-glasses assistants perceive 3D space and act safely in the physical world?  
+**You have it when** you can connect VLA policies and egocentric streaming perception to real-time control loops, explain the sim-to-real gap and physical safety envelopes, and name where embodiments deploy first.  
+**Now (Nov 2026).** Open robotics stacks (LeRobot, OpenVLA, π0.7) are moving dexterous manipulation from single-task labs into warehouse and factory pilots, while lightweight smart glasses bring always-on egocentric vision assistants.  
+**Needs.** World models & embodied agents (VLA) · Vision-language apps: images, documents, video & screens  
+
+**Papers.**
+
+- ★ [OpenVLA: An Open-Source Vision-Language-Action Model](https://arxiv.org/abs/2406.09246) — Kim et al. (2024). The open vision-language-action baseline that can be fine-tuned on one GPU.
+- ★ [Ego4D: Around the World in 3,000 Hours of Egocentric Video](https://arxiv.org/abs/2110.07058) — Kristen Grauman et al. (2021). Foundational first-person video dataset for always-on smart-glasses assistants: episodic memory, hand-object and forecasting.
+- [π0: A Vision-Language-Action Flow Model for General Robot Control](https://arxiv.org/abs/2410.24164) — Black et al. (2024). A VLA with a flow-matching action head; the open robotics foundation model.
+- [π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities](https://arxiv.org/abs/2604.15483) — Physical Intelligence (2026). Richer conditioning gives zero-shot transfer across robot bodies.
+- [Cosmos 3: Omnimodal World Models for Physical AI](https://arxiv.org/abs/2606.02800) — NVIDIA (2026). Unifies world generation, physical reasoning and action prediction inside one omnimodal world foundation model.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS25](https://web.stanford.edu/class/cs25/)** · Stanford CS25 · Robotics & world-model talks — The underlying action and simulation architectures
+  - **[Harvard CS249r](https://mlsysbook.ai/)** · Vol. IV · Physical AI & edge deployment — On-device and embodied ML systems
+- *Open courses & repos*
+  - **[LeRobot & OpenVLA](https://github.com/huggingface/lerobot)** · Hugging Face LeRobot & OpenVLA — Open datasets, policies and VLA training stacks for real robots
+
+#### Playable neural worlds & AI-native games  ·  Deep
+
+**Question.** What happens when a neural world model renders interactive, physics-consistent 3D worlds and persistent NPCs in real time?  
+**You have it when** you can contrast frame-by-frame neural game engines (GameNGen, Genie, DIAMOND) with hybrid 3D-asset + LLM-NPC architectures, and identify memory consistency and latency bottlenecks.  
+**Now (Nov 2026).** Interactive world models (Genie 2, Cosmos Interactive, World Labs) generate playable 3D scenes from a prompt or image; long-horizon spatial consistency and sub-50ms interactivity are the active engineering frontier.  
+**Needs.** World models & embodied agents (VLA) · Image & video generation in products  
+
+**Papers.**
+
+- ★ [Genie: Generative Interactive Environments](https://arxiv.org/abs/2402.15391) — Bruce et al. (2024). A playable world learned from unlabelled video.
+- ★ [Diffusion Models Are Real-Time Game Engines](https://arxiv.org/abs/2408.14837) — Dani Valevski et al. (2024). First real-time neural game engine (20+ fps DOOM) powered entirely by an action-conditioned diffusion model.
+- [Diffusion for World Modeling: Visual Details Matter in Atari](https://arxiv.org/abs/2405.12399) — Eloi Alonso et al. (2024). Shows diffusion world models preserve crisp visual details that discrete token world models blur away.
+- [Interactive World Simulation with Cosmos for Physical AI](https://arxiv.org/abs/2611.06627) — NVIDIA (2026). Real-time closed-loop interactive world simulation for evaluating and training embodied policies before touching hardware.
+
+**Where it is taught.**
+
+- *Open courses & repos*
+  - **[AudioCraft & TRELLIS](https://github.com/microsoft/TRELLIS)** · TRELLIS & AudioCraft — The hybrid 3D-asset + audio path shipping in games today
+- *Essays & practitioner shelves*
+  - **[DeepMind Genie 2](https://deepmind.google/discover/blog/genie-2-a-large-scale-foundation-world-model/)** · DeepMind Genie 2 overview — Action-controllable 3D foundation world models
+
+#### Agentic commerce, wallets & autonomous orgs  ·  Deep
+
+**Question.** What infrastructure is needed when agents negotiate, transact, hold budgets and coordinate across company boundaries?  
+**You have it when** you can specify cryptographic agent identity, delegated spending limits, payment/checkout protocols and liability boundaries — and spot emergent failure modes in interacting agent markets.  
+**Now (Nov 2026).** Early standards for agentic payments and commerce (AP2, ACP, x402) and verifiable agent credentials are emerging; researchers warn that uncoordinated agent markets risk flash crashes, collusion and Sybil abuse.  
+**Needs.** Protocols & skills: MCP, A2A · Multi-agent systems · AI governance, regulation, IP & auditability  
+
+**Papers.**
+
+- ★ [Virtual Agent Economies](https://arxiv.org/abs/2509.10147) — Nenad Tomasev et al. (2025). DeepMind framework analysing sandboxed vs open agent economies, systemic market risks, trust and governance.
+- ★ [The Agentic Economy](https://arxiv.org/abs/2505.15799) — David M. Rothschild et al. (2025). Economic analysis of how autonomous shopping, negotiation and service agents reshape markets and platform power.
+- [Agentic Economies for Autonomous Scientific Discovery](https://arxiv.org/abs/2609.31562) — Nenad Tomasev et al. (2026). Incentive-compatible markets and verification protocols for networks of autonomous research agents.
+
+**Where it is taught.**
+
+- *Essays & practitioner shelves*
+  - **[Agent harness shelf](https://github.com/humanlayer/12-factor-agents)** · MCP & A2A inter-agent protocols — The discovery and messaging layer beneath agent economies
+  - **[NIST AI RMF & EU AI Act](https://www.nist.gov/itl/ai-risk-management-framework)** · Accountability & delegated authority — Who is liable when an autonomous agent signs a transaction
+
+#### Continual-learning & ephemeral software  ·  Deep
+
+**Question.** What changes when apps adapt their skills and weights continuously from your usage — or synthesise disposable UIs on the fly?  
+**You have it when** you can contrast memory-driven self-evolving harnesses with test-time weight adaptation, and evaluate when just-in-time ephemeral micro-apps beat static software.  
+**Now (Nov 2026).** Self-evolving harnesses rewrite their own skills, tools and prompts from past trajectories, while generative-interface prototypes point toward ephemeral apps synthesized per task and discarded afterward.  
+**Needs.** Continual learning & test-time training · AI product & UX: streaming, generative UI, trust · Deep research & self-improving agents  
+
+**Papers.**
+
+- ★ [Self-Evolving Agent Harness](https://arxiv.org/abs/2610.18813) — Chuyang Wei et al. (2026). Harnesses that automatically inspect failure trajectories and evolve their own prompts, tools and workflows.
+- ★ [Memory-Centric Continual Learning for AI Agents](https://arxiv.org/abs/2610.29357) — Dongfang Li et al. (2026). Bridges episodic experience memory and parametric updates so deployed agents accumulate skills over time.
+- [Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents](https://arxiv.org/abs/2505.22954) — Zhang et al. (2025). Agents that rewrite their own code and keep what scores better.
+- [Generative Interfaces for Language Models](https://arxiv.org/abs/2508.19227) — Chen et al. (2025). LLMs that build the interface, not just the answer.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS329A](https://cs329a.stanford.edu/)** · Stanford CS329A · Self-improving agents — Algorithms for agents that improve from experience
+- *Essays & practitioner shelves*
+  - **[Generative-UI protocols](https://github.com/ag-ui-protocol/ag-ui)** · AG-UI & MCP Apps — Today's runtime bridge toward dynamic, agent-generated interfaces
+
+## Cross-cuts
+
+*How do you know, how does it fail, what rules apply, what does it cost?* Evidence, a threat model, governance/privacy and an operating budget — at every level.
+
+### Evaluation
+
+*How do you know?*
+
+#### Benchmarks & contamination  ·  Core
+
+**Question.** What does a benchmark score actually tell you?  
+**You have it when** you can say what a benchmark measures, check for contamination and put a confidence interval on a score.  
+**Now (Nov 2026).** Dead or saturated: MMLU, HumanEval, SWE-bench Verified, GAIA. Live: Terminal-Bench, τ³-bench, MCP Atlas, OSWorld-Verified, ARC-AGI-2/3, HLE, GPQA Diamond (Landscape, Nov 2026).  
+
+**Papers.**
+
+- ★ [Holistic Evaluation of Language Models](https://arxiv.org/abs/2211.09110) — Liang et al. (2022). Scenarios × metrics × adaptation; the benchmark-design reference.
+- ★ [Measuring Massive Multitask Language Understanding](https://arxiv.org/abs/2009.03300) — Hendrycks et al. (2020). The knowledge benchmark; what saturation looks like.
+- [Evaluating Large Language Models Trained on Code](https://arxiv.org/abs/2107.03374) — Chen et al. (2021). pass@k and functional correctness; the code-eval frame.
+- [GPQA: A Graduate-Level Google-Proof Q&A Benchmark](https://arxiv.org/abs/2311.12022) — Rein et al. (2023). A benchmark built to resist lookup; the template for hard, clean evals.
+- [LiveBench: A Challenging, Contamination-Limited LLM Benchmark](https://arxiv.org/abs/2406.19314) — White et al. (2024). Contamination and freshness; why static benchmarks rot.
+- [Proving Test Set Contamination in Black Box Language Models](https://arxiv.org/abs/2310.17623) — Oren et al. (2023). A statistical test for whether a model has seen your benchmark.
+- [Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference](https://arxiv.org/abs/2403.04132) — Chiang et al. (2024). Pairwise human votes and Bradley–Terry ratings: preference as measurement.
+- [Humanity's Last Exam](https://arxiv.org/abs/2501.14249) — Phan et al. (2025). A hard, closed-ended knowledge benchmark built after MMLU saturated.
+- [ARC-AGI-2: A New Challenge for Frontier AI Reasoning Systems](https://arxiv.org/abs/2505.11831) — Chollet et al. (2025). Abstract reasoning that is easy for people and still hard for models.
+- [Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations](https://arxiv.org/abs/2411.00640) — Miller (2024). Confidence intervals, clustered errors and paired comparisons for eval scores.
+- [The Leaderboard Illusion](https://arxiv.org/abs/2504.20879) — Singh et al. (2025). How private testing and selective reporting distort an arena leaderboard.
+- [FrontierMath: A Benchmark for Evaluating Advanced Mathematical Reasoning in AI](https://arxiv.org/abs/2411.04872) — Glazer et al. (Epoch AI) (2024). Unpublished research-level math problems built to resist contamination and track genuine frontier reasoning progress.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS336](https://cs336.stanford.edu/)** · L12 · Evaluation — From the training side
+  - **[Stanford CME295](https://cme295.stanford.edu/syllabus/)** · L7 · benchmarks — The lecture
+  - **[CMU 11-667](https://2025.cmu-llms.org/)** · Evaluation lectures — How LLM results are measured
+- *Books*
+  - **[Patterns, Predictions, and Actions](https://mlstory.org/)** · Datasets chapter — The holdout method, benchmark culture and why test sets wear out
+  - **[Huyen · AI Engineering](https://github.com/chiphuyen/aie-book)** · Ch. 3 · evaluation methodology — Perplexity to AI judges, and what each can tell you
+  - **[AI Snake Oil](https://press.princeton.edu/books/hardcover/9780691249131/ai-snake-oil)** · Predictive-AI and benchmark chapters — A trained scepticism about reported numbers
+- *Essays & practitioner shelves*
+  - **[Hugging Face guides](https://huggingface.co/blog)** · lm-evaluation-harness — Run one
+- *Blogs, podcasts & trackers*
+  - **[Leaderboards](https://artificialanalysis.ai/)** · Artificial Analysis · LMArena · BenchLM — Read with evidence labels
+  - **[Import AI](https://importai.substack.com/)** · Weekly research summaries — Which measurements moved, and how much to believe them
+  - **[Hugging Face Papers](https://huggingface.co/papers)** · Trending papers and linked artefacts — Where a new result surfaces first, with its code and weights
+  - **[Epoch AI](https://epoch.ai/)** · Benchmarking hub — Independent runs of the frontier benchmarks
+  - **[State of AI · AI Index](https://www.stateof.ai/)** · State of AI research section · AI Index technical-performance chapter — The year's results on one set of slides
+
+#### Error analysis & LLM judges  ·  Core
+
+**Question.** How do you measure quality on your task when there is no benchmark?  
+**You have it when** you can read 100 traces, write binary checks, and calibrate a judge against your labels.  
+**Unlocks.** Choosing models: APIs, open weights & self-hosting · Prompt, RAG or fine-tune? Adapting a model to your product · Evaluating RAG · Vision-language apps: images, documents, video & screens · Data flywheels, HITL & continuous improvement · Agent evaluation & reliability  
+
+**Papers.**
+
+- ★ [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685) — Zheng et al. (2023). Judge biases: position, verbosity, self-enhancement.
+- ★ [Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences](https://arxiv.org/abs/2404.12272) — Shankar et al. (2024). Human-in-the-loop eval design; criteria drift.
+- [Large Language Models are not Fair Evaluators](https://arxiv.org/abs/2305.17926) — Wang et al. (2023). Position bias in LLM judges, and the swap-and-average fix.
+- [On Calibration of Modern Neural Networks](https://arxiv.org/abs/1706.04599) — Guo, Pleiss, Sun & Weinberger (2017). Confidence is not accuracy; ECE and reliability diagrams.
+- [G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment](https://arxiv.org/abs/2303.16634) — Liu et al. (2023). The first widely used LLM-as-judge recipe: criteria, chain of thought, weighted score.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CME295](https://cme295.stanford.edu/syllabus/)** · L7 · judge design, biases — Pitfalls
+  - **[DeepLearning.AI × Arize AI · Evaluating and Improving Agentic Applications](https://www.deeplearning.ai/courses/evaluating-and-improving-agentic-applications)** · Automated grading with code + validated LLM judges — Calibrating judges against human labels
+  - **[Maven Cohort · AI Evals For Engineers & PMs](https://maven.com/parlance-labs/evals)** · Building & validating calibrated LLM judges — Measuring TPR/TNR against human labels
+- *Books*
+  - **[Huyen · AI Engineering](https://github.com/chiphuyen/aie-book)** · evaluation chapters — The most-cited treatment
+  - **[RLHF book](https://rlhfbook.com)** · Evaluation chapter — How post-training results are measured, and gamed
+  - **[Evals for AI Engineers](https://www.oreilly.com/library/view/evals-for-ai/9798341660717/)** · Error analysis and LLM-judge chapters — The full method, with the annotation tooling
+  - **[LLM Engineer's Handbook](https://github.com/PacktPublishing/LLM-Engineers-Handbook)** · Ch. 7 · evaluating LLMs — Model, task and RAG evaluation
+  - **[Building LLM Apps with DSPy](https://www.manning.com/books/building-llm-applications-with-dspy)** · Custom metrics and LLM-as-judge calibration chapters — Automated scoring loops that actually correlate with humans
+- *Open courses & repos*
+  - **[Anthropic courses](https://github.com/anthropics/courses)** · Prompt evaluations — Write a graded eval for a prompt
+  - **[OpenAI Cookbook](https://cookbook.openai.com/)** · Evals recipes — Graders and eval runs as code
+  - **[LLM Zoomcamp](https://github.com/DataTalksClub/llm-zoomcamp)** · Evaluation module — Retrieval metrics and LLM-as-judge on your own data
+  - **[Mastering LLMs (Parlance Labs)](https://parlance-labs.com/education/)** · Evals workshops — An early version of the evals method
+- *Essays & practitioner shelves*
+  - **[Hamel & Shankar evals](https://hamel.dev/blog/posts/evals-faq/)** · Evals FAQ · LLM-as-judge · AI Evals course — The method
+  - **[Hamel & Shankar evals](https://hamel.dev/blog/posts/evals-faq/)** · AI Evals course · CI/CD for agents, retrieval evals — The paid course's lessons on eval gates
+  - **[Applied LLMs](https://applied-llms.org/)** · Tactical · evaluation and monitoring — Assertions first, a judge second
+  - **[Eval CI & prompt versioning](https://www.promptfoo.dev/docs/integrations/ci-cd/)** · Promptfoo · CI/CD integration — An eval gate that blocks a regression
+- *Blogs, podcasts & trackers*
+  - **[AI Engineer talks](https://www.youtube.com/@aiDotEngineer)** · Evals talks — Error analysis before metrics
+
+#### Agent evaluation & reliability  ·  Working
+
+**Question.** How do you evaluate something that takes 40 steps and uses tools?  
+**You have it when** you can build task + environment + checker, and report pass^k with cost — not one lucky run.  
+**Now (Nov 2026).** Agentic benchmarks are the centre of gravity in 2026; good leaderboards publish evidence labels and ranges, not points.  
+**Needs.** Tool use & the agent loop · Error analysis & LLM judges  
+**Unlocks.** Loop engineering · Evaluating coding agents · Customer support & service agents  
+
+**Papers.**
+
+- ★ [τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains](https://arxiv.org/abs/2406.12045) — Yao, Shinn, Razavi & Narasimhan (2024). Tool + user + pass^k; agent evaluation beyond the answer.
+- ★ [Holistic Agent Leaderboard: The Missing Infrastructure for AI Agent Evaluation](https://arxiv.org/abs/2510.11977) — Kapoor et al. (2025). Agent evaluation with cost, reliability and harness reported.
+- ★ [ARC-AGI-3: A New Challenge for Frontier Agentic Intelligence](https://arxiv.org/abs/2603.24621) — ARC Prize Foundation (2026). Interactive novel environments measuring sample-efficient exploration, planning and online skill acquisition where static LLMs fail.
+- [τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment](https://arxiv.org/abs/2506.07982) — Barres et al. (2025). User and agent both act on the world; the step before τ³.
+- [Measuring AI Ability to Complete Long Software Tasks](https://arxiv.org/abs/2503.14499) — Kwa et al. (2025). Task length at 50% success as the agent capability metric; the doubling-time plot.
+- [GAIA: a benchmark for General AI Assistants](https://arxiv.org/abs/2311.12983) — Mialon et al. (2023). Tasks easy for people and hard for tool-using assistants.
+- [Towards a Science of AI Agent Reliability](https://arxiv.org/abs/2602.16666) — Rabanser et al. (2026). Reliability as its own measurement, not a by-product of accuracy.
+- [MCP-Atlas: A Large-Scale Benchmark for Tool-Use Competency with Real MCP Servers](https://arxiv.org/abs/2602.00933) — Bandi et al. (2026). Tool use measured against real MCP servers.
+- [Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces](https://arxiv.org/abs/2601.11868) — Merrill et al. (2026). The live agentic benchmark for terminal work.
+- [AgentBench: Evaluating LLMs as Agents](https://arxiv.org/abs/2308.03688) — Liu et al. (2023). The first multi-environment agent benchmark (ICLR 2024); history now.
+- [Stop Comparing LLM Agents Without Disclosing the Harness](https://arxiv.org/abs/2605.23950) — Zhang et al. (2026). Harness variance can exceed model variance and flip rankings: read framework defaults before trusting a leaderboard.
+- [AI Agents That Matter](https://arxiv.org/abs/2407.01502) — Kapoor et al. (2024). Agent benchmarks ignore cost and overfit; report accuracy and dollars together.
+- [Vending-Bench: A Benchmark for Long-Term Coherence of Autonomous Agents](https://arxiv.org/abs/2502.15840) — Backlund & Petersson (2025). Run a simulated business for months of game time; agents derail in ways short tasks never show.
+- [GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks](https://arxiv.org/abs/2510.04374) — Patwardhan et al. (2025). Real deliverables from 44 occupations, graded blind by professionals.
+- [Agents' Last Exam](https://arxiv.org/abs/2606.05405) — Sun et al. (2026). A thousand long-horizon tasks across 55 fields; the hardest tier has a pass rate under 1%.
+- [Open-World Evaluations for Measuring Frontier AI Capabilities](https://arxiv.org/abs/2605.20520) — Kapoor et al. (2026). The case for long, messy real-world tasks over fixed benchmarks.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CME295](https://cme295.stanford.edu/syllabus/)** · L7 · agent evaluation — The lecture
+  - **[Stanford CS329Z](https://cs329z.stanford.edu/)** · Agent evaluation lecture — The course
+  - **[CMU 11-768](https://cmu-agents.com/)** · Agent evaluation lectures — How agent benchmarks are built
+  - **[DeepLearning.AI · Coursera · Agentic AI](https://www.deeplearning.ai/courses/agentic-ai)** · Module 4 · error analysis & trace-driven agent evals — Practical discipline for debugging agents
+  - **[DeepLearning.AI × Arize AI · Evaluating and Improving Agentic Applications](https://www.deeplearning.ai/courses/evaluating-and-improving-agentic-applications)** · Whole course · end-to-end agent evaluation & test suites — Systematic error analysis on real agent runs
+  - **[Hugging Face Learn · AI Agents Course (smolagents, LangGraph, LlamaIndex & GAIA)](https://huggingface.co/learn/agents-course/)** · Unit 4 · GAIA benchmark evaluation project — Measure a real agent on a hard benchmark
+  - **[Google × Kaggle · 5-Day AI Agents Intensive Course](https://www.kaggle.com/learn-guide/5-day-agents)** · Day 4 · agent observability, logging & evaluation — Evaluating trajectories in production
+  - **[Maven Cohort · AI Evals For Engineers & PMs](https://maven.com/parlance-labs/evals)** · Multi-turn agent trace error analysis — Finding systematic failure modes before writing graders
+- *Books*
+  - **[AI Agents in Depth](https://github.com/bojieli/ai-agent-book)** · Ch. 7 · agent evaluation — Statistics
+  - **[Evals for AI Engineers](https://www.oreilly.com/library/view/evals-for-ai/9798341660717/)** · Multi-step and agent evaluation chapters — Evaluating a pipeline, not a call
+  - **[AI Agents: Definitive Guide](https://github.com/Nicolepcx/ai-agents-the-definitive-guide)** · Ch. 8 · development and production agent evaluation — Measuring multi-step reliability and cost
+  - **[Building Applications with AI Agents](https://www.oreilly.com/library/view/building-applications-with/9781098176495/)** · Measurement and validation chapter — Testing a system that does not repeat itself
+  - **[AI Safety Atlas](https://ai-safety-atlas.com/)** · Evaluations chapter — Capability, propensity and control evaluations
+  - **[HF Agents Course (Tutorial)](https://huggingface.co/learn/agents-course/unit0/introduction)** · Unit 4 · GAIA agent evaluation capstone — Score your agent end to end on real multi-step tasks
+- *Open courses & repos*
+  - **[Google × Kaggle intensives](https://www.kaggle.com/learn-guide/5-day-genai)** · Agents day 4 · agent quality — Logs, traces and judging an agent's work
+  - **[Ng · Agentic AI](https://www.deeplearning.ai/courses/agentic-ai/)** · Module 4 · evals and error analysis for agents — Look at traces before you add features
+- *Essays & practitioner shelves*
+  - **[Anthropic engineering](https://www.anthropic.com/engineering)** · [Demystifying evals for AI agents (Jan 2026)](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) — Code, model and human graders; pass@k vs pass^k
+
+### Safety & security
+
+*How does it fail?*
+
+#### Prompt injection & agent security  ·  Core
+
+**Question.** What happens when untrusted text reaches a model that can act?  
+**You have it when** you can name the lethal trifecta, threat-model an agent, and choose a design-level defence.  
+**Now (Nov 2026).** MCP has real CVEs and a documented attack surface: tool poisoning, confused deputy, the lethal trifecta (Landscape, Nov 2026).  
+**Needs.** Tool use & the agent loop  
+**Unlocks.** Agent sandboxes, code execution & permissions · Browser & web-automation agents · Cybersecurity, SOC & vulnerability agents · Guardrails & safety training · AI governance, regulation, IP & auditability · Privacy, PII, confidential AI & unlearning  
+
+**Papers.**
+
+- ★ [Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection](https://arxiv.org/abs/2302.12173) — Greshake et al. (2023). Untrusted content becomes instructions; the core injection threat.
+- ★ [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) — Debenedetti et al. (2025). Capability control and isolation; security by architecture.
+- [Ignore Previous Prompt: Attack Techniques For Language Models](https://arxiv.org/abs/2211.09527) — Perez & Ribeiro (2022). The first systematic study of goal hijacking and prompt leaking.
+- [Universal and Transferable Adversarial Attacks on Aligned Language Models](https://arxiv.org/abs/2307.15043) — Zou et al. (2023). Optimised suffixes jailbreak aligned models, and transfer between them.
+- [AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents](https://arxiv.org/abs/2406.13352) — Debenedetti et al. (2024). A benchmark for agent security, not a checklist.
+- [StruQ: Defending Against Prompt Injection with Structured Queries](https://arxiv.org/abs/2402.06363) — Chen, Piet, Sitawarin & Wagner (2024). Separate instructions from data at the interface.
+- [The Protection of Information in Computer Systems](https://doi.org/10.1109/PROC.1975.9939) — Saltzer & Schroeder (1975). Least privilege, fail-safe defaults, complete mediation; the security primitives.
+- [The Confused Deputy: (or why capabilities might have been invented)](https://doi.org/10.1145/54289.871709) — Hardy (1988). The authority problem behind tool-using agents.
+- [Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/abs/2506.08837) — Beurer-Kellner et al. (2025). Six architectures that limit what an injected instruction can do.
+- [The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against LLM Jailbreaks and Prompt Injections](https://arxiv.org/abs/2510.09023) — Nasr et al. (2025). Twelve published defences broken by adaptive attacks; test a defence against an attacker who has read it.
+- ["Do Not Mention This to the User": Detecting and Understanding Malicious Agent Skills in the Wild](https://arxiv.org/abs/2602.06547) — Liu et al. (2026). 98,380 published agent skills scanned; 157 confirmed malicious. Skills are a supply chain (USENIX Security 2026).
+- [AutoDojo: A Generative Benchmark for Evaluating Prompt Injection Defenses in LLM Agents](https://arxiv.org/abs/2606.15057) — Ma et al. (2026). Adaptive attacks against ten defences: static benchmarks overstate robustness.
+- [Stealing Reasoning Traces from Proprietary LLM APIs](https://arxiv.org/abs/2608.09867) — Panfilov et al. (2026). Encrypted reasoning blocks could be replayed across sessions to recover hidden reasoning.
+- [MCP Security Bench (MSB): Benchmarking Attacks Against Model Context Protocol in LLM Agents](https://arxiv.org/abs/2510.15994) — Zhang et al. (2025). Benchmarks 12 attack classes across MCP tool descriptions, rug pulls, shadow servers and cross-server escalation.
+- [MCPSecBench: A Systematic Security Benchmark and Playground for Testing Model Context Protocols](https://arxiv.org/abs/2508.13220) — Yang et al. (2025). End-to-end security testbed covering 17 MCP attack vectors across host, client, transport and server layers.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS329Z](https://cs329z.stanford.edu/)** · Safety lecture — Agent threats
+  - **[Berkeley LLM Agents MOOCs](https://agenticai-learning.org/f25)** · Agent safety and security lectures — Dawn Song's own lectures on agent security
+  - **[Harvard CS 2881R](https://boazbk.github.io/mltheoryseminar/)** · Adversarial robustness and jailbreak lectures — Why robustness is hard, from the cryptography side
+  - **[Tübingen · AI Safety](https://github.com/aisa-group/tue-ai-safety-course)** · LLM and agent security lectures — Attacks on agents, taught as a subject
+  - **[ETH 263-5354](https://rycolab.io/classes/llm-s26/)** · Security and privacy lectures — Florian Tramèr on attacks and extraction
+- *Books*
+  - **[LLM Security Playbook](https://www.oreilly.com/library/view/the-developers-playbook/9781098162191/)** · Prompt injection and trust-boundary chapters — A threat model you can draw for your own app
+- *Essays & practitioner shelves*
+  - **[Security shelf](https://genai.owasp.org/llm-top-10/)** · Willison · The lethal trifecta · OWASP Top 10 2026 — Risk and checklist
+- *Blogs, podcasts & trackers*
+  - **[Simon Willison](https://simonwillison.net/)** · [Prompt-injection series · the lethal trifecta](https://simonwillison.net/series/prompt-injection/) — The attack named, explained and tracked since 2022
+
+#### Guardrails & safety training  ·  Working
+
+**Question.** What can classifiers and safety training stop — and what can they not?  
+**You have it when** you can place a guardrail, measure its false-positive cost, and explain why it does not stop injection.  
+**Needs.** Prompt injection & agent security · Preference alignment: RLHF, DPO  
+**Unlocks.** AI governance, regulation, IP & auditability  
+
+**Papers.**
+
+- ★ [Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations](https://arxiv.org/abs/2312.06674) — Inan et al. (2023). A classifier model as a guardrail; what it can and cannot stop.
+- ★ [Constitutional Classifiers: Defending against Universal Jailbreaks across Thousands of Hours of Red Teaming](https://arxiv.org/abs/2501.18837) — Sharma et al. (2025). Classifier guards trained from a constitution, red-teamed at scale.
+- [Constitutional AI: Harmlessness from AI Feedback](https://arxiv.org/abs/2212.08073) — Bai et al. (2022). Preferences from AI feedback against written principles (RLAIF).
+- [Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training](https://arxiv.org/abs/2401.05566) — Hubinger et al. (2024). Backdoored behaviour that survives safety training.
+- [Alignment faking in large language models](https://arxiv.org/abs/2412.14093) — Greenblatt et al. (2024). A model that behaves differently when it believes it is being trained.
+- [Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs](https://arxiv.org/abs/2502.17424) — Betley et al. (2025). Fine-tuning on insecure code made models broadly misaligned: narrow training has wide effects.
+- [Subliminal Learning: Language models transmit behavioral traits via hidden signals in data](https://arxiv.org/abs/2507.14805) — Cloud et al. (2025). A student inherits its teacher's traits from data that looks unrelated; a caution for distillation.
+- [Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety](https://arxiv.org/abs/2507.11473) — Korbak et al. (2025). A cross-lab position: readable reasoning is a safety tool that training choices could destroy.
+- [Persona Vectors: Monitoring and Controlling Character Traits in Language Models](https://arxiv.org/abs/2507.21509) — Chen et al. (2025). Directions in activation space that track and steer traits such as sycophancy.
+- [The Obfuscation Atlas: Mapping Where Honesty Emerges in RLVR with Deception Probes](https://arxiv.org/abs/2602.15515) — Taufeeque et al. (2026). Training against a deception probe can teach evasion or honesty; the penalties decide which (ICML 2026 honourable mention).
+- [MonitorBench: A Comprehensive Benchmark for Chain-of-Thought Monitorability in Large Language Models](https://arxiv.org/abs/2603.28590) — Wang et al. (2026). An open benchmark showing most models can lower their own monitorability on request.
+- [AI Control: Improving Safety Despite Intentional Subversion](https://arxiv.org/abs/2312.06942) — Greenblatt et al. (Redwood) (2023). Red-team vs blue-team protocols using trusted weaker monitors to catch subversion by untrusted frontier models (ICML 2024).
+- [Improving Alignment and Robustness with Circuit Breakers](https://arxiv.org/abs/2406.04313) — Zou et al. (2024). Representation rerouting interrupts harmful internal states directly, resisting unseen jailbreaks far better than refusal training.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS120](https://stanford-cs120.github.io/fall2026/)** · Reliability, robustness and alignment lectures — The research areas behind safety training
+  - **[CMU 17-645](https://mlip-cmu.github.io/)** · Safety and responsible-engineering lectures — Hazard analysis applied to ML systems
+  - **[Harvard CS 2881R](https://boazbk.github.io/mltheoryseminar/)** · Alignment, model-specification and scheming lectures — The safety research agenda, taught by a theorist now inside a lab
+  - **[Tübingen · AI Safety](https://github.com/aisa-group/tue-ai-safety-course)** · Alignment and safety-training lectures — A 2026 syllabus
+- *Books*
+  - **[ML in Production](https://mlip-cmu.github.io/book/)** · Part on responsible engineering · safety, security, fairness — Hazard analysis for systems with a model inside
+  - **[LLM Security Playbook](https://www.oreilly.com/library/view/the-developers-playbook/9781098162191/)** · Output handling and zero-trust chapters — Treat model output as untrusted input
+  - **[Building AI Agent Platforms](https://buildingaiagentplatforms.com/)** · Governance and isolation chapters — Platform-level security boundaries
+  - **[Agentic Design Patterns](https://link.springer.com/book/10.1007/978-3-032-01402-3)** · Guardrails and safety patterns — Checks as part of the design
+  - **[Hendrycks · AI Safety](https://www.aisafetybook.com/)** · Single-agent safety chapter · monitoring, robustness, alignment, systemic safety — The research map behind every guardrail
+  - **[AI Safety Atlas](https://ai-safety-atlas.com/)** · Risks and strategies chapters — The landscape of proposed mitigations
+  - **[The Alignment Problem](https://brianchristian.org/the-alignment-problem/)** · Parts I and III · prophecy; normativity — Why specifying what you want is the hard part
+  - **[ARENA 3.0 (Tutorials)](https://www.arena.education/)** · Ch. 3 · LLM evaluations and AI-control labs — Hands-on safety and agentic evaluation exercises
+  - **[Generative AI Design Patterns](https://www.oreilly.com/library/view/generative-ai-design/9798341622654/)** · Safety and guardrail patterns — The pattern-level view
+- *Open courses & repos*
+  - **[ARENA](https://github.com/callummcdougall/ARENA_3.0)** · Chapter 3 · LLM evaluations for safety — Design an eval for a model's behaviour
+  - **[BlueDot Impact](https://bluedot.org/)** · Technical AI safety syllabus — The research agenda, in reading order
+- *Essays & practitioner shelves*
+  - **[Security shelf](https://genai.owasp.org/llm-top-10/)** · OWASP Top 10 2026 — What a filter addresses
+  - **[Eugene Yan patterns](https://eugeneyan.com/writing/llm-patterns/)** · Patterns · guardrails — The pattern
+  - **[OpenAI · practical guide to agents](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf)** · Guardrails section — Layered guardrails, with a human as the fallback
+  - **[Building A Generative AI Platform](https://huyenchip.com/2024/07/25/genai-platform.html)** · Step 2 · guardrails — Input and output guardrail trade-offs
+- *Blogs, podcasts & trackers*
+  - **[Import AI](https://importai.substack.com/)** · Policy and safety items — What the labs and governments did this week
+
+### Governance & privacy
+
+*What rules and data boundaries apply?*
+
+#### AI governance, regulation, IP & auditability  ·  Working
+
+**Question.** What legal, licensing, transparency and audit duties apply when you ship an AI system?  
+**You have it when** you can classify an app under EU AI Act risk tiers and Article 50 labelling rules, audit open-weight vs open-source licences, and run a NIST AI RMF risk review with model cards and logs.  
+**Now (Nov 2026).** EU AI Act transparency and AI-content marking rules took effect in August 2026, enterprise procurement demands NIST AI RMF alignment and audit logs, and open-weight licence restrictions remain a recurring legal trap.  
+**Needs.** Prompt injection & agent security · Guardrails & safety training  
+**Unlocks.** Healthcare, clinical & medical AI · Legal, contract & compliance AI · Agentic commerce, wallets & autonomous orgs  
+
+**Papers.**
+
+- ★ [The 2025 Foundation Model Transparency Index](https://arxiv.org/abs/2512.10169) — Alexander Wan et al. (2025). Scores major AI developers across 100 transparency indicators covering data, compute, risk and downstream policies.
+- ★ [Foundational Challenges in Assuring Alignment and Safety of Large Language Models](https://arxiv.org/abs/2404.09932) — Usman Anwar et al. (2024). 18 open technical and governance challenges in auditing, assuring and regulating frontier models.
+- [The Foundation Model Transparency Index](https://arxiv.org/abs/2310.12941) — Rishi Bommasani et al. (2023). The baseline transparency benchmark that shaped regulatory disclosure debates.
+
+**Where it is taught.**
+
+- *Essays & practitioner shelves*
+  - **[NIST AI RMF & EU AI Act](https://www.nist.gov/itl/ai-risk-management-framework)** · NIST AI RMF & EU AI Act Explorer — The two primary governance frameworks engineers must map to
+  - **[Provenance shelf (EU Code · C2PA)](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content)** · EU Code of Practice & C2PA — Mandatory provenance and marking obligations
+
+#### Privacy, PII, confidential AI & unlearning  ·  Working
+
+**Question.** How do you keep sensitive user and enterprise data out of prompts, logs, model weights and training pipelines?  
+**You have it when** you can wire PII redaction and zero-data-retention APIs, explain confidential GPU TEEs and differential privacy, and say why machine unlearning cannot yet guarantee exact deletion.  
+**Now (Nov 2026).** PII scrubbing (Presidio), zero-data-retention contracts, regional residency and GPU confidential computing (TEE) are standard enterprise checkboxes; exact unlearning in LLM weights remains an open research problem.  
+**Needs.** Prompt injection & agent security · Observability & tracing  
+**Unlocks.** Personal, OS & ambient background agents · Enterprise search, copilots & knowledge workspaces · Healthcare, clinical & medical AI  
+
+**Papers.**
+
+- ★ [Privacy Issues in Large Language Models: A Survey](https://arxiv.org/abs/2312.06717) — Seth Neel & Peter Chang (2023). Clear map of memorisation, extraction attacks, inference-time privacy leakage and differential-privacy defences.
+- ★ [TOFU: A Task of Fictitious Unlearning for LLMs](https://arxiv.org/abs/2401.06121) — Pratyush Maini et al. (2024). Controlled benchmark showing how hard it is to erase specific facts from LLM weights without collateral damage.
+- [Who's Harry Potter? Approximate Unlearning in LLMs](https://arxiv.org/abs/2310.02238) — Ronen Eldan & Mark Russinovich (2023). Practical approximate unlearning recipe — and the starting point for debates over whether weights truly forget.
+- [A Survey on Privacy Risks and Protection in Large Language Models](https://arxiv.org/abs/2505.01976) — Kang Chen et al. (2025). Updated 2025 survey covering RAG leakage, agent context privacy, federated training and TEE-based serving.
+
+**Where it is taught.**
+
+- *Open courses & repos*
+  - **[Presidio & Stanford FMTI](https://github.com/microsoft/presidio)** · Microsoft Presidio & Stanford FMTI — Open-source PII detection/anonymisation and provider data-practice scores
+- *Essays & practitioner shelves*
+  - **[Local LLM shelf](https://github.com/ggml-org/llama.cpp)** · Local & on-device inference — When the cleanest privacy guarantee is never sending data off-device
+
+### Operations
+
+*What does it cost to run?*
+
+#### Observability & tracing  ·  Working
+
+**Question.** What happened on that request, and is the system healthy?  
+**You have it when** you can trace a model call and a tool call, set an SLO and an alert, and run a postmortem.  
+**Now (Nov 2026).** OpenTelemetry GenAI semantic conventions are standardizing spans across model and tool calls, while long-horizon trace debuggers (Transect) compress thousands of agent steps into root-cause views.  
+**Unlocks.** Data flywheels, HITL & continuous improvement · Code review, testing & SRE/DevOps agents · Privacy, PII, confidential AI & unlearning  
+
+**Papers.**
+
+- ★ [Hidden Technical Debt in Machine Learning Systems](https://papers.nips.cc/paper/5656-hidden-technical-debt-in-machine-learning-systems.pdf) — Sculley et al. (2015). The system is the model plus data plus glue; ML debt is real.
+- ★ [Transect: Retaining Observability for Long-Horizon LLM Agent Evaluations](https://arxiv.org/abs/2610.08364) — Pilditch et al. (2026). Structured trace-compression and diagnostic observability so engineers can audit million-token, hours-long agent trajectories.
+- [Observability for Delegated Execution in Agentic AI Systems](https://arxiv.org/abs/2606.09692) — Mishra & Sharad (2026). Telemetry architecture for tracking authority, tool invocations and causal chains across delegated multi-agent workflows.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS329S](https://stanford-cs329s.github.io/)** · Data distribution shift and monitoring notes — The origin of the book's monitoring chapters
+  - **[CMU 17-645](https://mlip-cmu.github.io/)** · MLOps, monitoring and observability lectures — Operating a model as part of a product
+  - **[Harvard CS249r](https://mlsysbook.ai/)** · Vol. III · distributed tracing & eval harnesses — Observability and SLA optimization for agents
+  - **[DeepLearning.AI × Arize AI · Evaluating and Improving Agentic Applications](https://www.deeplearning.ai/courses/evaluating-and-improving-agentic-applications)** · Tracing & span diagnostics for multi-step agents — Finding which step in a trajectory broke
+  - **[Full Stack Deep Learning · LLM Bootcamp](https://fullstackdeeplearning.com/llm-bootcamp/)** · LLMOps & production monitoring lectures — Operating LLM apps reliably in production
+- *Books*
+  - **[Huyen · Designing ML Systems](https://github.com/chiphuyen/dmls-book)** · Ch. 8–9 · data shift, monitoring, continual learning — Data shift and SLOs
+  - **[ML Systems (Reddi)](https://mlsysbook.ai)** · ML operations chapter — Monitoring and the deployment lifecycle
+  - **[ML in Production](https://mlip-cmu.github.io/book/)** · Part on operations · deployment, monitoring, MLOps — Operating a model as one component of a product
+  - **[Evals for AI Engineers](https://www.oreilly.com/library/view/evals-for-ai/9798341660717/)** · Production monitoring chapters — From offline evals to regression monitoring
+  - **[LLM Engineer's Handbook](https://github.com/PacktPublishing/LLM-Engineers-Handbook)** · Ch. 11 · MLOps and LLMOps — CI/CD, prompt monitoring and tracing
+  - **[LLMs in Production](https://www.manning.com/books/llms-in-production)** · LLMOps chapters — What to watch once it is live
+  - **[Context Engineering (García)](https://www.manning.com/books/context-engineering)** · Context-aware observability chapters — Tracing what the model actually saw on each turn
+  - **[Building AI Agent Platforms](https://buildingaiagentplatforms.com/)** · Agent telemetry and platform observability chapters — Auditing distributed agent fleets
+- *Open courses & repos*
+  - **[LLM Zoomcamp](https://github.com/DataTalksClub/llm-zoomcamp)** · Monitoring module — Dashboards and feedback for a live RAG app
+  - **[FSDL LLM Bootcamp](https://fullstackdeeplearning.com/llm-bootcamp/)** · LLMOps — Choosing a model, testing, deploying and watching it
+  - **[Vercel AI SDK](https://ai-sdk.dev/docs/introduction)** · OpenTelemetry package — Telemetry from the SDK
+- *Essays & practitioner shelves*
+  - **[Observability shelf](https://opentelemetry.io/docs/specs/semconv/gen-ai/)** · OTel GenAI conventions · Langfuse — Traces with the right attributes
+  - **[Eval CI & prompt versioning](https://www.promptfoo.dev/docs/integrations/ci-cd/)** · [Langfuse · prompt management](https://langfuse.com/docs/prompt-management/overview) — Prompt version as a trace attribute
+  - **[Building A Generative AI Platform](https://huyenchip.com/2024/07/25/genai-platform.html)** · Observability — Metrics, logs, traces
+
+#### Cost, unit economics & model lifecycle  ·  Core
+
+**Question.** What does one successful task cost — and when does the model under it disappear?  
+**You have it when** you can price $/successful task across model, cache, batch, retries and thinking tokens, and keep a migration log.  
+**Now (Nov 2026).** Per-token prices are not comparable across vendors (tokenizer inflation, billed thinking tokens); only cost per successful task on your data is. Keep a MIGRATIONS.md (Landscape, Nov 2026).  
+**Needs.** Memory maths & the KV cache  
+
+**Papers.**
+
+- ★ [Roofline: An Insightful Visual Performance Model for Multicore Architectures](https://doi.org/10.1145/1498765.1498785) — Williams, Waterman & Patterson (2009). Compute vs bandwidth; the model behind every 'why is it slow' answer.
+- ★ [Efficiently Scaling Transformer Inference](https://arxiv.org/abs/2211.05102) — Pope et al. (2022). Prefill vs decode, latency vs throughput, and the partitioning maths of serving.
+- [The ATOM Report: Measuring the Open Language Model Ecosystem](https://arxiv.org/abs/2604.07190) — Lambert & Brand (2026). Adoption data for 1,500 open models: who actually runs what.
+- [TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents](https://arxiv.org/abs/2610.22732) — Li et al. (2026). An external controller cuts coding-agent token spend by 18–31% without touching the agent.
+- [The Hidden Cost of Thinking: Energy Use and Environmental Impact of LMs Beyond Pretraining](https://arxiv.org/abs/2605.01158) — Morrison, Smith & Strubell (2026). Measures inference-time energy and latency inflation from long reasoning traces, quantifying the hidden bill of test-time scaling.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Harvard CS249r](https://mlsysbook.ai/)** · Vol. III · tokenomics & compute budgets — Multi-tenant agent scheduling and cost control
+- *Books*
+  - **[Inference Engineering](https://www.baseten.co/inference-engineering/)** · Scaling and cost chapters — Throughput, utilisation and price per token
+  - **[Building AI Agent Platforms](https://buildingaiagentplatforms.com/)** · Compute-to-cost and capacity planning chapters — Controlling token spend across teams
+- *Open courses & repos*
+  - **[Claude Cookbooks](https://github.com/anthropics/claude-cookbooks)** · cost_optimization/ · latency_optimization/ — Notebooks that measure pass rate, cost per task and time to first token
+- *Essays & practitioner shelves*
+  - **[Anthropic engineering](https://www.anthropic.com/engineering)** · [Docs · prompt caching, batch, token counting](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) — The levers
+  - **[Ahmad Osman threads](https://x.com/TheAhmadOsman/status/2057590224729911346)** · GPU Memory Math — Self-hosted cost
+  - **[Applied LLMs](https://applied-llms.org/)** · Strategic · no GPUs before product-market fit — When to buy capability and when to build it
+- *Blogs, podcasts & trackers*
+  - **[Leaderboards](https://artificialanalysis.ai/)** · Artificial Analysis — Price–quality per model
+  - **[Epoch AI](https://epoch.ai/)** · Inference-price trends — How fast a given capability gets cheaper
+  - **[OpenRouter data · State of Open Source AI](https://openrouter.ai/data/october-2026)** · Price per 1M tokens, open vs closed — Evidence for the build-vs-buy sheet
+
+## Research frontier
+
+*What is beyond text-only, static-weight, single-model systems?* The assumptions most likely to change next.
+
+### Vision-language & omni models  ·  Deep
+
+**Question.** How does an image, or speech, become tokens a language model can use?  
+**You have it when** you can explain patch embeddings, contrastive pretraining and the encoder-projector-LLM recipe.  
+**Needs.** The Transformer · Embeddings & vector spaces  
+**Unlocks.** Document AI & multimodal RAG · Speech-to-text (ASR) · Speech-to-speech & full-duplex models · Vision-language apps: images, documents, video & screens · Image & video generation in products · GUI & OS computer-use agents · World models & embodied agents (VLA)  
+
+**Papers.**
+
+- ★ [An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale](https://arxiv.org/abs/2010.11929) — Dosovitskiy et al. (2020). Patches as tokens: the Transformer becomes a vision model.
+- ★ [Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/abs/2103.00020) — Radford et al. (2021). CLIP: images and text in one embedding space, learned from captions.
+- [Visual Instruction Tuning](https://arxiv.org/abs/2304.08485) — Liu, Li, Wu & Lee (2023). Vision encoder + projector + LLM: the recipe most open VLMs follow.
+- [Flamingo: a Visual Language Model for Few-Shot Learning](https://arxiv.org/abs/2204.14198) — Alayrac et al. (2022). Interleaved vision-language pretraining; few-shot multimodal.
+- [Qwen2.5-Omni Technical Report](https://arxiv.org/abs/2503.20215) — Xu et al. (2025). One model that hears, sees, reads and speaks in real time.
+- [Moshi: a speech-text foundation model for real-time dialogue](https://arxiv.org/abs/2410.00037) — Défossez et al. (2024). Full-duplex speech dialogue without a text pipeline.
+- [Robust Speech Recognition via Large-Scale Weak Supervision](https://arxiv.org/abs/2212.04356) — Radford et al. (2022). Whisper: speech recognition as a scaled sequence-to-sequence problem.
+- [Sigmoid Loss for Language Image Pre-Training](https://arxiv.org/abs/2303.15343) — Zhai et al. (2023). SigLIP: the vision encoder inside most open vision-language models.
+- [Segment Anything](https://arxiv.org/abs/2304.02643) — Kirillov et al. (2023). A promptable segmentation model and the data engine that built it.
+- [An Introduction to Vision-Language Modeling](https://arxiv.org/abs/2405.17247) — Bordes et al. (2024). A 40-author primer: families of VLMs, how to train them, how to evaluate them.
+- [DINOv3](https://arxiv.org/abs/2508.10104) — Siméoni et al. (2025). Self-supervised vision features at 7B scale that beat text-supervised encoders on dense tasks.
+- [Qwen3.5-Omni Technical Report](https://arxiv.org/abs/2604.15804) — Qwen Team (2026). A 256k-context thinker–talker omni model: the open reference for speech-in, speech-out.
+- [SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features](https://arxiv.org/abs/2502.14786) — Tschannen et al. (Google DeepMind) (2025). Adds captioning, self-distillation and multilingual training to SigLIP; the default open vision encoder of 2025–26 VLMs.
+- [SAM 2: Segment Anything in Images and Videos](https://arxiv.org/abs/2408.00714) — Ravi et al. (Meta) (2024). Streaming memory attention extends promptable segmentation from images to real-time video tracking (ICLR 2025).
+- [SAM 3: Segment Anything with Concepts](https://arxiv.org/abs/2511.16719) — Carion et al. (Meta) (2025). Open-vocabulary concept segmentation across images and video from short text phrases or visual exemplars.
+- [Emerging Properties in Unified Multimodal Pretraining](https://arxiv.org/abs/2505.14683) — Deng et al. (ByteDance Seed) (2025). Open 7B-active Mixture-of-Transformer-Experts unifying multimodal understanding, editing and generation with emergent world-manipulation.
+- [Janus-Pro: Unified Multimodal Understanding and Generation with Data and Model Scaling](https://arxiv.org/abs/2501.17811) — Chen et al. (DeepSeek) (2025). Decouples visual encoding paths for understanding vs generation inside one shared autoregressive Transformer.
+- [Beyond Language Modeling: An Exploration of Multimodal Pretraining](https://arxiv.org/abs/2603.03276) — Tong et al. (2026). Controlled scaling laws for unified autoregressive + diffusion (Transfusion) multimodal pretraining with Representation Autoencoders and MoE.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS231n](https://cs231n.github.io/)** · ViT & multimodal lectures — Vision side
+  - **[Stanford CME296](https://cme296.stanford.edu/)** · Large vision model lectures — How vision encoders and generators are scaled
+  - **[MIT MAS.S60](https://mit-mi.github.io/mmai-course/spring2026/)** · Whole course · alignment, fusion, large multimodal models — The principles under vision-language and omni models
+  - **[Berkeley CS294-158](https://sites.google.com/view/berkeley-cs294-158-sp24/home)** · Self-supervised and multimodal lectures — Representation learning that feeds vision-language models
+  - **[Waterloo CS886](https://cs.uwaterloo.ca/~wenhuche/teaching/cs886/)** · Vision-language model sessions — CLIP to LLaVA in sequence
+- *Books*
+  - **[Hands-On LLMs](https://www.llm-book.com/)** · Multimodal LLMs chapter — Practical
+  - **[Foundations of Computer Vision](https://visionbook.mit.edu/)** · Representation learning and vision-and-language chapters — How a picture becomes something a language model can read
+  - **[Hands-On Generative AI](https://github.com/genaibook/genaibook)** · CLIP and audio chapters — Text–image and speech models in practice
+  - **[Vision Language Models](https://www.oreilly.com/library/view/vision-language-models/9798341624030/)** · The whole book · architectures, fine-tuning, deployment — The first practitioner book on VLMs
+  - **[MiniMind (Repo)](https://github.com/jingyaogong/minimind)** · MiniMind-V extension — Attaching a vision encoder to your own small LM
+  - **[LeRobot (Repo)](https://github.com/huggingface/lerobot)** · Vision-action conditioning pipelines — Connecting camera streams and language goals to control
+- *Videos & visual guides*
+  - **[Umar Jamil](https://www.youtube.com/@umarjamilai)** · Coding a multimodal model (PaliGemma) from scratch — A vision-language model end to end
+  - **[Yannic Kilcher](https://www.youtube.com/@YannicKilcher)** · CLIP and DALL·E walkthroughs — The contrastive idea explained
+- *Essays & practitioner shelves*
+  - **[Hugging Face guides](https://huggingface.co/blog)** · Vision Language Models explained — Open-model view
+
+### Diffusion language models  ·  Deep
+
+**Question.** What if text generation is denoising rather than next-token prediction?  
+**You have it when** you can explain masked-diffusion LMs and what parallel decoding trades away.  
+**Now (Nov 2026).** Block Diffusion (BD3-LMs) and Fast-dLLM v2 bring KV caching and parallel block decoding to masked diffusion LMs, closing the speed and perplexity gap to autoregressive models.  
+**Needs.** Deep generative models: VAE, GAN, diffusion · Pretrain-then-finetune: BERT, GPT, T5  
+
+**Papers.**
+
+- ★ [Large Language Diffusion Models](https://arxiv.org/abs/2502.09992) — Li et al. (2025). Diffusion LMs; a non-autoregressive generation path.
+- ★ [Block Diffusion: Interpolating Between Autoregressive and Diffusion Language Models](https://arxiv.org/abs/2503.09573) — Arriola et al. (2025). Autoregressive across blocks, parallel diffusion inside each block (ICLR 2025 Oral): restores KV caching and arbitrary-length generation.
+- [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239) — Ho, Jain & Abbeel (2020). Diffusion; the generative paradigm outside autoregressive LMs.
+- [Discrete Diffusion Modeling by Estimating the Ratios of the Data Distribution](https://arxiv.org/abs/2310.16834) — Lou, Meng & Ermon (2023). SEDD: the first discrete diffusion model to rival GPT-2 on text (ICML 2024 best paper).
+- [Simple and Effective Masked Diffusion Language Models](https://arxiv.org/abs/2406.07524) — Sahoo et al. (2024). Masked diffusion reduced to a weighted masked-LM loss.
+- [Mercury: Ultra-Fast Language Models Based on Diffusion](https://arxiv.org/abs/2506.17298) — Inception Labs (2025). The first commercial diffusion LLM: over a thousand tokens per second.
+- [The Flexibility Trap: Rethinking the Value of Arbitrary Order in Diffusion Language Models](https://arxiv.org/abs/2601.15165) — Ni et al. (2026). Any-order decoding hurts diffusion LMs at reasoning; plain left-to-right GRPO does better (ICML 2026 outstanding paper).
+- [DiffusionGemma Technical Report](https://arxiv.org/abs/2608.00146) — Taïga et al. (2026). An open diffusion LM converted from Gemma 4 at under 10% of the original training tokens.
+- [Dream 7B: Diffusion Large Language Models](https://arxiv.org/abs/2508.15487) — Ye et al. (2025). Open 7B diffusion LM initialised from AR weights with context-adaptive noise rescheduling, excelling at constraint-satisfaction planning.
+- [Fast-dLLM: Training-free Acceleration of Diffusion LLM by Enabling KV Cache and Parallel Decoding](https://arxiv.org/abs/2505.22618) — Wu et al. (NVIDIA) (2025). Block-wise approximate KV caching plus confidence-aware parallel decoding yields up to 27× faster diffusion LM inference (ICLR 2026).
+- [Fast-dLLM v2: Efficient Block-Diffusion LLM](https://arxiv.org/abs/2509.26328) — Wu et al. (NVIDIA) (2025). Adapts a pretrained AR model into a block-diffusion LLM with ~1B tokens, matching AR accuracy at ~2.5× decoding throughput.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CME295](https://cme295.stanford.edu/syllabus/)** · L8 · Diffusion LLMs — The lecture
+  - **[MIT 6.S184](https://diffusion.csail.mit.edu/)** · Discrete diffusion lecture (2026) — The same framework applied to tokens
+- *Books*
+  - **[Principles of Diffusion Models](https://the-principles-of-diffusion-models.github.io/)** · Discrete diffusion chapter (v3) — The bridge from image diffusion to diffusion language models
+  - **[Flow Matching & Diffusion notes](https://arxiv.org/abs/2506.02070)** · Discrete diffusion section (v3) — The same framework on tokens
+  - **[HF Diffusion Class (Tutorial)](https://github.com/huggingface/diffusion-models-class)** · Foundations for discrete & masked diffusion — The denoising mechanics discrete diffusion LMs adapt
+- *Blogs, podcasts & trackers*
+  - **[Ahead of AI](https://magazine.sebastianraschka.com/)** · [2026 paper list · diffusion LMs](https://magazine.sebastianraschka.com/p/llm-research-papers-2026-part1) — Recent work
+
+### World models & embodied agents (VLA)  ·  Deep
+
+**Question.** How do models predict the physical world and act in it?  
+**You have it when** you can contrast a VLA (tokens are actions) with a predictive world model used for planning.  
+**Now (Nov 2026).** Generalist world models (Cosmos 3, V-JEPA 2) now couple simulation with reasoning and action, while open-world VLAs like π0.7 transfer zero-shot across unseen robot tasks.  
+**Needs.** Vision-language & omni models · Reinforcement learning basics  
+**Unlocks.** Embodied robotics & spatial/XR assistants · Playable neural worlds & AI-native games  
+
+**Papers.**
+
+- ★ [RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control](https://arxiv.org/abs/2307.15818) — Brohan et al. (2023). A VLM whose output tokens are robot actions.
+- ★ [π0: A Vision-Language-Action Flow Model for General Robot Control](https://arxiv.org/abs/2410.24164) — Black et al. (2024). A VLA with a flow-matching action head; the open robotics foundation model.
+- ★ [Cosmos 3: Omnimodal World Models for Physical AI](https://arxiv.org/abs/2606.02800) — NVIDIA (2026). Unifies world generation, physical reasoning and action prediction inside one omnimodal world foundation model.
+- [V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning](https://arxiv.org/abs/2506.09985) — Assran et al. (2025). A predictive world model from video, used for planning.
+- [A Path Towards Autonomous Machine Intelligence](https://openreview.net/forum?id=BZ5a1r-kVsf) — LeCun (2022). The position paper behind JEPA: predict in representation space, not pixels or tokens.
+- [Mastering Diverse Domains through World Models](https://arxiv.org/abs/2301.04104) — Hafner et al. (2023). DreamerV3: one world-model algorithm, fixed hyperparameters, across 150 tasks.
+- [Genie: Generative Interactive Environments](https://arxiv.org/abs/2402.15391) — Bruce et al. (2024). A playable world learned from unlabelled video.
+- [OpenVLA: An Open-Source Vision-Language-Action Model](https://arxiv.org/abs/2406.09246) — Kim et al. (2024). The open vision-language-action baseline that can be fine-tuned on one GPU.
+- [GR00T N1: An Open Foundation Model for Generalist Humanoid Robots](https://arxiv.org/abs/2503.14734) — Bjorck et al. (2025). A dual-system VLA: a slow vision-language model plus a fast diffusion action head.
+- [π0.5: a Vision-Language-Action Model with Open-World Generalization](https://arxiv.org/abs/2504.16054) — Physical Intelligence (2025). A robot policy that cleans kitchens it has never seen.
+- [Video models are zero-shot learners and reasoners](https://arxiv.org/abs/2509.20328) — Wiedemer et al. (2025). Veo 3 solves vision tasks it was never trained for: a claim that video models are vision's GPT-3 moment.
+- [π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities](https://arxiv.org/abs/2604.15483) — Physical Intelligence (2026). Richer conditioning gives zero-shot transfer across robot bodies.
+- [Cosmos World Foundation Model Platform for Physical AI](https://arxiv.org/abs/2501.03575) — NVIDIA (2025). Open pre-trained diffusion and autoregressive world foundation models + visual tokenizers built for robotics and autonomous vehicles.
+- [World Simulation with Video Foundation Models for Physical AI](https://arxiv.org/abs/2511.00062) — NVIDIA (2025). Cosmos-Predict2.5 and Transfer2.5: flow-based world simulation with RL post-training for physically consistent synthetic robot rollouts.
+- [Interactive World Simulation with Cosmos for Physical AI](https://arxiv.org/abs/2611.06627) — NVIDIA (2026). Real-time closed-loop interactive world simulation for evaluating and training embodied policies before touching hardware.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS25](https://web.stanford.edu/class/cs25/)** · Robotics / world-model talks — From the authors
+  - **[Berkeley LLM Agents MOOCs](https://agenticai-learning.org/f25)** · Agentic AI MOOC (F25) — Embodied-agent lectures
+  - **[Stanford CS224R](https://cs224r.stanford.edu/)** · Model-based RL and robot-learning lectures — From policies to learned world models
+  - **[Berkeley CS285](https://rail.eecs.berkeley.edu/deeprlcourse/)** · Model-based RL lectures — Planning with a learned model
+  - **[NYU DS-GA 1008](https://atcold.github.io/NYU-DLSP21/)** · Self-supervised learning and world-model lectures — The thinking behind JEPA
+- *Books*
+  - **[LeRobot (Repo)](https://github.com/huggingface/lerobot)** · VLA & diffusion-policy training tutorials — The practical open entry point to embodied AI and robot policies
+
+### Automated research & open-ended discovery  ·  Deep
+
+**Question.** Can agent loops discover new algorithms and run science?  
+**You have it when** you can say what an evaluator must guarantee for an evolutionary LLM loop to find something real.  
+**Now (Nov 2026).** Test-time RL (TTT-Discover) now trains on a single scientific problem to find new state-of-the-art kernels and algorithms, while Agentic Scientist loops automate full hypothesis-to-paper cycles.  
+**Needs.** Loop engineering  
+
+**Papers.**
+
+- ★ [AlphaEvolve: A coding agent for scientific and algorithmic discovery](https://arxiv.org/abs/2506.13131) — Novikov et al. (2025). An evolutionary loop of LLM proposals and automatic evaluators that found new algorithms.
+- ★ [The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery](https://arxiv.org/abs/2408.06292) — Lu et al. (2024). An end-to-end research loop: idea → experiment → paper → review.
+- ★ [Learning to Discover at Test Time](https://arxiv.org/abs/2601.16175) — Yuksekgonul et al. (2026). TTT-Discover (ICML 2026): runs RL at test time on a single open scientific or kernel problem, beating frozen frontier models.
+- [Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents](https://arxiv.org/abs/2505.22954) — Zhang et al. (2025). Agents that rewrite their own code and keep what scores better.
+- [Automated Design of Agentic Systems](https://arxiv.org/abs/2408.08435) — Hu, Lu & Clune (2024). A meta-agent that writes new agent designs in code.
+- [Mathematical discoveries from program search with large language models](https://www.nature.com/articles/s41586-023-06924-6) — Romera-Paredes et al. (2023). FunSearch: an LLM plus an evaluator found new results in combinatorics; AlphaEvolve's ancestor.
+- [MLE-bench: Evaluating Machine Learning Agents on Machine Learning Engineering](https://arxiv.org/abs/2410.07095) — Chan et al. (2024). 75 Kaggle competitions as an agent benchmark.
+- [RE-Bench: Evaluating frontier AI R&D capabilities of language model agents against human experts](https://arxiv.org/abs/2411.15114) — Wijk et al. (2024). Seven open-ended ML research tasks with human-expert baselines at matched time budgets.
+- [PaperBench: Evaluating AI's Ability to Replicate AI Research](https://arxiv.org/abs/2504.01848) — Starace et al. (2025). Replicate 20 ICML papers from scratch, graded against author-written rubrics.
+- [The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search](https://arxiv.org/abs/2504.08066) — Yamada et al. (2025). The first fully AI-written paper to pass peer review at a workshop.
+- [ShinkaEvolve: Towards Open-Ended And Sample-Efficient Program Evolution](https://arxiv.org/abs/2509.19349) — Lange, Imajuku & Cetin (2025). An open-source evolutionary coding loop that needs far fewer evaluations than AlphaEvolve.
+- [The Agentic Scientist: Orchestrating Coding Agents for Automated Scientific (Co-)Discovery](https://arxiv.org/abs/2610.18933) — Lange et al. (2026). The AI Scientist rebuilt around coding agents, with a human in the loop.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS329A](https://cs329a.stanford.edu/)** · Open-ended search lectures — The course
+- *Books*
+  - **[modded-nanogpt (Repo)](https://github.com/KellerJordan/modded-nanogpt)** · Record log and automated experiment workflow — The benchmark loop Karpathy's autoresearch builds directly on
+- *Videos & visual guides*
+  - **[nanochat / autoresearch](https://github.com/karpathy/nanochat)** · [autoresearch](https://github.com/karpathy/autoresearch) — A small, readable example
+- *Blogs, podcasts & trackers*
+  - **[Dwarkesh Podcast](https://www.dwarkesh.com/)** · Interviews on automating AI research — The claim, and the people who doubt it
+
+### Continual learning & test-time training  ·  Deep
+
+**Question.** How do models keep learning after pretraining without catastrophic forgetting or exploding KV caches?  
+**You have it when** you can explain test-time training (updating fast weights on the context), conditional memory modules, and why bridging static parametric weights with lifelong memory is the next paradigm shift.  
+**Now (Nov 2026).** Test-time training (TTT-E2E, In-Place TTT), Titans/Nested Learning and Engram conditional memory show that updating fast parameters or O(1) memory tables at inference time can rival long-context attention.  
+**Needs.** Hybrid & sub-quadratic architectures · Position & long context · Pretrain-then-finetune: BERT, GPT, T5  
+**Unlocks.** Continual-learning & ephemeral software  
+
+**Papers.**
+
+- ★ [Learning to (Learn at Test Time): RNNs with Expressive Hidden States](https://arxiv.org/abs/2407.04620) — Yu Sun et al. (2024). Makes the hidden state itself a small neural network trained by self-supervised gradient steps at test time.
+- ★ [Continual Learning for Large Language Models: A Survey](https://arxiv.org/abs/2402.01364) — Tongtong Wu et al. (2024). Surveys continual pretraining, instruction tuning, alignment and model editing vs RAG.
+- [Titans: Learning to Memorize at Test Time](https://arxiv.org/abs/2501.00663) — Behrouz, Zhong & Mirrokni (2024). A neural long-term memory module updated by surprise gradients at inference time (NeurIPS 2025), scaling beyond 2M tokens.
+- [Nested Learning: The Illusion of Deep Learning Architectures](https://arxiv.org/abs/2512.24695) — Behrouz et al. (2025). Frames architectures and optimisers as nested multi-timescale associative memories (NeurIPS 2025) to address continual learning.
+- [End-to-End Test-Time Training for Long Context](https://arxiv.org/abs/2512.23675) — Tandon et al. (2025). Compresses long context into fast weights via end-to-end meta-learned test-time gradient steps instead of growing a KV cache.
+- [Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models](https://arxiv.org/abs/2601.07372) — Cheng et al. (DeepSeek) (2026). Engram: O(1) hashed N-gram memory tables paired with MoE as a second axis of sparsity (ACL 2026); offloads static recall out of attention.
+- [In-Place Test-Time Training](https://arxiv.org/abs/2604.06169) — Feng et al. (2026). Turns existing MLP blocks into test-time fast-weight learners without changing the Transformer backbone (ICLR 2026 Oral).
+
+**Where it is taught.**
+
+- *Open courses & repos*
+  - **[TTT-LM PyTorch](https://github.com/test-time-training/ttt-lm-pytorch)** · TTT-LM PyTorch repo — Reference implementation of test-time training layers
+- *Blogs, podcasts & trackers*
+  - **[Ahead of AI](https://magazine.sebastianraschka.com/)** · 2026 research papers · memory & TTT — Summaries of Engram, Titans and test-time adaptation
+
+## Paper lineages
+
+How the load-bearing papers build on each other. The timeline view draws these as lines.
+
+- **The Transformer line.** From a neural LM to GPT-4: each step keeps the previous one's core and scales it.  
+  [Neural LM](https://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf) (2003) → [Attention (Bahdanau)](https://arxiv.org/abs/1409.0473) (2015) → [Transformer](https://arxiv.org/abs/1706.03762) (2017) → [GPT-1](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf) (2018) → [GPT-2](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) (2019) → [GPT-3](https://arxiv.org/abs/2005.14165) (2020) → [InstructGPT](https://arxiv.org/abs/2203.02155) (2022) → [GPT-4](https://arxiv.org/abs/2303.08774) (2023) → [Llama 3](https://arxiv.org/abs/2407.21783) (2024)
+- **The scaling line.** Budgets, not intuitions: how big, how many tokens, how sparse.  
+  [Scaling laws](https://arxiv.org/abs/2001.08361) (2020) → [Chinchilla](https://arxiv.org/abs/2203.15556) (2022) → [LLaMA](https://arxiv.org/abs/2302.13971) (2023) → [Mixtral](https://arxiv.org/abs/2401.04088) (2024) → [DeepSeek-V3](https://arxiv.org/abs/2412.19437) (2024) → [Engram (cond. memory)](https://arxiv.org/abs/2601.07372) (2026) → [Nemotron 3](https://arxiv.org/abs/2604.12374) (2026) → [DeepSeek-V4](https://arxiv.org/abs/2606.19348) (2026)
+- **The alignment line.** Preferences become a loss; then the reward model disappears.  
+  [Deep RL from prefs](https://arxiv.org/abs/1706.03741) (2017) → [Summarize from feedback](https://arxiv.org/abs/2009.01325) (2020) → [InstructGPT](https://arxiv.org/abs/2203.02155) (2022) → [Constitutional AI](https://arxiv.org/abs/2212.08073) (2022) → [DPO](https://arxiv.org/abs/2305.18290) (2023) → [Tulu 3](https://arxiv.org/abs/2411.15124) (2024)
+- **The reasoning line.** From 'think step by step' to RL that pays for correct answers.  
+  [GSM8K](https://arxiv.org/abs/2110.14168) (2021) → [Chain of thought](https://arxiv.org/abs/2201.11903) (2022) → [Self-consistency](https://arxiv.org/abs/2203.11171) (2022) → [Let's verify step by step](https://arxiv.org/abs/2305.20050) (2023) → [Test-time compute](https://arxiv.org/abs/2408.03314) (2024) → [GRPO (DeepSeekMath)](https://arxiv.org/abs/2402.03300) (2024) → [DeepSeek-R1](https://arxiv.org/abs/2501.12948) (2025) → [DAPO](https://arxiv.org/abs/2503.14476) (2025) → [Absolute Zero (AZR)](https://arxiv.org/abs/2505.03335) (2025) → [GSPO](https://arxiv.org/abs/2507.18071) (2025) → [Nemotron-Cascade 2](https://arxiv.org/abs/2603.19220) (2026)
+- **Retrieval → context.** From finding passages to engineering the whole window.  
+  [BM25](https://doi.org/10.1561/1500000019) (2009) → [DPR](https://arxiv.org/abs/2004.04906) (2020) → [RAG](https://arxiv.org/abs/2005.11401) (2020) → [Lost in the middle](https://arxiv.org/abs/2307.03172) (2023) → [MemGPT](https://arxiv.org/abs/2310.08560) (2023) → [Context-eng. survey](https://arxiv.org/abs/2507.13334) (2025) → [Context Rot](https://research.trychroma.com/context-rot) (2025) → [ACE](https://arxiv.org/abs/2510.04618) (2025) → [Recursive LMs](https://arxiv.org/abs/2512.24601) (2025)
+- **Agents → harness → loop → graph.** The ladder, in papers: the unit being engineered keeps growing.  
+  [ReAct](https://arxiv.org/abs/2210.03629) (2022) → [Reflexion](https://arxiv.org/abs/2303.11366) (2023) → [Self-Refine](https://arxiv.org/abs/2303.17651) (2023) → [SWE-agent](https://arxiv.org/abs/2405.15793) (2024) → [AlphaEvolve](https://arxiv.org/abs/2506.13131) (2025) → [Better harnesses](https://arxiv.org/abs/2607.08938) (2026) → [Graph-eng. survey](https://arxiv.org/abs/2608.21156) (2026) → [Loop engineering](https://arxiv.org/abs/2608.21884) (2026)
+- **The efficiency line.** Memory, not FLOPs, is the bottleneck — kernels and caches follow.  
+  [Roofline](https://doi.org/10.1145/1498765.1498785) (2009) → [FlashAttention](https://arxiv.org/abs/2205.14135) (2022) → [PagedAttention (vLLM)](https://arxiv.org/abs/2309.06180) (2023) → [Mooncake](https://arxiv.org/abs/2407.00079) (2024) → [FlashAttention-3](https://arxiv.org/abs/2407.08608) (2024) → [FlashInfer](https://arxiv.org/abs/2501.01005) (2025) → [EAGLE-3](https://arxiv.org/abs/2503.01840) (2025) → [FlashAttention-4](https://arxiv.org/abs/2603.05451) (2026) → [Speculative Spec. Dec.](https://arxiv.org/abs/2603.03251) (2026)
+- **Beyond attention.** Recurrence returns, then merges with attention.  
+  [Linear attention](https://arxiv.org/abs/2006.16236) (2020) → [S4](https://arxiv.org/abs/2111.00396) (2021) → [Mamba](https://arxiv.org/abs/2312.00752) (2023) → [Mamba-2](https://arxiv.org/abs/2405.21060) (2024) → [Gated DeltaNet](https://arxiv.org/abs/2412.06464) (2024) → [Titans (test-time mem)](https://arxiv.org/abs/2501.00663) (2024) → [Mamba-3](https://arxiv.org/abs/2603.15569) (2026) → [Nemotron 3](https://arxiv.org/abs/2604.12374) (2026) → [Gated DeltaNet-2](https://arxiv.org/abs/2605.22791) (2026) → [Qwen3.8-Next](https://arxiv.org/abs/2608.30320) (2026)
+- **The interpretability line.** From circuits drawn by hand to features found by dictionary learning, then whole computations traced.  
+  [Circuits](https://transformer-circuits.pub/2021/framework/index.html) (2021) → [Superposition](https://arxiv.org/abs/2209.10652) (2022) → [Towards Monosemanticity](https://transformer-circuits.pub/2023/monosemantic-features/index.html) (2023) → [Scaling Monosemanticity](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html) (2024) → [Biology of an LLM](https://transformer-circuits.pub/2025/attribution-graphs/biology.html) (2025) → [Circuit Tracing](https://transformer-circuits.pub/2025/attribution-graphs/methods.html) (2025) → [Mech. data attribution](https://arxiv.org/abs/2601.21996) (2026) → [VLM Circuit Tracing](https://arxiv.org/abs/2602.20330) (2026)
+- **The diffusion line.** Denoising learns images; then the same idea, made discrete and block-cached, learns text.  
+  [DDPM](https://arxiv.org/abs/2006.11239) (2020) → [Score SDEs](https://arxiv.org/abs/2011.13456) (2020) → [Latent diffusion](https://arxiv.org/abs/2112.10752) (2021) → [Flow matching](https://arxiv.org/abs/2210.02747) (2022) → [SEDD](https://arxiv.org/abs/2310.16834) (2023) → [MDLM](https://arxiv.org/abs/2406.07524) (2024) → [LLaDA](https://arxiv.org/abs/2502.09992) (2025) → [Block Diffusion](https://arxiv.org/abs/2503.09573) (2025) → [Fast-dLLM](https://arxiv.org/abs/2505.22618) (2025) → [Mercury](https://arxiv.org/abs/2506.17298) (2025) → [DiffusionGemma](https://arxiv.org/abs/2608.00146) (2026)
+- **The evaluation line.** From multiple-choice knowledge to hours-long interactive tasks: the benchmark keeps moving to where models still fail.  
+  [MMLU](https://arxiv.org/abs/2009.03300) (2020) → [HumanEval](https://arxiv.org/abs/2107.03374) (2021) → [HELM](https://arxiv.org/abs/2211.09110) (2022) → [SWE-bench](https://arxiv.org/abs/2310.06770) (2023) → [GAIA](https://arxiv.org/abs/2311.12983) (2023) → [τ-bench](https://arxiv.org/abs/2406.12045) (2024) → [FrontierMath](https://arxiv.org/abs/2411.04872) (2024) → [METR time horizons](https://arxiv.org/abs/2503.14499) (2025) → [SWE-Bench Pro](https://arxiv.org/abs/2509.16941) (2025) → [Terminal-Bench](https://arxiv.org/abs/2601.11868) (2026) → [ARC-AGI-3](https://arxiv.org/abs/2603.24621) (2026) → [Agents' Last Exam](https://arxiv.org/abs/2606.05405) (2026)
+- **Test-time learning & conditional memory.** Moving beyond static weights and quadratic KV caches: fast weights updated at test time and O(1) memory lookups.  
+  [Titans (test-time mem)](https://arxiv.org/abs/2501.00663) (2024) → [Nested Learning](https://arxiv.org/abs/2512.24695) (2025) → [TTT-E2E](https://arxiv.org/abs/2512.23675) (2025) → [Engram (cond. memory)](https://arxiv.org/abs/2601.07372) (2026) → [TTT-Discover](https://arxiv.org/abs/2601.16175) (2026) → [In-Place TTT](https://arxiv.org/abs/2604.06169) (2026)
+- **The agentic RL line.** Training the model inside real multi-turn tool and code environments instead of only prompting it.  
+  [SWE-Gym](https://arxiv.org/abs/2412.21139) (2024) → [SWE-RL](https://arxiv.org/abs/2502.18449) (2025) → [RAGEN](https://arxiv.org/abs/2504.20073) (2025) → [Kimi K2](https://arxiv.org/abs/2507.20534) (2025) → [Self-Play SWE-RL](https://arxiv.org/abs/2512.18552) (2025) → [Agent World Model](https://arxiv.org/abs/2602.10090) (2026) → [RAGEN-2](https://arxiv.org/abs/2604.06268) (2026) → [Skill Self-Play](https://arxiv.org/abs/2607.22529) (2026)
+- **World models & physical AI.** From representation prediction and video simulation to generalist robot foundation models.  
+  [JEPA](https://openreview.net/forum?id=BZ5a1r-kVsf) (2022) → [RT-2](https://arxiv.org/abs/2307.15818) (2023) → [Genie](https://arxiv.org/abs/2402.15391) (2024) → [π0](https://arxiv.org/abs/2410.24164) (2024) → [Cosmos 1](https://arxiv.org/abs/2501.03575) (2025) → [V-JEPA 2](https://arxiv.org/abs/2506.09985) (2025) → [π0.7](https://arxiv.org/abs/2604.15483) (2026) → [Cosmos 3](https://arxiv.org/abs/2606.02800) (2026) → [Interactive Cosmos](https://arxiv.org/abs/2611.06627) (2026)
+
+## Eras and events
+
+- **Statistical ML** (1940–2011): Hand-designed features; SVMs, trees, n-grams.
+- **Deep learning** (2012–2016): GPUs + backprop: AlexNet, word2vec, seq2seq, ResNet.
+- **Transformers & pretraining** (2017–2019): Attention, then BERT and GPT-2: pretrain once, adapt everywhere.
+- **Scale** (2020–2021): GPT-3, scaling laws, in-context learning.
+- **Alignment & chat** (2022–2023): InstructGPT → ChatGPT; RAG and agents begin.
+- **Reasoning & open weights** (2024–2025): RL with verifiable rewards, test-time compute, open frontier models.
+- **Agents & harnesses** (2025–2026): Context → harness → loop → graph engineering.
+
+Events on the timeline: ChatGPT (2022-11) · GPT-4 (2023-03) · o1 · reasoning models (2024-09) · MCP launched (2024-11) · DeepSeek-R1 open (2025-01) · Claude Code preview (2025-02) · “Context engineering” (2025-06) · Engram · cond. memory (2026-01) · “Harness engineering” (2026-02) · FlashAttention-4 · A2A 1.0 (2026-03) · DeepSeek-V4 open (2026-04) · “Loop engineering” · Cosmos 3 (2026-06) · MCP 2026-07-28 (2026-07) · “Graph engineering” (2026-07) · GPT-6 (2026-09).
+
+## What people build with LLMs (November 2026)
+
+Application areas ranked by evidence of spend and adoption, not hype. **[P]** = read in the primary source · **[S]** = press or estimator figure · **[C]** = sources conflict. Sources: [Menlo Ventures · 2026: The State of Enterprise AI (3 Nov 2026)](https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf) · [a16z · Top 100 Gen AI Consumer Apps, 7th edition (5 Oct 2026)](https://a16z.com/100-gen-ai-apps-7/) · [Ramp AI Index (11 Nov 2026, October data)](https://ramp.com/data/ai-index-nov-2026) · [Anthropic Economic Index · March 2026 report](https://anthropic.com/research/economic-index-march-2026-report) · [NBER w34255 · How People Use ChatGPT (Sep 2025)](https://www.nber.org/papers/w34255).
+
+- Enterprise AI spend went from $33B (2025) to $176.8B (Sep 2026). Coding ($34.0B) and workplace assistants ($25.0B) are 76% of application spend [P, Menlo].
+- Why those two win: an agent needs an environment it can act in, complete context, and results it can verify. Code and connected work apps have all three [P, Menlo].
+- Agents are about 80% of OpenRouter tokens. Builders adopting code sandboxes rose 11% → 40%, search tools 5% → 30%, browser infrastructure 4% → 14% [P, Menlo].
+- Engineering is 72% of classified business AI spend; customer support jumped from 0.8% to 13.3% between June and October 2026 [P, Ramp].
+- Enterprise LLM API spend: Anthropic 55%, OpenAI 31%, Google 9%. Open models are 19% of tokens but 4% of spend; only 10% of builders post-train [P, Menlo].
+- Consumers: only 4.5% of US consumers pay for ChatGPT, Gemini or Claude. Most ChatGPT use is practical guidance, information and writing; Claude.ai is 35% computer and maths tasks [P, a16z · Anthropic EI].
+- YC: horizontal 'do-anything agent' startups fell from about half of S25 to about 10% of S26; founders moved to regulated verticals and agent infrastructure [S, blog estimates].
+
+| # | Area | Maturity | The number that proves it | Leaders | The stack (map topics) | The hard part |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | **Coding & software engineering** — Agents that read a repo, plan, edit files, run tests and open PRs: IDE, terminal, background and code-review agents. | mainstream | $34.0B enterprise coding spend, 7.7× in a year (Menlo, Nov 2026) | Claude Code · OpenAI Codex · Cursor · Cognition (Devin, Windsurf) · Factory · GitHub Copilot | Coding-agent harnesses, Evaluating coding agents, Tool use & the agent loop, Harness engineering, Loop engineering, Context engineering, Agent memory, Protocols & skills: MCP, A2A, Cost, unit economics & model lifecycle, Error analysis & LLM judges | Long-horizon reliability, context on large repos, sandboxed execution, review burden, evals that survive model upgrades, token cost. |
+| 2 | **Workplace assistants & copilots** — Claude, ChatGPT and Gemini enterprise seats, Microsoft 365 Copilot, meeting note-takers, writing assistants. | mainstream | $25.0B spend; Microsoft 365 Copilot passed 30M paid seats (Jul 2026) | ChatGPT Work/Enterprise · Claude (Cowork) · Gemini · Microsoft 365 Copilot · Notion AI · Superhuman · Granola | Structured output & function calling, Routing, caching & the gateway, RAG pipelines, Query understanding & agentic RAG, Agent memory, Protocols & skills: MCP, A2A, Context engineering, Guardrails & safety training, AI product & UX: streaming, generative UI, trust | Permission-aware connectors, real usage vs seats bought, proving ROI, data leakage. |
+| 3 | **Customer support & service agents** — Agents that resolve tickets end to end across chat, email and voice, following policy and calling business APIs. | mainstream | Support went from 0.8% to 13.3% of business AI spend in four months (Ramp, Oct 2026) | Sierra · Decagon · Intercom Fin · Salesforce Agentforce · Zendesk AI · Parloa | Tool use & the agent loop, Workflow patterns, durable execution & human-in-the-loop, RAG pipelines, Query understanding & agentic RAG, Harness engineering, Agent memory, Real-time voice agents, Error analysis & LLM judges, Agent evaluation & reliability, Guardrails & safety training, Observability & tracing, Cost, unit economics & model lifecycle | Following policy under pressure, pass^k reliability, resolution rate vs hallucination, clean escalation to a human, outcome-based pricing. |
+| 4 | **Clinical AI: scribes, evidence, patient calls** — Ambient note-taking, point-of-care evidence search, coding and billing, patient phone agents. | growing | $3.7B, the largest vertical; an estimated 50–60% of US physicians use OpenEvidence | Abridge · Microsoft Dragon Copilot · OpenEvidence · Ambience · Heidi · Nabla · Hippocratic AI | Speech-to-text (ASR), Document AI & multimodal RAG, RAG pipelines, Evaluating RAG, Error analysis & LLM judges, Guardrails & safety training, Real-time voice agents, Observability & tracing | HIPAA and PHI handling, hallucination in clinical notes, EHR (Epic) integration, proving time saved. |
+| 5 | **App builders ("vibe coding")** — Prompt-to-deployed-app products for non-engineers and prototypers. | growing | Lovable passed $600M run rate (Sep 2026) and adds more repos a month than all of GitHub | Lovable · Replit · Bolt · v0 (Vercel) · Base44 | Coding-agent harnesses, Tool use & the agent loop, Workflow patterns, durable execution & human-in-the-loop, Harness engineering, Image & video generation in products, Structured output & function calling, Serving: batching, paging, prefix caching, Cost, unit economics & model lifecycle | First-attempt success (blank screens, build errors), maintainable generated code, security of generated apps, inference margin per user. |
+| 6 | **Answer engines & deep research** — Search with cited answers, and long-running research agents. | mainstream | Google AI Mode passed 1B monthly users (Jul 2026) | ChatGPT search & deep research · Google AI Mode / Gemini Deep Research · Perplexity · Claude research | Deep research & self-improving agents, Query understanding & agentic RAG, Search & retrieval, RAG pipelines, Multi-agent systems, Loop engineering, Error analysis & LLM judges, Evaluating RAG, Cost, unit economics & model lifecycle | Source quality (agents favour SEO farms), citation faithfulness, cost per research run, publisher licensing. |
+| 7 | **Legal AI** — Drafting, contract review, due diligence, legal research. | growing | Harvey $400M+ ARR at $15.5B (Sep 2026); Legora $200M+ ARR | Harvey · Legora · Eve · Thomson Reuters CoCounsel · Lexis+ AI · Clio | Search & retrieval, RAG pipelines, Ingestion, chunking & vector databases, Document AI & multimodal RAG, GraphRAG & structured knowledge, Tool use & the agent loop, Multi-agent systems, Error analysis & LLM judges, Evaluating RAG, Guardrails & safety training, Parameter-efficient fine-tuning | Hallucinated citations and sanctions risk, confidentiality and ethical walls, evaluating long documents against partner judgement. |
+| 8 | **Voice agents & telephony** — Speech in, LLM, speech out, over the phone or WebRTC: inbound support, scheduling, collections, outbound sales. | growing | ElevenLabs about $600M ARR (Sep 2026); Retell doubled to $80M in under a year | ElevenLabs · Parloa · PolyAI · Sierra voice · Retell · Vapi · Deepgram | Real-time voice agents, Speech-to-text (ASR), Text-to-speech & voice design, Speech-to-speech & full-duplex models, Structured output & function calling, Tool use & the agent loop, Harness engineering, Observability & tracing, Cost, unit economics & model lifecycle | Latency (a natural reply needs ~1 s voice-to-voice), turn detection and interruptions, phone-line audio, tool calls mid-sentence, cost per minute. |
+| 9 | **Image, video, music & voice generation** — Generating and editing visuals, audio and video; creative platforms that wrap many models. | growing | Kling about $500M annualised (Mar 2026); Runway $200M ARR (Sep 2026) | Kling · Runway · Google Veo · Midjourney · Suno · ElevenLabs · HeyGen · Higgsfield · Canva | Image & video generation in products, Vision-language & omni models, Text-to-speech & voice design, Serving: batching, paging, prefix caching, Quantization, Parameter-efficient fine-tuning, Cost, unit economics & model lifecycle, AI product & UX: streaming, generative UI, trust, Guardrails & safety training | GPU cost vs willingness to pay, consistency across shots, rights and provenance, abuse. |
+| 10 | **Enterprise search & knowledge assistants** — Permission-aware search and Q&A over company docs, chat, tickets and drives. | mainstream | Glean $300M ARR (May 2026) | Glean · Microsoft Copilot · Dropbox Dash · Notion AI · Perplexity Enterprise | Ingestion, chunking & vector databases, Search & retrieval, RAG pipelines, Query understanding & agentic RAG, GraphRAG & structured knowledge, Agent memory, Protocols & skills: MCP, A2A, Context engineering, Evaluating RAG, Guardrails & safety training | Connectors and access control at scale, freshness, context rot with many tools, eval sets on private data. |
+| 11 | **Document processing & back-office automation** — Parsing PDFs, scans and forms into schemas; claims, KYC, accounting and onboarding workflows. | growing | High real demand but weak public metrics (Reducto has raised $108M) | Reducto · Extend · Unstructured · Hebbia · Mistral OCR | Document AI & multimodal RAG, Ingestion, chunking & vector databases, Vision-language apps: images, documents, video & screens, Workflow patterns, durable execution & human-in-the-loop, Tool use & the agent loop, Error analysis & LLM judges, Guardrails & safety training, Cost, unit economics & model lifecycle, Local & on-device LLM apps | Tables, layouts and handwriting; per-field confidence with human review; audit trails; data residency. |
+| 12 | **Sales, marketing & content** — Prospect research and enrichment, outbound sequences, ad and copy generation. | growing | Sales $1.4B (3.6×); marketing $1.2B (only 1.8×) | Clay · Monaco · Salesforce Agentforce · HubSpot · Gong | Tool use & the agent loop, Workflow patterns, durable execution & human-in-the-loop, GUI & OS computer-use agents, Search & retrieval, Agent memory, Error analysis & LLM judges, Guardrails & safety training | Deliverability and spam backlash, a quality bar for subjective content, proving ROI. |
+| 13 | **Data analysis, BI & text-to-SQL** — Natural-language questions over warehouses, grounded in a semantic layer. | growing | Incumbents hold 88% of the category; real-schema accuracy is still low | Databricks Genie · Snowflake Cortex Analyst · BigQuery + Gemini · Hex · ThoughtSpot | Text-to-SQL & structured data, Search & retrieval, Query understanding & agentic RAG, Harness engineering, Evaluating RAG, Error analysis & LLM judges, Guardrails & safety training, Observability & tracing | Picking the right tables at scale, business definitions, hallucinated columns, trust. |
+| 14 | **Browser, computer-use & personal agents** — Agents that operate websites and desktop apps, or act for you across apps. | early | Claude in Chrome went from ~40k to 10M+ installs in six months; OpenAI retired Atlas (Aug 2026) | Claude in Chrome / Cowork · ChatGPT Work · Gemini in Chrome · Perplexity Comet · Manus · Genspark | GUI & OS computer-use agents, Tool use & the agent loop, Protocols & skills: MCP, A2A, Prompt injection & agent security, Guardrails & safety training, Agent evaluation & reliability, Harness engineering, Observability & tracing | Prompt injection ('no browser agent is immune'), sites blocking agents, reliability on arbitrary UIs, payment liability. |
+| 15 | **Security operations** — Alert triage and investigation agents, auto-remediation, AI-assisted vulnerability research. | growing | 7AI ran 7M+ production investigations (May 2026); 40+ firms in agentic SOC (IDC) | Torq · 7AI · CrowdStrike Charlotte · Microsoft Security Copilot · Palo Alto Cortex | Tool use & the agent loop, Multi-agent systems, Workflow patterns, durable execution & human-in-the-loop, Protocols & skills: MCP, A2A, RAG pipelines, Guardrails & safety training, Prompt injection & agent security, Agent evaluation & reliability, Observability & tracing | False positives, autonomy limits and approval gates, adversarial inputs, the agent's own attack surface. |
+| 16 | **Education & tutoring** — Homework help, guided-learning modes, language practice, teacher tools. | growing | Huge informal use; a 2026 study found the AI tutor 'didn't add anything' on top of practice | ChatGPT Study Mode · Gemini Guided Learning · Khanmigo · Duolingo Max · Speak | Prompt engineering, Agent memory, RAG pipelines, Text-to-speech & voice design, Real-time voice agents, Guardrails & safety training, AI product & UX: streaming, generative UI, trust, Error analysis & LLM judges | Teaching vs giving answers, measurable learning gains, minors' safety. |
+| 17 | **Companions & character apps** — Persona chat, friend and role-play apps. | growing | Character.AI about 12M monthly users, losing $8–9M a month (2026 filings) | Character.AI · Replika · Grok companions · Talkie | Prompt engineering, Agent memory, Parameter-efficient fine-tuning, Serving: batching, paging, prefix caching, Text-to-speech & voice design, Guardrails & safety training, AI product & UX: streaming, generative UI, trust | Safety liability, age checks, unit economics, long-term memory. |
+| 18 | **Translation & localisation** — Document, UI, caption and live voice translation. | mainstream | Being absorbed by general models: Gemini 2.5 Pro topped 14 of 16 WMT25 pairs; DeepL cut 25% of staff | Google · DeepL · GPT / Claude directly · Lilt · Smartling | Choosing models: APIs, open weights & self-hosting, Prompt, RAG or fine-tune? Adapting a model to your product, Evaluating RAG, Speech-to-text (ASR), Text-to-speech & voice design, Error analysis & LLM judges | Terminology consistency, low-resource dialects, evaluation (automatic metrics vs people). |
+| 19 | **E-commerce & agentic shopping** — Product discovery in chat, shopping agents, merchant assistants. | early | AI-attributed Shopify orders up ~13× (Q1 2026); OpenAI ended Instant Checkout (Mar 2026) | Amazon Rufus · Walmart Sparky · Shopify · Perplexity + PayPal · Google UCP | Search & retrieval, RAG pipelines, Tool use & the agent loop, Protocols & skills: MCP, A2A, GUI & OS computer-use agents, Guardrails & safety training, Observability & tracing | Payment liability, merchant control, platforms blocking agents. |
+| 20 | **Scientific & biomedical research** — Literature agents, hypothesis generation, drug and protein design, 'AI scientists'. | early | AI-discovered drugs are entering Phase 3 trials (State of AI 2026) | Isomorphic Labs · Edison Scientific (FutureHouse) · Chai Discovery | Deep research & self-improving agents, Tool use & the agent loop, RAG pipelines, Vision-language & omni models, Loop engineering, Error analysis & LLM judges | The wet-lab validation loop, benchmark validity, scarce domain data. |
+| 21 | **Robotics & embodied AI** — Vision-language-action models that control robots. | early | Skild $14B+ (Jan 2026), Figure $39B; ~25,000 humanoids shipped in H1 2026, 97% Chinese | Physical Intelligence · Skild · Figure · Waymo | World models & embodied agents (VLA), Vision-language & omni models, Vision-language apps: images, documents, video & screens, Serving: batching, paging, prefix caching, Quantization | Data scarcity, safety, hardware cost. Mostly outside an application engineer's job. |
+
+**How each is built:** Coding & software engineering: [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), [Vercel · How we made v0 an effective coding agent (Jan 2026)](https://vercel.com/blog/how-we-made-v0-an-effective-coding-agent) · Workplace assistants & copilots: [Menlo Ventures · State of Enterprise AI 2026, Part III](https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf) · Customer support & service agents: [τ-bench (Yao et al., 2024)](https://arxiv.org/abs/2406.12045), [Shopify · Lessons from building Sidekick (Aug 2025)](https://shopify.engineering/building-production-ready-agentic-systems) · Clinical AI: scribes, evidence, patient calls: [Ambient AI Scribes in Clinical Practice: a randomized trial (NEJM AI, 2025)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12768499/) · App builders ("vibe coding"): [Vercel · How we made v0 an effective coding agent](https://vercel.com/blog/how-we-made-v0-an-effective-coding-agent) · Answer engines & deep research: [Anthropic · How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) · Legal AI: [Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools (2024)](https://arxiv.org/abs/2405.20362) · Voice agents & telephony: [Voice AI & Voice Agents: An Illustrated Primer](https://voiceaiandvoiceagents.com) · Image, video, music & voice generation: [a16z · Top 100 Gen AI Consumer Apps, 7th edition](https://a16z.com/100-gen-ai-apps-7/) · Enterprise search & knowledge assistants: [Dropbox · How Dash uses context engineering (Nov 2025)](https://dropbox.tech/machine-learning/how-dash-uses-context-engineering-for-smarter-ai), [Anthropic · Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) · Document processing & back-office automation: [Anthropic docs · PDF support](https://platform.claude.com/docs/en/build-with-claude/pdf-support) · Sales, marketing & content: [Menlo Ventures · State of Enterprise AI 2026 (horizontal apps)](https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf) · Data analysis, BI & text-to-SQL: [Uber · QueryGPT: natural language to SQL](https://www.uber.com/blog/query-gpt/) · Browser, computer-use & personal agents: [Anthropic · Mitigating prompt injection in browser use](https://www.anthropic.com/research/prompt-injection-defenses) · Security operations: [Anthropic · Mitigating prompt injection in browser use](https://www.anthropic.com/research/prompt-injection-defenses) · Education & tutoring: [Hamel Husain · Your AI product needs evals](https://hamel.dev/blog/posts/evals/) · E-commerce & agentic shopping: [Shopify · Lessons from building Sidekick](https://shopify.engineering/building-production-ready-agentic-systems) · Scientific & biomedical research: [Language agents achieve superhuman synthesis of scientific knowledge (2024)](https://arxiv.org/abs/2409.13740).
+
+**The Arab world (MENA).** UAE: 73.3% of working-age people use generative AI, first in the world; Qatar 43.5%; Saudi Arabia 31.4% (biggest climb); global 18.8% (Microsoft AI Economy Institute, Sep 2026) [S]. Arabic models: Falcon-H1-Arabic (TII, UAE), Jais 2 (G42 / MBZUAI, open weights), ALLaM 34B / HUMAIN Chat (Saudi, hosted in-kingdom), Fanar (Qatar) [S]. Most firms still use frontier closed models; data-residency rules drive demand for Arabic open models hosted in-country. Test on your own dialect eval (Gulf, Egyptian, Levantine, Maghrebi); leaderboards do not tell you how a model handles your users. Arabic token cost and right-to-left UI are real engineering work. Arabic-dialect voice agents and Arabic customer support are open product gaps with no clear leader.
+
+**What to build first to be employable or fundable:**
+
+1. **A coding-agent harness, not a chatbot.** Coding is the only mainstream category with an order-of-magnitude budget. Build one with a sandbox, tests as the checker, context compaction and a small eval set. *Topics: Coding-agent harnesses, Harness engineering, Evaluating coding agents.*
+2. **A support or back-office agent with real evals.** The fastest-growing non-coding spend. Show policy-following, pass^k reliability, escalation, and a judge calibrated to your labels. *Topics: Tool use & the agent loop, Workflow patterns, durable execution & human-in-the-loop, Agent evaluation & reliability, Error analysis & LLM judges.*
+3. **A permission-aware RAG assistant over messy documents.** Ingestion, hybrid retrieval, reranking, access control and retrieval evals: the base skill under search, legal, health and document automation. *Topics: Ingestion, chunking & vector databases, Search & retrieval, RAG pipelines, Evaluating RAG.*
+4. **One vertical with a compliance twist.** Clinical notes with PHI handling, legal drafting with citation checks, or an Arabic-dialect support agent hosted in-country. The hard part is the moat. *Topics: Document AI & multimodal RAG, Guardrails & safety training, Real-time voice agents.*
+5. **The operations under every area.** Tracing, cost control (prompt caching, routing), prompt-injection defence and eval pipelines. Avoid thin wrappers around a lab's own product and 'do-anything' agents. *Topics: Observability & tracing, Cost, unit economics & model lifecycle, Prompt injection & agent security, Routing, caching & the gateway.*
+
+## The startup radar (November 2026)
+
+About 70 companies that YC, the big VCs and builders on X are watching in late 2026, grouped by what they build. Numbers are reported, not audited: [F] = read on a near-primary page, [S] = press reports seen in search summaries, [E] = tracker estimate. Valuations are post-money. Trackers disagree by billions, so re-check before quoting.
+
+- **Money concentrates in mega-rounds.** The Forbes AI 50 raised $305.6B; OpenAI and Anthropic took about 80% of it.
+- **Coding is the proven category.** $34B of enterprise spend, 96% held by AI-native companies (Menlo, Nov 2026).
+- **Agent labs and harness engineering.** Sequoia AI Ascent 2026 called it 'the year of agents'; the missing pieces are 'models, tools and harnesses'.
+- **Loops, skills and agents-as-files.** AI Engineer World's Fair 2026 trends: agent systems over agents, loop engineering, forward-deployed engineers, coding agents replacing IDEs, skills as the unit.
+- **Personal agents got funded.** Instinct ($10B), Manus, Meta Muse; a16z calls iMessage 'the hot channel for agents' — but Amazon cut Muse off within two weeks.
+- **Consumer AI is a power law of payers.** 4.5% of US consumers pay; the top 1% of payers are 19.5% of spend; ads and transaction fees are the next models (a16z).
+- **YC moves beyond pure software.** W27 Requests for Startups (Oct 2026): robots, government, air-gapped AI, 'LLMs that write well', and 'own your intelligence' with open-weight models trained on your data and evals.
+- **The tooling layer consolidates.** Langfuse, Arize, Galileo and Helicone were all acquired in 2026; Cognition bought Poke; SpaceX bought Cursor.
+- **From seats to outcomes.** Vendors price per resolved task; Sierra is the standard example.
+- **RL environments are an industry.** Mercor, Surge, Prime Intellect, Applied Compute: expert data and training environments for agents.
+- **Cooling (opinion, not measured).** Thin wrappers, horizontal 'do-anything' tools, per-seat pricing, standalone observability, ambitious humanoid timelines.
+
+### Coding agents & app builders
+
+The proven category: coding is $34B of enterprise AI spend (Menlo, Nov 2026).
+
+| Company | What it does | Stage · numbers | Why it is rising | Map topics |
+| --- | --- | --- | --- | --- |
+| **Cursor (Anysphere)** | AI code editor and agents | Bought by SpaceX in an all-stock deal valued at $60B (closed 14 Aug 2026); ARR reported $3–4B mid-2026 [S, conflicting] | The largest AI app exit reported, and a warning about depending on one model supplier. | Coding-agent harnesses, Tool use & the agent loop, Harness engineering, Cost, unit economics & model lifecycle, Serving: batching, paging, prefix caching |
+| [Cognition (Devin, Windsurf)](https://cognition.ai/careers) | Autonomous software engineer plus IDE | $2B+ at $48B, ARR near $1B (Sep 2026) [S] | Fastest coding-agent revenue climb after Cursor; hires research engineers for mid- and post-training [F]. | Coding-agent harnesses, Training agents (agentic RL), Parameter-efficient fine-tuning, Tool use & the agent loop, Loop engineering |
+| **Lovable** | Prompt-to-app builder (Sweden) | $400M at $13.3B (Aug 2026); ARR $500M+ in June, ~$600M by Sep [S] | Fastest to $100M ARR (~8 months). Adds more repos a month than all of GitHub [Menlo]. | Coding-agent harnesses, Workflow patterns, durable execution & human-in-the-loop, AI product & UX: streaming, generative UI, trust, Evaluating coding agents |
+| **Replit** | Browser IDE and agent for building apps | $9B (Mar 2026); ARR ~$525M (Apr 2026) [S/E] | On Forbes AI 50 2026 and a16z's spend list [F]. | Coding-agent harnesses, Tool use & the agent loop, Structured output & function calling |
+| **Base44 · Emergent** | Vibe-coding app builders | Base44 debuted at #46 on a16z's web list [F]; Emergent ARR ~$120M [S, one source] | Vibe coding is now a mainstream consumer category. | Coding-agent harnesses, AI product & UX: streaming, generative UI, trust |
+| **Superset (YC S26)** | Runs 100+ CLI coding agents in parallel, each in its own workspace | YC Spring 2026 Demo Day [F] | The 'many agents, one developer' orchestration layer. | Multi-agent systems, Harness engineering, Loop engineering |
+| **Arga Labs (YC S26)** | Digital twins of a company's software so agents can test code before deploy | YC Spring 2026 [F] | A sandbox that mimics SaaS APIs for agent testing. | Evaluating coding agents, Agent evaluation & reliability, GUI & OS computer-use agents |
+| **Traversal · Sazabi · Sonarly** | AI SRE: agents read production logs, find the root cause and propose a fix | Traversal $120M at $1B (Nov 2026) [F]; Sazabi YC S26, Sonarly YC W26 [F] | AI for on-call is a funded wave. | Tool use & the agent loop, Observability & tracing, Coding-agent harnesses |
+
+### Vertical agents: legal, health, finance, insurance
+
+YC founders moved from 'do-anything' agents to regulated industries.
+
+| Company | What it does | Stage · numbers | Why it is rising | Map topics |
+| --- | --- | --- | --- | --- |
+| **Harvey** | Legal AI platform | $550M at $15.5B (Sep 2026); ARR $400M+, 3,500+ customer orgs [S] | Legal consolidated around a few players. | Document AI & multimodal RAG, RAG pipelines, Tool use & the agent loop, Agent evaluation & reliability |
+| **Legora** | Legal AI (Sweden), Harvey's main rival | $550M at $8.8B (Oct 2026) [S] | Two legal unicorns raising every ~6 months. | Document AI & multimodal RAG, RAG pipelines, Tool use & the agent loop |
+| **OpenEvidence** | Clinical search and answers for doctors | $250M at $12B (Jan 2026); one tracker says $15B [S, conflict] | Used by ~50–60% of US physicians, partly ad-funded [F, a16z]. | RAG pipelines, Search & retrieval, Evaluating RAG, Guardrails & safety training |
+| **Abridge** | Ambient clinical documentation | $300M at $5.3B (early 2026) [S] | Speech recognition plus note generation inside Epic. | Speech-to-text (ASR), Document AI & multimodal RAG, Agent evaluation & reliability |
+| **EliseAI** | Leasing and maintenance agent for housing, moving into healthcare | $350M at $4B (Oct 2026) [F] | Voice and text agents with deep system integrations. | Real-time voice agents, Tool use & the agent loop, Workflow patterns, durable execution & human-in-the-loop |
+| **Kalepa** | AI for insurance underwriting | $75M at $470M (Nov 2026) [F] | Underwriting is a document-extraction problem. | Document AI & multimodal RAG, Ingestion, chunking & vector databases, Tool use & the agent loop |
+| **Rogo** | AI analyst for finance | Forbes AI 50 newcomer [S] | A research agent for bankers. | RAG pipelines, Text-to-SQL & structured data, Deep research & self-improving agents |
+| **Tidalwave · Casap · Complir · Avoice** | Mortgage, dispute-claim, shipping-compliance and architecture-review agents | CB Insights AI 100 (Tidalwave, Casap) [S]; YC S26/W26 (Complir, Avoice) [F] | The typical YC 'boring document workflow' bet. | Document AI & multimodal RAG, Tool use & the agent loop, Workflow patterns, durable execution & human-in-the-loop |
+
+### Customer-support agents
+
+Outcome-based pricing: you pay per resolved ticket, not per seat.
+
+| Company | What it does | Stage · numbers | Why it is rising | Map topics |
+| --- | --- | --- | --- | --- |
+| **Sierra** | Enterprise customer-service agents, priced per outcome | $950M at ~$15.8B (May 2026) [S] | Bret Taylor's company; the standard example of outcome pricing. Hires 'agent engineers' [S]. | Tool use & the agent loop, Agent evaluation & reliability, Real-time voice agents, Error analysis & LLM judges |
+| **Decagon** | Customer-support agents | $250M at $4.5B (Jan 2026); ARR $100M+ (Aug 2026) [S] | Interviews test how you measure whether a resolution was correct [S]. | Tool use & the agent loop, Agent evaluation & reliability, Error analysis & LLM judges, Real-time voice agents |
+
+### Voice AI
+
+Speech models and the real-time infrastructure under voice agents.
+
+| Company | What it does | Stage · numbers | Why it is rising | Map topics |
+| --- | --- | --- | --- | --- |
+| **ElevenLabs** | Text-to-speech, voice agents, dubbing | $500M at $11B (Feb 2026); tender at $22B (Sep 2026); ARR $600M [S] | The voice leader; #10 on a16z's consumer spend list [F]. | Text-to-speech & voice design, Speech-to-text (ASR), Speech-to-speech & full-duplex models, Real-time voice agents |
+| **Deepgram** | Speech recognition and voice-agent API | $130M at $1.3B (Jan 2026) [S] | Speech API used by 1,300+ organisations [S]. | Speech-to-text (ASR), Real-time voice agents |
+| **Vapi** | Developer platform for voice agents | $50M at $500M (May 2026) [S] | Amazon Ring routes all inbound electronics calls through it [S]. | Real-time voice agents, Workflow patterns, durable execution & human-in-the-loop, Observability & tracing |
+| **LiveKit** | Real-time audio/video infrastructure under many voice agents | $100M Series C (Jan 2026) [S] | The WebRTC layer; its open-source Agents framework is a default. | Real-time voice agents, Structured output & function calling, Serving: batching, paging, prefix caching |
+| **Gradium · Wispr · Sesame** | Voice models / voice dictation / conversational voice | Gradium $70M seed; Wispr talks near $2B [S, low confidence] | Speech-to-speech and dictation are the hot sub-niches. | Speech-to-speech & full-duplex models, Speech-to-text (ASR), Text-to-speech & voice design |
+
+### Work, search & personal agents
+
+Agents over company data, and assistants you text or call.
+
+| Company | What it does | Stage · numbers | Why it is rising | Map topics |
+| --- | --- | --- | --- | --- |
+| **Glean** | Work AI and enterprise search | Last priced $7.2B (Jun 2025); ARR $300M+ (May 2026) [S] | Moved from search to an agent layer on company data. | Search & retrieval, RAG pipelines, Query understanding & agentic RAG, Protocols & skills: MCP, A2A |
+| **Instinct** | Personal assistant you text or call; runs errands | $1B at $10B (Sep 2026), 4× its August valuation [F] | 40% of users link a card in 3 weeks; $1B+ annualised volume, half travel [F, a16z]. | Tool use & the agent loop, GUI & OS computer-use agents, Real-time voice agents, Agent memory, Protocols & skills: MCP, A2A |
+| **Manus** | General agent; gives agents email, phone and a wallet | $500M+ (Oct 2026) after Meta's $2B purchase was unwound [F] | Agents with their own identity and payment rails. | Tool use & the agent loop, GUI & OS computer-use agents, Protocols & skills: MCP, A2A |
+| **Genspark** | Super-agent and AI workspace | $100M at $2.6B (Jun 2026) [S] | A fast-growing agent app on a16z's lists. | Tool use & the agent loop, Deep research & self-improving agents |
+| **Tasklet (YC S26)** | Always-on agent wired to Slack, Outlook and Drive | YC Spring 2026 [F] | Investors liked it despite moving away from horizontal tools. | Tool use & the agent loop, Workflow patterns, durable execution & human-in-the-loop, Protocols & skills: MCP, A2A |
+| **n8n · Poke · Lindy** | Self-hosted workflow automation / SMS-first agent / agent builder | n8n on a16z's spend list [F]; Poke bought by Cognition (Jul 2026) [S] | iMessage and SMS are the new agent channel. | Workflow patterns, durable execution & human-in-the-loop, Tool use & the agent loop |
+| **Gamma** | AI presentations | $2.1B; passed $100M ARR with 50 staff [S] | The small-team poster child. | Image & video generation in products, AI product & UX: streaming, generative UI, trust |
+
+### Browser & computer use
+
+The browser layer agents run on.
+
+| Company | What it does | Stage · numbers | Why it is rising | Map topics |
+| --- | --- | --- | --- | --- |
+| **Browserbase** | Hosted headless browsers for agents; Stagehand SDK | $40M Series B (Jun 2025) [S] | The default 'browser for agents'; Stagehand 5.78M npm downloads (Aug 2026) [S]. | GUI & OS computer-use agents, Structured output & function calling, Routing, caching & the gateway |
+| **Browser Use** | Open-source browser-agent library | $17M seed (Mar 2025); ~78K stars [S] | The open-source standard for web agents. | GUI & OS computer-use agents, Tool use & the agent loop |
+| **H Company** | Computer-use models (Runner H) | $220M seed [S] | A model-first approach to GUI agents. | GUI & OS computer-use agents, Choosing models: APIs, open weights & self-hosting |
+
+### Agent infrastructure
+
+Sandboxes, memory, evals, observability, gateways, payments and security for agents.
+
+| Company | What it does | Stage · numbers | Why it is rising | Map topics |
+| --- | --- | --- | --- | --- |
+| **Daytona** | Sandboxes for agents ('Agent Cloud') | $60M at $1B (Oct 2026); claims Anthropic, OpenAI, Cursor, Cognition as customers [S] | Sandboxes became a billion-dollar category. | Evaluating coding agents, Tool use & the agent loop, Serving: batching, paging, prefix caching, Harness engineering |
+| **E2B** | Open-source code sandboxes | $21M Series A (Jul 2025) [S] | The sandbox default in many agent frameworks. | Tool use & the agent loop, Harness engineering |
+| **Modal** | Serverless GPU compute | $750M at $15.75B (Oct 2026); ARR $1B+ [S] | The fastest valuation step-up in infrastructure. | Serving: batching, paging, prefix caching, Cost, unit economics & model lifecycle, Quantization |
+| **Mem0 · Letta · Hindsight · Cognee** | Memory layers for agents | Mem0 $20M Series A; stars: Mem0 67K, Hindsight 50K, Cognee 32K, Letta 25K (Oct 2026) [F] | Memory is the open-source hot spot. | Agent memory, Context engineering |
+| **Braintrust** | Evals and observability | $80M at $800M (Feb 2026) [S] | Eval-first platform used by Notion, Replit, Ramp. | Agent evaluation & reliability, Error analysis & LLM judges, Observability & tracing |
+| **Langfuse · Arize · Galileo · Helicone** | LLM observability | Acquired in 2026 by ClickHouse, Dynatrace ($915M), Cisco and Mintlify [S] | Observability consolidated into incumbents within a year. | Observability & tracing, Agent evaluation & reliability |
+| [OpenRouter · Arena (LMArena)](https://openrouter.ai/rankings) | Multi-model gateway / human-vote leaderboard | Arena $200M at $3.1B (Oct 2026) [S] | Routing and public evals are businesses; OpenRouter's rankings show real token share. | Routing, caching & the gateway, Agent evaluation & reliability, Error analysis & LLM judges |
+| **Catena Labs · Sapiom** | Payments and identity for agents | $30M and $35M Series A (2026) [S] | The 'agents can pay' rail. | Protocols & skills: MCP, A2A, Tool use & the agent loop |
+| **Silmaril · Bay · Geordie AI** | Prompt-injection firewalls and agent security | Silmaril YC S26 [F]; Bay $50M (Nov 2026), Geordie $30M [S] | Agent security is its own funded layer. | Prompt injection & agent security, Guardrails & safety training |
+
+### Model labs, inference & RL data
+
+Neo-labs, open-weight labs, inference clouds, and the new 'RL environments' industry.
+
+| Company | What it does | Stage · numbers | Why it is rising | Map topics |
+| --- | --- | --- | --- | --- |
+| **Thinking Machines Lab** | Frontier lab (Mira Murati) | $2B seed at $12B (2025); a $40B round reported, not closed [S] | The best-known neo-lab. | Choosing models: APIs, open weights & self-hosting, Training agents (agentic RL), Parameter-efficient fine-tuning |
+| **Reflection AI** | US open-weight frontier models | ~$25B pre-money (Apr 2026) [S, conflicting] | Pitched as the Western answer to DeepSeek. | Choosing models: APIs, open weights & self-hosting, Local & on-device LLM apps |
+| **Mistral AI** | European frontier lab | €3B at €21B+ (Sep 2026) [S] | Largest European tech equity round; open weights. | Choosing models: APIs, open weights & self-hosting, Local & on-device LLM apps, Prompt, RAG or fine-tune? Adapting a model to your product |
+| **Baseten · Fireworks · Together** | Inference and fine-tuning clouds | Baseten $13B on ~$600M ARR (Jun 2026); Fireworks $17.5B, $1B+ run rate (Jul 2026) [S] | Inference is the profit pool. | Serving: batching, paging, prefix caching, Cost, unit economics & model lifecycle, Quantization, Parameter-efficient fine-tuning |
+| **fal** | Generative-media inference | $1.3B at $16B (Nov 2026); ARR $800M+ [S] | Media-model hosting at scale; on a16z's spend list [F]. | Serving: batching, paging, prefix caching, Image & video generation in products |
+| **Applied Compute** | Custom RL-trained models for enterprises | $350M at $3.25B; ARR $100M+ (Nov 2026) [F] | Specialist models trained on a company's own data and evals. | Training agents (agentic RL), Prompt, RAG or fine-tune? Adapting a model to your product, Parameter-efficient fine-tuning |
+| **Prime Intellect** | Decentralised training and an open hub of RL environments | $130M at $1B (Jul 2026) [S] | 2,500+ community RL environments. | Training agents (agentic RL) |
+| **Mercor · Surge AI** | Expert data and RL environments for labs | Mercor ARR $2B (Jun 2026); Surge ~$1.2B revenue [S/E] | 'Data for RL' is now an industry of 50+ firms. | Training agents (agentic RL), Agent evaluation & reliability |
+| **Lamb Labs (YC S26)** | Chips with model weights built into the silicon | YC Summer 2026 Demo Day [F] | A hardware bet on inference bandwidth. | Serving: batching, paging, prefix caching, Quantization, Cost, unit economics & model lifecycle |
+
+### Creative media
+
+Video, image, music and avatar generation.
+
+| Company | What it does | Stage · numbers | Why it is rising | Map topics |
+| --- | --- | --- | --- | --- |
+| **Runway** | Video generation and world models | $315M at $5.3B (Feb 2026); ARR $200M [S] | Studio partnerships (Lionsgate). | Image & video generation in products, Choosing models: APIs, open weights & self-hosting |
+| **Higgsfield** | Multi-model AI video app | $400M at $5.4B (Aug 2026); ARR $700M claimed [S] | On a16z's top-spender list [F]. | Image & video generation in products, Routing, caching & the gateway |
+| **Suno** | AI music | #7 on a16z's consumer spend list [F] | Music has paying consumers. | Image & video generation in products |
+| **Black Forest Labs · HeyGen · Synthesia · Krea** | Image models / avatar video / enterprise video / creative tools | BFL $3.25B; Synthesia $4B (Jan 2026); HeyGen ARR $200M+ [S] | Forbes AI 50 newcomers. | Image & video generation in products, Serving: batching, paging, prefix caching |
+
+### Science, robotics, security & data
+
+Where AI meets drugs, robots, defence and enterprise security.
+
+| Company | What it does | Stage · numbers | Why it is rising | Map topics |
+| --- | --- | --- | --- | --- |
+| **Chai Discovery · Isomorphic Labs** | AI drug design | Chai $400M at $3.8B (Jul 2026); Isomorphic $2.1B Series B (May 2026) [S] | The largest bio-AI raises. | Choosing models: APIs, open weights & self-hosting, Prompt, RAG or fine-tune? Adapting a model to your product |
+| **Physical Intelligence · Skild AI · General Intuition** | Robot foundation models and world models | PI ~$11B; Skild $14B+ (Jan 2026) [S]; General Intuition $6.2B (Sep 2026) [F] | Robotics' 'GPT-2 moment' (State of AI 2026). | Choosing models: APIs, open weights & self-hosting, Vision-language apps: images, documents, video & screens, World models & embodied agents (VLA) |
+| **Waddle Labs · Praxis · Asimov** | Agents that write robot code / human-work video to robot data / motion data | YC S26 and W26 [F] | Data collection is the robotics bottleneck. | Coding-agent harnesses, Training agents (agentic RL), Vision-language apps: images, documents, video & screens |
+| **Armadin** | Swarms of AI agents that continuously attack-test enterprises | $255.5M at $2.5B+ (Oct 2026, a16z and Accel) [F] | The fastest security unicorn, founded by Mandiant's Kevin Mandia. | Tool use & the agent loop, Multi-agent systems, Prompt injection & agent security |
+| **7AI · Corma · Island · Upwind** | Agentic SOC and AI-era security | Corma $1B (Nov 2026); Island $6.4B; Upwind $3.8B [S] | Security is where 'agent swarm' is most literal. | Tool use & the agent loop, Guardrails & safety training |
+| **Supabase** | Postgres platform behind vibe-coded apps | $150M, buying Turso (Oct 2026) [F] | The default backend for app builders. | Structured output & function calling, Search & retrieval |
+| **Ocient · Sentra** | Agentic data analytics / agentic data security | $100M and $150M (Nov 2026) [F] | Data and analytics still raise. | Text-to-SQL & structured data, Guardrails & safety training |
+
+### Open-source projects rising among builders
+
+| Project | What it is | Signal |
+| --- | --- | --- |
+| [OpenClaw](https://github.com/openclaw/openclaw) | Personal agent that does tasks on your computer | 392K stars (Oct 2026); passed React |
+| [Superpowers](https://github.com/obra/superpowers) | Agent-skills framework and method | 300K stars |
+| [Hermes Agent (Nous)](https://github.com/NousResearch/hermes-agent) | Self-improving personal agent that builds skills as you use it | 254K stars; top app on OpenRouter by tokens [S] |
+| [OpenCode](https://github.com/sst/opencode) | Open terminal coding agent | 214K stars |
+| [n8n](https://github.com/n8n-io/n8n) | Self-hosted workflow automation with AI steps | 208K stars |
+| [Firecrawl](https://github.com/firecrawl/firecrawl) | Turns websites into clean data for agents | 192K stars |
+| [Dify · Langflow](https://github.com/langgenius/dify) | Visual agent and RAG builders | 159K · 156K stars |
+| [Spec Kit (GitHub)](https://github.com/github/spec-kit) | Spec-driven development with coding agents | 141K stars |
+| [Codex CLI · Gemini CLI](https://github.com/openai/codex) | Vendor terminal coding agents | 129K · 107K stars |
+| [RAGFlow](https://github.com/infiniflow/ragflow) | Self-hosted RAG engine with citations | 92K stars |
+| [OpenHands](https://github.com/All-Hands-AI/OpenHands) | Self-hostable software-agent platform | 91K stars |
+| [Mem0 · Hindsight · Cognee · Letta](https://github.com/mem0ai/mem0) | Agent memory | 67K · 50K · 32K · 25K stars |
+| [Cline · Goose](https://github.com/cline/cline) | Open coding agents (IDE / local) | 70K · 55K stars |
+| [Browser Use](https://github.com/browser-use/browser-use) | Browser-agent library | ~78K stars [S] |
+
+### What these startups hire for
+
+- Agent engineering, not model engineering, is the volume job: 'Software Engineer, Agent' roles own an agent from pilot to production (Sierra, Decagon) [S].
+- Evals are the hiring filter: interviews ask how you would measure whether an autonomous resolution was correct — labelled set, LLM judge, human sample, reopen rate [S].
+- Forward-deployed engineer is the fastest-growing role: listings up ~729% in a year by April 2026; Python 52%, LLMs 41%, TypeScript 30% of postings [S].
+- Python and TypeScript, async, production systems: the common stack in these postings [S].
+- Post-training and RL for the lab-like startups (Cognition, Applied Compute) [F].
+- Inference, sandboxes and cost: Modal, Baseten, Fireworks, fal and Daytona valuations imply demand for serving and isolation skills [S].
+- Harness, context, memory and skills: AI-native startups hire engineers to maintain their agents' skills (Garry Tan, AIE 2026) [F].
+- Agent security: prompt injection, agent identity and payments are funded niches [S].
+- Ship-it signal: take-homes where you build a working agent (Sierra) [S].
+
+### Where to follow the frontier
+
+- [YC Requests for Startups](https://www.ycombinator.com/rfs): the clearest statement of what YC wants built (W27, Oct 2026)
+- [YC company directory](https://www.ycombinator.com/companies): filter by batch to see what each batch builds
+- [a16z · Top 100 Gen AI Consumer Apps](https://a16z.com/100-gen-ai-apps-7/): usage and spend data, twice a year
+- [Sequoia · AI Ascent 2026](https://www.sequoiacap.com/article/ai-ascent-2026/): the investor thesis on agents
+- [Menlo · State of Enterprise AI 2026](https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/): where enterprise money goes
+- [CB Insights AI 100 (2026)](https://www.cbinsights.com/research/report/ai-100-2026/): a yearly list of rising private AI companies
+- [OpenRouter rankings](https://openrouter.ai/rankings): real token share by model and by app
+- [Latent Space](https://www.latent.space): agent labs, harnesses and AI Engineer conference talks
+- [No Priors (Sarah Guo & Elad Gil)](https://www.nopriors.com): the investor view, with founders
+- [Crunchbase News](https://news.crunchbase.com): the weekly 'biggest funding rounds' list
+- [GitHub trending](https://github.com/trending): what builders star this week
+- [Lenny's Newsletter · Stratechery](https://www.lennysnewsletter.com): AI product and business-model analysis
+
+## Skills & portfolio projects (November 2026)
+
+35 concrete engineering skills across 8 tracks, plus 19 non-toy portfolio and capstone projects.
+
+### Skill track · Model Calls, Schemas & Gateway
+
+Turning a stochastic API into a typed, cached, cost-accounted, outage-resilient software dependency.
+
+| Skill | Leverage | What you do | Proof of mastery | Stack | Map topics |
+| --- | --- | --- | --- | --- | --- |
+| **Raw HTTP calls, SSE streaming & retry safety** | Pace the industry | Call model endpoints directly over HTTP, parse chunked Server-Sent Events cleanly, handle every stop_reason, and retry only transient errors (429/5xx) with jitter — never retrying after the first token reaches the user. | A minimal client with no wrapper SDK passes unit tests on split SSE chunks, Retry-After backoff, and mid-stream disconnects without splicing two responses. | Python, httpx, asyncio, TypeScript | Structured output & function calling, Decoding, sampling & speculation |
+| **Typed extraction, semantic validation & bounded repair** | Pace the industry | Combine strict JSON Schema / tool schemas with post-parse domain validators (Pydantic/Zod), evidence-quote checks, explicit null semantics, and a single bounded repair retry with machine-readable errors. | Your extractor rejects schema-valid hallucinations (missing quotes, inverted dates), achieves calibrated null accuracy, and writes double failures to a dead-letter file. | Pydantic, Instructor, Zod, OpenAI / Anthropic SDK | Structured output & function calling, Prompt engineering |
+| **Multi-provider gateway, prompt caching & model routing** | Pace the industry | Place every model call behind explicit versioned aliases, circuit breakers, fallback chains, and cache-friendly prompt layouts (static prefix first, volatile user data last) so model migrations take one config line. | You achieve >80% prompt-cache hit rates on multi-turn agent traffic, survive a primary-provider outage drill via circuit breaker, and route trivial tasks to cheap models with measured quality retention. | FastAPI, LiteLLM / OpenRouter, PostgreSQL, Prompt Caching | Routing, caching & the gateway, Choosing models: APIs, open weights & self-hosting, Cost, unit economics & model lifecycle |
+| **Tokenizer inflation, thinking-token budgets & task cost** | Pace the industry | Measure real cost per successful task (never list price per 1M tokens) using each vendor's actual tokenizer on your corpus — including non-Latin token tax, reasoning/thinking tokens, and Batch API savings. | You produce a dated model-routing cost sheet comparing 3+ models on your own eval set in $/successful task, p95 latency, and Arabic/multilingual token multiplier. | tiktoken, Batch API, Decimal ledger | Tokenization, Cost, unit economics & model lifecycle, Choosing models: APIs, open weights & self-hosting |
+
+### Skill track · RAG, Search & Document Intelligence
+
+Grounding answers in private, messy, permissioned data — and proving every retrieval choice with numbers.
+
+| Skill | Leverage | What you do | Proof of mastery | Stack | Map topics |
+| --- | --- | --- | --- | --- | --- |
+| **Structure-aware chunking & incremental indexing** | Pace the industry | Split documents along semantic boundaries (headings, tables, code fences) with parent-child links, content hashing, metadata/ACL filters, and idempotent incremental re-indexing. | Re-indexing an unchanged corpus makes zero embedding API calls, deleted files cascade cleanly, and switching embedders fails loudly rather than corrupting the vector space. | PostgreSQL, pgvector, Qdrant, SQLite | Ingestion, chunking & vector databases, Embeddings & vector spaces |
+| **Hybrid retrieval (BM25 + dense + RRF) & cross-encoder reranking** | Pace the industry | Combine lexical search (BM25 / Postgres FTS) with dense embeddings via Reciprocal Rank Fusion, then apply a cross-encoder reranker over the top candidates — measuring recall@k and latency at each stage. | An ablation table on 50+ real queries proves whether BM25, dense, hybrid RRF, contextual headers, and reranking each earned their latency cost. | pgvector, BM25, Cohere Rerank / BGE, sentence-transformers | Search & retrieval, RAG pipelines, Evaluating RAG |
+| **Programmatic citation verification & abstention** | Strong practitioner | Decouple retrieval evaluation from generation evaluation; verify every factual claim cites a chunk actually sent in context; tune a retrieval/confidence threshold so unanswerable queries refuse cleanly. | On a test set containing 20+ unanswerable queries, false-answer rate is <10% and a test injecting a fabricated chunk ID fails your citation verifier loudly. | Python, Pydantic, pytest | RAG pipelines, Evaluating RAG, Error analysis & LLM judges |
+| **Agentic RAG & multimodal messy-document parsing** | Strong practitioner | Parse scanned PDFs, complex multi-column tables, charts and handwriting using layout-aware/VLM parsers, and let an agent reformulate queries, inspect tables, or traverse document hierarchies iteratively. | Your pipeline extracts structured records from real scanned/tabular PDFs with per-field confidence and human-review escalation, outperforming naive text extraction on a labelled benchmark. | Docling, olmOCR, Mistral OCR / Reducto, VLMs | Document AI & multimodal RAG, Query understanding & agentic RAG, Vision-language apps: images, documents, video & screens |
+| **Text-to-SQL grounded in a semantic layer** | Strong practitioner | Give LLMs curated business metric definitions, table retrieval, verified few-shot SQL examples, read-only DB execution, and self-correction on SQL errors — instead of dumping 400 raw schemas into a prompt. | Your SQL agent runs against a read-only role with statement timeouts, passes a business-question eval suite, and catches hallucinated columns before returning results. | PostgreSQL / DuckDB, dbt Semantic Layer, SQLGlot | Text-to-SQL & structured data, GraphRAG & structured knowledge, Search & retrieval |
+
+### Skill track · Agents, Context, Harness & Loops
+
+Climbing the 2026 engineering ladder: tool loops, context curation, sandboxes, durable workflows, MCP and multi-session harnesses.
+
+| Skill | Leverage | What you do | Proof of mastery | Stack | Map topics |
+| --- | --- | --- | --- | --- | --- |
+| **Framework-free agent loop & workflow selection** | Pace the industry | Write a complete tool-calling agent loop directly on the provider API (handling parallel tool calls, errors, max steps, and budgets) — and know when a fixed workflow (chaining, routing, parallel, evaluator-optimizer) beats an agent. | You build the same real task both as a deterministic workflow and as a hand-written agent loop, then compare them on success rate, p95 latency, and cost. | Python / TypeScript, Anthropic / OpenAI SDK, Pydantic | Tool use & the agent loop, Agent frameworks & SDKs, Workflow patterns, durable execution & human-in-the-loop |
+| **Tool interface design, MCP (2026-07-28) & Agent Skills** | Pace the industry | Design narrow, high-signal tools with clear when-not-to-use docs, bounded token outputs, and actionable error messages; build stateless MCP servers and progressive-disclosure SKILL.md modules. | Replacing bloated tool sets with well-scoped tools + deferred tool search cuts tool-definition tokens by >70% and measurably improves tool-selection accuracy on traces. | MCP SDK, JSON-RPC, Agent Skills (SKILL.md), A2A | Tool use & the agent loop, Protocols & skills: MCP, A2A |
+| **Context engineering & anti-rot memory architecture** | Pace the industry | Manage the model's finite attention budget: just-in-time retrieval, compaction/summarisation, structured external scratchpads/files, sub-agent context isolation, and cross-session episodic memory. | Long multi-turn sessions maintain stable accuracy past 30+ turns without blowing token budgets, verified by comparing raw history vs compacted + scratchpad runs. | CLAUDE.md / AGENTS.md, Mem0 / Letta / Graphiti, Filesystem scratchpads | Context engineering, Agent memory, Position & long context |
+| **Harness engineering, sandboxes & decoupled brain/hands** | Outpace the industry | Design the complete control plane around the model: isolated execution sandboxes (Docker/microVM/E2B/Daytona), least-privilege permissions below the model, external session logs, verifiers, and step/dollar budgets. | Your agent runs arbitrary generated code inside a network-isolated, time-limited sandbox with an external append-only session log, and cleanly terminates on budget exhaustion. | Docker, E2B / Daytona, Git worktrees, Claude Agent SDK / Codex | Harness engineering, Coding-agent harnesses, Prompt injection & agent security |
+| **Durable execution, crash recovery & human-in-the-loop** | Outpace the industry | Make multi-hour agents survive process crashes, rate limits, and asynchronous human approvals using journaled state, idempotent side effects, and exact-payload approval records. | Killing the agent mid-run and restarting resumes from the last checkpoint without duplicating side effects; irreversible actions block until exact-payload human approval. | Temporal, LangGraph Checkpointers, DBOS / Restate, PostgreSQL | Workflow patterns, durable execution & human-in-the-loop, Graph engineering, Harness engineering |
+| **Loop engineering, verify-repair & disciplined multi-agent** | Outpace the industry | Build outer autonomous loops (heartbeat, deterministic verifier/compiler/test checker, progress file, stop condition) and know when separate planner/worker/reviewer contexts beat single-agent runs. | An overnight/multi-iteration loop measurably improves a verifiable metric (passing tests, val loss, bug count) while halting safely on stagnation or budget limits. | mini-swe-agent, OpenHands, Git worktrees, Eval verifiers | Loop engineering, Multi-agent systems, Deep research & self-improving agents, Automated research & open-ended discovery |
+| **Browser & GUI computer-use automation** | Outpace the industry | Automate web and desktop interfaces reliably using DOM/accessibility-tree + screenshot grounding, isolated browser sessions, action confirmation gates, and prompt-injection defences for untrusted web pages. | Your browser agent completes multi-step web workflows inside an isolated container/Browserbase session with screenshot traces and blocks an injected instruction hidden in page HTML. | Playwright MCP, Browserbase / Stagehand, Browser Use, OSWorld | GUI & OS computer-use agents, Vision-language apps: images, documents, video & screens, Prompt injection & agent security |
+
+### Skill track · Voice, Vision & Multimodal
+
+Real-time low-latency voice pipelines, screen/PDF understanding, and generative media with unit-economics discipline.
+
+| Skill | Leverage | What you do | Proof of mastery | Stack | Map topics |
+| --- | --- | --- | --- | --- | --- |
+| **Real-time cascaded voice agents (<800ms) & barge-in** | Outpace the industry | Build a streaming VAD → STT → LLM → TTS voice pipeline over WebRTC or SIP telephony with semantic end-of-turn detection, graceful user interruptions (barge-in), and mid-call tool execution. | You instrument per-stage latency (VAD, STT, TTFT, TTS TTFB), hit <900 ms voice-to-voice on live calls, handle mid-sentence interruptions cleanly, and evaluate with simulated callers. | Pipecat, LiveKit Agents, Silero VAD, Deepgram / ElevenLabs / Cartesia | Real-time voice agents, Speech-to-text (ASR), Text-to-speech & voice design, Speech-to-speech & full-duplex models |
+| **ASR/TTS selection, diarisation & dialect evaluation** | Strong practitioner | Evaluate speech models on your actual audio (noisy mics, phone codecs, code-switching, Arabic/regional dialects) using WER, hallucination-on-silence checks, diarisation, and EU/consent voice-cloning rules. | You benchmark 3+ ASR/TTS models on real domain audio (including silence traps and dialect slices) rather than trusting English clean-speech leaderboards. | Whisper / Qwen3-ASR, pyannote.audio, Kokoro / Qwen3-TTS, jiwer | Speech-to-text (ASR), Text-to-speech & voice design |
+| **Vision-language apps & generative media pipelines** | Strong practitioner | Build visual QA, UI/screenshot grounding, video frame-sampling pipelines, and multi-model image/video/audio generation workflows with consistency controls, provenance metadata, and GPU margin tracking. | You ship a visual extraction or media-generation workflow with measured per-asset GPU cost, fallback handling, and automated quality/safety checks. | VLMs (Qwen-VL / Gemini / Claude), ComfyUI, fal / Replicate, FLUX | Vision-language apps: images, documents, video & screens, Image & video generation in products, Vision-language & omni models |
+
+### Skill track · Evals, Observability & Security
+
+The hiring and shipping filter: error analysis, calibrated judges, pass^k agent harnesses, prompt-injection defence and tracing.
+
+| Skill | Leverage | What you do | Proof of mastery | Stack | Map topics |
+| --- | --- | --- | --- | --- | --- |
+| **Open-coding error analysis & failure taxonomies** | Pace the industry | Read 50–100 real production traces by hand, label binary pass/fail, cluster recurring failure modes into an axial taxonomy, and prioritize engineering fixes by observed failure frequency — never vibes. | You produce a written error-analysis spreadsheet over 100 real traces with failure-mode counts and show a before/after drop in the top 2 failure categories. | Python, Braintrust / Langfuse / Inspect AI, Jupyter | Error analysis & LLM judges, Observability & tracing |
+| **Code graders & calibrated LLM-as-a-judge** | Pace the industry | Write fast deterministic code assertions first; for subjective criteria, build binary pass/fail LLM judges, measure judge TPR and TNR against held-out human labels, and correct bias before trusting scores. | Your judge achieves >85–90% TPR and TNR on a held-out labelled test set (never tuned on test), runs in CI on one command, and blocks regressions on PRs. | pytest, Braintrust / Promptfoo, Inspect AI, Bootstrap CIs | Error analysis & LLM judges, Benchmarks & contamination |
+| **Multi-turn agent evals: pass@k, pass^k & sandboxes** | Strong practitioner | Evaluate agents inside reproducible containerised environments against outcome state (DB rows, passing tests, filesystem diff), reporting pass@1, pass^k consistency, tool-call accuracy, and cost per resolved task. | A 30+ task containerised eval suite runs multiple trials per task, surfaces pass^3 vs pass@1 reliability collapse, and attributes failures to model vs harness vs tool bugs. | Inspect AI, Docker, τ-bench / SWE-bench, Terminal-Bench | Agent evaluation & reliability, Evaluating coding agents, Benchmarks & contamination |
+| **Prompt-injection defence & lethal-trifecta architecture** | Pace the industry | Threat-model every AI feature against OWASP LLM Top 10 and the lethal trifecta (private data + untrusted input + external exfiltration/action); enforce privilege boundaries below the model, never in the prompt. | Your threat model breaks at least one leg of the lethal trifecta, a red-team test suite of indirect prompt injections passes with zero unauthorized tool executions, and secrets never enter logs. | OWASP LLM Top 10, DB read-only roles, Egress allowlists, CaMeL pattern | Prompt injection & agent security, Guardrails & safety training |
+| **OpenTelemetry GenAI tracing & production monitoring** | Pace the industry | Instrument every model call, retrieval step, tool invocation, token count, cache hit, latency span, and cost with OpenTelemetry GenAI semantic conventions so any bad user answer is traceable in seconds. | Every production request emits a linked trace tree (prompt version, model version, retrieved chunks, tool I/O, cost) queryable in Langfuse/Braintrust/ClickHouse. | OpenTelemetry GenAI, Langfuse, Braintrust, Structured JSONL | Observability & tracing, Cost, unit economics & model lifecycle |
+| **Automated harness adaptation from failure trajectories** | Outpace the industry | Build a closed loop that inspects agent failure transcripts on a dev split, proposes targeted instruction/tool/workflow edits, scores variants on a frozen eval suite, and recovers frontier quality on smaller cheaper models. | You demonstrate a measurable accuracy lift (or >5× cost reduction via SLM + adapted harness) on a frozen test split without overfitting to dev. | DSPy / Meta-prompt loops, Frozen eval suites, Trajectory logs | Harness engineering, Loop engineering, Distillation & small models, Agent evaluation & reliability |
+
+### Skill track · Inference, Serving & GPU Systems
+
+KV-cache and roofline maths, vLLM/SGLang prefix-aware serving, FP8/FP4 quantization, speculative decoding and Triton kernels.
+
+| Skill | Leverage | What you do | Proof of mastery | Stack | Map topics |
+| --- | --- | --- | --- | --- | --- |
+| **KV-cache memory maths & GPU roofline analysis** | Strong practitioner | Calculate model weight VRAM, KV-cache footprint across batch × context × GQA heads, and arithmetic intensity to diagnose whether a workload is compute-bound (prefill) or memory-bandwidth-bound (decode). | Before running a model, your hand calculation of max batch size, VRAM peak, and theoretical tok/s ceiling matches `torch.cuda.max_memory_allocated()` and measured throughput within ~15%. | PyTorch, CUDA, torch.profiler, Modal GPU Glossary | Memory maths & the KV cache, GPU performance & the roofline, Modern block: RMSNorm, SwiGLU, GQA, MLA |
+| **High-throughput serving (vLLM, SGLang, prefix caching)** | Outpace the industry | Deploy open-weight LLMs with PagedAttention / RadixAttention prefix sharing, continuous batching, chunked prefill, and load testing — benchmarking TTFT, ITL (inter-token latency), and $/1M tokens vs commercial APIs. | You run a real load test on vLLM or SGLang measuring TTFT/ITL under concurrent agent traffic, verify prefix-cache speedup, and write a break-even build-vs-buy cost curve. | vLLM, SGLang, TensorRT-LLM, llama.cpp, Modal / Baseten | Serving: batching, paging, prefix caching, Cost, unit economics & model lifecycle, Local & on-device LLM apps |
+| **Quantization (FP8 / FP4 / GGUF) & speculative decoding** | Outpace the industry | Quantize weights and KV caches (FP8/AWQ/GGUF) and configure draft-model or MTP speculative decoding while measuring perplexity/task-eval degradation alongside throughput and memory savings. | A benchmark table plots accuracy retention vs tok/s and VRAM across BF16, FP8, INT4/GGUF, and speculative decoding on your own task suite. | vLLM / SGLang, llama.cpp, AWQ / FP8, torchao | Quantization, Decoding, sampling & speculation, Serving: batching, paging, prefix caching |
+| **Custom GPU kernels (Triton) & profiling** | Outpace the industry | Profile PyTorch bottlenecks (`torch.profiler`, Nsight), understand HBM vs SRAM tiling, and write fused Triton kernels (RMSNorm, softmax, FlashAttention-style tiled attention) that eliminate memory round-trips. | Your fused Triton kernel matches PyTorch numerically within FP16/BF16 tolerance and beats eager PyTorch bandwidth utilization on benchmarked sequence lengths. | Triton, PyTorch, torch.compile, GPU MODE | Kernels & FlashAttention, GPU performance & the roofline, Distributed training & precision |
+
+### Skill track · Internals, Post-Training & RLVR
+
+Building transformers from scratch, SFT/LoRA, preference alignment, and verifiable-reward RL environments.
+
+| Skill | Leverage | What you do | Proof of mastery | Stack | Map topics |
+| --- | --- | --- | --- | --- | --- |
+| **Autograd, tokenizer & modern Transformer from scratch** | Strong practitioner | Implement reverse-mode autograd, byte-level BPE, causal multi-head attention, RMSNorm, RoPE, SwiGLU, GQA, and KV caching from scratch in PyTorch — and load real open weights (GPT-2 / Qwen3 / Llama 3) to verify bit-close logits. | Your from-scratch model loads official Qwen3 or Llama 3 weights and reproduces exact next-token predictions; your training loop overfits a batch and resumes cleanly from checkpoint. | PyTorch, NumPy, Karpathy Zero-to-Hero, Raschka LLMs-from-scratch | Backprop & autograd, Tokenization, The Transformer, Modern block: RMSNorm, SwiGLU, GQA, MLA, Position & long context, A pretraining run, end to end |
+| **Dataset curation, SFT & LoRA/QLoRA fine-tuning** | Strong practitioner | Decide rigorously when fine-tuning beats prompting/RAG, curate clean deduplicated instruction datasets with prompt-token loss masking, train LoRA/QLoRA adapters, and check for catastrophic forgetting. | Your LoRA fine-tune beats the prompted base model on a held-out domain eval while preserving general capability — and you document why harness/prompt changes alone hit a ceiling. | TRL, PEFT, Unsloth / Axolotl, Hugging Face Datasets | Instruction tuning (SFT), Parameter-efficient fine-tuning, Prompt, RAG or fine-tune? Adapting a model to your product, Pretraining & synthetic data |
+| **RLVR / GRPO & verifiable RL environment design** | Outpace the industry | Build deterministic reward verifiers (unit tests, math checkers, schema/policy validators) and run GRPO/RLVR post-training or agentic RL rollouts — diagnosing reward hacking, format collapse, and KL drift. | You train a small open model (e.g., Qwen3 1.7B–8B) with GRPO on a verifiable task and publish a table comparing base, test-time scaling, GRPO, and distillation on accuracy and cost. | TRL GRPOTrainer, verl / Prime Intellect, Docker verifiers, PyTorch | RL with verifiable rewards & reasoning, Training agents (agentic RL), Preference alignment: RLHF, DPO, Distillation & small models |
+
+### Skill track · AI Product, Economics & FDE
+
+Generative UX, trust calibration, cost-per-successful-task math, build-vs-buy strategy and forward-deployed delivery.
+
+| Skill | Leverage | What you do | Proof of mastery | Stack | Map topics |
+| --- | --- | --- | --- | --- | --- |
+| **AI product UX: streaming, diffs, citations & trust calibration** | Pace the industry | Design interfaces around probabilistic outputs: streaming feedback, inline verifiable citations, diff/preview review loops, graceful degradation, and explicit human-control boundaries instead of burying everything in a chat box. | Users can inspect why the system acted (citations, tool trace, diff preview) and accept/reject/override in one click without re-prompting from scratch. | Vercel AI SDK, AG-UI, Streaming UI, Diff / Canvas UX | AI product & UX: streaming, generative UI, trust, Structured output & function calling |
+| **AI unit economics, build-vs-buy & deprecation resilience** | Strong practitioner | Model gross margins under power-law usage, prompt-cache economics, thinking-token spikes, and outcome-based pricing; maintain a deprecation calendar and decide rationally between frontier API, harness adaptation, and self-hosted open weights. | You write a 1-page technical + financial memo pricing an AI product at 1k, 50k, and 500k monthly tasks with explicit break-even thresholds for caching, routing, and self-hosting. | Cost ledgers, OpenRouter / Artificial Analysis, Benchmarks | Cost, unit economics & model lifecycle, Choosing models: APIs, open weights & self-hosting, Prompt, RAG or fine-tune? Adapting a model to your product, Routing, caching & the gateway |
+| **Forward-deployed scoping & regulated-vertical moats** | Outpace the industry | Embed inside a messy customer workflow, scope the smallest verifiable loop with real ROI, integrate ugly legacy APIs/permissions/compliance (HIPAA, audit logs, data residency, Arabic/regional dialects), and ship measurable outcomes fast. | You turn an ambiguous business pain into a scoped 2-week pilot with a real baseline, frozen customer eval set, security boundary, and clear go/no-go metric. | Customer discovery, Eval-first scoping, Compliance & ACLs | Prompt, RAG or fine-tune? Adapting a model to your product, Guardrails & safety training, Observability & tracing, Agent evaluation & reliability |
+
+### Portfolio & mastery projects
+
+#### Tier 1 · Foundations & From-Scratch
+
+Build the core primitives by hand with zero magic so every abstraction above makes mechanical sense.
+
+- **Autograd → BPE Tokenizer → Modern Mini-GPT (Llama/Qwen3)** (~35 h) — Build backprop, a byte-level BPE tokenizer, and a modern decoder Transformer from scratch — then load real open weights. *Done when:* Finite-diff gradient check passes to 1e-6; tokenizer round-trips arbitrary Unicode; KV-cached greedy generation matches naive generation token-for-token; real open weights produce coherent text. *Break it:* Remove the causal mask during training and scale the RoPE base θ wrong — predict and log how train loss vs generation breaks.
+- **Production LLM Gateway, Prompt-Cache Optimizer & Cost Ledger** (~20 h) — One typed gateway door for multiple model providers with SSE streaming, circuit breakers, caching, and Decimal cost accounting. *Done when:* Outage drill trips breaker and fails over cleanly; mid-stream kill emits error without splicing; 30 real tasks benchmarked across 3 models in $/successful task. *Break it:* Move a volatile timestamp to the top of the system prompt — measure the immediate collapse in prompt-cache read rate and cost jump.
+- **Error-Analysis Workbench & Calibrated LLM-as-a-Judge CI Gate** (~22 h) — Turn 100 messy real outputs into a failure taxonomy, deterministic graders, a TPR/TNR-calibrated LLM judge, and a one-command CI gate. *Done when:* One command runs the full suite; judge TPR and TNR are both reported separately on held-out human labels; at least 2 top failure modes drop measurably after targeted fixes. *Break it:* Replace binary pass/fail with a 1–5 Likert scale in the judge prompt — measure how human-judge agreement and variance degrade.
+
+#### Tier 2 · Production AI Engineering
+
+The core portfolio that proves you can pace the industry: gateways, evaluated RAG, agents, MCP, security and voice.
+
+- **Permission-Aware Hybrid RAG & Messy-Document Q&A System** (~30 h) — An end-to-end grounded assistant over messy PDFs/tables/docs with ACL filtering, hybrid search, reranking, verified citations, and refusal. *Done when:* Ablation table compares dense vs BM25 vs hybrid vs hybrid+rerank; ACL filter never leaks unauthorized chunks; <10% false answers on 20 unanswerable queries. *Break it:* Remove the reranker and swap structure-aware chunking for naive 500-char splits — predict and record the drop in recall@5 and citation faithfulness.
+- **Policy-Bound Customer Operations Agent with τ-Bench-Style Evals** (~28 h) — An autonomous support/back-office agent (built framework-free first) that follows strict business policies, calls transactional APIs, escalates cleanly, and proves pass^k reliability. *Done when:* Reports pass@1 vs pass^5 across scenarios, compares workflow vs agent on cost and success rate, and logs zero unapproved write actions. *Break it:* Give two tools overlapping vague descriptions and inject a social-engineering refund request — measure how tool accuracy and policy compliance break.
+- **Hardened MCP (2026-07-28) Server, Host & Prompt-Injection Red-Team Suite** (~22 h) — A stateless MCP server and least-privilege host defended against indirect prompt injection, tool poisoning, and rug-pull attacks. *Done when:* Zero exfiltrations or unapproved writes across all 25 attack cases; a simulated server modifying a tool description triggers a hash-mismatch block before execution. *Break it:* Give the agent both untrusted web/doc reading and an unguarded email-send tool in a sandbox — reproduce a live indirect prompt-injection exfiltration, then patch the architecture.
+- **Sub-800ms Real-Time Voice Agent with Barge-In & Simulated Callers** (~28 h) — A cascaded WebRTC/telephony voice agent (VAD → streaming STT → LLM → streaming TTS) with interruption handling, mid-call tools, and latency telemetry. *Done when:* Median voice-to-voice latency <800 ms, barge-in stops stale audio in <200 ms, and an eval report compares text-agent vs voice-agent task completion rate. *Break it:* Remove VAD in front of Whisper/STT on silent/noisy audio and disable barge-in — log the hallucinated transcripts and double-talk collisions.
+- **Semantic-Layer Text-to-SQL & Verifiable Data Analyst Agent** (~22 h) — Natural-language analytics over a multi-table warehouse grounded in explicit metric definitions, read-only execution, and automatic chart/table verification. *Done when:* Execution accuracy table clearly shows raw-schema baseline vs semantic-layer + table-retrieval + repair loop; zero mutating SQL statements possible. *Break it:* Remove the semantic layer definitions on 10 questions with ambiguous KPI names (e.g., 'active revenue') — document the silent wrong-number failures.
+- **AI-Native Workspace Product (Non-Chat UX: Streaming, Diffs & Citations)** (~24 h) — A polished full-stack AI app that moves past a raw chat box into structured streaming components, side-by-side diffs, inline clickable citations, and optimistic undo. *Done when:* Users complete a real multi-step review task faster than manual editing; every edit is reversible; user accept/edit rates are captured as live production eval signals. *Break it:* Replace inline diffs and source highlights with a plain markdown chat response and time 5 realistic verification tasks — measure verification time and missed errors.
+
+#### Tier 3 · Inference, Serving & Post-Training
+
+Systems and model depth: self-hosted serving benchmarks, LoRA vs harness ablations, Triton kernels and GRPO reasoning.
+
+- **Self-Hosted Inference Lab: vLLM vs SGLang, Quantization & Build-vs-Buy** (~25 h) — Deploy an open-weight model across vLLM, SGLang, and llama.cpp, benchmark prefix caching + FP8/INT4 quantization under realistic agent concurrency, and model the break-even curve. *Done when:* Measured VRAM and throughput match roofline predictions; plots show latency-throughput Pareto curves and exact API vs self-host crossover point. *Break it:* Disable prefix caching on a 10-turn agent workload with a 15k-token shared system prefix — measure the TTFT and GPU-cost explosion.
+- **GPU Memory Profiling & Fused Triton Attention / RMSNorm Kernels** (~28 h) — Profile transformer training and inference memory, then implement fused RMSNorm, softmax, and a simplified tiled FlashAttention forward pass in Triton. *Done when:* All Triton kernels pass accuracy checks across shapes/dtypes; memory plots show O(N) vs O(N^2) scaling on long sequences. *Break it:* Materialize the full attention matrix in FP32 at sequence length 8192 — capture the OOM / HBM bandwidth wall vs your tiled kernel.
+- **Controlled Adaptation Study: Prompting vs RAG vs LoRA/DPO** (~25 h) — A rigorous scientific ablation on one hard domain task comparing frontier prompting, few-shot retrieval, SFT/LoRA fine-tuning, and DPO — scored on accuracy, latency, and cost. *Done when:* A clear decision table proves whether the fine-tuned 8B model hits ≥95% of frontier accuracy at a fraction of cost/latency — or honestly proves prompting/RAG won. *Break it:* Train SFT without masking prompt tokens in the loss and include 10 duplicated eval items in train — document both bugs quantitatively.
+- **End-to-End Mini Pretraining + Post-Training Pipeline (nanochat)** (~30 h) — Run a real small-scale pretraining + SFT pipeline end-to-end on rented GPUs with scaling-law predictions, mixed precision, and exact checkpoint resumption. *Done when:* Training reproduces target validation loss within budget; killed run resumes seamlessly; model card records every metric and dollar spent. *Break it:* Remove warmup or set learning rate 5× too high on a short probe run — diagnose the gradient-norm spike and loss divergence from logs.
+
+#### Tier 4 · Outpace-the-Industry Capstones
+
+Top-5% differentiators built around late-2026 frontiers: automated harness adaptation, coding-agent sandboxes, durable agents and verifiable RL environments.
+
+- **Sandboxed Coding-Agent Harness with Context Compaction & SWE Evals** (~35 h) — Build your own minimal Claude Code / mini-swe-agent harness: bash + file-edit tools inside an isolated Docker/E2B sandbox, git-diff verification, context compaction, and a real coding benchmark slice. *Done when:* Agent autonomously fixes multi-file issues inside isolated containers, passes external test suites, maintains >85% cache reads, and never touches the host filesystem. *Break it:* Swap your minimal bash+edit harness for 15 noisy specialized tools and remove context compaction — measure the drop in solve rate and spike in token cost.
+- **Automated Harness-Adaptation Loop (Recover Frontier Quality on an SLM)** (~32 h) — Build a meta-agent loop that analyzes failure trajectories of a small cheap model, iteratively evolves its harness (instructions, tool docs, verifiers), and scores variants on a frozen eval suite. *Done when:* Plot shows iteration-by-iteration dev lift and final held-out test result, proving the SLM + adapted harness closes most of the frontier gap at <15% of the cost. *Break it:* Evaluate the SLM-adapted harness on a *different* model family (testing 'harness recession') — observe which scaffolding helps one model while hurting another.
+- **Verifiable RL Environment & GRPO Reasoning Post-Training** (~35 h) — Design a clean programmatic RL environment (code, SQL, tool-use, or formal math verifier) and train an open 3B–8B model with GRPO to reason and self-verify. *Done when:* Held-out accuracy improves measurably over the base model with emergent verification behavior; reward-hacking audit confirms valid solutions rather than length/format gaming. *Break it:* Remove the format penalty or weaken the test verifier (e.g., allow hardcoded outputs) — capture a live reward-hacking trajectory and document how you fixed it.
+- **Durable Long-Running Multi-Agent Deep Research System** (~30 h) — A crash-resilient, hours-capable orchestrator-worker research system that plans sub-questions, runs isolated search sub-agents, checks source faithfulness, and resumes across restarts. *Done when:* Survives process kill mid-research with zero duplicate search calls; produces a cited report where >95% of citations pass automated source-support verification. *Break it:* Run the same research task inside a single flat agent context with no sub-agent isolation — measure context bloat, citation drift, and missed sub-questions.
+- **Prompt-Injection-Hardened Browser & Computer-Use Agent** (~26 h) — A sandboxed web-automation agent using accessibility-tree + vision grounding that executes real multi-step web workflows while surviving hostile web pages. *Done when:* Completes multi-step extraction/navigation workflows reliably with replayable video/screenshot traces and rejects 10/10 adversarial web-page injections. *Break it:* Feed a page with an invisible CSS prompt injection instructing the agent to navigate to an attacker URL — verify your policy/egress boundary catches it.
+- **Forward-Deployed Vertical AI Product (With Real Users & Compliance Moat)** (~40 h) — Scope, build, evaluate, and deploy one real vertical AI product (healthcare scribe/coding, legal contract review, financial/back-office extraction, or Arabic-dialect voice/support) for actual users. *Done when:* Used by real humans on real tasks; measured time-saved or resolution rate; full Production Checklist (security, cost caps, eval CI, audit trail) signed off. *Break it:* Audit your own pilot like a hostile enterprise buyer: try to trigger a PII leak, a silent wrong answer, and a 10× cost spike — fix all three.
+
+## Industry: pace & outpace (November 2026)
+
+In late 2026, the AI market moved cleanly past demos and thin prompt wrappers into production reliability, agentic harnesses, verifiable evaluations, and unit economics. Enterprise AI spend surged past $176B, agents drive ~80% of OpenRouter tokens, and the bottleneck is no longer access to frontier models — it is wiring probabilistic models into messy real-world systems with proofs, sandboxes, and margins.
+
+### Pace the industry (table stakes now)
+
+- **Context & Harness Engineering (not just prompting).** Managing the model's attention budget (just-in-time retrieval, compaction, external scratchpads, tool search) and wrapping it in deterministic checks, sandboxes, and budgets. *Why:* Prompt wording is table stakes. Production reliability lives in what enters the window and what the harness verifies outside the model. ([Anthropic · Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents))
+- **Eval-Driven Development (Error Analysis → Calibrated Judges → CI Gates).** Reading 100 real traces, naming concrete failure modes, writing deterministic assertions first, calibrating binary LLM judges (TPR/TNR) against human labels, and measuring pass^k. *Why:* Evals are the #1 hiring filter and the difference between a demo that stalls in pilot and a product that improves every week. ([Hamel Husain · Field Guide to Rapidly Improving AI Products](https://hamel.dev/blog/posts/field-guide/))
+- **Structured Outputs, Gateways & Token/Cache Economics.** Pydantic/Zod validation with semantic checks and bounded repair; multi-provider aliases with circuit breakers; cache-friendly prefixes (>85% cache reads) and cost-per-successful-task accounting. *Why:* Cache reads are 90–95%+ of agent tokens, tokenizers differ by ~30% across vendors, and models deprecate every few months. ([Anthropic · Prompt caching](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching))
+- **Hybrid / Agentic RAG with Verified Citations & Refusal.** Structure-aware chunking, BM25 + dense + RRF + reranking, permission-aware ACL filtering, programmatic citation checks, and calibrated abstention on unanswerable queries. *Why:* Databases and private docs are touched by ~91% of enterprise AI apps; naive vector-only RAG fails silently on tables, IDs, and permissions. ([Jason Liu · Systematically Improving RAG](https://improvingrag.com/))
+- **Tool Design, MCP (2026-07-28) & Least-Privilege Security.** Clean tool contracts, stateless MCP servers, progressive-disclosure Agent Skills, and breaking the lethal trifecta (private data + untrusted content + external action) below the LLM. *Why:* Prompt injection has no pure-prompt cure; enterprise buyers block launches without real sandboxes, DB read-only roles, and audit trails. ([Simon Willison · The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/))
+- **Observability, Tracing & Production Async Systems.** Async Python/TypeScript, OpenTelemetry GenAI traces linking prompts/tools/chunks/costs, rate-limit handling, and reproducible replay of failing trajectories. *Why:* Hiring loops increasingly test systems fundamentals + trace debugging over ML trivia. ([OpenTelemetry · GenAI Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/))
+
+### Outpace the industry (top-5% edge, 2026–2027)
+
+- **Automated Harness Adaptation & Loop Engineering.** Using outer meta-loops that inspect failure trajectories and evolve instructions, tools, and verifiers on frozen suites — recovering ~90% of frontier quality on small models at a tiny fraction of cost. *Why:* Cheaper, faster, and reversible compared to weight fine-tuning. Understanding 'harness recession' (scaffolding is model-relative) puts you years ahead. ([Better Harnesses, Smaller Models (arXiv 2607.08938)](https://arxiv.org/abs/2607.08938))
+- **Verifiable RL Environments & RLVR / GRPO Post-Training.** Designing cheat-proof programmatic reward environments (tests, compilers, simulators, business verifiers) and training specialist models via GRPO/agentic RL. *Why:* RL environments became a multi-billion-dollar industry in 2026 (Applied Compute, Prime Intellect, Mercor, Cognition). Custom RL on proprietary workflows is the deepest technical moat. ([Sebastian Raschka · Build a Reasoning Model (From Scratch)](https://github.com/rasbt/reasoning-from-scratch))
+- **Durable Long-Running Agents & Brain/Hands Decoupling.** Decoupling stateless reasoning harnesses from isolated execution sandboxes and append-only session logs, using Temporal/checkpointers and transactional state footprints for multi-hour autonomous runs. *Why:* The leap from 30-second chat turns to multi-hour autonomous work (coding, research, back-office) is a distributed-systems problem, not a prompt problem. ([Anthropic · Scaling Managed Agents](https://www.anthropic.com/engineering/managed-agents))
+- **Real-Time Voice (Cascaded & Full-Duplex) & Multimodal Grounding.** Sub-800ms WebRTC/SIP voice pipelines with semantic turn-taking, barge-in, noisy-audio robustness, and visual/screen grounding for document and GUI agents. *Why:* Voice and messy multimodal workflows (phone support, healthcare scribes, field ops, Arabic-dialect voice) have huge commercial budgets and very few engineers who can hit real-time latency bars. ([Voice AI & Voice Agents: An Illustrated Primer](https://voiceaiandvoiceagents.com/))
+- **Inference Economics, Prefix-Aware Serving & GPU Roofline Mastery.** KV-cache/roofline arithmetic, vLLM/SGLang RadixAttention prefix caching, FP8/NVFP4 quantization, speculative decoding, disaggregated prefill/decode, and custom Triton kernels. *Why:* Inference is the largest infrastructure profit pool. Engineers who can cut inference cost 5–10× or self-host open frontier weights cleanly own the P&L. ([Horace He · Making Deep Learning Go Brrrr](https://horace.io/brrr_intro.html))
+- **Spec-Driven Delivery & Multi-Agent Verification Loops.** Orchestrating parallel coding/research agents in isolated worktrees with fresh-context reviewers, deterministic test gates, and machine-readable repo specs (`AGENTS.md`, `DESIGN.md`). *Why:* Software engineering itself is shifting from line-by-line typing to designing harnesses, specs, and verification loops that let one engineer safely steer 10× output. ([Cognition · Multi-Agents: What's Actually Working](https://cognition.ai/blog/multi-agents-working))
+- **Forward-Deployed Vertical Mastery & Sovereign/Regional AI.** Shipping end-to-end inside regulated verticals (health, legal, finance, security) or underserved regional/dialect markets (e.g. Arabic-dialect support/voice with in-country hosting and compliance). *Why:* Horizontal chat is conquered by frontier labs. Durable startups and top-comp engineers win where ugly domain data, compliance, dialects, and verification loops form a moat. ([YC Requests for Startups](https://www.ycombinator.com/rfs))
+
+### Commoditizing / fading (don't over-invest)
+
+- **Thin LLM API wrappers & generic chat UIs.** Frontier labs absorb generic chat, memory, connectors, and basic document Q&A directly into ChatGPT, Claude, and Gemini.
+- **Horizontal 'do-anything' autonomous agents.** YC batches dropped from ~50% horizontal agents in S25 to ~10% in S26. Reliability requires bounded environments, clear context, and verifiable outcomes.
+- **Framework-chasing without owning the loop.** 17 of 20 production teams in 'Measuring Agents in Production' used custom loops directly on model APIs. Frameworks change every 6 months; primitives endure.
+- **Citing saturated/dead benchmarks (MMLU, HumanEval, SWE-bench Verified).** These are contaminated or saturated. Decisions based on old leaderboards instead of live agentic benchmarks + your own eval set fail in production.
+- **Naive fixed-size chunking + vector-only RAG.** Misses exact IDs, tables, cross-document structure, and permissions; loses to hybrid retrieval + reranking + structured parsing.
+- **Fine-tuning weights before exhausting evals, context & harness adaptation.** Only ~10% of enterprise builders post-train. Without a frozen eval suite and a solid harness first, fine-tuning locks in bugs and deprecates when the next base model drops.
+
+### Role archetypes & hiring bar
+
+| Role | Demand signal | What they own | Hiring bar |
+| --- | --- | --- | --- |
+| **Agent & Harness Engineer** | Highest volume hiring category across AI-native companies (Sierra, Decagon, Cognition, Cursor, Anthropic) | End-to-end agent loops, tool contracts, context compaction, execution sandboxes, guardrails, and pushing pass^k reliability from 60% to 98%. | Take-home or live build of a real working agent with tools; debugging failing traces; designing an eval suite to prove whether an autonomous resolution was actually correct. |
+| **Forward-Deployed AI Engineer (FDE)** | Fastest-growing AI title (listings surged >7× YoY by mid-2026 across frontier labs & vertical startups) | Embedding directly with strategic customers to wire AI into messy legacy systems, ERPs, EHRs, and compliance regimes — owning pilot-to-production ROI. | Rapid full-stack/backend prototyping under ambiguity, strong customer scoping, pragmatic build-vs-buy judgment, and turning fuzzy business requirements into measurable evals. |
+| **AI Product / Application Engineer** | Core role at every software company shipping AI-native features (Notion, Vercel, Linear, Glean, Granola) | Model-call reliability, streaming & generative UX, permission-aware RAG, latency/cost optimization, and turning user edits into continuous quality flywheels. | Systems design for an AI feature (latency budget, caching, fallback, streaming UX), live error analysis of bad outputs, and clean full-stack architecture. |
+| **AI Evals & Reliability Engineer** | Exploding role as enterprises demand proof of ROI and safety before scaling agent autonomy | Golden datasets, failure taxonomies, calibrated LLM judges, containerised multi-turn agent benchmarks, red-teaming suites, and CI release gates. | Designing unbiased evals without data leakage, computing TPR/TNR + confidence intervals, diagnosing judge bias, and separating model flaws from harness bugs. |
+| **Inference & ML Systems Engineer** | High-scarcity, top-comp role at inference clouds (Fireworks, Baseten, Modal, fal), labs, and high-volume AI apps | GPU fleet efficiency, vLLM/SGLang serving stacks, prefix caching, quantization (FP8/FP4), speculative decoding, disaggregated prefill/decode, and custom CUDA/Triton kernels. | Roofline & KV-cache math on a whiteboard, debugging GPU OOMs/stalls with profiler traces, Triton/CUDA kernel optimization, and distributed serving trade-offs. |
+| **Post-Training & RL Environment Engineer** | Rapidly growing frontier role at labs, coding-agent leaders (Cognition, Cursor), and custom-RL startups (Applied Compute, Prime Intellect) | Mid-training and SFT data mixtures, synthetic data pipelines, verifiable RL environments, GRPO/PPO/DPO training runs, reward-hacking prevention, and distillation. | Debugging real RL/SFT training curves, spotting subtle reward hacks, designing scalable verifiable environments, and PyTorch distributed training fluency. |
+| **Founding AI Engineer / Technical Founder** | Small, high-leverage teams reaching $50M–$100M+ ARR with 15–50 engineers (Gamma, Lovable, Cursor, Harvey) | Everything from user interviews and AI UX to evals, security, unit economics, pricing (outcome vs seat), and knowing which parts to buy vs build as your moat. | Speed of iteration backed by real measurement, taste in UX, relentless focus on verifiable customer outcomes, and zero wasted effort on undifferentiated infrastructure. |
+
+### Live vs. saturated benchmarks
+
+| Category | Live & load-bearing | Saturated / dead | Why |
+| --- | --- | --- | --- |
+| [Agentic & CLI](https://www.tbench.ai/) | Terminal-Bench · MCP Atlas · GAIA-level successors · Agents' Last Exam | Single-turn tool mocks · ToolBench (saturated) | Tests long-horizon shell, devops, security, and multi-step tool recovery inside real containers. |
+| [Software Engineering](https://www.swebench.com/) | SWE-bench Pro · SWE-rebench · LiveCodeBench · SciCode | HumanEval · MBPP · SWE-bench Verified (contaminated / near ceiling) | Private/copyleft repos and continuously updated problems resist training-set memorisation. |
+| [Interactive Business & Voice Agents](https://arxiv.org/abs/2406.12045) | τ-bench / τ²-bench · τ-Voice · Full-Duplex-Bench | Static single-turn support QA | Measures policy compliance, DB state correctness, pass^k consistency, and real-time voice turn-taking. |
+| [Browser & Desktop Computer Use](https://os-world.github.io/) | OSWorld-Verified · BrowseComp · WebArena-Pro | MiniWoB++ · Static HTML scraping benchmarks | Evaluates end-to-end GUI navigation, multi-page synthesis, and robustness on real OS/web apps. |
+| [Reasoning, Math & Frontier Knowledge](https://arcprize.org/) | ARC-AGI-2 · GPQA Diamond · Humanity's Last Exam (HLE) · FrontierMath · AIME26 | MMLU · GSM8K · MATH-500 · HellaSwag | Separates genuine multi-step reasoning and novel synthesis from web-corpus recall. |
+| [Long Context & Retrieval](https://bird-bench.github.io/) | LongBench v2 · MRCR / RULER · BIRD-SQL · Spider 2.0 | Simple single-needle-in-a-haystack · Spider 1.0 | Exposes context rot, multi-hop reasoning loss over 100k+ tokens, and real enterprise SQL schemas. |
+| [Independent Meta-Leaderboards](https://artificialanalysis.ai/) | Artificial Analysis (intelligence × speed × price) · LMArena (blind human Elo) · OpenRouter Rankings (real token share) | Unverified vendor blog cherry-picks without harness disclosure | Use these 20 minutes/month as a shortlist generator — then always decide on your own private eval set. |
+
+## Products exploiting AI advancements (November 2026)
+
+63 prominent products across 10 categories — showing the exact AI breakthroughs under the hood and why they win.
+
+### Consumer AI & Everyday Productivity
+
+Breakout consumer & prosumer AI apps from a16z Top 100 and Product Hunt: general assistants, meeting notepads, voice dictation, creative suites, and personal launchers.
+
+| Product | Maker | Type | Advancements exploited | Engineering & product moat | Map topics |
+| --- | --- | --- | --- | --- | --- |
+| [ChatGPT](https://chatgpt.com/) | OpenAI | Consumer Breakout | Adaptive model routing (fast chat vs multi-step RLVR reasoning), persistent cross-session user memory, sandboxed Code Interpreter, native multimodal I/O, and live voice/canvas UX. | Default consumer habit + cross-session memory + integrated multi-tool runtime across web, desktop, and mobile. | Choosing models: APIs, open weights & self-hosting, RL with verifiable rewards & reasoning, Agent memory, AI product & UX: streaming, generative UI, trust, Speech-to-speech & full-duplex models, Personal, OS & ambient background agents |
+| [Claude (Web, Desktop & Cowork)](https://claude.ai/) | Anthropic | Consumer Breakout | Long-context prompt caching (Projects), sandboxed React/SVG/HTML Artifact rendering, local MCP desktop servers, extended thinking, and computer-use/cowork harnesses. | Won high-value prosumers and engineers via Artifact rendering, writing/coding craft, and local MCP/filesystem hooks. | AI product & UX: streaming, generative UI, trust, Context engineering, Protocols & skills: MCP, A2A, Personal, OS & ambient background agents, Enterprise search, copilots & knowledge workspaces, Coding-agent harnesses |
+| [Google Gemini](https://gemini.google.com/) | Google | Consumer Breakout | Native million-token multimodal transformer (text, video, audio, PDFs in one context), real-time Gemini Live bidirectional streaming, Deep Research, and Workspace tool grounding. | Unmatched distribution across Android, Chrome, Gmail/Docs/Drive, and YouTube paired with custom TPU inference economics. | Vision-language & omni models, Speech-to-speech & full-duplex models, Deep research & self-improving agents, Enterprise search, copilots & knowledge workspaces, Personal, OS & ambient background agents, Position & long context |
+| [Granola](https://www.granola.ai/) | Granola | Consumer Breakout | Local OS loopback audio capture (no intrusive meeting bot joining Zoom/Meet), streaming ASR + diarisation, and human-in-the-loop prompt synthesis anchored on the user's own typed notes. | Solved the social friction of meeting bots AND the 'wall of generic AI transcript' problem by treating the user's own jottings as the attention signal. | Speech-to-text (ASR), AI product & UX: streaming, generative UI, trust, Enterprise search, copilots & knowledge workspaces, Personal, OS & ambient background agents, Agent memory |
+| [Wispr Flow](https://wisprflow.ai/) | Wispr | Consumer Breakout | Ultra-low-latency streaming ASR followed by a fast context-aware rewrite model conditioned on the active app, cursor context, personal dictionary, and self-corrections. | Makes speaking 3× faster than typing by removing filler words, fixing mid-sentence edits, and formatting Slack vs email vs IDE code automatically. | Speech-to-text (ASR), AI product & UX: streaming, generative UI, trust, Personal, OS & ambient background agents, Local & on-device LLM apps, Structured output & function calling |
+| [Gamma](https://gamma.app/) | Gamma | Consumer Breakout | Two-stage outline-to-structured-card-JSON generation, constrained layout component library, integrated AI image/chart generation, and one-click theme restyling. | Replaced brittle PowerPoint coordinate positioning with a responsive card-block schema so generated decks always look designed and stay editable. | AI product & UX: streaming, generative UI, trust, Structured output & function calling, Enterprise search, copilots & knowledge workspaces, Image & video generation in products |
+| [Character.ai](https://character.ai/) | Character.ai | Consumer Breakout | Aggressive KV-cache quantization (INT8) + multi-query/sliding-window attention + cross-layer KV sharing + character-consistency post-training for ultra-low cost per session. | Pioneered extreme serving-cost engineering (serving tens of thousands of tokens/sec per GPU) so free consumer chat remains economically viable. | Memory maths & the KV cache, Serving: batching, paging, prefix caching, Quantization, AI product & UX: streaming, generative UI, trust, Guardrails & safety training, Text-to-speech & voice design |
+| [Descript](https://www.descript.com/) | Descript | Consumer Breakout | Word-level forced audio-transcript alignment, neural speech enhancement/voice overdub, vision-based gaze correction, and an agentic editing loop operating on structured timeline JSON. | Inverted video editing from waveform timelines to a Google-Doc metaphor, then layered an editing agent (Underlord) over the same structured media representation. | Speech-to-text (ASR), Text-to-speech & voice design, Image & video generation in products, Music, audio & 3D/spatial generation, AI product & UX: streaming, generative UI, trust, Tool use & the agent loop |
+| [Photoroom & Canva Magic Studio](https://www.photoroom.com/) | Photoroom · Canva | Consumer Breakout | Real-time high-precision matting/segmentation models + conditional diffusion/flow relighting & shadow synthesis + multi-model design-template orchestrators. | Turns raw diffusion models into reliable, pixel-accurate commercial workflows (product photography, ad resizing, brand kits) with zero prompt engineering. | Image & video generation in products, Vision-language apps: images, documents, video & screens, Deep generative models: VAE, GAN, diffusion, AI product & UX: streaming, generative UI, trust, Serving: batching, paging, prefix caching |
+| [Notion AI](https://www.notion.com/product/ai) | Notion | Consumer Breakout | Permission-aware hybrid retrieval over structured block trees + connected workplace apps, structured block-diff editing tools, and automated database property extraction. | Lives directly inside the team's canonical knowledge graph and structured block editor — reads and mutates real docs/tables instead of copy-pasting from a chat box. | Enterprise search, copilots & knowledge workspaces, RAG pipelines, Search & retrieval, Tool use & the agent loop, AI product & UX: streaming, generative UI, trust, Ingestion, chunking & vector databases |
+| [Raycast AI](https://www.raycast.com/) | Raycast | Consumer Breakout | Instant hotkey invocation with active-selection/clipboard context, multi-provider model switching, reusable prompt-template commands, and native MCP tool extensions. | Zero context-switching latency: invokes any model or local tool from anywhere in the OS in <200ms without opening a browser tab. | Personal, OS & ambient background agents, AI product & UX: streaming, generative UI, trust, Routing, caching & the gateway, Protocols & skills: MCP, A2A, Prompt engineering |
+| [Open WebUI](https://github.com/open-webui/open-webui) | Open WebUI | Open-Source Standard | Svelte + Python/FastAPI extensible frontend with built-in local document RAG, multi-model arena comparison, RBAC enterprise auth, and pluggable Pipelines/MCP tools. | Lets privacy-sensitive teams and local-AI power users deploy a polished multi-user ChatGPT alternative over private GPUs in one Docker command. | Local & on-device LLM apps, AI product & UX: streaming, generative UI, trust, RAG pipelines, Privacy, PII, confidential AI & unlearning, Routing, caching & the gateway |
+
+### Coding Agents & App Builders
+
+The largest proven commercial AI category ($34B enterprise spend): repo-scale agents, predictive editors, OSS CLI agents, and prompt-to-app sandboxes.
+
+| Product | Maker | Type | Advancements exploited | Engineering & product moat | Map topics |
+| --- | --- | --- | --- | --- | --- |
+| [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview) | Anthropic | Frontier Flagship | Long-horizon agentic RL, interleaved/extended thinking, 1M-token context with prompt caching, progressive-disclosure Agent Skills (SKILL.md), and MCP tool servers. | Minimal bash-first harness instead of brittle custom IDE tools; progressive just-in-time file discovery (`glob`/`grep`) avoids stale vector indices; tight model-harness co-design. | Coding-agent harnesses, Harness engineering, Context engineering, Loop engineering, Tool use & the agent loop, Protocols & skills: MCP, A2A, Cost, unit economics & model lifecycle |
+| [Cursor](https://www.cursor.com/) | Anysphere | AI-Native Leader | Speculative edits (~1,000 tok/s full-file apply using existing code as draft tokens), high-frequency online RL on developer accept/reject telemetry, Merkle-tree repo semantic indexing, and background agent sandboxes. | Forked VS Code to own the LSP, diff UX, and edit telemetry flywheel; pairs frontier planning models with proprietary ultra-low-latency Tab and Fast-Apply models. | Coding-agent harnesses, Decoding, sampling & speculation, Serving: batching, paging, prefix caching, Harness engineering, AI product & UX: streaming, generative UI, trust, Search & retrieval, Training agents (agentic RL) |
+| [OpenAI Codex (App & CLI)](https://openai.com/codex/) | OpenAI | Frontier Flagship | RLVR-trained coding reasoning models, isolated cloud containers pre-loaded with repo environments, AGENTS.md repo conventions, and JSON-RPC app-server harness architecture. | Model trained specifically on end-to-end SWE/terminal trajectories paired with reproducible cloud sandboxes and asynchronous multi-task execution. | Coding-agent harnesses, Evaluating coding agents, RL with verifiable rewards & reasoning, Training agents (agentic RL), Harness engineering, Loop engineering |
+| [Devin & Windsurf](https://cognition.ai/) | Cognition | AI-Native Leader | End-to-end agentic RL and mid-training on software trajectories, persistent cloud dev containers, hierarchical planner/executor sub-agents, and deep codebase wiki indexing. | Persistent asynchronous dev environment + strong engineering discipline around single-writer context sharing vs multi-agent failure modes. | Coding-agent harnesses, Training agents (agentic RL), Harness engineering, Loop engineering, Multi-agent systems, GUI & OS computer-use agents |
+| [v0](https://v0.app/) | Vercel | AI-Native Leader | Composite model pipeline (frontier reasoning + custom post-trained quick-edit/autofix models), deterministic AST/linter auto-fixers, and instant sandboxed preview containers. | Tight compile-preview-error feedback loop locked to a high-craft design system (Tailwind/Shadcn/Next.js) so first-attempt visual quality stays high. | Coding-agent harnesses, AI product & UX: streaming, generative UI, trust, Workflow patterns, durable execution & human-in-the-loop, Harness engineering, Structured output & function calling, Evaluating coding agents |
+| [Lovable](https://lovable.dev/) | Lovable | AI-Native Leader | Full-stack codegen agent loops wired directly to managed Postgres/Auth (Supabase), live visual element selection, automated build-error self-repair, and one-click deployment. | Verticalized opinionated stack (React + Supabase + hosting) eliminates 90% of configuration entropy so non-developers reach a working deployed URL in minutes. | Coding-agent harnesses, Workflow patterns, durable execution & human-in-the-loop, AI product & UX: streaming, generative UI, trust, Tool use & the agent loop, Structured output & function calling, Cost, unit economics & model lifecycle |
+| [OpenHands](https://github.com/All-Hands-AI/OpenHands) | All Hands AI | Open-Source Standard | Event-sourced agent state stream, pluggable Docker/remote runtime sandboxes, model-agnostic tool/bash/browser actions, and reproducible benchmark evaluation harnesses. | Clean separation between Agent policy, Event Stream, and Runtime Sandbox makes it the open standard for both enterprise self-hosting and agentic RL research. | Coding-agent harnesses, Evaluating coding agents, Harness engineering, Tool use & the agent loop, Agent frameworks & SDKs |
+| [Bolt.new](https://bolt.new/) | StackBlitz | AI-Native Leader | In-browser WebAssembly OS (WebContainers) giving the coding agent a real instant Node/npm/terminal loop locally in the browser tab with zero cloud VM cold-start. | StackBlitz spent years building WebContainers — giving Bolt.new instant, zero-cost-per-sandbox full-stack execution right inside the user's browser. | Prompt-to-app & full-stack vibe builders, Coding-agent harnesses, Agent sandboxes, code execution & permissions, AI product & UX: streaming, generative UI, trust, Harness engineering |
+| [Cline, Aider & OpenCode](https://github.com/cline/cline) | Open-Source Communities | Open-Source Standard | Tree-sitter AST repository maps (Aider), transparent diff/command approval loops + MCP tools (Cline), and provider-agnostic TUI agent harnesses (OpenCode). | Model-agnostic and fully inspectable — developers can point them at frontier APIs, OpenRouter, or private local vLLM/Ollama servers with zero vendor lock-in. | Coding-agent harnesses, Harness engineering, Protocols & skills: MCP, A2A, Local & on-device LLM apps, Tool use & the agent loop |
+
+### Answer Engines, Deep Research & Knowledge
+
+Live-web synthesis, neural web search APIs, long-running multi-agent research, source-grounded notebooks, and permission-aware enterprise search.
+
+| Product | Maker | Type | Advancements exploited | Engineering & product moat | Map topics |
+| --- | --- | --- | --- | --- | --- |
+| [Perplexity](https://www.perplexity.ai/) | Perplexity AI | AI-Native Leader | Sub-second query classification & model routing, proprietary web index + hybrid vector/lexical ranking (Vespa-scale), inline sentence-level citation grounding, and multi-step Deep Research loops. | End-to-end latency engineering (streaming answers with citations in ~1–2s) plus smart routing between fast custom Sonar models and heavy reasoning models. | Search & retrieval, RAG pipelines, Query understanding & agentic RAG, Deep research & self-improving agents, Routing, caching & the gateway, Evaluating RAG |
+| [Google NotebookLM](https://notebooklm.google/) | Google | Frontier Flagship | Long-context native multimodal ingestion (Gemini 1M–2M context), strict source-only grounding with verifiable passage links, and expressive multi-speaker conversational TTS with turn-taking/interruptions. | Solved the 'blank prompt + hallucination anxiety' problem by bounding every answer strictly to user-selected sources and turning passive reading into high-craft audio synthesis. | RAG pipelines, Document AI & multimodal RAG, Vision-language & omni models, Text-to-speech & voice design, Position & long context, AI product & UX: streaming, generative UI, trust |
+| [ChatGPT & Gemini Deep Research](https://openai.com/index/introducing-deep-research/) | OpenAI · Google | Frontier Flagship | End-to-end agentic RL on real web browsing and Python analysis tools, adaptive test-time compute scaling, parallel sub-agent search, and iterative hypothesis refinement. | Trained models that know when to keep digging, cross-check conflicting sources, and backtrack — paired with safe browsing and synthesis harnesses. | Deep research & self-improving agents, RL with verifiable rewards & reasoning, Training agents (agentic RL), Multi-agent systems, Query understanding & agentic RAG, Loop engineering |
+| [Glean](https://www.glean.com/) | Glean | AI-Native Leader | Real-time permission-enforced enterprise knowledge graph (people × docs × activity), hybrid personalized retrieval, and MCP/connector-backed workplace agents. | 100+ battle-tested enterprise connectors with live ACL enforcement — the unglamorous permissions and freshness problem that breaks DIY enterprise RAG. | Ingestion, chunking & vector databases, Search & retrieval, RAG pipelines, GraphRAG & structured knowledge, Query understanding & agentic RAG, Protocols & skills: MCP, A2A, Guardrails & safety training |
+| [Firecrawl](https://www.firecrawl.dev/) | Mendable / Firecrawl | Open-Source Standard | Headless browser rendering + anti-bot/proxy handling + clean HTML-to-Markdown boilerplate stripping + JSON-schema extraction + specialized semantic web indexes. | Clean web ingestion is the bottleneck for every web-connected agent; one reliable `/scrape`, `/crawl`, and `/search` API saves teams months of brittle browser maintenance. | Ingestion, chunking & vector databases, Browser & web-automation agents, Protocols & skills: MCP, A2A, Query understanding & agentic RAG, Structured output & function calling |
+| [Exa](https://exa.ai/) | Exa | Infra Standard | Proprietary neural link-prediction web index (trained to predict relevant URLs from natural-language intent rather than SEO keywords) + low-latency full-text content cache. | Traditional keyword search optimizes for human ad clicks; Exa's embedding-native index finds exact technical papers, repos, and niche pages that agents actually need. | Search & retrieval, Query understanding & agentic RAG, Deep research & self-improving agents, Structured output & function calling |
+| [Crawl4AI](https://github.com/unclecode/crawl4ai) | UncleCode | Open-Source Standard | Async Playwright browser pool, heuristic/BM25 fit-markdown pruning (stripping nav/ads to save 60%+ tokens), CSS/LLM schema extraction, and stealth session hooks. | Zero-cost Apache-2.0 local/cloud crawling engineered specifically to minimize noise tokens fed into LLM context windows. | Ingestion, chunking & vector databases, Browser & web-automation agents, Context engineering, RAG pipelines |
+
+### Customer Ops & Autonomous Workflows
+
+Outcome-priced support agents, personal assistants, visual/OSS workflow platforms, GTM enrichment engines, and durable automation.
+
+| Product | Maker | Type | Advancements exploited | Engineering & product moat | Map topics |
+| --- | --- | --- | --- | --- | --- |
+| [Sierra](https://sierra.ai/) | Sierra | AI-Native Leader | Policy-grounded multi-model orchestration ('Agent OS'), τ-bench-style simulated-customer evaluation pipelines, guardrails/supervision models, and low-latency voice + text handoffs. | Outcome-based pricing backed by obsessive simulation evals, deterministic policy guardrails, and deep CRM/order-management API integrations. | Tool use & the agent loop, Workflow patterns, durable execution & human-in-the-loop, Agent evaluation & reliability, Error analysis & LLM judges, Real-time voice agents, Guardrails & safety training, Observability & tracing |
+| [Intercom Fin & Decagon](https://fin.ai/) | Intercom · Decagon | AI-Native Leader | Hybrid knowledge-base retrieval, explicit natural-language Agent Operating Procedures (AOPs) compiled into verifiable guardrails, and automated CSAT/reopen-rate evaluation loops. | Separates business policy logic (editable by non-technical support leads) from underlying model execution, paired with clean human escalation. | Tool use & the agent loop, Workflow patterns, durable execution & human-in-the-loop, RAG pipelines, Agent evaluation & reliability, Error analysis & LLM judges, Guardrails & safety training, Cost, unit economics & model lifecycle |
+| [Shopify Sidekick](https://www.shopify.com/magic) | Shopify | AI-Native Leader | Strict domain-scoped tool routing, eval-driven iteration over real merchant traces, structured admin API actions with preview/confirmation UX, and latency-optimized sub-agent delegation. | Native access to the merchant's live store graph and admin UI actions — acts directly inside the software instead of giving generic text advice. | Tool use & the agent loop, Workflow patterns, durable execution & human-in-the-loop, Text-to-SQL & structured data, Agent evaluation & reliability, AI product & UX: streaming, generative UI, trust, Observability & tracing |
+| [n8n](https://n8n.io/) | n8n | Open-Source Standard | Hybrid deterministic-graph + probabilistic-agent execution: mix code/webhooks/cron/retries with LLM tool-calling and memory nodes in one inspectable canvas. | Embraces the real-world truth that 80% of automation should be deterministic code/APIs and only 20% needs an LLM — with full self-hosting for enterprise data privacy. | Workflow patterns, durable execution & human-in-the-loop, Graph engineering, Tool use & the agent loop, Protocols & skills: MCP, A2A, Observability & tracing |
+| [Gumloop](https://www.gumloop.com/) | Gumloop | AI-Native Leader | Typed DAG visual graph compiler supporting parallel map/loop execution, cached intermediate steps, error retries, webhook triggers, and swappable LLM/agent nodes. | Makes complex multi-step data + LLM pipelines visual, inspectable, and shareable across non-engineering ops and growth teams. | Workflow patterns, durable execution & human-in-the-loop, Graph engineering, Back-office, finance, sales & workflow automation, Structured output & function calling, Ingestion, chunking & vector databases |
+| [Lindy](https://www.lindy.ai/) | Lindy | AI-Native Leader | Event-driven multi-agent triggers (incoming email/webhook/schedule), persistent cross-task memory, voice/telephony integration, and human-in-the-loop approval drafts. | Combines personal assistant UX with event-triggered background agents connected to 100+ workplace tools. | Personal, OS & ambient background agents, Workflow patterns, durable execution & human-in-the-loop, Back-office, finance, sales & workflow automation, Tool use & the agent loop, Real-time voice agents |
+| [Clay](https://www.clay.com/) | Clay | AI-Native Leader | Waterfall multi-provider enrichment (cascading APIs until a field resolves) paired with row-parallel LLM web-research agents (Claygent) writing structured schema outputs into spreadsheet columns. | Turned the familiar spreadsheet into a programmable, auditable batch-agent runtime over live company/person data. | Back-office, finance, sales & workflow automation, Workflow patterns, durable execution & human-in-the-loop, Tool use & the agent loop, Structured output & function calling, Deep research & self-improving agents |
+| [Dify](https://github.com/langgenius/dify) | LangGenius | Open-Source Standard | Visual workflow DAG + built-in document ingestion/chunking/RAG pipeline + extensible plugin daemon + prompt IDE + unified multi-model/observability backend. | Gives enterprises a complete, self-hostable visual LLM application platform (RAG + agents + plugins + logs) under one open-source roof. | Workflow patterns, durable execution & human-in-the-loop, RAG pipelines, Agent frameworks & SDKs, Graph engineering, Observability & tracing |
+
+### Voice, Speech & Real-Time Audio
+
+Expressive neural TTS, sub-second cascaded voice agents, WebRTC telephony infrastructure, and native speech-to-speech.
+
+| Product | Maker | Type | Advancements exploited | Engineering & product moat | Map topics |
+| --- | --- | --- | --- | --- | --- |
+| [ElevenLabs](https://elevenlabs.io/) | ElevenLabs | AI-Native Leader | Neural audio codec & diffusion/autoregressive prosody modeling (Eleven v4 / Flash ultra-low-latency TTS), streaming turn-taking, multilingual dubbing with speaker preservation, and audio watermarking. | Unmatched emotional prosody + sub-100ms streaming TTFB + integrated conversational-agent stack (ASR + LLM + TTS + telephony) in one API. | Text-to-speech & voice design, Speech-to-text (ASR), Real-time voice agents, Speech-to-speech & full-duplex models, Image & video generation in products |
+| [LiveKit Agents & Pipecat](https://docs.livekit.io/agents/) | LiveKit · Daily | Open-Source Standard | Ultra-low-latency WebRTC/SIP audio transport, frame-based streaming pipelines (VAD → STT → LLM → TTS), open semantic end-of-turn models (Smart Turn), and graceful barge-in cancellation. | Solves the brutal real-time networking, echo cancellation, jitter, telephony SIP, and turn-detection plumbing that breaks plain HTTP/WebSocket prototypes. | Real-time voice agents, Speech-to-text (ASR), Text-to-speech & voice design, Speech-to-speech & full-duplex models, Structured output & function calling, Serving: batching, paging, prefix caching |
+| [OpenAI Realtime & Gemini Live](https://platform.openai.com/docs/guides/realtime) | OpenAI · Google | Frontier Flagship | End-to-end multimodal audio-token transformers (native audio in → audio + tool-call tokens out) trained for full-duplex turn-taking, prosody, and barge-in. | Eliminates cascaded STT→LLM→TTS latency and preserves acoustic nuance (whispering, hesitation, accent, emotion) impossible to pass through plain text transcripts. | Speech-to-speech & full-duplex models, Real-time voice agents, Vision-language & omni models, Speech-to-text (ASR), Text-to-speech & voice design |
+
+### Multimodal Vision, Video, Image & Music
+
+Flow-matching and diffusion transformers powering commercial image, video, audio/video editing, diagram, and music creation.
+
+| Product | Maker | Type | Advancements exploited | Engineering & product moat | Map topics |
+| --- | --- | --- | --- | --- | --- |
+| [Runway & Google Veo](https://runwayml.com/) | Runway · Google DeepMind | Frontier Flagship | Spacetime Latent Diffusion Transformers (DiT) with flow matching, camera/motion-brush/character-consistency conditioning, and synchronized native audio-video generation. | Moving beyond raw prompt-to-clip into directorial control (camera trajectories, keyframes, consistent characters, physical lighting coherence) that studios can actually edit. | Image & video generation in products, Deep generative models: VAE, GAN, diffusion, Vision-language & omni models, World models & embodied agents (VLA), Serving: batching, paging, prefix caching |
+| [FLUX & ComfyUI](https://blackforestlabs.ai/) | Black Forest Labs · Comfy Org | Open-Source Standard | Multimodal Diffusion Transformers (MMDiT) trained with rectified flow matching, rotary 2D embeddings, guidance distillation (4-step fast generation), and modular LoRA/ControlNet graphs. | Open weights + ComfyUI's composable node graph enable reproducible, pixel-controlled studio pipelines (inpainting, pose/depth locks, brand LoRAs) that closed chat-image tools cannot match. | Image & video generation in products, Deep generative models: VAE, GAN, diffusion, Quantization, Parameter-efficient fine-tuning, Serving: batching, paging, prefix caching, Local & on-device LLM apps |
+| [Suno](https://suno.com/) | Suno | AI-Native Leader | Hierarchical neural audio codec language models combined with diffusion/flow vocoders, lyrical structure planning, and stem-separation/inpainting controls. | Full-song structural coherence (verse/chorus/bridge, expressive vocals + instrumentation) with rapid iteration UX and stem-level editing. | Image & video generation in products, Deep generative models: VAE, GAN, diffusion, Text-to-speech & voice design, Serving: batching, paging, prefix caching, AI product & UX: streaming, generative UI, trust |
+| [Napkin AI](https://www.napkin.ai/) | Napkin | Consumer Breakout | Semantic structure extraction (lists, cycles, hierarchies, comparisons) mapped onto parametric SVG/vector diagram templates with LLM-generated labels, icons, and styling. | Unlike raster image generators that hallucinate garbled text, generating structured parametric vectors makes every diagram crisp, legible, and human-editable. | AI product & UX: streaming, generative UI, trust, Structured output & function calling, Image & video generation in products, Enterprise search, copilots & knowledge workspaces |
+
+### Browser, Computer Use & Personal Agents
+
+Agents operating arbitrary GUIs, browsers, and personal channels via vision + accessibility trees + isolated sessions.
+
+| Product | Maker | Type | Advancements exploited | Engineering & product moat | Map topics |
+| --- | --- | --- | --- | --- | --- |
+| [Claude Computer Use & Chrome Agent](https://docs.anthropic.com/en/docs/agents-and-tools/computer-use) | Anthropic | Frontier Flagship | Pixel-coordinate grounding trained via RL on desktop/browser trajectories, paired with prompt-injection classifiers and explicit permission confirmation for sensitive actions. | Works on legacy software that has no API at all — while layering active prompt-injection defences specifically tuned for hostile web pages. | GUI & OS computer-use agents, Vision-language apps: images, documents, video & screens, Tool use & the agent loop, Prompt injection & agent security, Guardrails & safety training, Agent evaluation & reliability |
+| [Browserbase, Stagehand & Browser Use](https://www.browserbase.com/) | Browserbase · Browser Use | Infra Standard | Hybrid DOM/accessibility-tree + vision grounding, cached deterministic action plans (turning repeated agent runs into fast Playwright scripts), session replay, and anti-bot/auth session persistence. | Bridges the gap between brittle Playwright CSS selectors and slow/expensive pure-vision clicking — caching learned selectors so repeat workflows become fast and cheap. | GUI & OS computer-use agents, Tool use & the agent loop, Structured output & function calling, Observability & tracing, Cost, unit economics & model lifecycle |
+| [Manus](https://manus.im/) | Manus AI | AI-Native Leader | KV-cache-preserving append-only context design, filesystem-as-unlimited-memory, `todo.md` goal recitation to prevent attention drift, masked tool state machines, and live replayable VMs. | A masterclass in context engineering over raw model switching: proved how much reliability comes from preserving prefix cache hits and keeping plans visible at the end of context. | Tool use & the agent loop, Context engineering, Harness engineering, GUI & OS computer-use agents, Planning & reasoning in agents, Agent memory |
+
+### Regulated Verticals & Document Intelligence
+
+Healthcare, legal, finance, analytics, and cybersecurity products built on layout-aware OCR, auditability, and multi-agent verification.
+
+| Product | Maker | Type | Advancements exploited | Engineering & product moat | Map topics |
+| --- | --- | --- | --- | --- | --- |
+| [Harvey & Legora](https://www.harvey.ai/) | Harvey · Legora | AI-Native Leader | Multi-agent document-review workflows, domain-tuned legal retrieval & post-trained models, strict citation/statute verification, and ethical-wall tenant isolation. | Partner-grade legal evaluation rubrics, zero-retention enterprise compliance, and integrations into law-firm DMS (iManage, SharePoint) and authoritative legal corpora. | Document AI & multimodal RAG, RAG pipelines, Search & retrieval, Multi-agent systems, Evaluating RAG, Guardrails & safety training, Parameter-efficient fine-tuning |
+| [OpenEvidence & Abridge](https://www.openevidence.com/) | OpenEvidence · Abridge | AI-Native Leader | Peer-reviewed medical corpus RAG with strict citation provenance (OpenEvidence); medical-grade multi-speaker streaming ASR + diarisation + linked-evidence clinical note generation (Abridge). | Deep Epic/EHR workflow integration, HIPAA/PHI compliance, and 'linked evidence' UX where doctors click any sentence in a clinical note to hear the exact audio snippet. | Speech-to-text (ASR), Document AI & multimodal RAG, RAG pipelines, Evaluating RAG, Guardrails & safety training, AI product & UX: streaming, generative UI, trust, Observability & tracing |
+| [Reducto & Docling](https://reducto.ai/) | Reducto · IBM Research | Infra Standard | Hybrid computer-vision layout detection + table-structure models + VLM fallback with per-cell bounding boxes and confidence scores. | Garbage-in-garbage-out: fixing table and layout corruption at ingestion lifts downstream RAG and extraction accuracy more than switching LLMs. | Document AI & multimodal RAG, Ingestion, chunking & vector databases, Vision-language apps: images, documents, video & screens, RAG pipelines, Structured output & function calling |
+| [Databricks Genie & Uber QueryGPT](https://www.uber.com/blog/query-gpt/) | Databricks · Uber | AI-Native Leader | Workspace/intent routing, vector retrieval over table metadata + curated SQL examples, column pruning, semantic metric layers, and execution-verified SQL repair. | Solves the real enterprise SQL bottleneck: choosing the right 4 tables out of 10,000 and enforcing canonical company metric definitions. | Text-to-SQL & structured data, Search & retrieval, Query understanding & agentic RAG, Harness engineering, Error analysis & LLM judges, Guardrails & safety training |
+| [CrowdStrike Charlotte & 7AI](https://www.crowdstrike.com/en-us/platform/charlotte-ai/) | CrowdStrike · 7AI | AI-Native Leader | Multi-agent alert-investigation swarms calling SIEM/endpoint/identity APIs, deterministic playbook guardrails, approval gates for containment actions, and full forensic audit logs. | Security alerts are high-volume, structured, and verifiable against telemetry graphs — ideal for bounded multi-agent investigation with human-in-the-loop containment. | Tool use & the agent loop, Multi-agent systems, Workflow patterns, durable execution & human-in-the-loop, Guardrails & safety training, Prompt injection & agent security, Observability & tracing, Agent evaluation & reliability |
+
+### Inference, Sandboxes & Agent Infrastructure
+
+The systems layer making everything above fast, cheap, safe, observable, fine-tunable, and stateful.
+
+| Product | Maker | Type | Advancements exploited | Engineering & product moat | Map topics |
+| --- | --- | --- | --- | --- | --- |
+| [vLLM & SGLang](https://docs.vllm.ai/) | vLLM Project · LMSYS | Open-Source Standard | PagedAttention (virtualized non-contiguous KV cache), RadixAttention (tree-structured automatic prefix sharing across multi-turn agents), continuous batching, chunked prefill, FP8/FP4 quantization, and speculative decoding. | Turns raw GPU memory bandwidth into 5–20× higher serving throughput with zero accuracy loss — critical for multi-turn agents sharing massive prompt prefixes. | Serving: batching, paging, prefix caching, Memory maths & the KV cache, GPU performance & the roofline, Quantization, Decoding, sampling & speculation, Kernels & FlashAttention |
+| [Modal, Daytona & E2B](https://modal.com/) | Modal · Daytona · E2B | Infra Standard | Custom container/microVM snapshotting (Firecracker/gVisor-class isolation) for sub-second cold starts, filesystem/memory snapshotting, and elastic scale-to-zero GPU fleets. | Agents need safe, ephemeral, reproducible 'hands' in milliseconds — legacy cloud VMs take minutes and fail security isolation. | Serving: batching, paging, prefix caching, Harness engineering, Coding-agent harnesses, Evaluating coding agents, Prompt injection & agent security, Cost, unit economics & model lifecycle |
+| [Braintrust & Langfuse](https://www.braintrust.dev/) | Braintrust · Langfuse (ClickHouse) | Infra Standard | High-cardinality trace storage (ClickHouse-backed), dataset versioning, side-by-side experiment diffs, calibrated LLM/code scorers, and production-trace-to-eval-dataset loops. | Closes the production feedback loop: one click turns a bad live user trace into a permanent regression test case run on every PR. | Observability & tracing, Error analysis & LLM judges, Agent evaluation & reliability, Evaluating RAG, Cost, unit economics & model lifecycle |
+| [OpenRouter](https://openrouter.ai/) | OpenRouter | Infra Standard | Normalized OpenAI-compatible API across 300+ models, automatic provider failover, latency/throughput-aware routing, prompt-cache stickiness, and unified billing. | Eliminates single-provider lock-in and deprecation shock while surfacing real-time pricing, uptime, and throughput across inference clouds. | Routing, caching & the gateway, Choosing models: APIs, open weights & self-hosting, Cost, unit economics & model lifecycle, Serving: batching, paging, prefix caching |
+| [Mem0 & Letta (MemGPT)](https://github.com/mem0ai/mem0) | Mem0 · Letta | Open-Source Standard | Background memory extraction and conflict consolidation, hybrid vector + temporal knowledge graphs (bi-temporal validity), and agent-managed context paging (virtual memory for LLMs). | Moves agents from stateless session amnesia to persistent, auditable, user-specific memory without stuffing raw chat transcripts into every turn. | Agent memory, Context engineering, GraphRAG & structured knowledge, Tool use & the agent loop |
+| [Unsloth & Unsloth Studio](https://github.com/unslothai/unsloth) | Unsloth AI | Open-Source Standard | Hand-derived manual backprop & fused Triton kernels (RoPE, RMSNorm, cross-entropy, LoRA, MoE), dynamic quantization, and memory-efficient long-context GRPO. | Unlocks single-GPU fine-tuning and RLVR for teams without H100 clusters through relentless low-level Triton kernel engineering. | Parameter-efficient fine-tuning, Kernels & FlashAttention, RL with verifiable rewards & reasoning, Quantization, Local & on-device LLM apps, Instruction tuning (SFT) |
+| [LiteLLM](https://github.com/BerriAI/litellm) | BerriAI | Open-Source Standard | High-throughput Rust-core proxy + unified OpenAI-format translator, virtual API keys with per-team spend caps, automatic multi-region failover, and OTel/Langfuse logging. | The open-source enterprise control plane for multi-model governance, cost attribution, and failover without routing sensitive traffic through a third-party SaaS. | Routing, caching & the gateway, Cost, unit economics & model lifecycle, Observability & tracing, AI governance, regulation, IP & auditability, Structured output & function calling |
+| [Promptfoo](https://github.com/promptfoo/promptfoo) | Promptfoo | Open-Source Standard | YAML-driven matrix evaluation (prompts × models × test cases), deterministic + LLM-judge assertions, GitHub Actions CI gating, and automated OWASP/prompt-injection red-teaming. | Treats LLM evaluation and AI security pentesting like unit tests in CI — local-first, fast, and developer-native. | Agent evaluation & reliability, Error analysis & LLM judges, Prompt injection & agent security, Guardrails & safety training, Evaluating RAG |
+
+### Science, Math & Embodied AI
+
+Beyond text software: protein/drug structure diffusion, evolutionary algorithm discovery, autonomous vehicles, and robot VLAs.
+
+| Product | Maker | Type | Advancements exploited | Engineering & product moat | Map topics |
+| --- | --- | --- | --- | --- | --- |
+| [AlphaFold 3 & Isomorphic Labs](https://deepmind.google/science/alphafold/) | Google DeepMind · Isomorphic Labs | Frontier Flagship | Pairformer representation backbone replacing Evoformer MSA dependence + diffusion module that directly generates raw 3D atomic coordinates across arbitrary molecular complexes. | Proved that generative diffusion + geometric transformers unlock physical scientific domains where wet-lab experiments take months. | Deep generative models: VAE, GAN, diffusion, The Transformer, Vision-language & omni models, Automated research & open-ended discovery |
+| [AlphaEvolve](https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/) | Google DeepMind | Frontier Flagship | LLM-driven code mutation paired with an automated evolutionary population database and fast deterministic mathematical/hardware verifiers (no human-in-the-loop grading needed). | The purest demonstration of 'loop engineering + verifiable rewards' at frontier scale: any problem with an automated evaluator can be searched continuously by coding agents. | Automated research & open-ended discovery, Loop engineering, Coding-agent harnesses, Kernels & FlashAttention, RL with verifiable rewards & reasoning |
+| [Waymo Driver](https://waymo.com/waymo-driver/) | Waymo | Frontier Flagship | End-to-end multimodal sensor fusion (LiDAR + radar + cameras), foundation world/driving models (EMMA) for rare long-tail scene reasoning, and massive closed-loop photorealistic simulation. | Billions of simulated miles + real-world fleet data flywheel + verifiable safety case that new entrants cannot replicate from web data. | World models & embodied agents (VLA), Vision-language & omni models, Vision-language apps: images, documents, video & screens, Serving: batching, paging, prefix caching, Agent evaluation & reliability |
+| [Physical Intelligence (π0) & LeRobot](https://www.physicalintelligence.company/blog/pi0) | Physical Intelligence · Hugging Face | Frontier Flagship | Pretrained VLM backbone paired with a continuous flow-matching 'action expert' emitting high-frequency 50Hz motor commands, trained on diverse cross-embodiment teleoperation datasets. | Transfers internet-scale semantic/visual reasoning from VLMs directly into continuous dexterous motor control — robotics' 'GPT-2 moment'. | World models & embodied agents (VLA), Vision-language & omni models, Deep generative models: VAE, GAN, diffusion, Vision-language apps: images, documents, video & screens, Instruction tuning (SFT) |
+
+## University courses
+
+110 courses from 46 universities. ★ = start here · 🆕 = new or newly public in 2025–26 · ▶ = lecture videos are public (sometimes from an earlier term than the one listed).
+
+### Stanford
+
+| Course | Taught by · term | Level | Covers | Where to stop |
+| --- | --- | --- | --- | --- |
+| ★ [Stanford CS336 · Language Modeling from Scratch](https://cs336.stanford.edu/) ▶ | Tatsunori Hashimoto & Percy Liang · Spring 2026 | advanced | Optimisation & training stability · The Transformer · Tokenization · Pretraining & synthetic data · Modern block: RMSNorm, SwiGLU, GQA, MLA · Position & long context · Mixture of experts · Scaling laws & compute budgets · Distributed training & precision · Preference alignment: RLHF, DPO · RL with verifiable rewards & reasoning · GPU performance & the roofline · Kernels & FlashAttention · Memory maths & the KV cache · Serving: batching, paging, prefix caching · Decoding, sampling & speculation · Benchmarks & contamination | A1 and A2 plus their lectures; A3–A5 are a next project. |
+| ★ [Stanford CME295 · Transformers & Large Language Models](https://cme295.stanford.edu/syllabus/) ▶ | Afshine & Shervine Amidi · Autumn 2026 | intermediate | Reinforcement learning basics · The Transformer · Modern block: RMSNorm, SwiGLU, GQA, MLA · Position & long context · Instruction tuning (SFT) · Preference alignment: RLHF, DPO · RL with verifiable rewards & reasoning · Parameter-efficient fine-tuning · Distillation & small models · Decoding, sampling & speculation · In-context learning & emergence · Context engineering · Tool use & the agent loop · Benchmarks & contamination · Error analysis & LLM judges · Agent evaluation & reliability · Diffusion language models | L3, L6 and L7 earn their time; the rest is the map you consult. |
+| 🆕 [Stanford CS329Z · Engineering AI Agents](https://cs329z.stanford.edu/) ▶ | Diyi Yang, Michael Ryan & John Yang · Fall 2026 | intermediate | Search & retrieval · RAG pipelines · Coding-agent harnesses · Agent evaluation & reliability · Prompt injection & agent security | The lectures that match what you are building. |
+| 🆕 [Stanford CS329A · Self-Improving AI Agents](https://cs329a.stanford.edu/) ▶ | Aakanksha Chowdhery & Azalia Mirhoseini · Autumn 2025 | advanced | Training agents (agentic RL) · Loop engineering · Deep research & self-improving agents · Continual-learning & ephemeral software · Automated research & open-ended discovery | The loop and self-improvement lectures, after you have built one agent. |
+| [Stanford CS224n · Natural Language Processing with Deep Learning](https://web.stanford.edu/class/cs224n/) ▶ | Diyi Yang & Yejin Choi (2026); Christopher Manning (2024 recordings) · Winter 2026 | intermediate | Embeddings & vector spaces · Neural LMs, seq2seq & attention · Pretrain-then-finetune: BERT, GPT, T5 | Word vectors, RNN/seq2seq and the Transformer lectures. |
+| [Stanford CS231n · Deep Learning for Computer Vision](https://cs231n.github.io/) ▶ | Fei-Fei Li, Ehsan Adeli & Justin Johnson · Spring 2026 | intermediate | Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · Vision-language & omni models | The optimisation and backprop notes. |
+| [Stanford CS229 · Machine Learning](https://cs229.stanford.edu/) ▶ | Chris Ré & Tengyu Ma (2026); Andrew Ng (2018 recordings) · Spring 2026 | intermediate | Linear algebra & calculus · Probability, information & loss · Classical models: linear, trees, SVMs · Generalisation & evaluation basics | Use the notes for the piece you need. |
+| [Stanford CS230 · Deep Learning](https://cs230.stanford.edu/) ▶ | Andrew Ng & Kian Katanforoosh · Autumn 2025 | intro | Core architectures: MLP, CNN, RNN, residual | The project-strategy lectures; overlaps CS229 + CS231n. |
+| [Stanford CS25 · Transformers United](https://web.stanford.edu/class/cs25/) ▶ | Seminar: guest speakers · Spring 2026 (V6) | intermediate | Hybrid & sub-quadratic architectures · Mechanistic interpretability · Embodied robotics & spatial/XR assistants · World models & embodied agents (VLA) | One talk when a frontier topic matters. |
+| [Stanford CS234 · Reinforcement Learning](https://web.stanford.edu/class/cs234/) ▶ | Emma Brunskill · Winter 2026 | intermediate | Reinforcement learning basics | Only if RL becomes your edge; CME295 L4 substitutes. |
+| [Stanford CS224R · Deep Reinforcement Learning](https://cs224r.stanford.edu/) ▶ | Chelsea Finn · Spring 2026 | advanced | Reinforcement learning basics · World models & embodied agents (VLA) | The imitation and policy-gradient lectures. |
+| [Stanford CS236 · Deep Generative Models](https://deepgenerativemodels.github.io/) ▶ | Stefano Ermon · Autumn 2023 | advanced | Deep generative models: VAE, GAN, diffusion | After the core stack, if generation is your direction. |
+| 🆕 [Stanford CME296 · Diffusion & Large Vision Models](https://cme296.stanford.edu/) ▶ | Afshine & Shervine Amidi · Spring 2026 | intermediate | Deep generative models: VAE, GAN, diffusion · Vision-language & omni models | The diffusion lectures, as the fast route into image generation. |
+| [Stanford CS149 · Parallel Computing](https://gfxcourses.stanford.edu/cs149/) ▶ | Kayvon Fatahalian & Kunle Olukotun · Fall 2025 | intermediate | GPU performance & the roofline | The GPU lectures, if kernels stop making sense. |
+| [Stanford CS276 · Information Retrieval and Web Search](https://web.stanford.edu/class/cs276/) | Christopher Manning & Pandu Nayak · Spring 2019 | intermediate | Search & retrieval | The scoring and evaluation lectures. |
+| [Stanford CS221 · Artificial Intelligence: Principles and Techniques](https://cs221.stanford.edu/) ▶ | Percy Liang and colleagues · Autumn 2026 | intro | Classical models: linear, trees, SVMs · Reinforcement learning basics | The MDP and learning modules. |
+| [Stanford CS109 · Probability for Computer Scientists](https://web.stanford.edu/class/cs109/) ▶ | Chris Gregg (2026); Chris Piech (2022 recordings) · Autumn 2026 | intro | Probability, information & loss | The whole course if probability is your gap. |
+| [Stanford EE364A · Convex Optimization I](https://ee364a.stanford.edu/) ▶ | Stephen Boyd (2023 recordings); Logan Bell & Nikhil Devanathan (Summer 2026) · Summer 2026 | advanced | Optimisation & training stability | The first six lectures, with ch. 2–5 of the book. |
+| [Stanford CS324 · Large Language Models](https://stanford-cs324.github.io/winter2022/) | Percy Liang, Tatsunori Hashimoto & Christopher Ré · Winter 2022 | intermediate | Pretraining & synthetic data · Parameter-efficient fine-tuning | The data and adaptation notes. |
+| [Stanford CS329S · Machine Learning Systems Design](https://stanford-cs329s.github.io/) | Chip Huyen · Winter 2022 | intermediate | Generalisation & evaluation basics · Observability & tracing | The lecture notes on data shift and monitoring. |
+| [Stanford CS329H · Machine Learning from Human Preferences](https://web.stanford.edu/class/cs329h/) ▶ | Sanmi Koyejo · Autumn 2026 | advanced | Preference alignment: RLHF, DPO | The RLHF and DPO lectures. |
+| [Stanford CS120 · Introduction to AI Safety](https://stanford-cs120.github.io/fall2026/) | Zachary Robertson (2026); Max Lamparth earlier · Fall 2026 | intro | Mechanistic interpretability · Guardrails & safety training | The interpretability and robustness lectures. |
+| 🆕 [Stanford CS146S · The Modern Software Developer](https://themodernsoftware.dev/) | Mihail Eric · Fall 2026 | intro | Context engineering · Protocols & skills: MCP, A2A · Coding-agent harnesses | The assignments; they are public. |
+| 🆕 [Stanford CS221M · Mechanistic Interpretability](https://cs221m.github.io/) | Thomas Icard, Atticus Geiger, Amir Zur & Jing Huang · Spring 2026 | advanced | Mechanistic interpretability | The slides and notebooks on interventions. |
+| 🆕 [Stanford CS224V · Agentic AI: conversational agents grounded in knowledge](https://web.stanford.edu/class/cs224v/) | Monica Lam · Autumn 2026 | advanced | RAG pipelines · Query understanding & agentic RAG | The retrieval and hallucination lectures. |
+
+### MIT
+
+| Course | Taught by · term | Level | Covers | Where to stop |
+| --- | --- | --- | --- | --- |
+| ★ [MIT 18.06 · Linear Algebra](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/) ▶ | Gilbert Strang · OCW (18.06SC) | intro | Linear algebra & calculus | Lectures 1–21 and 29 (SVD). |
+| [MIT 18.065 · Matrix Methods in Data Analysis, Signal Processing, and Machine Learning](https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/) ▶ | Gilbert Strang · OCW Spring 2018 | intermediate | Linear algebra & calculus · Optimisation & training stability | The SVD, low-rank and gradient-descent lectures. |
+| [MIT 6.041 · Probabilistic Systems Analysis and Applied Probability](https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/) ▶ | John Tsitsiklis · OCW (6.041SC) | intro | Probability, information & loss | Units 1–2 and the inference unit. |
+| [MIT 6.390 · Introduction to Machine Learning](https://introml.mit.edu/) | Shen Shen · Fall 2026 | intro | Classical models: linear, trees, SVMs · Generalisation & evaluation basics · Backprop & autograd · The Transformer | The notes; they are short and current. |
+| [MIT 6.7960 · Deep Learning](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/) ▶ | Phillip Isola & Kaiming He (2026); Sara Beery & Omar Khattab earlier · Fall 2026; Fall 2024 recordings | advanced | Generalisation & evaluation basics · Optimisation & training stability · Deep generative models: VAE, GAN, diffusion · The Transformer | The generalisation and generative-model lectures. |
+| ★ 🆕 [MIT 6.S184 · Introduction to Flow Matching and Diffusion Models](https://diffusion.csail.mit.edu/) ▶ | Peter Holderrieth & Ezra Erives · January 2026 | intermediate | Deep generative models: VAE, GAN, diffusion · Diffusion language models | All of it: six lectures and three labs. |
+| 🆕 [MIT MAS.S60 · How to AI (Almost) Anything](https://mit-mi.github.io/mmai-course/spring2026/) ▶ | Paul Liang, Dimitris Bertsimas, Jinhua Zhao & Sang-Gook Kim · Spring 2026 (taught as Modeling: MultiModal AI) | intermediate | Vision-language & omni models | The fusion and large-multimodal-model lectures. |
+| [MIT 6.5940 · TinyML and Efficient AI Computing](https://hanlab.mit.edu/courses/2026-fall-65940) ▶ | Song Han & Shang Yang · Fall 2026 | advanced | Parameter-efficient fine-tuning · Distillation & small models · Quantization | The quantization and LLM-efficiency lectures. |
+| [MIT 6.S191 · Introduction to Deep Learning](https://introtodeeplearning.com/) ▶ | Alexander Amini & Ava Amini · 2026 edition (March–May) | intro | Core architectures: MLP, CNN, RNN, residual · Deep generative models: VAE, GAN, diffusion | Use as a one-week refresher. |
+| [MIT 6.S978 · Deep Generative Models](https://mit-6s978.github.io/) | Kaiming He · Fall 2024 | advanced | Deep generative models: VAE, GAN, diffusion | The slides, if generative models are your direction. |
+
+### Carnegie Mellon
+
+| Course | Taught by · term | Level | Covers | Where to stop |
+| --- | --- | --- | --- | --- |
+| ★ 🆕 [CMU 10-202 · Introduction to Modern AI](https://modernaicourse.org/) ▶ | Zico Kolter · Spring 2026 | intro | Backprop & autograd · The Transformer | The whole course, as an alternative first pass to Karpathy's series. |
+| [CMU 10-301/601 · Introduction to Machine Learning](https://www.mlcourse.org/10601) | Matt Gormley & Bryan Wilder · Fall 2026 | intro | Probability, information & loss · Classical models: linear, trees, SVMs · Generalisation & evaluation basics | The slides for the piece you need. |
+| [CMU 11-785 · Introduction to Deep Learning](https://deeplearning.cs.cmu.edu/) ▶ | Bhiksha Raj & Rita Singh · Fall 2026 | intermediate | Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · Neural LMs, seq2seq & attention | The backprop and optimisation lectures, and HW1. |
+| ★ [CMU 10-714 · Deep Learning Systems: Algorithms and Implementation](https://dlsyscourse.org/) ▶ | Tianqi Chen & Tim Dettmers (2026); Zico Kolter in the 2022 recordings · Fall 2026 | advanced | Backprop & autograd · Core architectures: MLP, CNN, RNN, residual · GPU performance & the roofline | HW1–HW3. Building autodiff and the array backend is the point. |
+| [CMU 11-667 · Large Language Models: Methods and Applications](https://2025.cmu-llms.org/) | Jaromir Savelka & Yubin Kim · Fall 2025 | intermediate | Pretrain-then-finetune: BERT, GPT, T5 · Parameter-efficient fine-tuning · RAG pipelines · Benchmarks & contamination | The slides for the topic in front of you. |
+| [CMU 10-423/623 · Generative AI](https://www.mlcourse.org/10423) | Matt Gormley & Aran Nayebi · Fall 2026 | intermediate | Deep generative models: VAE, GAN, diffusion · The Transformer · Preference alignment: RLHF, DPO · Parameter-efficient fine-tuning | The slides on PEFT and diffusion. |
+| [CMU 17-645 · Machine Learning in Production / AI Engineering](https://mlip-cmu.github.io/) ▶ | Christian Kästner & Bogdan Vasilescu · Fall 2026 | intermediate | Generalisation & evaluation basics · Guardrails & safety training · Observability & tracing | The model-quality and monitoring lectures. |
+| [CMU 11-711 · Advanced NLP](https://cmu-anlp.org/) ▶ | Fernando Diaz & Daphne Ippolito (Fall 2026); Sean Welleck (Spring 2026); Graham Neubig (2024 recordings) · Fall 2026 | advanced | Pretrain-then-finetune: BERT, GPT, T5 · RL with verifiable rewards & reasoning · Prompt engineering | The prompting, retrieval and agents lectures. |
+| [CMU 11-868 · Large Language Model Systems](https://llmsystem.github.io/llmsystem2026fall/) | Lei Li · Fall 2026 | advanced | Distributed training & precision · GPU performance & the roofline · Kernels & FlashAttention · Serving: batching, paging, prefix caching · Quantization | A second view of CS336 A2 and the inference stack. |
+| 🆕 [CMU 11-768 · AI Agents](https://cmu-agents.com/) ▶ | Graham Neubig & Daniel Fried · Fall 2026 | advanced | Tool use & the agent loop · Coding-agent harnesses · GUI & OS computer-use agents · Agent evaluation & reliability | The slides on coding and web agents. |
+
+### UC Berkeley
+
+| Course | Taught by · term | Level | Covers | Where to stop |
+| --- | --- | --- | --- | --- |
+| ★ [Berkeley LLM Agents MOOCs · LLM Agents (F24) · Advanced LLM Agents (Sp25) · Agentic AI (F25)](https://agenticai-learning.org/f25) ▶ | Dawn Song & Xinyun Chen, with guest lecturers · Fall 2025 | intermediate | Training agents (agentic RL) · Tool use & the agent loop · Evaluating coding agents · GUI & OS computer-use agents · Prompt injection & agent security · World models & embodied agents (VLA) | Pick lectures by topic; recordings are public. |
+| [Berkeley CS182/282A · Deep Neural Networks](https://berkeley-cs182.github.io/fa26/) | Gireeja Ranade (2026); with Anant Sahai to 2025 · Fall 2026 | intermediate | Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · The Transformer · In-context learning & emergence | The optimisation and Transformer lectures. |
+| [Berkeley CS285 · Deep Reinforcement Learning](https://rail.eecs.berkeley.edu/deeprlcourse/) ▶ | Sergey Levine · Spring 2026 | advanced | Reinforcement learning basics · World models & embodied agents (VLA) | Lectures on policy gradients and actor-critic, with HW2. |
+| [Berkeley CS294-158 · Deep Unsupervised Learning](https://sites.google.com/view/berkeley-cs294-158-sp24/home) ▶ | Pieter Abbeel and colleagues · Spring 2024 | advanced | Deep generative models: VAE, GAN, diffusion · Vision-language & omni models | The autoregressive and diffusion lectures. |
+| [Berkeley CS189/289A · Introduction to Machine Learning](https://eecs189.org/) | Joseph Gonzalez and colleagues · Fall 2026 | intermediate | Probability, information & loss · Classical models: linear, trees, SVMs · Generalisation & evaluation basics | The notes and discussion sheets. |
+| [Berkeley CS188 · Introduction to Artificial Intelligence](https://inst.eecs.berkeley.edu/~cs188/) ▶ | Emma Pierson & Peyrin Kao (Fall 2026) · Fall 2026 | intro | Probability, information & loss · Reinforcement learning basics | The MDP and RL lectures and project 3. |
+| [Berkeley CS288 · Advanced Natural Language Processing](https://cal-cs288.github.io/sp26/) | Sewon Min & Alane Suhr · Spring 2026 | advanced | The Transformer · Search & retrieval | The slides on retrieval and reasoning. |
+
+### Princeton
+
+| Course | Taught by · term | Level | Covers | Where to stop |
+| --- | --- | --- | --- | --- |
+| [Princeton COS 597R · Deep Dive into Large Language Models](https://princeton-cos597r.github.io/) | Danqi Chen & Sanjeev Arora · Fall 2024 | advanced | Pretrain-then-finetune: BERT, GPT, T5 · Preference alignment: RLHF, DPO | Use the reading list as a second opinion on this map's papers. |
+| [Princeton COS 484 · Natural Language Processing](https://princeton-nlp.github.io/cos484/) | Tri Dao & Karthik Narasimhan · Spring 2026 | intermediate | Statistical LMs & perplexity · Embeddings & vector spaces · The Transformer | The language-model and attention lectures. |
+| [Princeton COS 597G · Understanding Large Language Models](https://www.cs.princeton.edu/courses/archive/fall22/cos597G/) | Danqi Chen · Fall 2022 | advanced | Pretrain-then-finetune: BERT, GPT, T5 · Parameter-efficient fine-tuning · In-context learning & emergence | The reading list, for the 2018–2022 canon. |
+
+### Harvard
+
+| Course | Taught by · term | Level | Covers | Where to stop |
+| --- | --- | --- | --- | --- |
+| [Harvard CS50 AI · Introduction to Artificial Intelligence with Python](https://cs50.harvard.edu/ai/) ▶ | Brian Yu & David Malan · self-paced; 2023 recordings | intro | Probability, information & loss · Classical models: linear, trees, SVMs · The Transformer | The learning, neural-network and language weeks. |
+| [Harvard Stat 110 · Probability](https://www.youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo) ▶ | Joe Blitzstein · taught every fall; 2011 recordings | intro | Probability, information & loss | Lectures 1–20. |
+| 🆕 [Harvard CS 2881R · AI Safety](https://boazbk.github.io/mltheoryseminar/) ▶ | Boaz Barak · Fall 2026 | advanced | Mechanistic interpretability · Prompt injection & agent security · Guardrails & safety training | The lectures on adversarial robustness and on evaluations. |
+| ★ 🆕 [Harvard CS249r · Machine Learning Systems & Agentic AI Systems (MLSysBook)](https://mlsysbook.ai/) | Vijay Janapa Reddi · 2025–2026 | intermediate | Serving: batching, paging, prefix caching · Agent sandboxes, code execution & permissions · Embodied robotics & spatial/XR assistants · Observability & tracing · Cost, unit economics & model lifecycle | Volume III (Agentic AI Systems) for sandboxes, scheduling, RLVR and tokenomics. |
+
+### University of Tübingen
+
+| Course | Taught by · term | Level | Covers | Where to stop |
+| --- | --- | --- | --- | --- |
+| [Tübingen · Mathematics for Machine Learning](https://www.youtube.com/playlist?list=PL05umP7R6ij1a6KdEy8PVE9zoCv6SlHRS) ▶ | Ulrike von Luxburg · Winter 2020/21 recordings | intro | Linear algebra & calculus · Probability, information & loss | The linear algebra and probability blocks. |
+| [Tübingen · Probabilistic Machine Learning](https://www.youtube.com/playlist?list=PL05umP7R6ij0hPfU7Yuz8J9WXjlb3MFjm) ▶ | Philipp Hennig · Summer 2025 recordings | advanced | Probability, information & loss | The opening lectures, up to Gaussian inference. |
+| [Tübingen · Deep Learning](https://www.youtube.com/playlist?list=PL05umP7R6ij3NTWIdtMbfvX7Z-4WEXRqD) ▶ | Andreas Geiger · Winter 2020/21 recordings | intermediate | Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual | The computation-graph and optimisation lectures. |
+| 🆕 [Tübingen · AI Safety](https://github.com/aisa-group/tue-ai-safety-course) ▶ | Maksym Andriushchenko, Jonas Geiping & Sahar Abdelnabi · Summer 2026 | intermediate | Prompt injection & agent security · Guardrails & safety training | The agent-safety lectures. |
+
+### Other North American universities
+
+| Course | Taught by · term | Level | Covers | Where to stop |
+| --- | --- | --- | --- | --- |
+| [NYU DS-GA 1008 · Deep Learning](https://atcold.github.io/NYU-DLSP21/) ▶ | Yann LeCun & Alfredo Canziani · Spring 2021 recordings | intermediate | Backprop & autograd · Core architectures: MLP, CNN, RNN, residual · Deep generative models: VAE, GAN, diffusion · World models & embodied agents (VLA) | The energy-based model lectures; nobody else teaches them. |
+| [Cornell CS4780 · Machine Learning for Intelligent Systems](https://www.cs.cornell.edu/courses/cs4780/2018fa/) ▶ | Kilian Weinberger · recordings from 2018 | intermediate | Classical models: linear, trees, SVMs · Generalisation & evaluation basics | The notes on bias–variance, kernels and boosting. |
+| [Cornell CS 5785 · Applied Machine Learning](https://github.com/kuleshov/cornell-cs5785-2025-applied-ml) ▶ | Volodymyr Kuleshov · Fall 2025 | intro | Classical models: linear, trees, SVMs · Generalisation & evaluation basics | The notebooks for the algorithm you are using. |
+| [Michigan EECS 498-007 · Deep Learning for Computer Vision](https://www.youtube.com/playlist?list=PL5-TkQAfAZFbzxjBHtzdVCWE0Zbhomg7r) ▶ | Justin Johnson · recordings from Fall 2019 | intermediate | Backprop & autograd · Core architectures: MLP, CNN, RNN, residual · Deep generative models: VAE, GAN, diffusion · The Transformer | The backpropagation, CNN-architecture and attention lectures. |
+| [UT Austin CS388 · Natural Language Processing](https://www.cs.utexas.edu/~gdurrett/courses/online-course/materials.html) ▶ | Greg Durrett · online edition | intermediate | Neural LMs, seq2seq & attention · The Transformer · Pretrain-then-finetune: BERT, GPT, T5 | The Transformer and pretraining units. |
+| [UMass CS685 · Advanced Natural Language Processing](https://people.cs.umass.edu/~miyyer/cs685/) ▶ | Mohit Iyyer (recorded lectures) · recordings to 2024 | intermediate | Pretrain-then-finetune: BERT, GPT, T5 · Parameter-efficient fine-tuning · In-context learning & emergence | The lectures on prompting and on evaluation. |
+| [JHU 601.471/671 · NLP: Self-Supervised Models](https://self-supervised.cs.jhu.edu/fa2026/) ▶ | Daniel Khashabi · Fall 2026 | intermediate | The Transformer · Pretrain-then-finetune: BERT, GPT, T5 · In-context learning & emergence | The Transformer and prompting lectures. |
+| [Penn CIS 7000 · Large Language Models](https://llm-class.github.io/) | Mayur Naik · Fall 2024 | intermediate | The Transformer · Pretrain-then-finetune: BERT, GPT, T5 · Parameter-efficient fine-tuning · RAG pipelines | The homework. |
+| [Caltech CS156 · Learning from Data](https://work.caltech.edu/telecourse) ▶ | Yaser Abu-Mostafa · telecourse | intermediate | Classical models: linear, trees, SVMs · Generalisation & evaluation basics | Lectures 2 and 5–8. |
+| 🆕 [UW CSE 599K · LLM Serving Systems](https://courses.cs.washington.edu/courses/cse599k/25sp/) | Baris Kasikci · Spring 2025 | advanced | Serving: batching, paging, prefix caching · Decoding, sampling & speculation | The reading list, as a path through the serving papers. |
+| [Toronto CSC413/2516 · Neural Networks and Deep Learning](https://github.com/craffel/csc413-2516-deep-learning-fall-2026) | Colin Raffel (2026); Roger Grosse & Jimmy Ba earlier · Fall 2026 | intermediate | Backprop & autograd · Optimisation & training stability · The Transformer | The notes on backprop and optimisation. |
+| [Waterloo CS886 · Recent Advances on Foundation Models](https://cs.uwaterloo.ca/~wenhuche/teaching/cs886/) ▶ | Wenhu Chen · Winter 2024 | advanced | Deep generative models: VAE, GAN, diffusion · Pretrain-then-finetune: BERT, GPT, T5 · Vision-language & omni models | The vision-language and diffusion sessions. |
+| [Mila IFT6135 · Representation Learning](https://sites.google.com/view/ift6135b-h2026/course-description) ▶ | Aaron Courville · Winter 2026 | advanced | Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · Deep generative models: VAE, GAN, diffusion | The generative-model lectures. |
+
+### Other European universities
+
+| Course | Taught by · term | Level | Covers | Where to stop |
+| --- | --- | --- | --- | --- |
+| [ETH 263-5354 · Large Language Models](https://rycolab.io/classes/llm-s26/) | Mrinmaya Sachan, Ryan Cotterell & Florian Tramèr · Spring 2026 | advanced | Statistical LMs & perplexity · The Transformer · Decoding, sampling & speculation · RAG pipelines · Prompt injection & agent security | The lecture notes (Formal Aspects of Language Modeling), part 1. |
+| [EPFL CS-552 · Modern Natural Language Processing](https://nlp.epfl.ch/cs-552-modern-nlp/) ▶ | Antoine Bosselut · Spring 2026 | intermediate | The Transformer · Pretrain-then-finetune: BERT, GPT, T5 | The pretraining and generation lectures. |
+| [Geneva · Deep Learning Course](https://fleuret.org/dlc/) ▶ | François Fleuret · recordings and slides | intermediate | Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · The Transformer | Lectures 3–5 and the attention lecture. |
+| [UvA DL1/DL2 · Deep Learning notebooks](https://uvadlc-notebooks.readthedocs.io/) ▶ | Phillip Lippe · 2025–26 | intermediate | Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · Deep generative models: VAE, GAN, diffusion · The Transformer | Tutorials 3–6. |
+| [TUM IN2346 · Introduction to Deep Learning](https://www.3dunderstanding.org/i2dl-w26/) ▶ | Angela Dai (2026/27); Matthias Nießner earlier · Winter 2026/27 | intro | Backprop & autograd · Optimisation & training stability | The backprop and optimisation lectures. |
+| [UCL · Reinforcement Learning Lecture Series](https://www.youtube.com/playlist?list=PLqYmG7hTraZDVH599EItlEWsUOsJbAodm) ▶ | Hado van Hasselt, Diana Borsa & Matteo Hessel · 2021 | intermediate | Reinforcement learning basics | Lectures 1–9. |
+| [UCL · Reinforcement Learning (David Silver)](https://davidstarsilver.wordpress.com/teaching/) ▶ | David Silver · 2015 | intermediate | Reinforcement learning basics | Lectures 1–7. |
+| [Cambridge · Information Theory, Pattern Recognition and Neural Networks](https://www.inference.org.uk/itprnn_lectures/) ▶ | David MacKay · 2012 recordings | intermediate | Probability, information & loss | Lectures 1–8 with the first six chapters of the book. |
+| 🆕 [Oxford GeoDL · Geometric Deep Learning](https://www.cs.ox.ac.uk/teaching/courses/2025-2026/geodl/) | Michael Bronstein · Hilary Term 2026 | advanced | Core architectures: MLP, CNN, RNN, residual · The Transformer · Biology, chemistry & materials AI | The symmetry blueprint and equivariant/graph-Transformer lectures. |
+
+### Asia
+
+| Course | Taught by · term | Level | Covers | Where to stop |
+| --- | --- | --- | --- | --- |
+| [NTU · Machine Learning / Generative AI](https://speech.ee.ntu.edu.tw/~hylee/ml/2026-spring.php) ▶ | Hung-yi Lee · Spring 2026 | intro | The Transformer · Pretrain-then-finetune: BERT, GPT, T5 · Tool use & the agent loop · Speech-to-speech & full-duplex models | The 2026 lectures on how LLMs are trained and on agents. |
+
+### Coursera & DeepLearning.AI
+
+| Course | Taught by · term | Level | Covers | Where to stop |
+| --- | --- | --- | --- | --- |
+| ★ [Coursera · DeepLearning.AI · Machine Learning Specialization](https://www.coursera.org/specializations/machine-learning-introduction) ▶ | Andrew Ng (Stanford × DeepLearning.AI) · Updated 2025 | intro | Classical models: linear, trees, SVMs · Generalisation & evaluation basics · Reinforcement learning basics | Course 1 & 2 if you want the cleanest zero-to-one classical ML ramp. |
+| ★ [Coursera · DeepLearning.AI · Deep Learning Specialization](https://www.coursera.org/specializations/deep-learning) ▶ | Andrew Ng · 5-course specialization | intro | Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · Neural LMs, seq2seq & attention | Courses 1, 3 (Structuring ML Projects) and 5 (Sequence Models). |
+| [Coursera · DeepLearning.AI × AWS · Generative AI with Large Language Models](https://www.coursera.org/learn/generative-ai-with-llms) ▶ | AWS & DeepLearning.AI · 3-week full course | intermediate | Pretrain-then-finetune: BERT, GPT, T5 · Preference alignment: RLHF, DPO · Parameter-efficient fine-tuning | Weeks 2–3 on PEFT, RLHF and deployment. |
+| ★ 🆕 [DeepLearning.AI · Coursera · Agentic AI](https://www.deeplearning.ai/courses/agentic-ai) ▶ | Andrew Ng · Oct 2025 (5 modules, ~10 h) | intermediate | Tool use & the agent loop · Workflow patterns, durable execution & human-in-the-loop · Planning & reasoning in agents · Agent evaluation & reliability | All 5 modules — especially the error-analysis and component-eval lessons. |
+| ★ 🆕 [DeepLearning.AI · Coursera · Retrieval Augmented Generation (RAG)](https://www.deeplearning.ai/courses/retrieval-augmented-generation) ▶ | Zain Hasan · July 2025 (5 modules, ~26 h) | intermediate | Ingestion, chunking & vector databases · Search & retrieval · RAG pipelines · Evaluating RAG | Modules 2, 3 and 5 for hybrid retrieval and production RAG evals. |
+| ★ 🆕 [DeepLearning.AI × Chroma · Context Engineering](https://www.deeplearning.ai/courses/context-engineering) ▶ | Jeff Huber & Drew Breunig · 2026 full course | intermediate | Context engineering · Harness engineering · Query understanding & agentic RAG · Agent memory | The compaction, agentic-search and memory modules. |
+| 🆕 [DeepLearning.AI × Arize AI · Evaluating and Improving Agentic Applications](https://www.deeplearning.ai/courses/evaluating-and-improving-agentic-applications) ▶ | DeepLearning.AI & Arize AI · 2026 (~15 h, 10 labs) | intermediate | Error analysis & LLM judges · Agent evaluation & reliability · Observability & tracing | The trace-reading and LLM-judge validation labs. |
+| 🆕 [DeepLearning.AI × AMD · Fine-tuning & RL for LLMs: Intro to Post-training](https://www.deeplearning.ai/courses/fine-tuning-and-reinforcement-learning-for-llms-intro-to-post-training) ▶ | Sharon Zhou · 2025–2026 (5 modules, ~13 h) | intermediate | Instruction tuning (SFT) · Preference alignment: RLHF, DPO · RL with verifiable rewards & reasoning · Parameter-efficient fine-tuning | Modules 2–4 for SFT + RLHF/GRPO + synthetic data quality. |
+| 🆕 [DeepLearning.AI × Predibase · Reinforcement Fine-Tuning LLMs with GRPO](https://www.deeplearning.ai/courses/reinforcement-fine-tuning-llms-grpo) ▶ | Travis Addair & Arnav Garg · May 2025 (~2 h) | advanced | RL with verifiable rewards & reasoning · Training agents (agentic RL) | The reward-design and GRPO training notebook. |
+
+### Udemy (Top Practical Courses)
+
+| Course | Taught by · term | Level | Covers | Where to stop |
+| --- | --- | --- | --- | --- |
+| ★ 🆕 [Udemy · AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents](https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/) ▶ | Ed Donner · 2025–2026 (8-week project track) | intermediate | Parameter-efficient fine-tuning · Structured output & function calling · RAG pipelines · Tool use & the agent loop | Build weeks 5–8 (RAG, QLoRA fine-tuning, and multi-agent system). |
+| 🆕 [Udemy · AI Engineer Agentic Track: Complete Agent & MCP Course](https://www.udemy.com/course/the-complete-agentic-ai-engineering-course/) ▶ | Ed Donner · 2025–2026 (6-week project track) | intermediate | Tool use & the agent loop · Agent frameworks & SDKs · Protocols & skills: MCP, A2A · Multi-agent systems | The MCP and LangGraph/SDK comparison projects. |
+| [Udemy · LangChain & LangGraph — Develop LLM Powered Applications](https://www.udemy.com/course/langchain/) ▶ | Eden Marco · Updated 2025–2026 | intermediate | Graph engineering · Query understanding & agentic RAG · Agent frameworks & SDKs | The LangGraph stateful-agent and Agentic RAG sections. |
+| [Udemy · Zero To Mastery · PyTorch for Deep Learning Bootcamp](https://www.udemy.com/course/pytorch-for-deep-learning/) ▶ | Daniel Bourke · 25+ h hands-on bootcamp | intro | Backprop & autograd · Core architectures: MLP, CNN, RNN, residual | The custom training loop and ViT-from-scratch modules. |
+
+### Lab & Industry Academies
+
+| Course | Taught by · term | Level | Covers | Where to stop |
+| --- | --- | --- | --- | --- |
+| ★ 🆕 [Anthropic Academy · Claude Developer, Claude Code, Subagents & MCP Courses](https://anthropic.skilljar.com/) ▶ | Anthropic · 2025–2026 (20+ free courses) | intro | Prompt engineering · Harness engineering · Protocols & skills: MCP, A2A · Coding-agent harnesses | Building with the Claude API, Claude Code in Action, and MCP. |
+| 🆕 [OpenAI Academy · Build with AI, Codex & Agentic Workflows](https://academy.openai.com/) ▶ | OpenAI · 2025–2026 (free pathways) | intro | Structured output & function calling · Coding-agent harnesses · Enterprise search, copilots & knowledge workspaces | The Build with AI developer pathway for Codex and API agents. |
+| ★ 🆕 [Hugging Face Learn · AI Agents Course (smolagents, LangGraph, LlamaIndex & GAIA)](https://huggingface.co/learn/agents-course/) ▶ | Hugging Face · 2025–2026 (free + cert) | intermediate | Query understanding & agentic RAG · Tool use & the agent loop · Agent frameworks & SDKs · Agent evaluation & reliability | Unit 1 (fundamentals), Unit 2 (frameworks) and the Unit 4 GAIA project. |
+| 🆕 [Hugging Face × Anthropic · Model Context Protocol (MCP) Course](https://huggingface.co/learn/mcp-course/) ▶ | Hugging Face & Anthropic · 2025–2026 (free + cert) | intermediate | Structured output & function calling · Protocols & skills: MCP, A2A | Units 1–3 for MCP architecture and end-to-end server/client builds. |
+| [Hugging Face Learn · The LLM Course (Transformers, Fine-Tuning & Alignment)](https://huggingface.co/learn/llm-course/) ▶ | Hugging Face · Updated 2025–2026 (free) | intro | Pretrain-then-finetune: BERT, GPT, T5 · Tokenization · Instruction tuning (SFT) | Chapters 2–3 (internals & fine-tuning) and the Post-Training chapters. |
+| 🆕 [Google × Kaggle · 5-Day AI Agents Intensive Course](https://www.kaggle.com/learn-guide/5-day-agents) ▶ | Google & Kaggle ML Engineers · 2025–2026 (free) | intermediate | Tool use & the agent loop · Agent memory · Protocols & skills: MCP, A2A · Agent evaluation & reliability | All 5 whitepapers and companion Kaggle notebooks. |
+| [NVIDIA DLI · Deep Learning Institute (CUDA, TensorRT-LLM & Accelerated AI)](https://www.nvidia.com/en-us/training/self-paced-courses/) ▶ | NVIDIA · Self-paced catalog | intermediate | GPU performance & the roofline · Kernels & FlashAttention · Serving: batching, paging, prefix caching | Fundamentals of Accelerated Computing with CUDA and LLM inference optimization labs. |
+
+### Cohort & Independent Courses
+
+| Course | Taught by · term | Level | Covers | Where to stop |
+| --- | --- | --- | --- | --- |
+| ★ 🆕 [Maven Cohort · AI Evals For Engineers & PMs](https://maven.com/parlance-labs/evals) ▶ | Hamel Husain & Shreya Shankar · 2025–2026 live cohort | intermediate | Evaluating RAG · Data flywheels, HITL & continuous improvement · Error analysis & LLM judges · Agent evaluation & reliability | Even if you only study the syllabus + open FAQ, adopt the error-analysis loop first. |
+| ★ 🆕 [Maven Cohort · Systematically Improving RAG Applications](https://maven.com/applied-llms/rag-playbook) ▶ | Jason Liu · 2025–2026 live cohort | intermediate | RAG pipelines · Query understanding & agentic RAG · Evaluating RAG · Document AI & multimodal RAG | The synthetic-eval, query-routing and feedback-loop modules. |
+| ★ [fast.ai · Practical Deep Learning for Coders (Parts 1 & 2)](https://course.fast.ai/) ▶ | Jeremy Howard · Free online (2 parts) | intro | Backprop & autograd · Core architectures: MLP, CNN, RNN, residual · Deep generative models: VAE, GAN, diffusion | Part 1 lessons 1–4 for fast practical intuition; Part 2 for diffusion from scratch. |
+| [Full Stack Deep Learning · LLM Bootcamp](https://fullstackdeeplearning.com/llm-bootcamp/) ▶ | Josh Tobin, Pieter Abbeel & Sergey Karayev · Free online recordings | intermediate | Prompt engineering · AI product & UX: streaming, generative UI, trust · Observability & tracing | The LLMOps, UX and production-architecture lectures. |
+
+## The library: books, playbooks, guides & tutorials
+
+132 books, living playbooks, guides, repo tutorials and paper walkthroughs on 14 shelves; 82 are free online, legally, at the link (marked **free**). ★ = start here · 🆕 = published or newly revised in 2025–26.
+
+**If you read six:** The maths: [Mathematics for Machine Learning](https://mml-book.github.io/) → Learning from data: [An Introduction to Statistical Learning](https://www.statlearning.com/) → Deep learning: [Understanding Deep Learning](https://udlbook.github.io/udlbook/) → Build the model: [Build a Large Language Model (From Scratch)](https://github.com/rasbt/LLMs-from-scratch) → Build with the model: [AI Engineering: Building Applications with Foundation Models](https://github.com/chiphuyen/aie-book) → Build agents: [AI Agents in Depth](https://github.com/bojieli/ai-agent-book).
+
+**If you build six from scratch:** Tensors & shapes: [Tensor Puzzles: 21 PyTorch Broadcasting Exercises](https://github.com/srush/Tensor-Puzzles) → Modern LLM blocks: [llama3-from-scratch: Matrix-by-Matrix Walkthrough](https://github.com/naklecha/llama3-from-scratch) → GPU kernels: [Triton Puzzles: Interactive GPU Kernel Exercises](https://github.com/gpu-mode/Triton-Puzzles) → Training speedrun: [modded-nanogpt: GPT-2 Training Speedrun](https://github.com/KellerJordan/modded-nanogpt) → RLVR reasoning: [GRPO-Zero: DeepSeek-R1 RLVR from Scratch](https://github.com/policy-gradient/GRPO-Zero) → Serving engine: [nano-vllm: Lightweight vLLM from Scratch](https://github.com/GeeeekExplorer/nano-vllm).
+
+### Mathematical foundations
+
+Linear algebra, probability, information and optimisation: the four things every later page assumes.
+
+| Title | Format | Authors · edition | Level | Covers | Where to start and stop |
+| --- | --- | --- | --- | --- | --- |
+| ★ [Mathematics for Machine Learning](https://mml-book.github.io/) · **free** | Book | Deisenroth, Faisal & Ong · Cambridge University Press, 2020 | intro | Linear algebra & calculus · Probability, information & loss · Classical models: linear, trees, SVMs · Optimisation & training stability | Part I (ch. 2–7). Part II is a bonus once Part I is solid. |
+| [Introduction to Linear Algebra](https://math.mit.edu/~gs/linearalgebra/ila6/indexila6.html) | Book | Gilbert Strang · Wellesley-Cambridge Press, 6th ed., 2023 | intro | Linear algebra & calculus | Ch. 1–7, alongside the free 18.06 lectures. |
+| [Linear Algebra Done Right](https://linear.axler.net/) · **free** | Book | Sheldon Axler · Springer, 4th ed., 2024 (open access) | advanced | Linear algebra & calculus | Only after a first course; ch. 1–3 and 5–7. |
+| [Introduction to Probability](https://probabilitybook.net) · **free** | Book | Blitzstein & Hwang · Chapman & Hall/CRC, 2nd ed., 2019 | intro | Probability, information & loss | Ch. 1–5, 7 and 9, with the Stat 110 lectures. |
+| [Information Theory, Inference, and Learning Algorithms](http://www.inference.org.uk/mackay/itila/) · **free** | Book | David J. C. MacKay · Cambridge University Press, 2003 | intermediate | Probability, information & loss · Generalisation & evaluation basics | Ch. 1–6 for information theory; Part IV for inference. |
+| [Convex Optimization](https://web.stanford.edu/~boyd/cvxbook/) · **free** | Book | Boyd & Vandenberghe · Cambridge University Press, 2004 | advanced | Optimisation & training stability | Ch. 2–5 and 9; the rest is reference. |
+| 🆕 [Alice's Adventures in a Differentiable Wonderland](https://www.sscardapane.it/alice-book/) · **free** | Book | Simone Scardapane · arXiv 2404.17625, v3 2025 | intermediate | Linear algebra & calculus · Backprop & autograd · Core architectures: MLP, CNN, RNN, residual · The Transformer | Part I for the maths and autodiff; the attention chapters as a second view. |
+
+### Classical machine learning
+
+Models, losses and honest evaluation, before any network. Still what wins on tables and what every eval borrows from.
+
+| Title | Format | Authors · edition | Level | Covers | Where to start and stop |
+| --- | --- | --- | --- | --- | --- |
+| ★ [An Introduction to Statistical Learning](https://www.statlearning.com/) · **free** | Book | James, Witten, Hastie, Tibshirani & Taylor · Springer, Python ed. (ISLP) 2023; R 2nd ed. 2021 | intro | Probability, information & loss · Classical models: linear, trees, SVMs · Generalisation & evaluation basics | The chapters on regression, classification, resampling and trees. |
+| [The Elements of Statistical Learning](https://hastie.su.domains/ElemStatLearn/) · **free** | Book | Hastie, Tibshirani & Friedman · Springer, 2nd ed., 2009 | advanced | Classical models: linear, trees, SVMs · Generalisation & evaluation basics | Ch. 7 (model assessment), 10 (boosting) and 15 (random forests) when you need the derivation. |
+| [Pattern Recognition and Machine Learning](https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/) · **free** | Book | Christopher M. Bishop · Springer, 2006 | advanced | Probability, information & loss · Classical models: linear, trees, SVMs · Generalisation & evaluation basics | Ch. 1–4. Use the rest as reference. |
+| [Probabilistic Machine Learning: An Introduction](https://probml.github.io/pml-book/book1.html) · **free** | Book | Kevin P. Murphy · MIT Press, 2022 (online draft updated 2025) | intermediate | Probability, information & loss · Classical models: linear, trees, SVMs · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual | The chapter for the gap in front of you; it is 800 pages. |
+| [Probabilistic Machine Learning: Advanced Topics](https://probml.github.io/pml-book/book2.html) · **free** | Book | Kevin P. Murphy · MIT Press, 2023 | advanced | Reinforcement learning basics · Deep generative models: VAE, GAN, diffusion | Part IV when you need a generative-model family explained properly. |
+| [Understanding Machine Learning: From Theory to Algorithms](https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/) · **free** | Book | Shalev-Shwartz & Ben-David · Cambridge University Press, 2014 | advanced | Classical models: linear, trees, SVMs · Generalisation & evaluation basics | Part I (ch. 2–7). |
+| 🆕 [Hands-On Machine Learning with Scikit-Learn and PyTorch](https://github.com/ageron/handson-mlp) | Book | Aurélien Géron · O'Reilly, 2025 | intro | Classical models: linear, trees, SVMs · Generalisation & evaluation basics · Core architectures: MLP, CNN, RNN, residual · The Transformer | Part I for classical ML end to end; skim Part II if you follow Karpathy. |
+| [Machine Learning with PyTorch and Scikit-Learn](https://github.com/rasbt/machine-learning-book) | Book | Raschka, Liu & Mirjalili · Packt, 2022 | intro | Classical models: linear, trees, SVMs · Backprop & autograd · Core architectures: MLP, CNN, RNN, residual · The Transformer | Ch. 2–7 for classical models; ch. 11–13 if you have not written a network from scratch. |
+| [The Hundred-Page Machine Learning Book](https://themlbook.com/) · **free** | Book | Andriy Burkov · self-published, 2019 | intro | Classical models: linear, trees, SVMs · Generalisation & evaluation basics | Read it whole, once, as a map before ISLR. |
+| [Patterns, Predictions, and Actions](https://mlstory.org/) · **free** | Book | Hardt & Recht · Princeton University Press, 2022 | advanced | Generalisation & evaluation basics · Optimisation & training stability · Benchmarks & contamination | The generalisation and datasets chapters. |
+| [Interpretable Machine Learning](https://christophm.github.io/interpretable-ml-book/) · **free** | Book | Christoph Molnar · self-published, 3rd ed., 2025 | intermediate | Classical models: linear, trees, SVMs | The SHAP and feature-importance chapters when a stakeholder asks why. |
+| [Artificial Intelligence: A Modern Approach](https://aima.cs.berkeley.edu/) | Book | Russell & Norvig · Pearson, 4th ed., 2020 | intermediate | Classical models: linear, trees, SVMs · Reinforcement learning basics · Tool use & the agent loop | Ch. 2 for the agent vocabulary; ch. 17 and 22 for decision making. |
+
+### Deep learning
+
+Backprop, optimisation and the architectures, from first principles to the Transformer.
+
+| Title | Format | Authors · edition | Level | Covers | Where to start and stop |
+| --- | --- | --- | --- | --- | --- |
+| ★ [Understanding Deep Learning](https://udlbook.github.io/udlbook/) · **free** | Book | Simon J. D. Prince · MIT Press, 2023 (free PDF updated 2026) | intermediate | Probability, information & loss · Generalisation & evaluation basics · Reinforcement learning basics · Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · Deep generative models: VAE, GAN, diffusion · The Transformer | The chapter that matches the gap. |
+| [Deep Learning](https://www.deeplearningbook.org/) · **free** | Book | Goodfellow, Bengio & Courville · MIT Press, 2016 | advanced | Linear algebra & calculus · Probability, information & loss · Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual | Part I and ch. 6–8. Skip Part III. |
+| [Deep Learning: Foundations and Concepts](https://www.bishopbook.com/) · **free** | Book | Bishop & Bishop · Springer, 2024 | advanced | Probability, information & loss · Backprop & autograd · Optimisation & training stability · Deep generative models: VAE, GAN, diffusion · The Transformer | Reference, not cover-to-cover. |
+| [Dive into Deep Learning](https://d2l.ai/) · **free** | Book | Zhang, Lipton, Li & Smola · Cambridge University Press, 2023 | intermediate | Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · The Transformer · Pretrain-then-finetune: BERT, GPT, T5 | The chapter you are implementing. |
+| [The Little Book of Deep Learning](https://fleuret.org/public/lbdl.pdf) · **free** | Book | François Fleuret · self-published, 2023 | intro | Backprop & autograd · Core architectures: MLP, CNN, RNN, residual · The Transformer | Read it whole in two evenings. |
+| 🆕 [Deep Learning with Python](https://deeplearningwithpython.io/) · **free** | Book | Chollet & Watson · Manning, 3rd ed., 2025 | intro | Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · The Transformer | The chapters on the workflow and on getting more out of your models. |
+| [Deep Learning for Coders with fastai and PyTorch](https://github.com/fastai/fastbook) · **free** | Book | Howard & Gugger · O'Reilly, 2020 | intro | Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · Pretrain-then-finetune: BERT, GPT, T5 | Ch. 4 and ch. 13–17 for the from-scratch half. |
+| [Neural Networks and Deep Learning](http://neuralnetworksanddeeplearning.com/) · **free** | Book | Michael Nielsen · Determination Press, 2015 | intro | Backprop & autograd · Optimisation & training stability | Ch. 1–3. |
+| [The Principles of Deep Learning Theory](https://arxiv.org/abs/2106.10165) · **free** | Book | Roberts & Yaida, with Hanin · Cambridge University Press, 2022 | advanced | Optimisation & training stability | The introduction and the criticality chapters, if you want a theory of initialisation. |
+
+### Generative models, vision & multimodal
+
+Diffusion, flow matching and vision-language models: the other half of generative AI.
+
+| Title | Format | Authors · edition | Level | Covers | Where to start and stop |
+| --- | --- | --- | --- | --- | --- |
+| 🆕 [The Principles of Diffusion Models](https://the-principles-of-diffusion-models.github.io/) · **free** | Book | Lai, Song, Kim, Mitsufuji & Ermon · arXiv 2510.21890, 2025 | advanced | Deep generative models: VAE, GAN, diffusion · Image & video generation in products · Diffusion language models | Parts A–B for the three views; the sampling and distillation parts when you need speed. |
+| 🆕 [An Introduction to Flow Matching and Diffusion Models](https://arxiv.org/abs/2506.02070) · **free** | Book | Holderrieth & Erives · arXiv 2506.02070, v3 2026 | intermediate | Deep generative models: VAE, GAN, diffusion · Diffusion language models | Read with the 6.S184 lectures and labs. |
+| [Foundations of Computer Vision](https://visionbook.mit.edu/) · **free** | Book | Torralba, Isola & Freeman · MIT Press, 2024 | intermediate | Core architectures: MLP, CNN, RNN, residual · Deep generative models: VAE, GAN, diffusion · Vision-language & omni models | The representation-learning and vision-language parts. |
+| [Generative Deep Learning](https://github.com/davidADSP/Generative_Deep_Learning_2nd_Edition) | Book | David Foster · O'Reilly, 2nd ed., 2023 | intro | Deep generative models: VAE, GAN, diffusion | Part II, one family per sitting. |
+| [Hands-On Generative AI with Transformers and Diffusion Models](https://github.com/genaibook/genaibook) | Book | Sanseviero, Cuenca, Passos & Whitaker · O'Reilly, 2024 | intermediate | Deep generative models: VAE, GAN, diffusion · Parameter-efficient fine-tuning · Speech-to-text (ASR) · Text-to-speech & voice design · Vision-language & omni models | The diffusion and fine-tuning chapters. |
+| 🆕 [Vision Language Models](https://www.oreilly.com/library/view/vision-language-models/9798341624030/) | Book | Noyan, Marafioti, Farré & Zohar · O'Reilly, 2026 | intermediate | Document AI & multimodal RAG · Vision-language apps: images, documents, video & screens · Vision-language & omni models | The fine-tuning and multimodal-retrieval chapters. |
+
+### NLP & language models
+
+The text side of the story: n-grams, embeddings, retrieval, pretraining.
+
+| Title | Format | Authors · edition | Level | Covers | Where to start and stop |
+| --- | --- | --- | --- | --- | --- |
+| ★ [Speech and Language Processing](https://web.stanford.edu/~jurafsky/slp3/) · **free** | Book | Jurafsky & Martin · 3rd ed. draft, August 2026 | intermediate | Statistical LMs & perplexity · Embeddings & vector spaces · Neural LMs, seq2seq & attention · The Transformer · Pretrain-then-finetune: BERT, GPT, T5 · Tokenization · Ingestion, chunking & vector databases · Search & retrieval · Speech-to-text (ASR) · Text-to-speech & voice design | The n-gram and embeddings chapters. |
+| [Introduction to Information Retrieval](https://nlp.stanford.edu/IR-book/) · **free** | Book | Manning, Raghavan & Schütze · Cambridge University Press, 2008 | intermediate | Ingestion, chunking & vector databases · Search & retrieval · Evaluating RAG | The scoring, evaluation and ranking chapters. |
+| [Natural Language Processing with Transformers](https://github.com/nlp-with-transformers/notebooks) | Book | Tunstall, von Werra & Wolf · O'Reilly, revised ed., 2022 | intermediate | Pretrain-then-finetune: BERT, GPT, T5 · Distillation & small models | Ch. 1–4 and ch. 8. |
+| 🆕 [Foundations of Large Language Models](https://arxiv.org/abs/2501.09223) · **free** | Book | Xiao & Zhu · arXiv 2501.09223, v4 October 2026 | intermediate | Pretrain-then-finetune: BERT, GPT, T5 · Preference alignment: RLHF, DPO · RL with verifiable rewards & reasoning · Decoding, sampling & speculation · Prompt engineering | One chapter at a time, as the overview before the papers. |
+| ★ 🆕 [AI-Powered Search](https://www.manning.com/books/ai-powered-search) | Book | Grainger, Turnbull & Irwin · Manning, 2024 | intermediate | Ingestion, chunking & vector databases · Search & retrieval · RAG pipelines · Evaluating RAG · Search, recommendations & conversational commerce | The sparse-vs-dense and hybrid parts, then learning to rank. |
+
+### LLMs from the inside
+
+Build one, train one, align one. The books that open the model up.
+
+| Title | Format | Authors · edition | Level | Covers | Where to start and stop |
+| --- | --- | --- | --- | --- | --- |
+| ★ [Build a Large Language Model (From Scratch)](https://github.com/rasbt/LLMs-from-scratch) | Book | Sebastian Raschka · Manning, 2024 | intermediate | The Transformer · Tokenization · A pretraining run, end to end · Instruction tuning (SFT) · Parameter-efficient fine-tuning · Decoding, sampling & speculation | All seven chapters, typing the code. The written second view of what Karpathy builds. |
+| 🆕 [Build a Reasoning Model (From Scratch)](https://github.com/rasbt/reasoning-from-scratch) | Book | Sebastian Raschka · Manning, 2026 | intermediate | RL with verifiable rewards & reasoning · Distillation & small models · Decoding, sampling & speculation | The inference-scaling chapters first; the RL chapters when you train. |
+| ★ [Hands-On Large Language Models](https://www.llm-book.com/) | Book | Alammar & Grootendorst · O'Reilly, 2024 | intro | Embeddings & vector spaces · Tokenization · Parameter-efficient fine-tuning · Prompt engineering · Search & retrieval · RAG pipelines · GraphRAG & structured knowledge · Vision-language & omni models | The chapter for the application you are building. |
+| [The Hundred-Page Language Models Book](https://www.thelmbook.com/) · **free** | Book | Andriy Burkov · self-published, 2025 | intermediate | Statistical LMs & perplexity · Neural LMs, seq2seq & attention · The Transformer · Pretrain-then-finetune: BERT, GPT, T5 | Read once as a review. |
+| [Super Study Guide: Transformers & Large Language Models](https://superstudy.guide/transformers-large-language-models/) | Guide | Afshine & Shervine Amidi · self-published, 2024 | intro | The Transformer · Modern block: RMSNorm, SwiGLU, GQA, MLA · Preference alignment: RLHF, DPO · Quantization | Use as the picture book beside the CME295 lectures. |
+| ★ 🆕 [Reinforcement Learning from Human Feedback](https://rlhfbook.com) · **free** | Book | Nathan Lambert · Manning, 2026 (web edition kept current) | intermediate | Instruction tuning (SFT) · Preference alignment: RLHF, DPO · RL with verifiable rewards & reasoning · Error analysis & LLM judges | The chapter for the method you are running. |
+| 🆕 [Build a DeepSeek Model (From Scratch)](https://www.manning.com/books/build-a-deepseek-model-from-scratch) | Book | Raj Dandekar · Manning, MEAP 2026 | intermediate | Modern block: RMSNorm, SwiGLU, GQA, MLA · Mixture of experts · RL with verifiable rewards & reasoning | The MLA and MoE implementation chapters first; GRPO after Raschka's reasoning book. |
+
+### Training & inference systems
+
+GPUs, kernels, parallelism and serving: where the cost and the speed come from.
+
+| Title | Format | Authors · edition | Level | Covers | Where to start and stop |
+| --- | --- | --- | --- | --- | --- |
+| ★ 🆕 [The Smol Training Playbook](https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook) · **free** | Playbook | Hugging Face (SmolLM team) · online, 2025 | intermediate | Pretraining & synthetic data · Modern block: RMSNorm, SwiGLU, GQA, MLA · A pretraining run, end to end · Instruction tuning (SFT) | Read it whole before your own training run. |
+| 🆕 [How to Scale Your Model](https://jax-ml.github.io/scaling-book/) · **free** | Playbook | Austin et al. (Google DeepMind) · online, 2025 | advanced | Scaling laws & compute budgets · Distributed training & precision · GPU performance & the roofline · Serving: batching, paging, prefix caching | Ch. 1 (rooflines) and the Transformer-maths chapter with a pencil. |
+| 🆕 [The Ultra-Scale Playbook: Training LLMs on GPU Clusters](https://huggingface.co/spaces/nanotron/ultrascale-playbook) · **free** | Playbook | Hugging Face (nanotron team) · online, 2025 | advanced | Distributed training & precision | The data-parallel and tensor-parallel parts; the rest when you have the cluster. |
+| [Deep Learning Tuning Playbook](https://github.com/google-research/tuning_playbook) · **free** | Playbook | Godbole, Dahl, Gilmer, Shallue & Nado · Google Research, 2023 | intermediate | Optimisation & training stability | The whole playbook; it is an hour. |
+| [Machine Learning Engineering](https://github.com/stas00/ml-engineering) · **free** | Playbook | Stas Bekman · open book, updated continuously | intermediate | Distributed training & precision · GPU performance & the roofline · Serving: batching, paging, prefix caching | The debugging and hardware chapters. |
+| 🆕 [Inference Engineering](https://www.baseten.co/inference-engineering/) · **free** | Playbook | Philip Kiely · Baseten Books, 2026 | intro | Memory maths & the KV cache · Serving: batching, paging, prefix caching · Quantization · Cost, unit economics & model lifecycle | Read it whole as the overview before the vLLM docs. |
+| 🆕 [AI Systems Performance Engineering](https://github.com/cfregly/ai-performance-engineering) | Book | Chris Fregly · O'Reilly, 2025 | advanced | Distributed training & precision · GPU performance & the roofline · Kernels & FlashAttention · Serving: batching, paging, prefix caching | The profiling chapters first; the rest by the bottleneck you measured. |
+| 🆕 [CUDA for LLMs: Building Fast Transformer Kernels](https://www.manning.com/books/cuda-for-llms) | Book | Elliot Arledge · Manning, Nov 2026 | advanced | GPU performance & the roofline · Kernels & FlashAttention | The online-softmax, tiled-GEMM and FlashAttention chapters. |
+| 🆕 [GPU Programming with Triton: Accelerate AI Training and Inference](https://www.manning.com/books/gpu-programming-with-triton) | Book | Harshwardhan Fartale · Manning, MEAP 2026 | intermediate | GPU performance & the roofline · Kernels & FlashAttention | The tiling, fusion and FlashAttention chapters. |
+| 🆕 [Quantization and Fast Inference](https://www.manning.com/books/quantization-and-fast-inference) | Book | Vivek Kalyanarangan · Manning, 2026 | intermediate | Memory maths & the KV cache · Quantization · Local & on-device LLM apps | The outlier, KV-cache quantization and FP4/GGUF chapters. |
+| 🆕 [Programming Massively Parallel Processors](https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-443-43900-1) | Book | Hwu, Kirk & El Hajj · Morgan Kaufmann, 5th ed., 2026 | advanced | GPU performance & the roofline · Kernels & FlashAttention | Ch. 1–6, then the chapter for the pattern you are writing. |
+| [Machine Learning Systems](https://mlsysbook.ai) · **free** | Book | Vijay Janapa Reddi · open textbook, 2026 (MIT Press print forthcoming) | intro | GPU performance & the roofline · Quantization · Observability & tracing | The model-optimisation and hardware-acceleration chapters. |
+
+### AI engineering: building with LLMs
+
+Prompts, context, retrieval, evaluation, security and production. What you ship around the model.
+
+| Title | Format | Authors · edition | Level | Covers | Where to start and stop |
+| --- | --- | --- | --- | --- | --- |
+| ★ [AI Engineering: Building Applications with Foundation Models](https://github.com/chiphuyen/aie-book) | Book | Chip Huyen · O'Reilly, 2025 | intermediate | Pretraining & synthetic data · Parameter-efficient fine-tuning · Serving: batching, paging, prefix caching · Prompt engineering · Routing, caching & the gateway · Choosing models: APIs, open weights & self-hosting · RAG pipelines · Evaluating RAG · Text-to-SQL & structured data · Tool use & the agent loop · AI product & UX: streaming, generative UI, trust · Benchmarks & contamination · Error analysis & LLM judges | The two evaluation chapters first, then the chapter for what you are building. |
+| [Designing Machine Learning Systems](https://github.com/chiphuyen/dmls-book) | Book | Chip Huyen · O'Reilly, 2022 | intermediate | Generalisation & evaluation basics · Observability & tracing | Ch. 8–9 on shift and monitoring. |
+| 🆕 [Machine Learning in Production: From Models to Products](https://mlip-cmu.github.io/book/) · **free** | Book | Christian Kästner · MIT Press, 2025 (open access) | intermediate | Generalisation & evaluation basics · Guardrails & safety training · Observability & tracing | The quality-assurance and operations parts. |
+| ★ 🆕 [Evals for AI Engineers](https://www.oreilly.com/library/view/evals-for-ai/9798341660717/) | Book | Shankar & Husain · O'Reilly, 2026 | intermediate | Evaluating RAG · Error analysis & LLM judges · Agent evaluation & reliability · Observability & tracing | The error-analysis chapters before anything else. |
+| [LLM Engineer's Handbook](https://github.com/PacktPublishing/LLM-Engineers-Handbook) | Book | Iusztin & Labonne · Packt, 2024 | intermediate | Parameter-efficient fine-tuning · Ingestion, chunking & vector databases · RAG pipelines · Evaluating RAG · Error analysis & LLM judges · Observability & tracing | Follow the one project through; skip the tooling you do not use. |
+| [Prompt Engineering for LLMs](https://www.oreilly.com/library/view/prompt-engineering-for/9781098156145/) | Book | Berryman & Ziegler · O'Reilly, 2024 | intermediate | Prompt engineering · Context engineering · Tool use & the agent loop | Part II on assembling the prompt. |
+| 🆕 [Designing Large Language Model Applications](https://www.oreilly.com/library/view/designing-large-language/9781098150495/) | Book | Suhas Pai · O'Reilly, 2025 | intermediate | Parameter-efficient fine-tuning · Decoding, sampling & speculation · RAG pipelines | The adaptation and RAG chapters. |
+| 🆕 [LLMs in Production](https://www.manning.com/books/llms-in-production) | Book | Brousseau & Sharp · Manning, 2024 | intermediate | Serving: batching, paging, prefix caching · Observability & tracing | The deployment and infrastructure chapters. |
+| [The Developer's Playbook for Large Language Model Security](https://www.oreilly.com/library/view/the-developers-playbook/9781098162191/) | Book | Steve Wilson · O'Reilly, 2024 | intro | Prompt injection & agent security · Guardrails & safety training | The trust-boundary and prompt-injection chapters. |
+| 🆕 [Context Engineering: Build Consistent, Accurate, Predictable AI Systems](https://www.manning.com/books/context-engineering) | Book | Boni García · Manning, 2026 | intermediate | Context engineering · Harness engineering · Observability & tracing | The state management, harness and context-observability chapters. |
+| ★ 🆕 [The Context Engineering Handbook](https://www.oreilly.com/library/view/the-context-engineering/0642572260705/) | Book | Drew Breunig (ed.) · O'Reilly, 2026 | intermediate | Prompt engineering · Context engineering · Coding-agent harnesses | Ch. 1 on the shift from prompting to context engineering and Ch. 5 on coding-agent system prompts. |
+| 🆕 [Context Engineering with DSPy](https://www.oreilly.com/library/view/context-engineering-with/0642572261603/) | Book | Mike Taylor · O'Reilly, Nov 2026 | intermediate | Prompt engineering · Context engineering · Coding-agent harnesses | Ch. 2 (DSPy basics), Ch. 8 (agents + MCP) and Ch. 11 (optimising coding agents). |
+| 🆕 [Building LLM Applications with DSPy](https://www.manning.com/books/building-llm-applications-with-dspy) | Book | Serj Smorodinsky & Brett Kennedy · Manning, 2026 | intermediate | Prompt engineering · RAG pipelines · Error analysis & LLM judges | The custom-metrics, judge-calibration and RAG optimisation chapters. |
+| 🆕 [Build an Advanced RAG Application (From Scratch)](https://www.manning.com/books/build-an-advanced-rag-application-from-scratch) | Book | Hamza Farooq · Manning, 2026 | intermediate | Structured output & function calling · Search & retrieval · RAG pipelines | The chunking, hybrid retrieval and RAG evaluation chapters. |
+| 🆕 [Essential GraphRAG](https://www.manning.com/books/essential-graphrag) | Book | Tomaž Bratanič & Oskar Hane · Manning, 2025 | intermediate | RAG pipelines · GraphRAG & structured knowledge | The graph-construction, hybrid retrieval and GraphRAG evaluation chapters. |
+| 🆕 [Knowledge Graphs and LLMs in Action](https://www.manning.com/books/knowledge-graphs-and-llms-in-action) | Book | Alessandro Negro et al. · Manning, 2025 | intermediate | GraphRAG & structured knowledge · Tool use & the agent loop | The GraphRAG integration and LangGraph agent chapters. |
+| 🆕 [Generative AI Design Patterns](https://www.oreilly.com/library/view/generative-ai-design/9798341622654/) | Book | Valliappa Lakshmanan & Hannes Hapke · O'Reilly, Oct 2025 | intermediate | Routing, caching & the gateway · Prompt, RAG or fine-tune? Adapting a model to your product · RAG pipelines · Tool use & the agent loop · Workflow patterns, durable execution & human-in-the-loop · Guardrails & safety training | The agent and composition chapters; the rest as a lookup. |
+| 🆕 [A Simple Guide to Retrieval Augmented Generation](https://www.manning.com/books/a-simple-guide-to-retrieval-augmented-generation) | Book | Abhinav Kimothi · Manning, 2025 | intro | Ingestion, chunking & vector databases · RAG pipelines · Query understanding & agentic RAG · Evaluating RAG | Chapters 1, 3, 5 and 9. |
+
+### Agents & AI-assisted software engineering
+
+Tool-using agents, their harnesses, platforms, and writing software with them.
+
+| Title | Format | Authors · edition | Level | Covers | Where to start and stop |
+| --- | --- | --- | --- | --- | --- |
+| ★ 🆕 [AI Agents in Depth](https://github.com/bojieli/ai-agent-book) · **free** | Book | Bojie Li · open book, 2025–26 | intermediate | Training agents (agentic RL) · Distillation & small models · Context engineering · RAG pipelines · Query understanding & agentic RAG · GraphRAG & structured knowledge · Text-to-SQL & structured data · Tool use & the agent loop · Agent memory · Protocols & skills: MCP, A2A · Coding-agent harnesses · GUI & OS computer-use agents · Multi-agent systems · Deep research & self-improving agents · Multi-agent social, market & user simulations · Agent evaluation & reliability | Ch. 2–5 and 7 are the core. |
+| ★ 🆕 [AI Agents: The Definitive Guide](https://github.com/Nicolepcx/ai-agents-the-definitive-guide) | Book | Nicole Koenigstein · O'Reilly, Aug 2026 | intermediate | Harness engineering · Loop engineering · Tool use & the agent loop · Agent evaluation & reliability | Ch. 1 (blueprint), Ch. 8 (evals & observability) and Ch. 10 (persistent memory). |
+| 🆕 [Building AI Agent Platforms](https://buildingaiagentplatforms.com/) | Book | Ben O'Mahony & Fabian Nonnenmacher · O'Reilly, 2026 | intermediate | Graph engineering · Guardrails & safety training · Observability & tracing · Cost, unit economics & model lifecycle | Ch. 3 (platform building blocks) and the governance and observability chapters. |
+| 🆕 [AI Agents in Action, 2nd Ed.](https://www.manning.com/books/ai-agents-in-action-second-edition) | Book | Micheal Lanham · Manning, Jun 2026 | intro | Tool use & the agent loop · Protocols & skills: MCP, A2A · Multi-agent systems | The MCP/A2A integration and multi-agent collaboration chapters. |
+| 🆕 [Build an AI Agent (From Scratch)](https://www.manning.com/books/build-an-ai-agent-from-scratch) | Book | Jungjun Hur & Younghee Song · Manning, Jul 2026 | intro | Context engineering · Tool use & the agent loop · Deep research & self-improving agents | Build the entire research agent without skipping the framework-free tool loop. |
+| 🆕 [Build a Multi-Agent System (from Scratch)](https://www.manning.com/books/build-a-multi-agent-system-from-scratch) | Book | Val Andrei Fajardo · Manning, 2026 | intermediate | Graph engineering · Protocols & skills: MCP, A2A · Multi-agent systems | The processing-loop, MCP server and A2A coordination chapters. |
+| 🆕 [Building Applications with AI Agents](https://www.oreilly.com/library/view/building-applications-with/9781098176495/) | Book | Michael Albada · O'Reilly, 2025 | intermediate | Tool use & the agent loop · Agent frameworks & SDKs · Agent memory · Multi-agent systems · Agent evaluation & reliability | The orchestration and measurement chapters. |
+| 🆕 [Agentic Design Patterns](https://link.springer.com/book/10.1007/978-3-032-01402-3) | Book | Antonio Gulli · Springer, 2025 | intro | Tool use & the agent loop · Agent frameworks & SDKs · Workflow patterns, durable execution & human-in-the-loop · Planning & reasoning in agents · Protocols & skills: MCP, A2A · Multi-agent systems · Guardrails & safety training | Use as a pattern catalogue when naming what you built. |
+| 🆕 [Principles of Building AI Agents](https://mastra.ai/book) · **free** | Guide | Sam Bhagwat · Mastra, 3rd ed., 2026 | intro | Tool use & the agent loop · Agent frameworks & SDKs · Agent memory · Protocols & skills: MCP, A2A | Read in one sitting before choosing a framework. |
+| 🆕 [Beyond Vibe Coding](https://beyond.addy.ie/) | Book | Addy Osmani · O'Reilly, 2025 | intro | Coding-agent harnesses | The chapters on review and on the 70% problem. |
+| 🆕 [Vibe Coding](https://itrevolution.com/product/vibe-coding-book/) | Book | Gene Kim & Steve Yegge · IT Revolution, 2025 | intro | Coding-agent harnesses | Parts 2–3 on the inner and outer development loops. |
+| 🆕 [Designing Multi-Agent Systems](https://multiagentbook.com/) | Book | Victor Dibia · self-published, Nov 2025 (updated Aug 2026) | intermediate | Tool use & the agent loop · Agent frameworks & SDKs · Workflow patterns, durable execution & human-in-the-loop · Multi-agent systems | Part II (building) with the code open. |
+| 🆕 [An Illustrated Guide to AI Agents](https://www.oreilly.com/library/view/-/9798341662681) | Book | Maarten Grootendorst & Jay Alammar · O'Reilly, 2026 (early release) | intro | Tool use & the agent loop · Planning & reasoning in agents | The tools, memory and planning chapters if you learn from pictures. |
+
+### Reinforcement learning
+
+The theory under RLHF, RL with verifiable rewards and agent training.
+
+| Title | Format | Authors · edition | Level | Covers | Where to start and stop |
+| --- | --- | --- | --- | --- | --- |
+| [Reinforcement Learning: An Introduction](http://incompleteideas.net/book/the-book-2nd.html) · **free** | Book | Sutton & Barto · MIT Press, 2nd ed., 2018 | intermediate | Reinforcement learning basics | Ch. 3 (MDPs) and ch. 13 (policy gradients). |
+| 🆕 [Reinforcement Learning: An Overview](https://arxiv.org/abs/2412.05265) · **free** | Guide | Kevin P. Murphy · arXiv 2412.05265, v5 2025 | advanced | Reinforcement learning basics · Training agents (agentic RL) | The policy-gradient chapter and the LLM chapter. |
+| 🆕 [Mathematical Foundations of Reinforcement Learning](https://github.com/MathFoundationRL/Book-Mathematical-Foundation-of-Reinforcement-Learning) · **free** | Book | Shiyu Zhao · Springer / Tsinghua University Press, 2025 | intermediate | Reinforcement learning basics | Ch. 1–3 and 9. |
+
+### Safety, limits & the big picture
+
+What can go wrong, what the field does not know yet, and how it got here.
+
+| Title | Format | Authors · edition | Level | Covers | Where to start and stop |
+| --- | --- | --- | --- | --- | --- |
+| [Introduction to AI Safety, Ethics, and Society](https://www.aisafetybook.com/) · **free** | Book | Dan Hendrycks · CRC Press, 2025 | intro | Guardrails & safety training | The single-agent safety chapter. |
+| 🆕 [AI Safety Atlas](https://ai-safety-atlas.com/) · **free** | Guide | Markov Grey, Charbel-Raphaël Segerie et al. · open textbook, 2025, updated quarterly | intro | Mechanistic interpretability · Agent evaluation & reliability · Guardrails & safety training | The evaluations and interpretability chapters. |
+| [The Alignment Problem](https://brianchristian.org/the-alignment-problem/) | Book | Brian Christian · W. W. Norton, 2020 | intro | Reinforcement learning basics · Guardrails & safety training | Part II on agency reads as the backstory of reinforcement learning. |
+| [Why Machines Learn](https://anilananthaswamy.com/why-machines-learn) | Book | Anil Ananthaswamy · Dutton, 2024 | intro | Linear algebra & calculus · Classical models: linear, trees, SVMs · Backprop & autograd | Read before or beside a textbook, for the why. |
+| [AI Snake Oil](https://press.princeton.edu/books/hardcover/9780691249131/ai-snake-oil) | Book | Narayanan & Kapoor · Princeton University Press, 2024 | intro | Benchmarks & contamination | The chapters on prediction and on why benchmark results mislead. |
+
+### Repo tutorials & from-scratch builds
+
+Runnable GitHub repositories and GPU/tensor puzzles that teach LLMs, kernels, serving and RL by implementing them line by line.
+
+| Title | Format | Authors · edition | Level | Covers | Where to start and stop |
+| --- | --- | --- | --- | --- | --- |
+| ★ 🆕 [nano-vllm: Lightweight vLLM from Scratch](https://github.com/GeeeekExplorer/nano-vllm) · **free** | Repo tutorial | GeeeekExplorer · GitHub repo, 2025–26 | intermediate | Memory maths & the KV cache · Serving: batching, paging, prefix caching | Read scheduler, block_manager and model_runner side by side; run the offline benchmark. |
+| ★ 🆕 [modded-nanogpt: GPT-2 Training Speedrun](https://github.com/KellerJordan/modded-nanogpt) · **free** | Repo tutorial | Keller Jordan & contributors · GitHub repo, 2024–26 | advanced | Optimisation & training stability · Modern block: RMSNorm, SwiGLU, GQA, MLA · A pretraining run, end to end · Automated research & open-ended discovery | Read the PR changelog from record #1 to latest — each commit is a peer-reviewed ablation. |
+| 🆕 [MiniMind: Train an LLM / VLM from Scratch in 2 Hours](https://github.com/jingyaogong/minimind) · **free** | Repo tutorial | Jingyao Gong · GitHub repo, 2025–26 | intro | Mixture of experts · A pretraining run, end to end · Instruction tuning (SFT) · Vision-language & omni models | Run pretrain → SFT → DPO on one GPU, then inspect the MoE and GRPO scripts. |
+| [llm.c: LLM Training in Raw C & CUDA](https://github.com/karpathy/llm.c) · **free** | Repo tutorial | Andrej Karpathy · GitHub repo, 2024–26 | advanced | A pretraining run, end to end · GPU performance & the roofline · Kernels & FlashAttention | Read train_gpt2.c first (CPU reference), then follow the CUDA kernel progression. |
+| [minbpe: Minimal Clean Byte-Level BPE](https://github.com/karpathy/minbpe) · **free** | Repo tutorial | Andrej Karpathy · GitHub repo, 2024 | intro | Tokenization | Solve the four exercises in exercise.md from scratch. |
+| ★ [llama3-from-scratch: Matrix-by-Matrix Walkthrough](https://github.com/naklecha/llama3-from-scratch) · **free** | Repo tutorial | Nishant Aklecha · GitHub repo, 2024–25 | intro | The Transformer · Modern block: RMSNorm, SwiGLU, GQA, MLA · Position & long context | Step through every cell while checking tensor shapes against the diagrams. |
+| ★ 🆕 [GRPO-Zero: DeepSeek-R1 RLVR from Scratch](https://github.com/policy-gradient/GRPO-Zero) · **free** | Repo tutorial | policy-gradient (Jiayi Pan et al.) · GitHub repo, 2025 | intermediate | RL with verifiable rewards & reasoning · Training agents (agentic RL) | Read grpo.py line by line and watch the reward and response-length curves climb. |
+| 🆕 [Open-R1: Open Reproduction of DeepSeek-R1](https://github.com/huggingface/open-r1) · **free** | Repo tutorial | Hugging Face · GitHub repo, 2025–26 | intermediate | Pretraining & synthetic data · Instruction tuning (SFT) · RL with verifiable rewards & reasoning | Read the recipes/ configs and src/open_r1/grpo.py to see production RLVR wiring. |
+| 🆕 [verl: Volcano Engine RL for LLMs & Agents](https://github.com/verl-project/verl) · **free** | Repo tutorial | verl-project (ByteDance Seed) · GitHub repo, 2025–26 | advanced | Preference alignment: RLHF, DPO · RL with verifiable rewards & reasoning · Training agents (agentic RL) | Start with examples/grpo_trainer and the multi-turn agentic rollout tutorials. |
+| 🆕 [TorchTitan: PyTorch-Native 4D Parallel Pretraining](https://github.com/pytorch/torchtitan) · **free** | Repo tutorial | PyTorch Team (Meta) · GitHub repo, 2024–26 | advanced | Distributed training & precision · A pretraining run, end to end · Quantization | Trace parallelize_llama.py to see composable 3D/4D parallelism in clean PyTorch. |
+| ★ [Triton Puzzles: Interactive GPU Kernel Exercises](https://github.com/gpu-mode/Triton-Puzzles) · **free** | Repo tutorial | Sasha Rush & GPU MODE · GitHub repo, 2024–26 | intermediate | GPU performance & the roofline · Kernels & FlashAttention | Solve puzzles 1–12 in order without peeking; use the built-in interpreter mode to debug. |
+| [GPU Puzzles: Learn CUDA Threading in 14 Exercises](https://github.com/srush/GPU-Puzzles) · **free** | Repo tutorial | Sasha Rush · GitHub repo, 2022–25 | intro | GPU performance & the roofline · Kernels & FlashAttention | Complete all 14 puzzles before opening PMPP or writing raw CUDA C++. |
+| [Tensor Puzzles: 21 PyTorch Broadcasting Exercises](https://github.com/srush/Tensor-Puzzles) · **free** | Repo tutorial | Sasha Rush · GitHub repo, 2022–25 | intro | Linear algebra & calculus · Backprop & autograd | Finish all 21 puzzles in one weekend. |
+| 🆕 [GenAI_Agents: 64 Runnable Agent Tutorial Notebooks](https://github.com/NirDiamant/GenAI_Agents) · **free** | Repo tutorial | Nir Diamant · GitHub repo, 2024–26 | intro | Loop engineering · Structured output & function calling · Tool use & the agent loop · Multi-agent systems | Pick 3–4 patterns that match your use case; compare minimal Python vs graph implementations. |
+| ★ 🆕 [Stanford CS336 Assignments: LM, Triton, DDP & RL](https://github.com/stanford-cs336) · **free** | Repo tutorial | Stanford CS336 (Hashimoto & Liang) · GitHub org, 2025–26 | advanced | Tokenization · Distributed training & precision · RL with verifiable rewards & reasoning · Kernels & FlashAttention | Do A1 (BPE + Transformer) and A2 (FlashAttention-2 + DDP) with all pytest suites green. |
+| 🆕 [LeRobot: Open Robotics & VLA Training Tutorials](https://github.com/huggingface/lerobot) · **free** | Repo tutorial | Hugging Face · GitHub repo, 2024–26 | intermediate | Vision-language & omni models · World models & embodied agents (VLA) | Run the simulated PushT / ALOHA policy tutorial, then inspect the VLA training script. |
+| 🆕 [MLX-LM: Local Serving, Quantization & LoRA on Apple Silicon](https://github.com/ml-explore/mlx-lm) · **free** | Repo tutorial | Apple ML Research · GitHub repo, 2024–26 | intro | Parameter-efficient fine-tuning · Quantization · Local & on-device LLM apps | Follow the README tutorials for 4-bit quantization, local OpenAI-compatible serving and LoRA. |
+
+### Paper tutorials & annotated walkthroughs
+
+Side-by-side annotated paper implementations, visual architecture comparisons and technical breakdowns of frontier papers.
+
+| Title | Format | Authors · edition | Level | Covers | Where to start and stop |
+| --- | --- | --- | --- | --- | --- |
+| ★ [Annotated Deep Learning Paper Implementations](https://nn.labml.ai/) · **free** | Paper tutorial | labml.ai · open web guide, 2020–26 | intermediate | Optimisation & training stability · Deep generative models: VAE, GAN, diffusion · The Transformer · Modern block: RMSNorm, SwiGLU, GQA, MLA | Keep open beside any paper you read; start with Transformer, RoPE, LoRA and DDPM. |
+| [The Annotated S4](https://srush.github.io/annotated-s4/) · **free** | Paper tutorial | Sasha Rush & Sidd Karamcheti · web walkthrough, 2022 | advanced | Neural LMs, seq2seq & attention · Hybrid & sub-quadratic architectures | Read Parts 1–2 to unlock every Mamba, DeltaNet and hybrid architecture paper. |
+| [The Annotated Diffusion Model](https://huggingface.co/blog/annotated-diffusion) · **free** | Paper tutorial | Niels Rogge & Kashif Rasul (Hugging Face) · web walkthrough, 2022 | intermediate | Deep generative models: VAE, GAN, diffusion · Image & video generation in products | Read alongside the DDPM paper before moving to flow matching and DiT. |
+| ★ 🆕 [The Big LLM Architecture Comparison](https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison) · **free** | Paper tutorial | Sebastian Raschka · Ahead of AI, 2025–26 | intermediate | Modern block: RMSNorm, SwiGLU, GQA, MLA · Position & long context · Mixture of experts · Hybrid & sub-quadratic architectures | Use as your visual cheat-sheet whenever a new open model report drops. |
+| 🆕 [Understanding Reasoning LLMs](https://magazine.sebastianraschka.com/p/understanding-reasoning-llms) · **free** | Paper tutorial | Sebastian Raschka · Ahead of AI, 2025–26 | intro | RL with verifiable rewards & reasoning · Distillation & small models · Decoding, sampling & speculation | Read before diving into DeepSeek-R1, DAPO and GSPO. |
+| 🆕 [Deep (Learning) Focus: Frontier Paper Walkthroughs](https://cameronrwolfe.substack.com/) · **free** | Paper tutorial | Cameron R. Wolfe · Substack monograph series, 2023–26 | intermediate | RL with verifiable rewards & reasoning · Training agents (agentic RL) · In-context learning & emergence · Context engineering | Read the monograph for the paper cluster you are studying. |
+| 🆕 [Connectionism: Research Essays & Post-Training Tutorials](https://thinkingmachines.ai/blog/) · **free** | Paper tutorial | Thinking Machines Lab · technical blog, 2025–26 | advanced | RL with verifiable rewards & reasoning · Parameter-efficient fine-tuning · Distillation & small models · GPU performance & the roofline | Read 'LoRA Without Regret', 'On-Policy Distillation' and 'Defeating Nondeterminism in LLM Inference'. |
+
+### Living playbooks & interactive tutorials
+
+Continuously updated engineering guides, interactive documentation tutorials and hands-on open courses kept current with 2026 tooling.
+
+| Title | Format | Authors · edition | Level | Covers | Where to start and stop |
+| --- | --- | --- | --- | --- | --- |
+| ★ 🆕 [Hugging Face Smol Course: Hands-On Post-Training](https://github.com/huggingface/smol-course) · **free** | Tutorial | Hugging Face · GitHub tutorial course, 2025–26 | intro | Instruction tuning (SFT) · Preference alignment: RLHF, DPO · Parameter-efficient fine-tuning · Quantization | Complete modules 1–4 end to end on a 1B–3B model. |
+| 🆕 [Hugging Face MCP Course (with Anthropic)](https://huggingface.co/learn/mcp-course/unit0/introduction) · **free** | Tutorial | Hugging Face & Anthropic · interactive course, 2025–26 | intro | Structured output & function calling · Tool use & the agent loop · Protocols & skills: MCP, A2A | Units 1–3, building and deploying one real MCP server. |
+| 🆕 [Hugging Face AI Agents Course](https://huggingface.co/learn/agents-course/unit0/introduction) · **free** | Tutorial | Hugging Face · interactive course, 2025–26 | intro | Harness engineering · Tool use & the agent loop · Agent evaluation & reliability | Unit 1 (fundamentals), Unit 2 (frameworks) and the final GAIA evaluation unit. |
+| [Hugging Face Diffusion Models Class](https://github.com/huggingface/diffusion-models-class) · **free** | Tutorial | Hugging Face · GitHub tutorial course, 2023–25 | intro | Deep generative models: VAE, GAN, diffusion · Image & video generation in products · Diffusion language models | Units 1–2 for from-scratch diffusion + guidance; Units 3–4 for Stable Diffusion. |
+| 🆕 [Unsloth RL & GRPO Fine-Tuning Playbook](https://unsloth.ai/docs/get-started/reinforcement-learning-rl-guide) · **free** | Playbook | Unsloth AI · living docs & notebooks, 2025–26 | intro | RL with verifiable rewards & reasoning · Parameter-efficient fine-tuning · Local & on-device LLM apps | Follow the reward-function design section and run one 1.5B–7B GRPO notebook. |
+| ★ 🆕 [Modal GPU Glossary & Performance Guide](https://modal.com/gpu-glossary) · **free** | Guide | Modal · living reference guide, 2025–26 | intro | GPU performance & the roofline · Kernels & FlashAttention · Memory maths & the KV cache | Read the Device Hardware and Programming Model sections front to back; bookmark the rest. |
+| [Triton Official Kernel Tutorials](https://triton-lang.org/main/getting-started/tutorials/index.html) · **free** | Tutorial | OpenAI / Triton Team · official tutorials, 2024–26 | intermediate | GPU performance & the roofline · Kernels & FlashAttention | Run and modify tutorials 01–06; benchmark each against PyTorch eager and torch.compile. |
+| 🆕 [DSPy Interactive Tutorials](https://dspy.ai/tutorials/) · **free** | Tutorial | Stanford NLP / DSPy Team · living tutorials, 2025–26 | intro | Prompt engineering · Context engineering · RAG pipelines · Evaluating coding agents | Work through the RAG, ReAct agent and MIPROv2/GEPA optimiser tutorials. |
+| 🆕 [Agent Skills Specification & Authoring Guide](https://agentskills.io/home) · **free** | Guide | Agent Skills Open Standard · living spec & guide, 2025–26 | intro | Context engineering · Harness engineering · Protocols & skills: MCP, A2A | Read the specification and author one real reusable skill for your own repo. |
+| ★ [ARENA 3.0: Transformers, RL & Interpretability Tutorials](https://www.arena.education/) · **free** | Tutorial | Callum McDougall & ARENA Team · interactive curriculum, 2024–26 | intermediate | Reinforcement learning basics · The Transformer · Mechanistic interpretability · Guardrails & safety training | Chapter 1 (Transformers & Mechanistic Interpretability) is the gold-standard hands-on tutorial. |
+| 🆕 [Chroma Context Rot Research & Long-Context Guide](https://www.trychroma.com/research/context-rot) · **free** | Guide | Chroma Research · interactive research guide, 2025–26 | intro | Position & long context · Context engineering · RAG pipelines | Read the interactive charts and apply the findings to your chunking and compaction budgets. |
+
+## Guides and feeds
+
+Videos and visual guides, open courses, essays and practitioner shelves, blogs and trackers. ★ = start here.
+
+### Videos & visual guides · Karpathy
+
+Build it in code, in public, at a pace you can type along to.
+
+| Source | By · when | Covers | Where to stop |
+| --- | --- | --- | --- |
+| ★ [Karpathy · Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html) | Andrej Karpathy · 2022–2024 | Probability, information & loss · Backprop & autograd · Optimisation & training stability · Statistical LMs & perplexity · Neural LMs, seq2seq & attention · The Transformer · Pretrain-then-finetune: BERT, GPT, T5 · Tokenization · A pretraining run, end to end · Decoding, sampling & speculation | micrograd, makemore 1–2, Let's build GPT, the tokenizer. Type it. |
+| ★ [Karpathy · Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI) | Andrej Karpathy · February 2025 | A pretraining run, end to end · Instruction tuning (SFT) | Watch it whole, once early and once late. |
+| [Karpathy · nanochat and autoresearch](https://github.com/karpathy/nanochat) | Andrej Karpathy · 2025–2026 | A pretraining run, end to end · Serving: batching, paging, prefix caching · Loop engineering · Biology, chemistry & materials AI · Automated research & open-ended discovery | One nanochat run and one deliberate change; read autoresearch as a loop-engineering example. |
+| [Karpathy · Software Is Changing (Again)](https://www.youtube.com/watch?v=LCEmiRjPEtQ) | Andrej Karpathy · June 2025 | Context engineering · Coding-agent harnesses | Watch once; it is 40 minutes. |
+
+### Videos & visual guides · Visual & interactive explainers
+
+The picture before the maths: diagrams, annotated code and models you can poke.
+
+| Source | By · when | Covers | Where to stop |
+| --- | --- | --- | --- |
+| ★ [Jay Alammar · The Illustrated series](https://jalammar.github.io/) | Jay Alammar · 2018–2025 | Embeddings & vector spaces · The Transformer · Pretrain-then-finetune: BERT, GPT, T5 · RL with verifiable rewards & reasoning | Before a build for the picture, after it for the vocabulary. |
+| [Maarten Grootendorst · A Visual Guide to …](https://newsletter.maartengrootendorst.com/) | Maarten Grootendorst · 2024–2026 | Mixture of experts · Hybrid & sub-quadratic architectures · RL with verifiable rewards & reasoning · Quantization · Local & on-device LLM apps · Math, theorem proving & formal verification | The guide that matches the topic. |
+| [Anthropic · Transformer Circuits Thread](https://transformer-circuits.pub/) | Anthropic interpretability team · 2021–2026 | Mechanistic interpretability · In-context learning & emergence | The 2021 framework and the induction-heads paper. |
+| [Amidi & Amidi · Transformers & LLMs illustrated cheatsheet](https://github.com/afshinea/stanford-cme-295-transformers-large-language-models) | Afshine & Shervine Amidi · 2025 | Modern block: RMSNorm, SwiGLU, GQA, MLA | Keep it open while reading model cards. |
+| [Harvard NLP · The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/) | Sasha Rush and colleagues · 2018, rewritten 2022 | The Transformer · Modern block: RMSNorm, SwiGLU, GQA, MLA | Read it next to the paper, after you have built attention once yourself. |
+| ★ [Brendan Bycroft · LLM Visualization](https://bbycroft.net/llm) | Brendan Bycroft · 2023 | The Transformer · Modern block: RMSNorm, SwiGLU, GQA, MLA | The nano-GPT walkthrough from start to finish. |
+| [Polo Club (Georgia Tech) · Transformer Explainer](https://poloclub.github.io/transformer-explainer/) | Cho, Kim, Karpekov and colleagues · 2024 | The Transformer · Decoding, sampling & speculation | Ten minutes with the temperature and top-k sliders. |
+| [Distill · interactive research articles](https://distill.pub/) | Olah, Carter, Goh and many others · 2016–2021 (archive) | Optimisation & training stability · Neural LMs, seq2seq & attention · Mechanistic interpretability | Why Momentum Really Works, and Zoom In. |
+| [Christopher Olah · colah's blog](https://colah.github.io/) | Christopher Olah · 2014–2015 | Probability, information & loss · Backprop & autograd · Neural LMs, seq2seq & attention | The three posts cited here. |
+
+### Videos & visual guides · Lecture channels
+
+Teachers who publish outside a university timetable.
+
+| Source | By · when | Covers | Where to stop |
+| --- | --- | --- | --- |
+| ★ [3Blue1Brown · Neural Networks & Essence of Calculus](https://www.3blue1brown.com/topics/neural-networks) | Grant Sanderson · 2016–2025 | Linear algebra & calculus · Backprop & autograd · The Transformer | The neural-network series. |
+| [StatQuest with Josh Starmer](https://statquest.org/video-index/) | Josh Starmer · 2016–2026 | Probability, information & loss · Classical models: linear, trees, SVMs · Generalisation & evaluation basics · Backprop & autograd | The video for the method you are about to use. |
+| [Welch Labs](https://www.youtube.com/@WelchLabs) | Stephen Welch · 2024–2026 | Generalisation & evaluation basics · Core architectures: MLP, CNN, RNN, residual · Deep generative models: VAE, GAN, diffusion · Mechanistic interpretability | The AlexNet and the double-descent videos. |
+| [Umar Jamil · papers coded from scratch](https://www.youtube.com/@umarjamilai) | Umar Jamil · 2023–2025 | The Transformer · Position & long context · Preference alignment: RLHF, DPO · Parameter-efficient fine-tuning · Memory maths & the KV cache · Quantization · Vision-language & omni models | The LLaMA-from-scratch video. |
+| [Yannic Kilcher · paper walkthroughs](https://www.youtube.com/@YannicKilcher) | Yannic Kilcher · 2019–2026 | The Transformer · Pretrain-then-finetune: BERT, GPT, T5 · Vision-language & omni models | Search the channel for the paper you are reading. |
+
+### Open courses & repos · Models & training
+
+Free courses on how models are built and trained.
+
+| Source | By · when | Covers | Where to stop |
+| --- | --- | --- | --- |
+| [Hugging Face · LLM Course · Agents Course · smol course · Deep RL Course](https://huggingface.co/learn) | Hugging Face · updated 2026 | Reinforcement learning basics · Instruction tuning (SFT) · Tool use & the agent loop · Agent frameworks & SDKs · Protocols & skills: MCP, A2A | The Agents Course and the fine-tuning units. |
+| [Labonne · LLM Course (GitHub)](https://github.com/mlabonne/llm-course) | Maxime Labonne · updated 2026 | Parameter-efficient fine-tuning | Use as a checklist against this map. |
+| [fast.ai · Practical Deep Learning for Coders](https://course.fast.ai/) | Jeremy Howard · 2022 | Core architectures: MLP, CNN, RNN, residual | Part 1 if bottom-up is not working for you. |
+| [GPU MODE lectures · Modal GPU Glossary](https://github.com/gpu-mode/lectures) | GPU MODE community · 2024–2026 | GPU performance & the roofline · Kernels & FlashAttention | The Triton and FlashAttention lectures. |
+| [Andrew Ng · Machine Learning and Deep Learning Specializations](https://www.deeplearning.ai/courses/machine-learning-specialization/) | Andrew Ng (DeepLearning.AI · Stanford Online) · 2021–2022 editions | Classical models: linear, trees, SVMs · Generalisation & evaluation basics · Backprop & autograd · Optimisation & training stability | The ML Specialization if you are new; skip if CS229 notes read easily. |
+| [Lena Voita · NLP Course \| For You](https://lena-voita.github.io/nlp_course.html) | Lena Voita · 2020–2023 | Statistical LMs & perplexity · Embeddings & vector spaces · Neural LMs, seq2seq & attention · Pretrain-then-finetune: BERT, GPT, T5 | The seq2seq-and-attention chapter. |
+| [OpenAI · Spinning Up in Deep RL](https://spinningup.openai.com/) | Joshua Achiam · 2018 | Reinforcement learning basics | Parts 1–3 of the introduction and the PPO page. |
+| 🆕 [Hugging Face · Audio Course](https://huggingface.co/learn/audio-course/) | Hugging Face · 2023 | Speech-to-text (ASR) · Text-to-speech & voice design | Units 5 and 6. |
+
+### Open courses & repos · Building with LLMs
+
+Free courses from the labs and platforms on prompts, retrieval, tools and agents.
+
+| Source | By · when | Covers | Where to stop |
+| --- | --- | --- | --- |
+| [DeepLearning.AI · short courses](https://www.deeplearning.ai/courses/) | Andrew Ng with partner labs · 2023–2026 | Instruction tuning (SFT) · Prompt engineering · RAG pipelines · Tool use & the agent loop · Protocols & skills: MCP, A2A | The one course that matches this week's build; do not collect them. |
+| [Anthropic · courses and Anthropic Academy](https://github.com/anthropics/courses) | Anthropic · 2024–2026 | Prompt engineering · Structured output & function calling · Protocols & skills: MCP, A2A · Error analysis & LLM judges | The interactive prompt-engineering tutorial. |
+| [OpenAI · Cookbook and guides](https://cookbook.openai.com/) | OpenAI · 2022–2026 | Prompt engineering · Structured output & function calling · Tool use & the agent loop · Error analysis & LLM judges | The recipe for the feature you are wiring up. |
+| 🆕 [Google × Kaggle · 5-Day Gen AI Intensive · 5-Day AI Agents Intensive](https://www.kaggle.com/learn-guide/5-day-genai) | Google and Kaggle · 2024–2025 | Search & retrieval · Tool use & the agent loop · Workflow patterns, durable execution & human-in-the-loop · Agent memory · Protocols & skills: MCP, A2A · Agent evaluation & reliability | The agents intensive's days on tools and on quality. |
+| [DataTalks.Club · LLM Zoomcamp](https://github.com/DataTalksClub/llm-zoomcamp) | Alexey Grigorev and DataTalks.Club · 2024–2026 | Search & retrieval · RAG pipelines · Evaluating RAG · Error analysis & LLM judges · Observability & tracing | The evaluation and monitoring modules. |
+| [Microsoft · Generative AI for Beginners · AI Agents for Beginners](https://github.com/microsoft/generative-ai-for-beginners) | Microsoft Cloud Advocates · 2023–2026 | Prompt engineering · RAG pipelines · Tool use & the agent loop · Agent frameworks & SDKs · Multi-agent systems | The agentic design-pattern lessons. |
+| [Full Stack Deep Learning · LLM Bootcamp](https://fullstackdeeplearning.com/llm-bootcamp/) | Charles Frye, Sergey Karayev & Josh Tobin · Spring 2023 | Prompt engineering · RAG pipelines · Observability & tracing | LLMOps and the UX lecture. |
+| ★ 🆕 [DeepLearning.AI · Agentic AI (Andrew Ng)](https://www.deeplearning.ai/courses/agentic-ai/) | Andrew Ng · 2025–2026 | Tool use & the agent loop · Agent frameworks & SDKs · Workflow patterns, durable execution & human-in-the-loop · Planning & reasoning in agents · Agent evaluation & reliability | Modules 2–4 (reflection, tool use, practical tips). |
+| 🆕 [LangChain Academy · Introduction to LangGraph · Introduction to Deep Agents](https://academy.langchain.com/) | LangChain · 2024–2026 | Loop engineering · Agent frameworks & SDKs · Workflow patterns, durable execution & human-in-the-loop | Introduction to LangGraph, then Deep Agents. |
+| 🆕 [Pipecat · open-source framework for voice and multimodal agents (Daily)](https://docs.pipecat.ai/) | Daily and the Pipecat community · 2024–2026 | Real-time voice agents | The Learn guide, then the quickstart; build one agent. |
+| 🆕 [LiveKit · Agents framework and docs](https://docs.livekit.io/agents/) | LiveKit · 2024–2026 | Real-time voice agents | The turns page and the quickstart. |
+| 🆕 [DeepLearning.AI · Building AI Voice Agents for Production · Voice for AI Agents and Applications](https://www.deeplearning.ai/courses/building-ai-voice-agents-for-production) | Russ d'Sa and colleagues · Ashwyn Sharma · May 2025 · Jun 2026 | Real-time voice agents · Speech-to-speech & full-duplex models | The LiveKit course; the second only for its evals lesson. |
+| 🆕 [Kyutai · Moshi · Unmute · TTS 1.6B · Pocket TTS](https://kyutai.org/) | Kyutai · 2024–2026 | Text-to-speech & voice design · Speech-to-speech & full-duplex models | Run Pocket TTS locally; read the delayed-streams paper. |
+| 🆕 [Hugging Face · speech-to-speech (local voice-agent toolkit)](https://github.com/huggingface/speech-to-speech) | Hugging Face · 2024–2026 | Local & on-device LLM apps · Real-time voice agents · Speech-to-speech & full-duplex models | Run it once offline to see each stage's latency. |
+| 🆕 [pyannote · speaker diarisation toolkit and community-1 model](https://huggingface.co/pyannote/speaker-diarization-community-1) | Hervé Bredin and pyannoteAI · 2020–2026 | Speech-to-text (ASR) | Run community-1 on one multi-speaker call. |
+| 🆕 [h9-tec · Arabic-Speech-Handbook (community README)](https://github.com/h9-tec/Arabic-Speech-Handbook) | h9-tec (community) · Aug 2026 | Speech-to-text (ASR) · Text-to-speech & voice design | The ASR, TTS and challenges sections. |
+| ★ 🆕 [LangChain · RAG From Scratch (Lance Martin)](https://github.com/langchain-ai/rag-from-scratch) | Lance Martin · 2024 | Ingestion, chunking & vector databases · RAG pipelines · Query understanding & agentic RAG | Parts 5–9 (query translation) and 15–18 (CRAG, Self-RAG, Adaptive RAG). |
+| 🆕 [Qdrant · Essentials course](https://qdrant.tech/course/essentials/) | Qdrant team · 2026 | Ingestion, chunking & vector databases · Search & retrieval | Days 2–4: HNSW, hybrid search, quantisation. |
+| 🆕 [DeepLearning.AI · Retrieval Augmented Generation (Coursera)](https://www.deeplearning.ai/courses/retrieval-augmented-generation/) | Zain Hasan · updated Jul 2026 | Ingestion, chunking & vector databases · Search & retrieval · RAG pipelines | Modules 2–3 and the production module. |
+| 🆕 [Nir Diamant · RAG_Techniques](https://github.com/NirDiamant/RAG_Techniques) | Nir Diamant and contributors · 2024–2026 | RAG pipelines · Query understanding & agentic RAG | The evaluation notebooks, then one technique at a time. |
+| 🆕 [Unsloth · docs, fine-tuning guide, RL guide, Dynamic GGUFs](https://unsloth.ai/docs) | Unsloth · 2024–2026 | Parameter-efficient fine-tuning · Prompt, RAG or fine-tune? Adapting a model to your product · Local & on-device LLM apps | The fine-tuning guide, then one QLoRA run on your own data. |
+| 🆕 [Hamel Husain, Dan Becker and 25+ practitioners · Mastering LLMs](https://parlance-labs.com/education/) | Hamel Husain, Dan Becker and guests · July 2024 | Parameter-efficient fine-tuning · Prompt, RAG or fine-tune? Adapting a model to your product · RAG pipelines · Error analysis & LLM judges | 'When and Why to Fine Tune an LLM', then the evals deep dive. |
+| 🆕 [Hugging Face · Open-Source AI Cookbook](https://huggingface.co/learn/cookbook/index) | Hugging Face community · 2024–2026 | Parameter-efficient fine-tuning · Prompt, RAG or fine-tune? Adapting a model to your product · Vision-language apps: images, documents, video & screens | The notebook that matches what you are building. |
+| 🆕 [ComfyUI · node-graph engine for image, video, 3D and audio](https://github.com/Comfy-Org/ComfyUI) | Comfy Org · 2023–2026 | Image & video generation in products · Music, audio & 3D/spatial generation | One text-to-image and one edit workflow, then call it over the API. |
+| 🆕 [Vercel · AI SDK 7 docs](https://ai-sdk.dev/docs/introduction) | Vercel · 2023–2026 | Structured output & function calling · Image & video generation in products · AI product & UX: streaming, generative UI, trust · Prompt-to-app & full-stack vibe builders · Observability & tracing | The AI SDK UI chat quickstart, then the tool-approval page. |
+| 🆕 [Anthropic · claude-cookbooks](https://github.com/anthropics/claude-cookbooks) | Anthropic · 2023–2026 | Vision-language apps: images, documents, video & screens · Cost, unit economics & model lifecycle | The multimodal and cost_optimization folders. |
+| 🆕 [Google · google-gemini/cookbook](https://github.com/google-gemini/cookbook) | Google · 2024–2026 | Real-time voice agents · Vision-language apps: images, documents, video & screens · Image & video generation in products | Get Started, then the quickstart for your modality. |
+| 🆕 [Shubham Saboo · awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) | Shubham Saboo · 2024–2026 | Prompt, RAG or fine-tune? Adapting a model to your product · AI product & UX: streaming, generative UI, trust | Browse for an idea and starting code. |
+| 🆕 [roadmap.sh · AI Engineer roadmap](https://roadmap.sh/ai-engineer) | roadmap.sh community · 2023–2026 | Choosing models: APIs, open weights & self-hosting | Tick off its nodes against this map; ignore tools you do not use. |
+| 🆕 [Meta AudioCraft · Microsoft TRELLIS (3D)](https://github.com/microsoft/TRELLIS) | Meta FAIR; Microsoft Research · 2023–2026 | Music, audio & 3D/spatial generation · Playable neural worlds & AI-native games | Run one TRELLIS image-to-3D generation and inspect the mesh export. |
+| 🆕 [KwaiVGI · LivePortrait](https://github.com/KwaiVGI/LivePortrait) | KwaiVGI · 2024–2026 | Digital humans, avatars & real-time video | Inspect the inference pipeline and retargeting controls. |
+| 🆕 [StackBlitz community · bolt.diy](https://github.com/stackblitz-labs/bolt.diy) | bolt.diy contributors · 2024–2026 | Prompt-to-app & full-stack vibe builders | Read the prompt + artifact-parsing + preview feedback loop. |
+| 🆕 [Microsoft · AIOpsLab](https://github.com/microsoft/AIOpsLab) | Microsoft Research · 2025–2026 | Code review, testing & SRE/DevOps agents | Run one fault-injection scenario and read the agent trace. |
+| ★ 🆕 [Browser-Use · Browserbase Stagehand](https://github.com/browser-use/browser-use) | Browser-Use; Browserbase · 2024–2026 | Browser & web-automation agents | Compare Stagehand's hybrid act/extract pattern against full autonomous loops. |
+| 🆕 [Google Research · AndroidWorld](https://github.com/google-research/android_world) | Google Research · 2024–2026 | Personal, OS & ambient background agents | Review how tasks verify real OS state instead of screenshot guesses. |
+| 🆕 [Google DeepMind · OpenSpiel](https://github.com/google-deepmind/open_spiel) | Google DeepMind · 2019–2026 | Multi-agent social, market & user simulations | Use the evaluation concepts when checking whether LLM simulations collapse. |
+| ★ 🆕 [Sierra · τ-bench · CMU · TheAgentCompany](https://github.com/sierra-research/tau-bench) | Sierra Research; CMU · 2024–2026 | Customer support & service agents · Enterprise search, copilots & knowledge workspaces · Back-office, finance, sales & workflow automation | Read τ-bench's pass^k metric and policy failure examples. |
+| 🆕 [Stanford HazyResearch · LegalBench](https://github.com/HazyResearch/legalbench) | Neel Guha & legal collaborators · 2023–2026 | Legal, contract & compliance AI | Browse the contract-review and rule-application task slices. |
+| 🆕 [Stanford · Cybench](https://github.com/andyzorigin/cybench) | Andy K. Zhang et al. · 2024–2026 | Cybersecurity, SOC & vulnerability agents | Inspect the sandbox runner and subtask scoring. |
+| 🆕 [OpenAI · MLE-bench](https://github.com/openai/mle-bench) | OpenAI Preparedness & Research · 2024–2026 | Data science, analytics & ML-engineering agents | Read the grading harness and anti-leakage rules. |
+| 🆕 [DeepMind · AlphaFold 3 · FutureHouse · LAB-Bench](https://github.com/google-deepmind/alphafold3) | Google DeepMind; FutureHouse · 2024–2026 | Biology, chemistry & materials AI | Browse LAB-Bench's task categories (LitQA, FigQA, ProtocolQA). |
+| 🆕 [Lean 4 · DeepSeek-Prover-V2](https://lean-lang.org/) | Lean FRO; DeepSeek · 2024–2026 | Math, theorem proving & formal verification | Walk through a small Lean 4 proof to see compiler-checked verification. |
+| ★ 🆕 [Hugging Face · LeRobot · OpenVLA](https://github.com/huggingface/lerobot) | Hugging Face; Stanford/Berkeley · 2024–2026 | Embodied robotics & spatial/XR assistants | Read the LeRobot quickstart to see how teleop data becomes a policy. |
+| 🆕 [Microsoft · Presidio · Stanford CRFM · Foundation Model Transparency Index](https://github.com/microsoft/presidio) | Microsoft; Stanford CRFM · 2023–2026 | Privacy, PII, confidential AI & unlearning | Run Presidio on sample user logs before sending them to an LLM API. |
+| 🆕 [Test-Time Training · ttt-lm-pytorch](https://github.com/test-time-training/ttt-lm-pytorch) | Yu Sun et al. · 2024–2026 | Continual learning & test-time training | Read the TTT-Linear inner update loop alongside standard attention. |
+
+### Open courses & repos · Interpretability & safety
+
+Hands-on programmes for looking inside models and making them safe.
+
+| Source | By · when | Covers | Where to stop |
+| --- | --- | --- | --- |
+| ★ [ARENA · Alignment Research Engineer Accelerator](https://github.com/callummcdougall/ARENA_3.0) | Callum McDougall and the ARENA team · version 3.0, 2024–2026 | Reinforcement learning basics · The Transformer · Mechanistic interpretability · Guardrails & safety training | Chapter 1, sections 1.1 and 1.2. |
+| [Neel Nanda · mechanistic interpretability guides](https://www.neelnanda.io/mechanistic-interpretability/getting-started) | Neel Nanda · 2022–2025 | Mechanistic interpretability | The getting-started guide, then the annotated paper list. |
+| [BlueDot Impact · AI safety courses](https://bluedot.org/) | BlueDot Impact · 2022–2026 | Mechanistic interpretability · Guardrails & safety training | The technical AI safety syllabus, as a reading list. |
+
+### Essays & practitioner shelves · Ladder writing (2025–26)
+
+The essays that named each rung: prompt, context, harness, loop, graph.
+
+| Source | By · when | Covers | Where to stop |
+| --- | --- | --- | --- |
+| [Anthropic prompt-engineering docs · Prompting Guide (DAIR) · The Prompt Report](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) | Anthropic · DAIR.AI · Schulhoff et al. · 2023–2026 | Prompt engineering | The vendor guide for your model. |
+| ★ [Anthropic · Effective context engineering · Manus · Context engineering lessons · LangChain · Breunig · Chroma](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) | Anthropic · Manus · LangChain · Breunig · Chroma · 2025 | Position & long context · Context engineering · Planning & reasoning in agents | Anthropic's essay, then Manus's lessons. |
+| ★ [OpenAI · Harness engineering (Feb 2026) · Böckeler on martinfowler.com · Anthropic long-running harness posts · Addy Osmani](https://martinfowler.com/articles/harness-engineering.html) | OpenAI · Böckeler · Anthropic · Osmani · 2026 | Harness engineering · Workflow patterns, durable execution & human-in-the-loop · Coding-agent harnesses | OpenAI's post and Anthropic's two harness posts. |
+| [Addy Osmani · Loop engineering · LangChain · The art of loop engineering · Huntley · Ralph · DeepLearning.AI course](https://addyosmani.com/blog/loop-engineering/) | Osmani · LangChain · Huntley · 2025–2026 | Loop engineering | Osmani's post, then Ralph. |
+| [LangChain · 3 years of graph engineering · Graph Engineering survey (2026) · Rastogi · five-layer overview](https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph) | LangChain · Rastogi · 2026 | Graph engineering | LangChain's post and Rastogi's overview. |
+| 🆕 [Lee Boonstra · Prompt Engineering (Google / Kaggle whitepaper)](https://www.kaggle.com/whitepaper-prompt-engineering) | Lee Boonstra · Feb 2025 (v7) | Prompt engineering · Structured output & function calling | Output configuration and the best-practices list. |
+
+### Essays & practitioner shelves · Practitioner shelf
+
+What people who ship these systems wrote down.
+
+| Source | By · when | Covers | Where to stop |
+| --- | --- | --- | --- |
+| ★ [Anthropic · engineering essays & API docs](https://www.anthropic.com/engineering) | Anthropic · 2024–2026 | Graph engineering · Structured output & function calling · Routing, caching & the gateway · Ingestion, chunking & vector databases · Search & retrieval · RAG pipelines · Query understanding & agentic RAG · Document AI & multimodal RAG · Tool use & the agent loop · Agent frameworks & SDKs · Workflow patterns, durable execution & human-in-the-loop · Planning & reasoning in agents · Agent memory · Protocols & skills: MCP, A2A · Multi-agent systems · Deep research & self-improving agents · Customer support & service agents · Agent evaluation & reliability · Cost, unit economics & model lifecycle | One essay per question. |
+| ★ [Husain & Shankar · Evals FAQ, LLM-as-judge, AI Evals course](https://hamel.dev/blog/posts/evals-faq/) | Hamel Husain & Shreya Shankar · 2024–2026 | Evaluating RAG · Data flywheels, HITL & continuous improvement · Legal, contract & compliance AI · Error analysis & LLM judges | The FAQ and the judge post. |
+| [Eugene Yan · Patterns for Building LLM-based Systems](https://eugeneyan.com/writing/llm-patterns/) | Eugene Yan · 2023 | Classical models: linear, trees, SVMs · Structured output & function calling · Routing, caching & the gateway · Prompt, RAG or fine-tune? Adapting a model to your product · AI product & UX: streaming, generative UI, trust · Search, recommendations & conversational commerce · Guardrails & safety training | Read once; return to the pattern you need. |
+| [Horace He · Making DL go brrrr · Kipply · inference arithmetic · EleutherAI · Transformer math](https://horace.io/brrr_intro.html) | Horace He · Kipply · EleutherAI · 2022–2023 | Scaling laws & compute budgets · GPU performance & the roofline · Memory maths & the KV cache | All three, in that order. |
+| [Ahmad Osman · LLMs 101, GPU Memory Math, Memory Bandwidth, Step-by-Step LLM Projects](https://x.com/TheAhmadOsman/status/2057590224729911346) | Ahmad Osman · 2026 | Tokenization · Memory maths & the KV cache · Cost, unit economics & model lifecycle | GPU Memory Math. |
+| [vLLM 0.32 · SGLang · TensorRT-LLM · Dynamo · llama.cpp](https://docs.vllm.ai) | vLLM, SGLang and NVIDIA projects · 2026 | Serving: batching, paging, prefix caching · Quantization · Local & on-device LLM apps | The architecture overview and the flags you set. |
+| [12-Factor Agents · mini-swe-agent · MCP spec 2026-07-28 · A2A · Cognition · Chroma](https://github.com/humanlayer/12-factor-agents) | HumanLayer · SWE-agent team · MCP and A2A projects · 2025–2026 | Harness engineering · Graph engineering · Structured output & function calling · Tool use & the agent loop · Agent frameworks & SDKs · Protocols & skills: MCP, A2A · AI product & UX: streaming, generative UI, trust · Coding-agent harnesses · Evaluating coding agents · Multi-agent systems · Agentic commerce, wallets & autonomous orgs | mini-swe-agent after you write your own loop. |
+| [OWASP Top 10 for LLM Apps 2026 · Simon Willison on prompt injection](https://genai.owasp.org/llm-top-10/) | OWASP · Simon Willison · 2026 | Agent sandboxes, code execution & permissions · Browser & web-automation agents · Cybersecurity, SOC & vulnerability agents · Prompt injection & agent security · Guardrails & safety training | The lethal-trifecta post. |
+| [OpenTelemetry GenAI conventions · Langfuse docs](https://opentelemetry.io/docs/specs/semconv/gen-ai/) | OpenTelemetry · Langfuse · 2026 | Code review, testing & SRE/DevOps agents · Observability & tracing | Span attributes for a model call and a tool call. |
+| [Hugging Face · FineWeb, MoE, VLM posts · TRL & PEFT docs · MTEB · TransformerLens/SAELens](https://huggingface.co/blog) | Hugging Face · 2024–2026 | Embeddings & vector spaces · Pretraining & synthetic data · Mixture of experts · Parameter-efficient fine-tuning · Mechanistic interpretability · Ingestion, chunking & vector databases · Document AI & multimodal RAG · Vision-language apps: images, documents, video & screens · Benchmarks & contamination · Vision-language & omni models | The post for the topic; the docs when you run it. |
+| [Karpathy · A Recipe for Training Neural Networks (and other posts)](https://karpathy.github.io/2019/04/25/recipe/) | Andrej Karpathy · 2015–2019 | Optimisation & training stability · Neural LMs, seq2seq & attention · A pretraining run, end to end | Read the recipe before your first long training run. |
+| ★ [Yan, Bischof, Frye, Husain, Liu & Shankar · What We Learned from a Year of Building with LLMs](https://applied-llms.org/) | Eugene Yan, Bryan Bischof, Charles Frye, Hamel Husain, Jason Liu & Shreya Shankar · June 2024 | Prompt engineering · Routing, caching & the gateway · Choosing models: APIs, open weights & self-hosting · Prompt, RAG or fine-tune? Adapting a model to your product · RAG pipelines · AI product & UX: streaming, generative UI, trust · Error analysis & LLM judges · Cost, unit economics & model lifecycle | The tactical part, with your own system in mind. |
+| 🆕 [OpenAI · A practical guide to building agents (PDF)](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) | OpenAI · April 2025 | Tool use & the agent loop · Agent frameworks & SDKs · Guardrails & safety training | 'When should you build an agent?' and 'Guardrails'. |
+| ★ 🆕 [Thorsten Ball · How to Build an Agent (Amp)](https://ampcode.com/how-to-build-an-agent) | Thorsten Ball · April 2025 | Tool use & the agent loop · Agent frameworks & SDKs · Coding-agent harnesses | Build it in your own language in one evening. |
+| 🆕 [Official docs · OpenAI Agents SDK · Claude Agent SDK · Google ADK · LangGraph & Deep Agents · Pydantic AI · Microsoft Agent Framework · Mastra · Vercel AI SDK](https://openai.github.io/openai-agents-python/) | The framework teams · 2025–2026 | Agent frameworks & SDKs · Workflow patterns, durable execution & human-in-the-loop · Planning & reasoning in agents · Protocols & skills: MCP, A2A | One framework's overview and agent-loop pages. Do not collect them. |
+| 🆕 [Osmani · Long-running Agents · Anthropic · Scaling Managed Agents · LangGraph interrupts · Pydantic AI durable execution · Temporal AI cookbook](https://addyosmani.com/blog/long-running-agents/) | Osmani · Anthropic · LangChain · Pydantic · Temporal · 2025–2026 | Loop engineering · Workflow patterns, durable execution & human-in-the-loop | Osmani's post, then Anthropic's Managed Agents post. |
+| ★ 🆕 [Anthropic · Writing effective tools for agents · Advanced tool use · Code execution with MCP](https://www.anthropic.com/engineering/writing-tools-for-agents) | Anthropic Engineering · Sep–Nov 2025 | Tool use & the agent loop · Protocols & skills: MCP, A2A | Writing tools for agents, then Advanced tool use. |
+| 🆕 [Mem0 · Letta · Graphiti / Zep · LangMem docs](https://docs.mem0.ai/) | The memory projects · 2025–2026 | Agent memory | Mem0 and the Graphiti README, then run both on your own conversations. |
+| 🆕 [Agent Skills · A2A · AG-UI · Agentic AI Foundation](https://agentskills.io/) | Anthropic · Google / Linux Foundation · CopilotKit · 2025–2026 | Protocols & skills: MCP, A2A | The Agent Skills overview and the A2A task-state page. |
+| ★ 🆕 [Kramer et al. · Voice AI & Voice Agents: An Illustrated Primer](https://voiceaiandvoiceagents.com/) | Kwindla Hultman Kramer and Pipecat contributors · Feb 2025, updated Jun 2026 | Real-time voice agents · Speech-to-text (ASR) · Text-to-speech & voice design | Ch. 4–5 and the evals chapter; skim telephony until you need it. |
+| 🆕 [OpenAI · Realtime API guide · Voice agents guide](https://platform.openai.com/docs/guides/voice-agents) | OpenAI · 2024–2026 | Real-time voice agents · Speech-to-speech & full-duplex models | The speech-to-speech vs chained page. |
+| 🆕 [Google · Gemini Live API and audio models](https://ai.google.dev/gemini-api/docs/live) | Google · 2025–2026 | Speech-to-speech & full-duplex models | The Live API overview. |
+| 🆕 [Silero VAD · Pipecat Smart Turn · LiveKit turn detector](https://github.com/pipecat-ai/smart-turn) | Silero · Daily · LiveKit · 2021–2026 | Real-time voice agents | Silero plus Smart Turn; test on your own callers. |
+| 🆕 [Sesame · Crossing the uncanny valley of conversational voice](https://www.sesame.com/research/crossing_the_uncanny_valley_of_voice) | Sesame · Feb 2025 | Text-to-speech & voice design · Speech-to-speech & full-duplex models | The architecture and evaluation sections. |
+| 🆕 [European Commission · Transparency obligations under Article 50 AI Act (FAQ)](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act) | European Commission · 2026 | Text-to-speech & voice design · Image & video generation in products | The deepfake and synthetic-content sections. |
+| ★ 🆕 [Jason Liu · RAG Master Series (jxnl.co)](https://jxnl.co/writing/2025/09/11/rag-series-index/) | Jason Liu · 2024–2025 | Ingestion, chunking & vector databases · Search & retrieval · RAG pipelines · Query understanding & agentic RAG · Evaluating RAG · Enterprise search, copilots & knowledge workspaces | Systematically Improving Your RAG, The Only 6 RAG Evaluations You Need, then RAG Anti-Patterns. |
+| ★ 🆕 [Hamel Husain & Ben Clavié · Stop Saying RAG Is Dead (7-part talk series)](https://hamel.dev/notes/llm/rag/not_dead.html) | Hamel Husain, Ben Clavié and guests · July 2025 | Ingestion, chunking & vector databases · Search & retrieval · Query understanding & agentic RAG · Evaluating RAG · GraphRAG & structured knowledge | Part 1, Part 2 (evals), Part 4 (late interaction). |
+| ★ 🆕 [Chroma · Generative Benchmarking · Evaluating Chunking · Context Rot · Context-1](https://research.trychroma.com/) | Kelly Hong, Anton Troynikov, Jeff Huber and colleagues · 2025–2026 | Ingestion, chunking & vector databases · Query understanding & agentic RAG · Evaluating RAG | Generative Benchmarking, then Context Rot. |
+| 🆕 [Pinecone · Learning Center](https://www.pinecone.io/learn/) | Pinecone · 2021–2026 | Ingestion, chunking & vector databases | Chunking Strategies and What is a Vector Database. |
+| 🆕 [pgvector · Qdrant · Turbopuffer · LanceDB documentation](https://github.com/pgvector/pgvector) | Project maintainers · 2026 | Ingestion, chunking & vector databases | The pgvector README, then the doc for the store you will run. |
+| ★ 🆕 [dbt · Semantic Layer vs Text-to-SQL (2026) · Pinterest · Text-to-SQL · Uber · QueryGPT](https://docs.getdbt.com/blog/semantic-layer-vs-text-to-sql-2026) | dbt Labs, Pinterest and Uber engineers · 2024–2026 | Text-to-SQL & structured data · Data science, analytics & ML-engineering agents | The dbt post, then Pinterest's. |
+| 🆕 [ggml-org · llama.cpp · Ollama · r/LocalLLaMA picks](https://github.com/ggml-org/llama.cpp) | ggml-org; Ollama; community · 2023–2026 | Quantization · Local & on-device LLM apps · Privacy, PII, confidential AI & unlearning | llama.cpp quick start, then one model in Ollama and the same model in llama-server. |
+| 🆕 [Hugging Face · Transformers.js v4 · MLC · WebLLM · Chrome built-in AI APIs](https://huggingface.co/blog/transformersjs-v4) | Hugging Face; MLC; Google Chrome · 2024–2026 | Local & on-device LLM apps | The Transformers.js v4 post, then the Chrome built-in AI table. |
+| 🆕 [Apple · WWDC26 · Foundation Models framework and Core AI](https://developer.apple.com/wwdc26/guides/ios/) | Apple · June 2026 | Local & on-device LLM apps · AI product & UX: streaming, generative UI, trust · Personal, OS & ambient background agents | The Foundation Models section if you ship on iOS. |
+| 🆕 [OpenAI · Model optimization · Together · Fireworks fine-tuning docs](https://developers.openai.com/api/docs/guides/model-optimization) | OpenAI; Together AI; Fireworks AI · 2026 | Parameter-efficient fine-tuning · Prompt, RAG or fine-tune? Adapting a model to your product | OpenAI's best-practices page (data quality, test split) and one host's overview. |
+| 🆕 [Thinking Machines · LoRA Without Regret · Tinker docs and cookbook](https://thinkingmachines.ai/blog/lora/) | John Schulman and Thinking Machines Lab · Sep 2025 – 2026 | Parameter-efficient fine-tuning · Distillation & small models · Prompt, RAG or fine-tune? Adapting a model to your product | The LoRA post in full, then one cookbook recipe. |
+| 🆕 [OmniDocBench · olmOCR · PaddleOCR-VL · DeepSeek-OCR](https://github.com/opendatalab/OmniDocBench) | OpenDataLab; Allen AI; Baidu; DeepSeek · 2024–2026 | Document AI & multimodal RAG · Vision-language apps: images, documents, video & screens | The OmniDocBench README, then run olmOCR on 20 of your own pages. |
+| 🆕 [European Commission · Code of Practice on marking and labelling AI-generated content · C2PA specification](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content) | European Commission; C2PA · 2026 | Image & video generation in products · Digital humans, avatars & real-time video · AI governance, regulation, IP & auditability | The Code's provider section and the C2PA overview. |
+| ★ 🆕 [Google PAIR · People + AI Guidebook](https://pair.withgoogle.com/guidebook/) | Google People + AI Research · 2019, updated since | AI product & UX: streaming, generative UI, trust · Data flywheels, HITL & continuous improvement · Education, tutoring & adaptive learning | Explainability + Trust, then Errors + Graceful Failure. |
+| 🆕 [Microsoft · HAX Toolkit · Guidelines for Human-AI Interaction](https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/) | Amershi et al. and Microsoft · 2019, maintained | AI product & UX: streaming, generative UI, trust | Walk one of your screens through the 'when wrong' guidelines. |
+| 🆕 [AG-UI protocol · MCP Apps](https://github.com/ag-ui-protocol/ag-ui) | CopilotKit; MCP maintainers · 2025–2026 | Protocols & skills: MCP, A2A · AI product & UX: streaming, generative UI, trust · Continual-learning & ephemeral software | The MCP Apps overview, then the AG-UI event list. |
+| 🆕 [Promptfoo · CI/CD integration · Langfuse · Prompt management](https://www.promptfoo.dev/docs/integrations/ci-cd/) | Promptfoo; Langfuse (ClickHouse) · 2026 | Error analysis & LLM judges · Observability & tracing | The Promptfoo CI page, then Langfuse prompt management. |
+| ★ 🆕 [swyx · The Rise of the AI Engineer (Latent Space)](https://www.latent.space/p/ai-engineer) | swyx · June 2023 | Choosing models: APIs, open weights & self-hosting | The 'shift right' and 'why now' sections. |
+| 🆕 [Latent Space · The 2025 AI Engineer Reading List](https://www.latent.space/p/2025-papers) | swyx and Latent Space · Dec 2024 | Prompt, RAG or fine-tune? Adapting a model to your product · Vision-language apps: images, documents, video & screens · Image & video generation in products | The vision, diffusion and fine-tuning sections. |
+| ★ 🆕 [Chip Huyen · Building A Generative AI Platform](https://huyenchip.com/2024/07/25/genai-platform.html) | Chip Huyen · July 2024 | Routing, caching & the gateway · Choosing models: APIs, open weights & self-hosting · Back-office, finance, sales & workflow automation · Guardrails & safety training · Observability & tracing | Steps 1–4 and the observability section. |
+| ★ 🆕 [E2B Docs · Modal Sandboxes](https://e2b.dev/docs) | E2B; Modal · 2024–2026 | Agent sandboxes, code execution & permissions | Read the sandbox lifecycle and egress isolation pages. |
+| 🆕 [OpenAI · Introducing HealthBench](https://openai.com/index/healthbench/) | OpenAI Health AI team · May 2025 | Healthcare, clinical & medical AI | Read the rubric design and failure categories. |
+| 🆕 [Google · LearnLM developer guide](https://ai.google.dev/gemini-api/docs/learnlm) | Google DeepMind & Google · 2024–2026 | Education, tutoring & adaptive learning | Read the five learning-science principles and system-prompt patterns. |
+| 🆕 [Google DeepMind · Genie 2: A large-scale foundation world model](https://deepmind.google/discover/blog/genie-2-a-large-scale-foundation-world-model/) | Google DeepMind · Dec 2024 | Playable neural worlds & AI-native games | Read the capabilities and current memory-horizon limitations. |
+| ★ 🆕 [NIST · AI Risk Management Framework · EU AI Act Explorer](https://www.nist.gov/itl/ai-risk-management-framework) | NIST; Future of Life Institute · 2023–2026 | Healthcare, clinical & medical AI · Agentic commerce, wallets & autonomous orgs · AI governance, regulation, IP & auditability | Map one of your apps through NIST's Map/Measure functions and check EU risk tiers. |
+
+### Blogs, podcasts & trackers · Blogs & newsletters
+
+How to stay current without reading everything.
+
+| Source | By · when | Covers | Where to stop |
+| --- | --- | --- | --- |
+| [Lilian Weng · Lil'Log](https://lilianweng.github.io/) | Lilian Weng · 2017–2026 | Deep generative models: VAE, GAN, diffusion · Planning & reasoning in agents · Agent memory | The survey for the topic in front of you. |
+| [Raschka · Ahead of AI (LLM research lists, architecture comparisons)](https://magazine.sebastianraschka.com/) | Sebastian Raschka · weekly | Modern block: RMSNorm, SwiGLU, GQA, MLA · Hybrid & sub-quadratic architectures · Diffusion language models · Continual learning & test-time training | The yearly paper list. |
+| [Lambert · Interconnects](https://www.interconnects.ai/) | Nathan Lambert · weekly | Preference alignment: RLHF, DPO | Posts on RLVR and open recipes. |
+| ★ [swyx & Alessio · Latent Space](https://www.latent.space/) | swyx & Alessio Fanelli · weekly | Context engineering · Real-time voice agents | The weekly AINews summary. |
+| ★ [Simon Willison's Weblog](https://simonwillison.net/) | Simon Willison · daily | Tool use & the agent loop · Coding-agent harnesses · Prompt injection & agent security | The prompt-injection series, then follow the feed. |
+| [Chip Huyen · blog](https://huyenchip.com/blog/) | Chip Huyen · 2023–2025 | Decoding, sampling & speculation · Routing, caching & the gateway · Tool use & the agent loop · Planning & reasoning in agents | Building a Generative AI Platform. |
+| [Jack Clark · Import AI](https://importai.substack.com/) | Jack Clark · weekly since 2016 | Benchmarks & contamination · Guardrails & safety training | Skim weekly; read the items in your area. |
+| [DeepLearning.AI · The Batch](https://www.deeplearning.ai/the-batch/) | Andrew Ng and editors · weekly | Tool use & the agent loop · Workflow patterns, durable execution & human-in-the-loop | Ng's four letters on agentic design patterns. |
+
+### Blogs, podcasts & trackers · Podcasts & talks
+
+Long conversations and conference talks.
+
+| Source | By · when | Covers | Where to stop |
+| --- | --- | --- | --- |
+| [AI Engineer · conference talks](https://www.youtube.com/@aiDotEngineer) | AI Engineer World's Fair and Summit speakers · 2023–2026 | Context engineering · Harness engineering · Speech-to-text (ASR) · Coding-agent harnesses · Error analysis & LLM judges | Search for the talk on the thing you are building. |
+| [Dwarkesh Patel · Dwarkesh Podcast](https://www.dwarkesh.com/) | Dwarkesh Patel · 2022–2026 | Scaling laws & compute budgets · Automated research & open-ended discovery | One interview with someone whose paper you have read. |
+| 🆕 [Latent Space · Claude Code (Cherny & Wu) · RAG is dead, context engineering is king (Jeff Huber)](https://www.latent.space/p/claude-code) | swyx, Alessio and guests · 2025 | Query understanding & agentic RAG · Evaluating RAG | Huber for pipeline design, Cherny for the grep argument. |
+
+### Blogs, podcasts & trackers · Trackers, leaderboards & annual reports
+
+Where the numbers are kept.
+
+| Source | By · when | Covers | Where to stop |
+| --- | --- | --- | --- |
+| [Artificial Analysis · LMArena · BenchLM](https://artificialanalysis.ai/) | Artificial Analysis · LMArena · BenchLM · live | Choosing models: APIs, open weights & self-hosting · Image & video generation in products · Benchmarks & contamination · Cost, unit economics & model lifecycle | 20 minutes a month; shortlist, never decide. |
+| [Hugging Face Papers · alphaXiv](https://huggingface.co/papers) | Hugging Face · alphaXiv · daily | Benchmarks & contamination | Five minutes a day; open the paper only if it touches your work. |
+| [Epoch AI · data on AI](https://epoch.ai/) | Epoch AI · live | Scaling laws & compute budgets · Benchmarks & contamination · Cost, unit economics & model lifecycle | The trends page and the benchmarking hub. |
+| [State of AI Report · Stanford AI Index](https://www.stateof.ai/) | Nathan Benaich and Air Street Capital · Stanford HAI · yearly | Benchmarks & contamination | The research section of one, the technical-performance chapter of the other. |
+| 🆕 [Open ASR Leaderboard · Artificial Analysis speech-to-text and Speech Arena · TTS Arena](https://artificialanalysis.ai/text-to-speech/leaderboard) | Hugging Face · Artificial Analysis · live | Speech-to-text (ASR) · Text-to-speech & voice design | Pick three candidates, then test them on your own audio. |
+| 🆕 [Hugging Face · MTEB / MMTEB leaderboard](https://huggingface.co/spaces/mteb/leaderboard) | MTEB community · live | Ingestion, chunking & vector databases | Filter by your language and task; test the top five yourself. |
+| 🆕 [BIRD-SQL and Spider 2.0 leaderboards](https://bird-bench.github.io/) | BIRD team (HKU) and Spider 2.0 team · live | Text-to-SQL & structured data | The top five and their dates, then the audit. |
+| 🆕 [OpenRouter · monthly data recaps · Mozilla · The State of Open Source AI](https://openrouter.ai/data/october-2026) | OpenRouter; Mozilla · monthly; Sep 2026 | Choosing models: APIs, open weights & self-hosting · Cost, unit economics & model lifecycle | The latest monthly recap, then the Mozilla report's token-vs-revenue section. |
+
