@@ -1,5 +1,9 @@
 # The AI Engineering Field Map
 
+> **صدقة جارية على روح أمل عبدالرازق** — نسألكم الدعاء لها بالرحمة والمغفرة، وأن يجعل الله هذا العمل في ميزان حسناتها.
+>
+> *This work is dedicated as an ongoing charity (Sadaqah Jariyah) in memory of **Amal Abdelrazek (أمل عبدالرازق)**. If you find it helpful, please keep her in your prayers.*
+
 An interactive, self-contained map of modern AI engineering — connecting **111 topics**, **658 papers**, **391 curated resources**, **35 skills**, **19 portfolio projects**, **63 product teardowns**, and **62 startups** in one searchable page.
 
 **[Open the Live Interactive Map](https://fikri-20.github.io/ai-engineering-field-map/)** · **[Read as Markdown (`RESOURCE-MAP.md`)](RESOURCE-MAP.md)** · **[Learning Route (`ROUTE.md`)](ROUTE.md)**
