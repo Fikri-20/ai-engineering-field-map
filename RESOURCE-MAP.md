@@ -2,7 +2,7 @@
 
 **A map, not a plan.** Large language models sit inside language models, inside deep learning, inside machine learning. LLM applications are built on top: the five-rung engineering ladder (prompt → context → harness → loop → graph) and thirteen segmented application pools across four horizons — the core stack (model call, RAG, agents, voice, vision/audio/3D/avatars, product/UX), autonomous agent apps (coding/app builders/SRE, computer/browser/personal OS, research & multi-agent simulations), real-world verticals (enterprise ops, healthcare/legal/education/cybersecurity, data science/bio/formal verification), and emerging 2027+ applications (robotics & XR, playable neural worlds, agentic economies, continual/ephemeral software). Evaluation, safety, governance/privacy and operations cut across everything. Each topic lists its load-bearing papers, its state in November 2026, and the exact lecture, chapter or post that teaches it. The visual version — nested map, source lens, paper timeline with lineages, course catalogue by university, the library by shelf, coverage matrix — is [index.html](index.html).
 
-> Version v2.0.0 · Checked 26 November 2026: 111 topics, 658 papers, 110 courses across 28 universities & leading AI platforms, 132 books, playbooks, guides, repo & paper tutorials (82 free to read online) and 149 videos, open courses, essays and feeds. Every arXiv id was verified against its title, and every link was fetched (a few publisher pages refuse automated checks). Regenerate with `python3 src/build_map.py`.
+> Version v3.0.0 · Checked 26 November 2026: 128 topics, 711 papers, 110 courses across 28 universities & leading AI platforms, 132 books, playbooks, guides, repo & paper tutorials (82 free to read online) and 149 videos, open courses, essays and feeds. Every arXiv id was verified against its title, and every link was fetched (a few publisher pages refuse automated checks). Regenerate with `python3 src/build_map.py`.
 
 ## How to read it
 
@@ -53,9 +53,16 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 
 | Where | Topics |
 | --- | --- |
-| **Machine Learning** | Linear algebra & calculus · Probability, information & loss · Classical models: linear, trees, SVMs *(working)* · Generalisation & evaluation basics · Reinforcement learning basics *(working)* |
-| **Deep Learning** | Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual *(working)* · Deep generative models: VAE, GAN, diffusion *(deep)* |
-| **Language Models** | Statistical LMs & perplexity *(working)* · Embeddings & vector spaces · Neural LMs, seq2seq & attention *(working)* · The Transformer · Pretrain-then-finetune: BERT, GPT, T5 |
+| **ML · Foundations & theory** | Linear algebra, calculus & optimization · Probability, information & loss · Statistical learning theory & double descent *(working)* · Model selection, calibration & evaluation |
+| **ML · Supervised learning** | Linear & generalized linear models · Kernel methods, SVMs & Gaussian processes *(working)* · Trees, ensembles & tabular ML · Feature engineering, data & explainability *(working)* |
+| **ML · Unsupervised & probabilistic** | Clustering, mixture models & EM *(working)* · Dimensionality reduction & manifold learning *(working)* · Bayesian inference, graphical models & MCMC *(deep)* |
+| **ML · Sequential, causal & time** | Reinforcement learning fundamentals *(working)* · Bandits, exploration & Bayesian optimization *(working)* · Causal inference, DAGs & counterfactuals *(deep)* · Time series, state spaces & forecasting *(working)* |
+| **DL · Mechanics & theory** | Backprop & autograd · Optimisation & training stability · Deep learning theory: NTK, μP & feature learning *(deep)* |
+| **DL · Architectures & modalities** | Core architectures: MLP, CNN, RNN, residual · Computer vision & 3D: ViT, detection, SAM & 3DGS *(working)* · Graph neural networks & geometric deep learning *(deep)* |
+| **DL · Self-supervision, generation & control** | Self-supervised & contrastive learning *(working)* · Deep generative models: VAE, GAN, flows & diffusion *(deep)* · Deep RL: DQN, PPO, actor-critic & AlphaZero *(deep)* |
+| **LM · Classical NLP & lexical IR** | Classical NLP, linguistics & lexical IR *(working)* · Statistical LMs & perplexity *(working)* |
+| **LM · Distributional & recurrent** | Embeddings & vector spaces · Neural LMs, seq2seq & attention *(working)* |
+| **LM · Transformers & pretraining** | The Transformer · Pretrain-then-finetune: BERT, GPT, T5 · Core NLP tasks: extraction, QA & translation *(working)* |
 | **LLM · Tokens & data** | Tokenization · Pretraining & synthetic data *(working)* |
 | **LLM · Architecture** | Modern block: RMSNorm, SwiGLU, GQA, MLA *(working)* · Position & long context *(working)* · Mixture of experts *(working)* · Hybrid & sub-quadratic architectures *(deep)* |
 | **LLM · Pretraining at scale** | Scaling laws & compute budgets *(working)* · Distributed training & precision *(deep)* · A pretraining run, end to end *(working)* |
@@ -94,13 +101,17 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 
 ## Machine Learning
 
-*How does a program learn a function from data?* A model, a loss and a reason to trust it on new data.
+*How does a program learn a function from data?* A model, a loss and a reason to trust it on new data. **Authoritative taxonomy base:** Murphy (Probabilistic ML, 2022–23) · Bishop (PRML) · Hastie–Tibshirani–Friedman (ESL) · Shalev-Shwartz & Ben-David (UML) · Sutton & Barto (RL) · Pearl (Causality). *+ Tabular foundation models (TabPFN v2), conformal prediction & modern double descent.* Sub-areas: Foundations & theory · Supervised learning · Unsupervised & probabilistic · Sequential, causal & time.
 
-### Linear algebra & calculus  ·  Core
+### ML · Foundations & theory
+
+*Maths, loss & generalization.*
+
+#### Linear algebra, calculus & optimization  ·  Core
 
 **Question.** What does a matrix do to a vector, and what is a gradient?  
 **You have it when** you can read a matrix product as a change of coordinates, state the chain rule for a composition, and say what the SVD keeps.  
-**Unlocks.** Backprop & autograd · Embeddings & vector spaces  
+**Unlocks.** Statistical learning theory & double descent · Linear & generalized linear models · Clustering, mixture models & EM · Dimensionality reduction & manifold learning · Backprop & autograd · Graph neural networks & geometric deep learning · Embeddings & vector spaces  
 
 **Papers.**
 
@@ -124,11 +135,11 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 - *Videos & visual guides*
   - **[3Blue1Brown](https://www.3blue1brown.com/topics/neural-networks)** · [Essence of Linear Algebra · Essence of Calculus](https://www.3blue1brown.com/topics/linear-algebra) — The pictures, before any symbol
 
-### Probability, information & loss  ·  Core
+#### Probability, information & loss  ·  Core
 
 **Question.** Why is the loss cross-entropy, and what is a bit?  
 **You have it when** you can say what a loss of 2.0 nats means and why perplexity is exp(loss).  
-**Unlocks.** Classical models: linear, trees, SVMs · Generalisation & evaluation basics · Reinforcement learning basics · Backprop & autograd · Statistical LMs & perplexity · Embeddings & vector spaces · Tokenization  
+**Unlocks.** Statistical learning theory & double descent · Model selection, calibration & evaluation · Linear & generalized linear models · Trees, ensembles & tabular ML · Clustering, mixture models & EM · Dimensionality reduction & manifold learning · Bayesian inference, graphical models & MCMC · Reinforcement learning fundamentals · Bandits, exploration & Bayesian optimization · Causal inference, DAGs & counterfactuals · Backprop & autograd · Classical NLP, linguistics & lexical IR · Statistical LMs & perplexity · Embeddings & vector spaces · Tokenization  
 
 **Papers.**
 
@@ -163,56 +174,36 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[colah's blog](https://colah.github.io/)** · [Visual Information Theory](https://colah.github.io/posts/2015-09-Visual-Information/) — Entropy, cross-entropy and KL as pictures
   - **[StatQuest](https://statquest.org/video-index/)** · Statistics fundamentals playlist · likelihood, p-values, distributions — The slowest, clearest statistics on video
 
-### Classical models: linear, trees, SVMs  ·  Working
+#### Statistical learning theory & double descent  ·  Working
 
-**Question.** What are the strong non-neural baselines, and when do they still win?  
-**You have it when** you can fit logistic regression and gradient-boosted trees and say when they beat an LLM call.  
-**Needs.** Probability, information & loss  
+**Question.** When — and why — does a model trained on finite samples generalize to unseen data?  
+**You have it when** you can explain ERM, bias–variance, VC dimension / Rademacher complexity, L1/L2 regularization, and why overparameterized models exhibit double descent.  
+**Now (Nov 2026).** Classical bias–variance governs small tabular models; implicit regularization, benign overfitting, and double descent explain why huge neural nets generalize.  
+**Needs.** Probability, information & loss · Linear algebra, calculus & optimization  
+**Unlocks.** Kernels & FlashAttention · Deep learning theory: NTK, μP & feature learning  
 
 **Papers.**
 
-- ★ [Random Forests](https://doi.org/10.1023/A:1010933404324) — Breiman (2001). Bagged decision trees with random features; still a default for tabular data.
-- ★ [XGBoost: A Scalable Tree Boosting System](https://arxiv.org/abs/1603.02754) — Chen & Guestrin (2016). Gradient-boosted trees, engineered; what wins on tables before any network.
-- [Support-Vector Networks](https://doi.org/10.1007/BF00994018) — Cortes & Vapnik (1995). Maximum-margin classifiers and kernels: the strongest pre-deep-learning model.
+- ★ [A Theory of the Learnable](https://doi.org/10.1145/1968.1972) — Leslie G. Valiant (1984). Founded Probably Approximately Correct (PAC) learning, linking sample complexity to computational learnability.
+- ★ [Deep Double Descent: Where Bigger Models and More Data Hurt](https://arxiv.org/abs/1912.02292) — Nakkiran et al. (2019). Test error falls, rises, then falls again as models grow: the curve the textbook bias–variance picture omits.
+- [On the Uniform Convergence of Relative Frequencies of Events to Their Probabilities](https://doi.org/10.1137/1116025) — Vapnik & Chervonenkis (1971). Introduced VC dimension and uniform convergence — the mathematical foundation of statistical learning theory.
+- [Regression Shrinkage and Selection via the Lasso](https://doi.org/10.1111/j.2517-6161.1996.tb02080.x) — Robert Tibshirani (1996). L1 regularization for simultaneous shrinkage and sparse feature selection in linear models.
 
 **Where it is taught.**
 
 - *University courses*
-  - **[Stanford CS229](https://cs229.stanford.edu/)** · Linear models, SVMs, ensembles — The maths
-  - **[Stanford CS221](https://cs221.stanford.edu/)** · Machine-learning module — Linear predictors and losses, quickly
-  - **[MIT 6.390](https://introml.mit.edu/)** · Notes · regression, classification — Concise and current
-  - **[CMU 10-301/601](https://www.mlcourse.org/10601)** · Decision trees, linear models and ensembles lectures — The classical toolkit
-  - **[Berkeley CS189/289A](https://eecs189.org/)** · Regression, classification and decision-tree lectures — With Berkeley's mathematical bent
-  - **[Harvard CS50 AI](https://cs50.harvard.edu/ai/)** · Learning week — Classical ML with a project
-  - **[Cornell CS4780](https://www.cs.cornell.edu/courses/cs4780/2018fa/)** · Lectures and notes · perceptron to boosting — Classical models with intuition and proofs
-  - **[Cornell CS 5785](https://github.com/kuleshov/cornell-cs5785-2025-applied-ml)** · Lecture notebooks · supervised learning algorithms — Each algorithm with maths and code together
-  - **[Caltech CS156](https://work.caltech.edu/telecourse)** · Linear-model, SVM and kernel lectures — Classical models, tightly argued
-  - **[Coursera · DeepLearning.AI · Machine Learning Specialization](https://www.coursera.org/specializations/machine-learning-introduction)** · Courses 1–2 · regression, classification & decision trees — The clearest practical entry point to classical ML
+  - **[Caltech CS156](https://work.caltech.edu/telecourse)** · VC dimension & generalization lectures — Crystal-clear derivation
 - *Books*
-  - **[ISLR / ISLP](https://www.statlearning.com/)** · Classification, trees & boosting chapters — The classical toolkit with labs
-  - **[Maths for ML](https://mml-book.github.io/)** · Ch. 9, 12 · linear regression; support vector machines — Two classical models derived end to end
-  - **[Elements of Statistical Learning](https://hastie.su.domains/ElemStatLearn/)** · Ch. 3–4, 9–10, 15 · linear methods, trees, boosting, random forests — The derivations ISLR leaves out
-  - **[Bishop · PRML](https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/)** · Ch. 3–4, 6–7 · linear models, kernels, SVMs — Classical models as Bayesian inference
-  - **[Murphy · PML 1](https://probml.github.io/pml-book/book1.html)** · Ch. 9–11, 18 · discriminant analysis, logistic and linear regression, trees and ensembles — Classical models, current notation
-  - **[Understanding ML](https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/)** · Ch. 9–10, 15 · linear predictors, boosting, SVMs — The same models, with their guarantees
-  - **[Géron · Hands-On ML](https://github.com/ageron/handson-mlp)** · Part I · classification, linear models, trees, ensembles with Scikit-Learn — Fit, tune and compare every classical model in code
-  - **[Raschka · ML with PyTorch](https://github.com/rasbt/machine-learning-book)** · Ch. 2–7 · perceptron to ensembles — Each classical algorithm coded before the library call
-  - **[100-Page ML Book](https://themlbook.com/)** · Ch. 3 · fundamental algorithms — Five models in twenty pages
-  - **[Molnar · Interpretable ML](https://christophm.github.io/interpretable-ml-book/)** · Interpretable models; SHAP; permutation importance — Explaining the classical baseline you ship
-  - **[Russell & Norvig · AIMA](https://aima.cs.berkeley.edu/)** · Ch. 19 · learning from examples — Classical learning in the wider AI picture
-  - **[Why Machines Learn](https://anilananthaswamy.com/why-machines-learn)** · Perceptron, nearest-neighbour and SVM chapters — Each idea with the person who found it
-- *Videos & visual guides*
-  - **[StatQuest](https://statquest.org/video-index/)** · Regression, trees, random forests, gradient boosting and XGBoost videos — Each algorithm worked by hand
-- *Open courses & repos*
-  - **[Ng specializations](https://www.deeplearning.ai/courses/machine-learning-specialization/)** · ML Specialization · courses 1–2 — Regression, classification and trees for beginners
-- *Essays & practitioner shelves*
-  - **[Eugene Yan patterns](https://eugeneyan.com/writing/llm-patterns/)** · When to use a classifier instead — The classifier-vs-LLM decision
+  - **[Understanding ML](https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/)** · Part I · Foundations (PAC, VC, Rademacher) — The rigorous theory textbook
+  - **[Elements of Statistical Learning](https://hastie.su.domains/ElemStatLearn/)** · Ch. 7 · Model assessment & bias–variance — Classical statistical frame
+  - **[Understanding DL](https://udlbook.github.io/udlbook/)** · Ch. 8–9 · Double descent & regularization — Bridges classical and deep learning
 
-### Generalisation & evaluation basics  ·  Core
+#### Model selection, calibration & evaluation  ·  Core
 
 **Question.** When does a model that fits the data also predict new data?  
 **You have it when** you can tell over- from under-fitting, hold out data honestly and read a calibration curve.  
 **Needs.** Probability, information & loss  
+**Unlocks.** Feature engineering, data & explainability · Time series, state spaces & forecasting  
 
 **Papers.**
 
@@ -254,12 +245,193 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 - *Open courses & repos*
   - **[Ng specializations](https://www.deeplearning.ai/courses/machine-learning-specialization/)** · ML Specialization · advice for applying machine learning — Bias, variance and what to try next
 
-### Reinforcement learning basics  ·  Working
+### ML · Supervised learning
+
+*Predicting labels & values.*
+
+#### Linear & generalized linear models  ·  Core
+
+**Question.** How far do linear hypotheses, link functions, and shrinkage penalties take you?  
+**You have it when** you can derive OLS, Ridge, Lasso, logistic regression, and softmax GLMs — and diagnose collinearity and feature scaling.  
+**Needs.** Linear algebra, calculus & optimization · Probability, information & loss  
+**Unlocks.** Kernels & FlashAttention · Causal inference, DAGs & counterfactuals · Time series, state spaces & forecasting  
+
+**Papers.**
+
+- ★ [Regression Shrinkage and Selection via the Lasso](https://doi.org/10.1111/j.2517-6161.1996.tb02080.x) — Robert Tibshirani (1996). L1 regularization for simultaneous shrinkage and sparse feature selection in linear models.
+- [Generalized Linear Models](https://doi.org/10.2307/2344614) — Nelder & Wedderburn (1972). Unified linear, logistic, and Poisson regression via exponential-family distributions and link functions.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS229](https://cs229.stanford.edu/)** · Supervised learning & GLMs lectures — The classic derivation
+- *Books*
+  - **[ISLR / ISLP](https://www.statlearning.com/)** · Ch. 3–4 & 6 · Linear, logistic & shrinkage — Clear applied treatment
+  - **[Murphy · PML 1](https://probml.github.io/pml-book/book1.html)** · Ch. 10–12 · Logistic, linear & GLMs — Probabilistic view
+
+#### Kernel methods, SVMs & Gaussian processes  ·  Working
+
+**Question.** How do you learn nonlinear decision boundaries and calibrated uncertainty in infinite-dimensional feature spaces?  
+**You have it when** you can explain the kernel trick, max-margin SVMs, RKHS, and Gaussian process posterior mean and variance.  
+**Needs.** Linear & generalized linear models · Statistical learning theory & double descent  
+**Unlocks.** Bandits, exploration & Bayesian optimization  
+
+**Papers.**
+
+- ★ [Support-Vector Networks](https://doi.org/10.1007/BF00994018) — Cortes & Vapnik (1995). Maximum-margin classifiers and kernels: the strongest pre-deep-learning model.
+- ★ [Gaussian Processes for Machine Learning](https://gaussianprocess.org/gpml/) — Rasmussen & Williams (2006). The canonical reference for nonparametric Bayesian regression and kernel-based uncertainty estimation.
+- [Nonlinear Component Analysis as a Kernel Eigenvalue Problem](https://doi.org/10.1162/089976698300017467) — Schölkopf, Smola & Müller (1998). Extended PCA into nonlinear reproducing kernel Hilbert spaces via the kernel trick.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS229](https://cs229.stanford.edu/)** · SVMs & kernels notes — Dual problem and Mercer's theorem
+- *Books*
+  - **[Bishop · PRML](https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/)** · Ch. 6–7 · Kernel methods & sparse kernel machines — Bishop's canonical treatment
+  - **[Murphy · PML 1](https://probml.github.io/pml-book/book1.html)** · Ch. 17 · Kernel methods & GPs — Modern probabilistic treatment
+
+#### Trees, ensembles & tabular ML  ·  Core
+
+**Question.** Why do gradient-boosted trees — and now tabular foundation models — still dominate structured data?  
+**You have it when** you can build and tune Random Forests, XGBoost/LightGBM/CatBoost, and know when TabPFN v2 beats hand-tuned GBDTs.  
+**Now (Nov 2026).** TabPFN v2 (Nature 2025) brought in-context tabular foundation models to small/medium datasets, competing directly with tuned XGBoost and CatBoost.  
+**Needs.** Probability, information & loss  
+**Unlocks.** Feature engineering, data & explainability  
+
+**Papers.**
+
+- ★ [Random Forests](https://doi.org/10.1023/A:1010933404324) — Breiman (2001). Bagged decision trees with random features; still a default for tabular data.
+- ★ [XGBoost: A Scalable Tree Boosting System](https://arxiv.org/abs/1603.02754) — Chen & Guestrin (2016). Gradient-boosted trees, engineered; what wins on tables before any network.
+- ★ [Greedy Function Approximation: A Gradient Boosting Machine](https://doi.org/10.1214/aos/1013203451) — Jerome H. Friedman (2001). Invented gradient boosting — the algorithmic parent of XGBoost, LightGBM, and CatBoost.
+- [Support-Vector Networks](https://doi.org/10.1007/BF00994018) — Cortes & Vapnik (1995). Maximum-margin classifiers and kernels: the strongest pre-deep-learning model.
+- [Accurate Predictions on Small Data with a Tabular Foundation Model (TabPFN v2)](https://www.nature.com/articles/s41586-024-08328-6) — Hollmann et al. (2025). Nature 2025: a pretrained in-context transformer that matches or beats tuned GBDTs on small-to-medium tabular datasets in seconds.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS229](https://cs229.stanford.edu/)** · Linear models, SVMs, ensembles — The maths
+  - **[Stanford CS221](https://cs221.stanford.edu/)** · Machine-learning module — Linear predictors and losses, quickly
+  - **[MIT 6.390](https://introml.mit.edu/)** · Notes · regression, classification — Concise and current
+  - **[CMU 10-301/601](https://www.mlcourse.org/10601)** · Decision trees, linear models and ensembles lectures — The classical toolkit
+  - **[Berkeley CS189/289A](https://eecs189.org/)** · Regression, classification and decision-tree lectures — With Berkeley's mathematical bent
+  - **[Harvard CS50 AI](https://cs50.harvard.edu/ai/)** · Learning week — Classical ML with a project
+  - **[Cornell CS4780](https://www.cs.cornell.edu/courses/cs4780/2018fa/)** · Lectures and notes · perceptron to boosting — Classical models with intuition and proofs
+  - **[Cornell CS 5785](https://github.com/kuleshov/cornell-cs5785-2025-applied-ml)** · Lecture notebooks · supervised learning algorithms — Each algorithm with maths and code together
+  - **[Caltech CS156](https://work.caltech.edu/telecourse)** · Linear-model, SVM and kernel lectures — Classical models, tightly argued
+  - **[Coursera · DeepLearning.AI · Machine Learning Specialization](https://www.coursera.org/specializations/machine-learning-introduction)** · Courses 1–2 · regression, classification & decision trees — The clearest practical entry point to classical ML
+- *Books*
+  - **[ISLR / ISLP](https://www.statlearning.com/)** · Classification, trees & boosting chapters — The classical toolkit with labs
+  - **[Maths for ML](https://mml-book.github.io/)** · Ch. 9, 12 · linear regression; support vector machines — Two classical models derived end to end
+  - **[Elements of Statistical Learning](https://hastie.su.domains/ElemStatLearn/)** · Ch. 3–4, 9–10, 15 · linear methods, trees, boosting, random forests — The derivations ISLR leaves out
+  - **[Bishop · PRML](https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/)** · Ch. 3–4, 6–7 · linear models, kernels, SVMs — Classical models as Bayesian inference
+  - **[Murphy · PML 1](https://probml.github.io/pml-book/book1.html)** · Ch. 9–11, 18 · discriminant analysis, logistic and linear regression, trees and ensembles — Classical models, current notation
+  - **[Understanding ML](https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/)** · Ch. 9–10, 15 · linear predictors, boosting, SVMs — The same models, with their guarantees
+  - **[Géron · Hands-On ML](https://github.com/ageron/handson-mlp)** · Part I · classification, linear models, trees, ensembles with Scikit-Learn — Fit, tune and compare every classical model in code
+  - **[Raschka · ML with PyTorch](https://github.com/rasbt/machine-learning-book)** · Ch. 2–7 · perceptron to ensembles — Each classical algorithm coded before the library call
+  - **[100-Page ML Book](https://themlbook.com/)** · Ch. 3 · fundamental algorithms — Five models in twenty pages
+  - **[Molnar · Interpretable ML](https://christophm.github.io/interpretable-ml-book/)** · Interpretable models; SHAP; permutation importance — Explaining the classical baseline you ship
+  - **[Russell & Norvig · AIMA](https://aima.cs.berkeley.edu/)** · Ch. 19 · learning from examples — Classical learning in the wider AI picture
+  - **[Why Machines Learn](https://anilananthaswamy.com/why-machines-learn)** · Perceptron, nearest-neighbour and SVM chapters — Each idea with the person who found it
+- *Videos & visual guides*
+  - **[StatQuest](https://statquest.org/video-index/)** · Regression, trees, random forests, gradient boosting and XGBoost videos — Each algorithm worked by hand
+- *Open courses & repos*
+  - **[Ng specializations](https://www.deeplearning.ai/courses/machine-learning-specialization/)** · ML Specialization · courses 1–2 — Regression, classification and trees for beginners
+- *Essays & practitioner shelves*
+  - **[Eugene Yan patterns](https://eugeneyan.com/writing/llm-patterns/)** · When to use a classifier instead — The classifier-vs-LLM decision
+
+#### Feature engineering, data & explainability  ·  Working
+
+**Question.** How do you turn messy real-world tables into signal — and explain individual predictions?  
+**You have it when** you can handle missingness, leakage, class imbalance, target encoding, and audit feature attributions with SHAP and permutation importance.  
+**Needs.** Trees, ensembles & tabular ML · Model selection, calibration & evaluation  
+
+**Papers.**
+
+- ★ [A Unified Approach to Interpreting Model Predictions (SHAP)](https://arxiv.org/abs/1705.07874) — Lundberg & Lee (2017). Unified feature attribution methods via game-theoretic Shapley values with exact fast TreeSHAP.
+- ★ [“Why Should I Trust You?”: Explaining the Predictions of Any Classifier (LIME)](https://arxiv.org/abs/1602.04938) — Ribeiro, Singh & Guestrin (2016). Local surrogate explanations for black-box classifiers and regressors.
+- [SMOTE: Synthetic Minority Over-sampling Technique](https://arxiv.org/abs/1106.1813) — Chawla et al. (2002). Classic technique for handling severe class imbalance in tabular datasets.
+
+**Where it is taught.**
+
+- *Books*
+  - **[Molnar · Interpretable ML](https://christophm.github.io/interpretable-ml-book/)** · SHAP, LIME & permutation importance chapters — The interpretability reference
+  - **[Géron · Hands-On ML](https://github.com/ageron/handson-mlp)** · Ch. 2–3 · End-to-end ML & pipelines — Practical scikit-learn workflow
+  - **[Huyen · Designing ML Systems](https://github.com/chiphuyen/dmls-book)** · Ch. 5 · Feature engineering & data leakage — Production perspective
+
+### ML · Unsupervised & probabilistic
+
+*Structure, latents & uncertainty.*
+
+#### Clustering, mixture models & EM  ·  Working
+
+**Question.** How do you discover groups and latent sub-populations without labels?  
+**You have it when** you can implement k-means and Gaussian Mixture Models via Expectation–Maximization, and choose between centroid, density (DBSCAN), and hierarchical methods.  
+**Needs.** Probability, information & loss · Linear algebra, calculus & optimization  
+**Unlocks.** Bayesian inference, graphical models & MCMC  
+
+**Papers.**
+
+- ★ [Maximum Likelihood from Incomplete Data via the EM Algorithm](https://doi.org/10.1111/j.2517-6161.1977.tb01600.x) — Dempster, Laird & Rubin (1977). Formalized Expectation–Maximization for latent-variable models including GMMs and HMMs.
+- ★ [A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise](https://cdn.aaai.org/KDD/1996/KDD96-037.pdf) — Ester, Kriegel, Sander & Xu (1996). Density-based clustering that discovers arbitrary shapes and outliers without pre-specifying k.
+- [k-means++: The Advantages of Careful Seeding](https://theory.stanford.edu/~sergei/papers/kMeansPP-soda.pdf) — Arthur & Vassilvitskii (2007). Probabilistic seeding that gives k-means O(log k)-competitive guarantees and is the universal default.
+
+**Where it is taught.**
+
+- *Books*
+  - **[Bishop · PRML](https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/)** · Ch. 9 · Mixture models and EM — The clearest derivation of EM
+  - **[Murphy · PML 1](https://probml.github.io/pml-book/book1.html)** · Ch. 21 · Clustering — K-means, hierarchical, GMMs
+  - **[Elements of Statistical Learning](https://hastie.su.domains/ElemStatLearn/)** · Ch. 14 · Unsupervised learning — Statistical perspective
+
+#### Dimensionality reduction & manifold learning  ·  Working
+
+**Question.** How do you compress high-dimensional data while preserving variance or local geometry?  
+**You have it when** you can derive PCA via SVD, contrast linear projections (PCA, ICA, NMF) with nonlinear neighborhood embeddings (t-SNE, UMAP), and avoid projection myths.  
+**Needs.** Linear algebra, calculus & optimization · Probability, information & loss  
+
+**Papers.**
+
+- ★ [Visualizing Data using t-SNE](https://jmlr.org/papers/v9/vandermaaten08a.html) — van der Maaten & Hinton (2008). Heavy-tailed Student-t neighborhood embedding for visualizing high-dimensional clusters.
+- ★ [UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction](https://arxiv.org/abs/1802.03426) — McInnes, Healy & Melville (2018). Riemannian-geometry manifold projection that scales cleanly and preserves broader structure than t-SNE.
+- [Learning the Parts of Objects by Non-negative Matrix Factorization](https://doi.org/10.1038/44565) — Lee & Seung (1999). Parts-based additive matrix decomposition widely used in topic modeling and audio/image factorizations.
+- [Nonlinear Component Analysis as a Kernel Eigenvalue Problem](https://doi.org/10.1162/089976698300017467) — Schölkopf, Smola & Müller (1998). Extended PCA into nonlinear reproducing kernel Hilbert spaces via the kernel trick.
+
+**Where it is taught.**
+
+- *Books*
+  - **[Maths for ML](https://mml-book.github.io/)** · Ch. 10 · Dimensionality reduction with PCA — Clean geometric derivation
+  - **[Murphy · PML 1](https://probml.github.io/pml-book/book1.html)** · Ch. 20 · Dimensionality reduction — PCA, factor analysis, t-SNE, UMAP
+  - **[ISLR / ISLP](https://www.statlearning.com/)** · Ch. 12 · Unsupervised learning & PCA — Applied intuition
+
+#### Bayesian inference, graphical models & MCMC  ·  Deep
+
+**Question.** How do you represent structured dependencies and infer intractable posteriors?  
+**You have it when** you can read Bayesian networks and factor graphs, explain the ELBO in variational inference, and contrast HMC/NUTS sampling with amortized VI.  
+**Needs.** Probability, information & loss · Clustering, mixture models & EM  
+
+**Papers.**
+
+- ★ [Variational Inference: A Review for Statisticians](https://arxiv.org/abs/1601.00670) — Blei, Kucukelbir & McAuliffe (2017). The clearest modern guide to turning intractable posterior inference into ELBO optimization.
+- ★ [The No-U-Turn Sampler: Adaptively Setting Path Lengths in Hamiltonian Monte Carlo](https://arxiv.org/abs/1111.4246) — Hoffman & Gelman (2014). Made gradient-based HMC practical without manual step-length tuning (powers Stan and PyMC).
+- [Probabilistic Reasoning in Intelligent Systems](https://dl.acm.org/doi/book/10.5555/534975) — Judea Pearl (1988). Introduced Bayesian networks and belief propagation, uniting probability with structured AI reasoning.
+- [Latent Dirichlet Allocation](https://jmlr.org/papers/v3/blei03a.html) — Blei, Ng & Jordan (2003). Canonical hierarchical Bayesian topic model and landmark showcase for variational inference.
+
+**Where it is taught.**
+
+- *Books*
+  - **[Bishop · PRML](https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/)** · Ch. 8 & 10–11 · Graphical models, VI & sampling — Bishop's gold standard
+  - **[Murphy · PML 2](https://probml.github.io/pml-book/book2.html)** · Part II · Inference (VI, MCMC, HMC) — Modern probabilistic inference
+  - **[MacKay · ITILA](http://www.inference.org.uk/mackay/itila/)** · Part IV · Monte Carlo & variational methods — Deep intuition
+
+### ML · Sequential, causal & time
+
+*Decisions, interventions & dynamics.*
+
+#### Reinforcement learning fundamentals  ·  Working
 
 **Question.** How does an agent learn from reward instead of labels?  
 **You have it when** you can write a policy-gradient update and explain why RLHF and GRPO are policy gradients.  
 **Needs.** Probability, information & loss  
-**Unlocks.** Preference alignment: RLHF, DPO · World models & embodied agents (VLA)  
+**Unlocks.** Deep RL: DQN, PPO, actor-critic & AlphaZero · Preference alignment: RLHF, DPO · World models & embodied agents (VLA)  
 
 **Papers.**
 
@@ -267,6 +439,8 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 - ★ [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347) — Schulman, Wolski, Dhariwal, Radford & Klimov (2017). The RL algorithm behind RLHF; trust regions made practical.
 - [Playing Atari with Deep Reinforcement Learning](https://arxiv.org/abs/1312.5602) — Mnih et al. (2013). Deep RL from pixels; the start of deep reinforcement learning.
 - [Mastering the game of Go with deep neural networks and tree search](https://www.nature.com/articles/nature16961) — Silver et al. (2016). Policy and value networks plus search: the template that test-time compute still follows.
+- [Learning to Predict by the Methods of Temporal Differences](https://doi.org/10.1007/BF00115009) — Richard S. Sutton (1988). Introduced TD(λ) — bootstrapping value predictions from subsequent predictions without waiting for episode end.
+- [Q-Learning](https://doi.org/10.1007/BF00992698) — Watkins & Dayan (1992). Proved convergence of off-policy model-free action-value learning.
 
 **Where it is taught.**
 
@@ -294,15 +468,79 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[Spinning Up in Deep RL](https://spinningup.openai.com/)** · Introduction to RL parts 1–3 · the PPO page — Policy gradients derived in three pages, then PPO as code
   - **[ARENA](https://github.com/callummcdougall/ARENA_3.0)** · Chapter 2 · DQN and PPO — RL implemented, not just read
 
+#### Bandits, exploration & Bayesian optimization  ·  Working
+
+**Question.** How do you balance exploring unknown options with exploiting the best one found so far?  
+**You have it when** you can implement ε-greedy, UCB, Thompson sampling, and contextual bandits, and use Gaussian-process Bayesian optimization for expensive black-box tuning.  
+**Needs.** Probability, information & loss · Kernels & FlashAttention  
+
+**Papers.**
+
+- ★ [Finite-time Analysis of the Multiarmed Bandit Problem](https://doi.org/10.1023/A:1013689704352) — Auer, Cesa-Bianchi & Fischer (2002). UCB1: optimism in the face of uncertainty with logarithmic finite-time regret bounds.
+- ★ [A Contextual-Bandit Approach to Personalized News Article Recommendation](https://arxiv.org/abs/1003.0146) — Li, Chu, Langford & Schapire (2010). Brought contextual bandits into large-scale online recommendation and routing systems.
+- [Practical Bayesian Optimization of Machine Learning Algorithms](https://arxiv.org/abs/1206.2944) — Snoek, Larochelle & Adams (2012). Established Gaussian-process Bayesian optimization for expensive hyperparameter tuning.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS234](https://web.stanford.edu/class/cs234/)** · Exploration & bandits lectures — Regret bounds and algorithms
+- *Books*
+  - **[Sutton & Barto](http://incompleteideas.net/book/the-book-2nd.html)** · Ch. 2 · Multi-armed bandits — Essential starting point
+  - **[Murphy · PML 2](https://probml.github.io/pml-book/book2.html)** · Ch. 34 · Bandits & Bayesian optimization — Unified modern view
+
+#### Causal inference, DAGs & counterfactuals  ·  Deep
+
+**Question.** When does correlation fail, and how do you estimate what happens if you intervene?  
+**You have it when** you can draw a causal DAG, apply the backdoor criterion, distinguish ATE from CATE, and run Double/Debiased ML or difference-in-differences.  
+**Needs.** Probability, information & loss · Linear & generalized linear models  
+
+**Papers.**
+
+- ★ [Causal Diagrams for Empirical Research](https://doi.org/10.1093/biomet/82.4.669) — Judea Pearl (1995). Introduced do-calculus and the backdoor/frontdoor criteria for identifying causal effects from graphs.
+- ★ [Double/Debiased Machine Learning for Treatment and Structural Parameters](https://arxiv.org/abs/1608.00060) — Chernozhukov et al. (2018). Uses cross-fitting and Neyman orthogonality so arbitrary ML models can estimate valid causal effects.
+- [Estimation of Regression Coefficients When Some Regressors are Not Always Observed](https://doi.org/10.1080/01621459.1994.10476818) — Robins, Rotnitzky & Zhao (1994). Foundation of inverse-propensity weighting and doubly robust treatment-effect estimators.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS229](https://cs229.stanford.edu/)** · Causal & counterfactual discussions — Applied framing
+- *Books*
+  - **[Murphy · PML 2](https://probml.github.io/pml-book/book2.html)** · Ch. 36 · Causality — SCM, do-calculus & uplift
+  - **[Patterns, Predictions, and Actions](https://mlstory.org/)** · Causality & feedback chapters — ML-native causal reasoning
+
+#### Time series, state spaces & forecasting  ·  Working
+
+**Question.** How do you model temporal autocorrelation, seasonality, regimes, and anomalies without leaking future data?  
+**You have it when** you can build rolling-origin backtests, state-space / Kalman and ARIMA baselines, GBDT lag models, and evaluate probabilistic time-series foundation models.  
+**Now (Nov 2026).** Zero-shot time-series foundation models (Chronos, TimesFM, Moirai) now rival tuned statistical & GBDT forecasters on cold-start series — always benchmark against seasonal naive.  
+**Needs.** Linear & generalized linear models · Model selection, calibration & evaluation  
+
+**Papers.**
+
+- ★ [A New Approach to Linear Filtering and Prediction Problems](https://doi.org/10.1115/1.3662552) — Rudolf E. Kálmán (1960). The Kalman filter — recursive optimal Bayesian filtering for linear Gaussian state-space systems.
+- ★ [Chronos: Learning the Language of Time Series](https://arxiv.org/abs/2403.07815) — Ansari et al. (2024). Tokenizes scaled time series into discrete bins so language-model architectures forecast zero-shot.
+- [A Decoder-Only Foundation Model for Time-Series Forecasting](https://arxiv.org/abs/2310.10688) — Das et al. (2024). Patch-based decoder-only foundation model achieving strong zero-shot forecasting across domains.
+
+**Where it is taught.**
+
+- *Books*
+  - **[Murphy · PML 2](https://probml.github.io/pml-book/book2.html)** · Ch. 8–9 · State-space models & HMMs/Kalman — Probabilistic temporal models
+  - **[Géron · Hands-On ML](https://github.com/ageron/handson-mlp)** · Time-series forecasting chapters — Practical backtesting
+  - **[Elements of Statistical Learning](https://hastie.su.domains/ElemStatLearn/)** · Time-ordered validation notes — Avoiding temporal leakage
+
 ## Deep Learning
 
-*How do stacked differentiable layers learn their own features?* Gradients through millions of parameters, and architectures that train.
+*How do stacked differentiable layers learn their own features?* Gradients through millions of parameters, and architectures that train. **Authoritative taxonomy base:** Goodfellow, Bengio & Courville (Deep Learning) · Prince (UDL, 2023–26) · Bishop & Bishop (DL, 2024) · Bronstein et al. (Geometric DL). *+ Muon orthogonalized optimizers, JEPA / DINOv3 self-supervision & rectified flow matching.* Sub-areas: Mechanics & theory · Architectures & modalities · Self-supervision, generation & control.
 
-### Backprop & autograd  ·  Core
+### DL · Mechanics & theory
+
+*Gradients, stability & scaling geometry.*
+
+#### Backprop & autograd  ·  Core
 
 **Question.** How does a network get a gradient for every weight?  
 **You have it when** you can write backward() for add, mul, tanh and matmul and check it numerically.  
-**Needs.** Probability, information & loss · Linear algebra & calculus  
+**Needs.** Probability, information & loss · Linear algebra, calculus & optimization  
 **Unlocks.** Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual  
 
 **Papers.**
@@ -347,13 +585,13 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 - *Open courses & repos*
   - **[Ng specializations](https://www.deeplearning.ai/courses/machine-learning-specialization/)** · Deep Learning Specialization · course 1 — A network and its gradients in NumPy
 
-### Optimisation & training stability  ·  Core
+#### Optimisation & training stability  ·  Core
 
 **Question.** Why does the loss go down — and why does it sometimes explode?  
 **You have it when** you can explain SGD vs Adam(W), why init and normalisation matter, and read a loss curve.  
 **Now (Nov 2026).** AdamW is still the default, but Muon-style orthogonalised optimisers are being used at LLM scale (2025–26).  
 **Needs.** Backprop & autograd  
-**Unlocks.** Deep generative models: VAE, GAN, diffusion · The Transformer  
+**Unlocks.** Deep learning theory: NTK, μP & feature learning · Self-supervised & contrastive learning · Deep generative models: VAE, GAN, flows & diffusion · Deep RL: DQN, PPO, actor-critic & AlphaZero · The Transformer  
 
 **Papers.**
 
@@ -410,12 +648,37 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 - *Essays & practitioner shelves*
   - **[A Recipe for Training NNs](https://karpathy.github.io/2019/04/25/recipe/)** · A Recipe for Training Neural Networks — Training fails silently; this is the checklist that catches it
 
-### Core architectures: MLP, CNN, RNN, residual  ·  Working
+#### Deep learning theory: NTK, μP & feature learning  ·  Deep
+
+**Question.** Why do overparameterized deep networks optimize smoothly and transfer hyperparameters across widths?  
+**You have it when** you can contrast lazy (NTK) vs rich feature-learning regimes, explain Maximal Update Parametrization (μP), and trace loss-landscape geometry.  
+**Now (Nov 2026).** μP and its extensions are standard in frontier pretraining to transfer learning rates from cheap proxy models to 100B+ runs without sweeping at scale.  
+**Needs.** Optimisation & training stability · Statistical learning theory & double descent  
+
+**Papers.**
+
+- ★ [Neural Tangent Kernel: Convergence and Generalization in Neural Networks](https://arxiv.org/abs/1806.07572) — Jacot, Gabriel & Hongler (2018). Showed infinitely wide neural nets evolve as linear kernel machines under gradient descent.
+- ★ [Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer (μP)](https://arxiv.org/abs/2203.03466) — Yang et al. (2022). Maximal Update Parametrization: tune learning rates on a small proxy model and transfer zero-shot to huge scale.
+- [The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks](https://arxiv.org/abs/1803.03635) — Frankle & Carbin (2018). Dense networks contain sparse subnetworks that can train to full accuracy in isolation.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS336](https://cs336.stanford.edu/)** · Scaling & μP hyperparameter transfer notes — Practical LLM use
+- *Books*
+  - **[Principles of DL Theory](https://arxiv.org/abs/2106.10165)** · The whole book — Effective theory of deep networks
+  - **[Understanding DL](https://udlbook.github.io/udlbook/)** · Ch. 20 · Why does deep learning work? — Accessible synthesis
+
+### DL · Architectures & modalities
+
+*Grids, sequences, vision, 3D & graphs.*
+
+#### Core architectures: MLP, CNN, RNN, residual  ·  Core
 
 **Question.** Which inductive biases did deep learning try before the Transformer?  
 **You have it when** you can say what convolution, recurrence and residual connections each assume about the data.  
 **Needs.** Backprop & autograd  
-**Unlocks.** Neural LMs, seq2seq & attention  
+**Unlocks.** Computer vision & 3D: ViT, detection, SAM & 3DGS · Graph neural networks & geometric deep learning · Self-supervised & contrastive learning · Neural LMs, seq2seq & attention  
 
 **Papers.**
 
@@ -460,7 +723,79 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 - *Open courses & repos*
   - **[fast.ai](https://course.fast.ai/)** · Part 1 — Top-down, train first
 
-### Deep generative models: VAE, GAN, diffusion  ·  Deep
+#### Computer vision & 3D: ViT, detection, SAM & 3DGS  ·  Working
+
+**Question.** How do neural architectures localize objects, segment anything, and reconstruct 3D scenes?  
+**You have it when** you can contrast CNN vs Vision Transformer backbones, explain anchor/DETR detection, promptable segmentation (SAM), and NeRF vs 3D Gaussian Splatting.  
+**Now (Nov 2026).** Vision Transformers (ViT/DINOv3) and promptable foundation segmenters (SAM 2/3) unify 2D/video perception, while 3D Gaussian Splatting dominates real-time 3D scene reconstruction.  
+**Needs.** Core architectures: MLP, CNN, RNN, residual · The Transformer  
+
+**Papers.**
+
+- ★ [An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale](https://arxiv.org/abs/2010.11929) — Dosovitskiy et al. (2020). Patches as tokens: the Transformer becomes a vision model.
+- ★ [Segment Anything](https://arxiv.org/abs/2304.02643) — Kirillov et al. (2023). A promptable segmentation model and the data engine that built it.
+- [Mask R-CNN](https://arxiv.org/abs/1703.06870) — He, Gkioxari, Dollár & Girshick (2017). Landmark two-stage framework unifying object detection and pixel-level instance segmentation.
+- [End-to-End Object Detection with Transformers (DETR)](https://arxiv.org/abs/2005.12872) — Carion et al. (2020). Replaced hand-designed anchor boxes and NMS with set-prediction bipartite matching and Transformers.
+- [NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis](https://arxiv.org/abs/2003.08934) — Mildenhall et al. (2020). Implicit neural volumetric rendering that sparked the modern 3D vision revolution.
+- [3D Gaussian Splatting for Real-Time Radiance Field Rendering](https://arxiv.org/abs/2308.04079) — Kerbl, Kopanas, Leimkühler & Drettakis (2023). Explicit anisotropic 3D Gaussians achieving photorealistic real-time (>100 fps) novel-view synthesis.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS231n](https://cs231n.github.io/)** · Detection, segmentation, ViT & 3D lectures — Canonical CV course
+  - **[Michigan EECS 498-007](https://www.youtube.com/playlist?list=PL5-TkQAfAZFbzxjBHtzdVCWE0Zbhomg7r)** · Object detection & vision transformer lectures — Step-by-step code
+- *Books*
+  - **[Foundations of Computer Vision](https://visionbook.mit.edu/)** · Detection, segmentation & 3D chapters — Modern MIT vision textbook
+
+#### Graph neural networks & geometric deep learning  ·  Deep
+
+**Question.** How do you generalize convolutions and symmetries to graphs, molecules, and manifolds?  
+**You have it when** you can write message-passing layers (GCN, GAT, MPNN), explain oversmoothing and 1-WL expressivity limits, and state why SE(3) equivariance matters for 3D science.  
+**Needs.** Core architectures: MLP, CNN, RNN, residual · Linear algebra, calculus & optimization  
+
+**Papers.**
+
+- ★ [Semi-Supervised Classification with Graph Convolutional Networks](https://arxiv.org/abs/1609.02907) — Kipf & Welling (2017). Simple spectral-inspired neighborhood aggregation that launched modern deep learning on graphs.
+- ★ [Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges](https://arxiv.org/abs/2104.13478) — Bronstein, Bruna, Cohen & Veličković (2021). The unifying Erlangener-program blueprint deriving CNNs, GNNs, and Transformers from symmetry and equivariance.
+- [Graph Attention Networks](https://arxiv.org/abs/1710.10903) — Veličković et al. (2018). Brought self-attention weighting to graph neighborhoods without fixed graph structure.
+- [Neural Message Passing for Quantum Chemistry](https://arxiv.org/abs/1704.01212) — Gilmer, Schoenholz, Riley, Vinyals & Dahl (2017). Unified graph neural architectures under the message-passing framework for molecular science.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Oxford GeoDL](https://www.cs.ox.ac.uk/teaching/courses/2025-2026/geodl/)** · Geometric Deep Learning lectures — Bronstein's Oxford/Proto-book course
+- *Books*
+  - **[Bishop & Bishop](https://www.bishopbook.com/)** · Ch. 13 · Graph neural networks — Clean textbook intro
+  - **[Understanding DL](https://udlbook.github.io/udlbook/)** · Ch. 13 · Graph neural networks — Visual diagrams
+
+### DL · Self-supervision, generation & control
+
+*SSL, generative models & deep RL.*
+
+#### Self-supervised & contrastive learning  ·  Working
+
+**Question.** How do models learn general visual and multimodal representations without human labels?  
+**You have it when** you can contrast contrastive learning (SimCLR/CLIP), masked modeling (MAE), self-distillation (DINO), and joint-embedding predictive architectures (JEPA).  
+**Now (Nov 2026).** DINOv2/v3 and V-JEPA 2 show frozen self-supervised visual encoders outperform supervised backbones across depth, segmentation, robotics, and world modeling.  
+**Needs.** Core architectures: MLP, CNN, RNN, residual · Optimisation & training stability  
+
+**Papers.**
+
+- ★ [A Simple Framework for Contrastive Learning of Visual Representations (SimCLR)](https://arxiv.org/abs/2002.05709) — Chen, Kornblith, Norouzi & Hinton (2020). Showed simple data augmentations + InfoNCE contrastive loss rival supervised ImageNet representations.
+- ★ [Masked Autoencoders Are Scalable Vision Learners (MAE)](https://arxiv.org/abs/2111.06377) — He et al. (2021). Masking 75% of image patches yields scalable self-supervised Vision Transformers.
+- [DINOv2: Learning Robust Visual Features without Supervision](https://arxiv.org/abs/2304.07193) — Oquab et al. (2023). Curated self-distillation producing general-purpose visual features that transfer out of the box.
+- [DINOv3](https://arxiv.org/abs/2508.10104) — Siméoni et al. (2025). Self-supervised vision features at 7B scale that beat text-supervised encoders on dense tasks.
+- [A Path Towards Autonomous Machine Intelligence](https://openreview.net/forum?id=BZ5a1r-kVsf) — LeCun (2022). The position paper behind JEPA: predict in representation space, not pixels or tokens.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[MIT 6.S978](https://mit-6s978.github.io/)** · Self-supervised visual learning lectures — Kaiming He's perspective
+  - **[Berkeley CS294-158](https://sites.google.com/view/berkeley-cs294-158-sp24/home)** · Self-supervised & representation lectures — Deep unsupervised learning
+- *Books*
+  - **[Foundations of Computer Vision](https://visionbook.mit.edu/)** · Self-supervised representation chapter — Textbook treatment
+
+#### Deep generative models: VAE, GAN, flows & diffusion  ·  Deep
 
 **Question.** How does a network learn to generate, not just classify?  
 **You have it when** you can contrast likelihood (VAE), adversarial (GAN) and denoising (diffusion) objectives.  
@@ -514,11 +849,59 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 - *Blogs, podcasts & trackers*
   - **[Lil'Log](https://lilianweng.github.io/)** · What are diffusion models? — The survey post
 
+#### Deep RL: DQN, PPO, actor-critic & AlphaZero  ·  Deep
+
+**Question.** How do neural value functions, policy gradients, and tree search solve high-dimensional control?  
+**You have it when** you can explain replay buffers and target nets (DQN), clipped surrogate updates (PPO), off-policy actor-critic (SAC), and MCTS + self-play (AlphaZero).  
+**Needs.** Reinforcement learning fundamentals · Optimisation & training stability  
+
+**Papers.**
+
+- ★ [Playing Atari with Deep Reinforcement Learning](https://arxiv.org/abs/1312.5602) — Mnih et al. (2013). Deep RL from pixels; the start of deep reinforcement learning.
+- ★ [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347) — Schulman, Wolski, Dhariwal, Radford & Klimov (2017). The RL algorithm behind RLHF; trust regions made practical.
+- ★ [Mastering the game of Go with deep neural networks and tree search](https://www.nature.com/articles/nature16961) — Silver et al. (2016). Policy and value networks plus search: the template that test-time compute still follows.
+- [Trust Region Policy Optimization](https://arxiv.org/abs/1502.05477) — Schulman, Levine, Moritz, Jordan & Abbeel (2015). KL-constrained policy updates guaranteeing monotonic improvement — direct precursor to PPO.
+- [Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning](https://arxiv.org/abs/1801.01290) — Haarnoja, Zhou, Abbeel & Levine (2018). Maximum-entropy off-policy actor-critic — the workhorse for continuous robotic control.
+- [Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm](https://arxiv.org/abs/1712.01815) — Silver et al. (2017). Pure tabula-rasa self-play + MCTS + neural value/policy network surpassing human and engine play across games.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Berkeley CS285](https://rail.eecs.berkeley.edu/deeprlcourse/)** · Full deep RL lecture series — Sergey Levine's canonical course
+  - **[Stanford CS224R](https://cs224r.stanford.edu/)** · Deep RL & offline/online RL lectures — Modern Stanford course
+- *Open courses & repos*
+  - **[Hugging Face courses](https://huggingface.co/learn)** · Deep RL Course — Hands-on PPO & DQN
+
 ## Language Models
 
-*How do you assign a probability to the next word?* A model of text: n-grams, embeddings, attention, pretraining.
+*How do you assign a probability to the next word?* A model of text: n-grams, embeddings, attention, pretraining. **Authoritative taxonomy base:** Jurafsky & Martin (Speech & Language Processing, 3rd ed. 2026) · Eisenstein (Intro to NLP) · Vaswani et al. (2017). *+ Modern multilingual tokenization & dense retrieval embedding geometry.* Sub-areas: Classical NLP & lexical IR · Distributional & recurrent · Transformers & pretraining.
 
-### Statistical LMs & perplexity  ·  Working
+### LM · Classical NLP & lexical IR
+
+*Linguistics, BM25 & n-grams.*
+
+#### Classical NLP, linguistics & lexical IR  ·  Working
+
+**Question.** What linguistic structure and exact-match retrieval algorithms underpin language processing?  
+**You have it when** you can explain tokenization vs morphology, POS/dependency structure, CRFs, inverted indexes, and why BM25 remains a crucial partner to dense vector search.  
+**Needs.** Probability, information & loss  
+**Unlocks.** Core NLP tasks: extraction, QA & translation  
+
+**Papers.**
+
+- ★ [The Probabilistic Relevance Framework: BM25 and Beyond](https://doi.org/10.1561/1500000019) — Robertson & Zaragoza (2009). The lexical baseline that still wins on names, codes and exact terms.
+- ★ [Conditional Random Fields: Probabilistic Models for Segmenting and Labeling Sequence Data](https://repository.upenn.edu/handle/20.500.14332/6052) — Lafferty, McCallum & Pereira (2001). Discriminative sequence labeling solving the label-bias problem of HMMs and powering classic NER/POS.
+- [A Statistical Interpretation of Term Specificity and Its Application in Retrieval](https://doi.org/10.1108/eb026526) — Karen Spärck Jones (1972). Introduced Inverse Document Frequency (IDF) — the core idea behind TF-IDF and modern lexical search.
+
+**Where it is taught.**
+
+- *University courses*
+  - **[Stanford CS224n](https://web.stanford.edu/class/cs224n/)** · Foundations & classical baselines — Context for neural NLP
+  - **[Princeton COS 484](https://princeton-nlp.github.io/cos484/)** · Classical NLP & sequence labeling lectures — Princeton NLP
+- *Books*
+  - **[SLP3](https://web.stanford.edu/~jurafsky/slp3/)** · Ch. 2, 8 & 14 · Text normalization, sequence labeling & IR — Jurafsky & Martin
+
+#### Statistical LMs & perplexity  ·  Working
 
 **Question.** How do you assign a probability to a sentence, and measure it?  
 **You have it when** you can build an n-gram LM, smooth it, and compute perplexity on held-out text.  
@@ -541,11 +924,15 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 - *Open courses & repos*
   - **[NLP Course | For You](https://lena-voita.github.io/nlp_course.html)** · Language Modeling chapter — N-grams to neural LMs, with generation strategies
 
-### Embeddings & vector spaces  ·  Core
+### LM · Distributional & recurrent
+
+*Word vectors, seq2seq & attention.*
+
+#### Embeddings & vector spaces  ·  Core
 
 **Question.** What does it mean that meaning is geometry?  
 **You have it when** you can say what a cosine similarity measures, and what an embedding cannot capture.  
-**Needs.** Probability, information & loss · Linear algebra & calculus  
+**Needs.** Probability, information & loss · Linear algebra, calculus & optimization  
 **Unlocks.** Neural LMs, seq2seq & attention · Ingestion, chunking & vector databases · Search & retrieval · Vision-language & omni models  
 
 **Papers.**
@@ -574,7 +961,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 - *Essays & practitioner shelves*
   - **[Hugging Face guides](https://huggingface.co/blog)** · MTEB · sentence-transformers — Choosing a real embedding model
 
-### Neural LMs, seq2seq & attention  ·  Working
+#### Neural LMs, seq2seq & attention  ·  Working
 
 **Question.** What came before the Transformer, and what problem did attention solve?  
 **You have it when** you can explain Bengio's neural LM and the fixed-vector bottleneck that attention removed.  
@@ -608,12 +995,16 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 - *Essays & practitioner shelves*
   - **[A Recipe for Training NNs](https://karpathy.github.io/2019/04/25/recipe/)** · [The Unreasonable Effectiveness of Recurrent Neural Networks](https://karpathy.github.io/2015/05/21/rnn-effectiveness/) — Character-level language models before Transformers
 
-### The Transformer  ·  Core
+### LM · Transformers & pretraining
+
+*Self-attention, transfer & NLP tasks.*
+
+#### The Transformer  ·  Core
 
 **Question.** What does one Transformer block compute, shape by shape?  
 **You have it when** you can write causal self-attention, print Q, K, V and the mask, and explain the residual stream.  
 **Needs.** Neural LMs, seq2seq & attention · Optimisation & training stability  
-**Unlocks.** Pretrain-then-finetune: BERT, GPT, T5 · Modern block: RMSNorm, SwiGLU, GQA, MLA · Position & long context · Hybrid & sub-quadratic architectures · GPU performance & the roofline · Memory maths & the KV cache · Mechanistic interpretability · In-context learning & emergence · Speech-to-text (ASR) · Vision-language & omni models  
+**Unlocks.** Computer vision & 3D: ViT, detection, SAM & 3DGS · Pretrain-then-finetune: BERT, GPT, T5 · Modern block: RMSNorm, SwiGLU, GQA, MLA · Position & long context · Hybrid & sub-quadratic architectures · GPU performance & the roofline · Memory maths & the KV cache · Mechanistic interpretability · In-context learning & emergence · Speech-to-text (ASR) · Vision-language & omni models  
 
 **Papers.**
 
@@ -672,12 +1063,12 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 - *Open courses & repos*
   - **[ARENA](https://github.com/callummcdougall/ARENA_3.0)** · Chapter 1.1 · build a Transformer from scratch — A clean implementation with tests
 
-### Pretrain-then-finetune: BERT, GPT, T5  ·  Core
+#### Pretrain-then-finetune: BERT, GPT, T5  ·  Core
 
 **Question.** Why does a model pretrained on raw text transfer to new tasks?  
 **You have it when** you can contrast causal, masked and text-to-text objectives and tell the GPT-1 → GPT-2 story.  
 **Needs.** The Transformer  
-**Unlocks.** Pretraining & synthetic data · Scaling laws & compute budgets · A pretraining run, end to end · Decoding, sampling & speculation · Prompt engineering · Diffusion language models · Continual learning & test-time training  
+**Unlocks.** Core NLP tasks: extraction, QA & translation · Pretraining & synthetic data · Scaling laws & compute budgets · A pretraining run, end to end · Decoding, sampling & speculation · Prompt engineering · Diffusion language models · Continual learning & test-time training  
 
 **Papers.**
 
@@ -721,9 +1112,29 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 - *Open courses & repos*
   - **[NLP Course | For You](https://lena-voita.github.io/nlp_course.html)** · Transfer Learning chapter — ELMo, BERT and GPT placed side by side
 
+#### Core NLP tasks: extraction, QA & translation  ·  Working
+
+**Question.** How did task-specific NLP pipelines unify into promptable and fine-tunable sequence-to-sequence models?  
+**You have it when** you can map classic NLP tasks (classification, NER, extractive/generative QA, machine translation, summarization) to encoder-only vs decoder-only architectures and task metrics (F1, BLEU, chrF).  
+**Needs.** Pretrain-then-finetune: BERT, GPT, T5 · Classical NLP, linguistics & lexical IR  
+
+**Papers.**
+
+- ★ [SQuAD: 100,000+ Questions for Machine Comprehension of Text](https://arxiv.org/abs/1606.05250) — Rajpurkar, Zhang, Lopyrev & Liang (2016). Defined modern neural reading comprehension and catalyzed the BERT era of NLP benchmarks.
+- ★ [Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer](https://arxiv.org/abs/1910.10683) — Raffel et al. (2019). Every NLP task as text-to-text; the systematic study of pretraining choices.
+- [BLEU: a Method for Automatic Evaluation of Machine Translation](https://aclanthology.org/P02-1040/) — Papineni, Roukos, Ward & Zhu (2002). N-gram precision metric that drove two decades of machine translation progress (and revealed automatic-metric limits).
+
+**Where it is taught.**
+
+- *University courses*
+  - **[CMU 11-711](https://cmu-anlp.org/)** · Multitask & sequence-to-sequence lectures — Modern NLP view
+- *Books*
+  - **[SLP3](https://web.stanford.edu/~jurafsky/slp3/)** · Information extraction, QA & machine translation chapters — End-to-end NLP canon
+  - **[NLP with Transformers](https://github.com/nlp-with-transformers/notebooks)** · Ch. 2–6 · Classification, NER, summarization & QA — Hands-on Transformers
+
 ## Large Language Models
 
-*What changes when the language model is scaled, aligned and served?* A general model you can prompt, adapt and run at a price. Inside it, the topics follow the model's life: Tokens & data → Architecture → Pretraining at scale → Post-training → Inference & serving → Inside the model.
+*What changes when the language model is scaled, aligned and served?* A general model you can prompt, adapt and run at a price. **Authoritative taxonomy base:** Stanford CS336 (Liang & Hashimoto) · Zhao et al. (Survey of LLMs, 2303.18223) · Raschka (Build an LLM / Reasoning). *+ MoE + conditional memory (Engram), RLVR/GSPO, FlashAttention-4 & linear-attention hybrids.* Sub-areas: Tokens & data · Architecture · Pretraining at scale · Post-training · Inference & serving · Inside the model.
 
 ### LLM · Tokens & data
 
@@ -1075,7 +1486,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 
 **Question.** How do human preferences become a training signal?  
 **You have it when** you can write the DPO loss, explain the reward model in RLHF, and say what reward hacking is.  
-**Needs.** Instruction tuning (SFT) · Reinforcement learning basics  
+**Needs.** Instruction tuning (SFT) · Reinforcement learning fundamentals  
 **Unlocks.** RL with verifiable rewards & reasoning · Guardrails & safety training  
 
 **Papers.**
@@ -1329,15 +1740,18 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 **You have it when** you can explain tiling and the online softmax, and write a fused kernel in Triton.  
 **Now (Nov 2026).** FlashAttention-4 (Mar 2026) co-designs asymmetric pipelines and software-emulated exponentials for Blackwell tensor memory, while TileLang and CuTe DSLs are replacing hand-written CUDA.  
 **Needs.** GPU performance & the roofline  
+**Unlocks.** Bandits, exploration & Bayesian optimization  
 
 **Papers.**
 
 - ★ [FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/abs/2205.14135) — Dao, Fu, Ermon, Rudra & Ré (2022). Attention as an IO problem; tiling and SRAM.
 - ★ [FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling](https://arxiv.org/abs/2603.05451) — Zadouri, Hoehnerbach, Shah et al. (2026). Co-designs attention for Blackwell B200/GB200 asymmetric tensor-core vs exponential throughput in CuTe-DSL, reaching >1.6 PFLOP/s.
+- ★ [Gaussian Processes for Machine Learning](https://gaussianprocess.org/gpml/) — Rasmussen & Williams (2006). The canonical reference for nonparametric Bayesian regression and kernel-based uncertainty estimation.
 - [FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning](https://arxiv.org/abs/2307.08691) — Dao (2023). The second iteration; the kernel you actually write in CS336 A2.
 - [FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision](https://arxiv.org/abs/2407.08608) — Shah et al. (2024). FlashAttention on Hopper: asynchrony and FP8.
 - [Triton: An Intermediate Language and Compiler for Tiled Neural Network Computations](https://dl.acm.org/doi/10.1145/3315508.3329973) — Tillet, Kung & Cox (2019). The language most custom GPU kernels are now written in.
 - [Block Sparse Flash Attention](https://arxiv.org/abs/2512.07011) — Ohayon et al. (2025). Hardware-friendly block-sparse FlashAttention kernels that turn dynamic long-context sparsity into real wall-clock speedups.
+- [Nonlinear Component Analysis as a Kernel Eigenvalue Problem](https://doi.org/10.1162/089976698300017467) — Schölkopf, Smola & Müller (1998). Extended PCA into nonlinear reproducing kernel Hilbert spaces via the kernel trick.
 
 **Where it is taught.**
 
@@ -1582,11 +1996,11 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 
 ## LLM Applications
 
-*What do you build on an LLM today — and what is emerging next?* From the core building-block pools to horizontal agent apps, enterprise verticals and 2027+ frontier applications. Two parts: the engineering ladder (how you engineer around the model) and the application families (what you build).
+*What do you build on an LLM today — and what is emerging next?* From the core building-block pools to horizontal agent apps, enterprise verticals and 2027+ frontier applications. **Authoritative taxonomy base:** Huyen (AI Engineering, O'Reilly 2025) · Anthropic (Building Effective Agents) · Weng (LLM Powered Autonomous Agents). *+ 2026–27 autonomous coding/OS agents, enterprise verticals, neural worlds & agentic commerce.* Two parts: the engineering ladder (how you engineer around the model) and the application families (what you build).
 
 ### The engineering ladder
 
-*What do you engineer around the model?* Each rung engineers a bigger unit: one call → the window → the system → the run → the organisation.
+*What do you engineer around the model?* Each rung engineers a bigger unit: one call → the window → the system → the run → the organisation. **Authoritative taxonomy base:** Schulhoff et al. (The Prompt Report) · Anthropic (Context Engineering, 2025) · OpenAI (Harness Engineering, 2026) · Osmani/Cherny (Loop Engineering, 2026) · Graph Engineering Survey (2026). *+ Five-rung abstraction ladder from single prompt calls to coordinated agent graphs.*
 
 #### Prompt engineering  ·  Core  ·  rung 1, 2020–2024
 
@@ -2666,7 +3080,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 **Question.** How does text become a voice people accept — and what are you allowed to clone?  
 **You have it when** you can compare TTS models on naturalness, time-to-first-audio, languages and licence, and state the consent and labelling duties for a cloned voice.  
 **Now (Nov 2026).** Artificial Analysis Speech Arena (Nov 2026): ElevenLabs Eleven v4 leads (1341 Elo), then Qwen-Audio-3.1-TTS, Cartesia Sonic 3.6, Speechify and Gemini 3.8 Flash TTS; best open weights: Fish Audio Drama 3; Kokoro 82M stays the small CPU default. EU AI Act Article 50 applies since 2 Aug 2026: synthetic audio must be machine-detectable and audio deepfakes disclosed. Music and sound generation use the same codec-language-model recipe; learn TTS first.  
-**Needs.** Speech-to-text (ASR) · Deep generative models: VAE, GAN, diffusion  
+**Needs.** Speech-to-text (ASR) · Deep generative models: VAE, GAN, flows & diffusion  
 **Unlocks.** Real-time voice agents · Digital humans, avatars & real-time video  
 
 **Papers.**
@@ -2778,7 +3192,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 **Question.** Which image or video model goes behind a feature, what does each asset cost, and how do you label the output?  
 **You have it when** you can compare models by blind-vote Elo and price per 1k images or per minute of video, run an open model in ComfyUI, and add provenance (C2PA plus a watermark) to meet the EU rule.  
 **Now (Nov 2026).** Artificial Analysis image arena (Nov 2026): GPT Image 2.6 leads at about $211 per 1k images; Nano Banana 2.1 is close at $34; the best open weights (MiniMax H3-Image, Qwen-Image-2.1, FLUX 3 Klein) trail by about 150 Elo. Video: Wan 3.0 leads at $12 per minute. OpenAI closed the Sora API on 24 Sep 2026. EU AI Act Article 50 applies from 2 Aug 2026: generated media must be marked in machine-readable form (Code of Practice final 10 Jun 2026).  
-**Needs.** Deep generative models: VAE, GAN, diffusion · Vision-language & omni models · Routing, caching & the gateway  
+**Needs.** Deep generative models: VAE, GAN, flows & diffusion · Vision-language & omni models · Routing, caching & the gateway  
 **Unlocks.** Music, audio & 3D/spatial generation · Digital humans, avatars & real-time video · Playable neural worlds & AI-native games  
 
 **Papers.**
@@ -2815,7 +3229,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 **Question.** How do products generate music, sound effects and 3D assets you can actually ship in games, CAD or media?  
 **You have it when** you can compare audio-token vs flow-matching music/SFX models, explain structured 3D latents to meshes/Gaussian splats, and name the copyright and topology constraints.  
 **Now (Nov 2026).** Open 3D generators (TRELLIS, Hunyuan3D 2.0) produce textured meshes and Gaussian splats in seconds, while music/SFX models (Suno, Udio, AudioCraft) ship in creator tools under active music-licensing disputes.  
-**Needs.** Image & video generation in products · Deep generative models: VAE, GAN, diffusion  
+**Needs.** Image & video generation in products · Deep generative models: VAE, GAN, flows & diffusion  
 
 **Papers.**
 
@@ -3509,7 +3923,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 
 ## Cross-cuts
 
-*How do you know, how does it fail, what rules apply, what does it cost?* Evidence, a threat model, governance/privacy and an operating budget — at every level.
+*How do you know, how does it fail, what rules apply, what does it cost?* Evidence, a threat model, governance/privacy and an operating budget — at every level. **Authoritative taxonomy base:** Liang et al. (HELM) · OWASP Top 10 for LLM Apps (2026) · NIST AI RMF / EU AI Act · Sculley et al. (Hidden Technical Debt) · Huyen (Designing ML Systems). *+ Live agentic benchmarks, indirect injection defences (CaMeL) & LLM cost telemetry.*
 
 ### Evaluation
 
@@ -3865,7 +4279,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 
 ## Research frontier
 
-*What is beyond text-only, static-weight, single-model systems?* The assumptions most likely to change next.
+*What is beyond text-only, static-weight, single-model systems?* The assumptions most likely to change next. **Authoritative taxonomy base:** 2025–26 frontier surveys & landmark papers (Native Omni, Discrete Diffusion LMs, World Models/VLA, Automated Discovery, Continual/TTT). *+ Test-time weight updates, generalist simulators (Cosmos 3) & open-ended scientific search.*
 
 ### Vision-language & omni models  ·  Deep
 
@@ -3921,7 +4335,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 **Question.** What if text generation is denoising rather than next-token prediction?  
 **You have it when** you can explain masked-diffusion LMs and what parallel decoding trades away.  
 **Now (Nov 2026).** Block Diffusion (BD3-LMs) and Fast-dLLM v2 bring KV caching and parallel block decoding to masked diffusion LMs, closing the speed and perplexity gap to autoregressive models.  
-**Needs.** Deep generative models: VAE, GAN, diffusion · Pretrain-then-finetune: BERT, GPT, T5  
+**Needs.** Deep generative models: VAE, GAN, flows & diffusion · Pretrain-then-finetune: BERT, GPT, T5  
 
 **Papers.**
 
@@ -3954,7 +4368,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 **Question.** How do models predict the physical world and act in it?  
 **You have it when** you can contrast a VLA (tokens are actions) with a predictive world model used for planning.  
 **Now (Nov 2026).** Generalist world models (Cosmos 3, V-JEPA 2) now couple simulation with reasoning and action, while open-world VLAs like π0.7 transfer zero-shot across unseen robot tasks.  
-**Needs.** Vision-language & omni models · Reinforcement learning basics  
+**Needs.** Vision-language & omni models · Reinforcement learning fundamentals  
 **Unlocks.** Embodied robotics & spatial/XR assistants · Playable neural worlds & AI-native games  
 
 **Papers.**
@@ -4076,6 +4490,10 @@ How the load-bearing papers build on each other. The timeline view draws these a
   [SWE-Gym](https://arxiv.org/abs/2412.21139) (2024) → [SWE-RL](https://arxiv.org/abs/2502.18449) (2025) → [RAGEN](https://arxiv.org/abs/2504.20073) (2025) → [Kimi K2](https://arxiv.org/abs/2507.20534) (2025) → [Self-Play SWE-RL](https://arxiv.org/abs/2512.18552) (2025) → [Agent World Model](https://arxiv.org/abs/2602.10090) (2026) → [RAGEN-2](https://arxiv.org/abs/2604.06268) (2026) → [Skill Self-Play](https://arxiv.org/abs/2607.22529) (2026)
 - **World models & physical AI.** From representation prediction and video simulation to generalist robot foundation models.  
   [JEPA](https://openreview.net/forum?id=BZ5a1r-kVsf) (2022) → [RT-2](https://arxiv.org/abs/2307.15818) (2023) → [Genie](https://arxiv.org/abs/2402.15391) (2024) → [π0](https://arxiv.org/abs/2410.24164) (2024) → [Cosmos 1](https://arxiv.org/abs/2501.03575) (2025) → [V-JEPA 2](https://arxiv.org/abs/2506.09985) (2025) → [π0.7](https://arxiv.org/abs/2604.15483) (2026) → [Cosmos 3](https://arxiv.org/abs/2606.02800) (2026) → [Interactive Cosmos](https://arxiv.org/abs/2611.06627) (2026)
+- **Statistical ML & foundations.** From information theory and VC dimension to SVMs, ensembles, variational inference, and tabular foundation models.  
+  [Information theory](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf) (1948) → [VC dimension](https://doi.org/10.1137/1116025) (1971) → [EM algorithm](https://doi.org/10.1111/j.2517-6161.1977.tb01600.x) (1977) → [PAC learning](https://doi.org/10.1145/1968.1972) (1984) → [SVM](https://doi.org/10.1007/BF00994018) (1995) → [Random Forests](https://doi.org/10.1023/A:1010933404324) (2001) → [Gradient boosting](https://doi.org/10.1214/aos/1013203451) (2001) → [XGBoost](https://arxiv.org/abs/1603.02754) (2016) → [SHAP](https://arxiv.org/abs/1705.07874) (2017) → [Double descent](https://arxiv.org/abs/1912.02292) (2019) → [TabPFN v2](https://www.nature.com/articles/s41586-024-08328-6) (2025)
+- **Vision & self-supervised learning.** From LeNet and AlexNet to ResNet, Vision Transformers, contrastive/masked SSL, SAM, and DINOv3.  
+  [LeNet](https://doi.org/10.1109/5.726791) (1998) → [AlexNet](https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) (2012) → [ResNet](https://arxiv.org/abs/1512.03385) (2015) → [ViT](https://arxiv.org/abs/2010.11929) (2020) → [SimCLR](https://arxiv.org/abs/2002.05709) (2020) → [CLIP](https://arxiv.org/abs/2103.00020) (2021) → [MAE](https://arxiv.org/abs/2111.06377) (2021) → [Segment Anything](https://arxiv.org/abs/2304.02643) (2023) → [DINOv2](https://arxiv.org/abs/2304.07193) (2023) → [DINOv3](https://arxiv.org/abs/2508.10104) (2025)
 
 ## Eras and events
 
@@ -4089,6 +4507,127 @@ How the load-bearing papers build on each other. The timeline view draws these a
 
 Events on the timeline: ChatGPT (2022-11) · GPT-4 (2023-03) · o1 · reasoning models (2024-09) · MCP launched (2024-11) · DeepSeek-R1 open (2025-01) · Claude Code preview (2025-02) · “Context engineering” (2025-06) · Engram · cond. memory (2026-01) · “Harness engineering” (2026-02) · FlashAttention-4 · A2A 1.0 (2026-03) · DeepSeek-V4 open (2026-04) · “Loop engineering” · Cosmos 3 (2026-06) · MCP 2026-07-28 (2026-07) · “Graph engineering” (2026-07) · GPT-6 (2026-09).
 
+## Pioneers of the field
+
+61 pioneering researchers, authors, and engineers acknowledged across every category of the Atlas.
+
+### Machine Learning & Foundations
+
+The mathematicians, statisticians, and RL founders who built statistical learning, causality, ensembles, and reinforcement learning.
+
+| Pioneer | Era · Affiliation | Signature breakthroughs | Honours |
+| --- | --- | --- | --- |
+| [Alan Turing](https://en.wikipedia.org/wiki/Alan_Turing) | 1930s–1954 · University of Cambridge · Manchester | Computability, the Turing machine & 'Computing Machinery and Intelligence' (1950) | Namesake of the ACM Turing Award |
+| [Claude Shannon](https://en.wikipedia.org/wiki/Claude_Shannon) | 1940s–1960s · Bell Labs · MIT | Information theory, entropy, cross-entropy & bit-level communication | National Medal of Science |
+| [Vladimir Vapnik](https://en.wikipedia.org/wiki/Vladimir_Vapnik) | 1960s–2000s · AT&T Bell Labs · Columbia | VC dimension, statistical learning theory & Support Vector Machines | IEEE John von Neumann Medal |
+| [Leslie Valiant](https://amturing.acm.org/award_winners/valiant_2612174.cfm) | 1980s–2000s · Harvard University | PAC learning & computational learning theory | Turing Award 2010 |
+| [Judea Pearl](https://amturing.acm.org/award_winners/pearl_2658896.cfm) | 1980s–present · UCLA | Bayesian networks, belief propagation & causal do-calculus | Turing Award 2011 |
+| [Leo Breiman](https://en.wikipedia.org/wiki/Leo_Breiman) | 1980s–2005 · UC Berkeley | CART decision trees, bagging & Random Forests | Founding Father of Ensemble Learning |
+| [Jerome Friedman](https://en.wikipedia.org/wiki/Jerome_H._Friedman) | 1980s–2010s · Stanford University | Gradient Boosting Machines, CART & Elements of Statistical Learning | — |
+| [Trevor Hastie & Robert Tibshirani](https://en.wikipedia.org/wiki/Robert_Tibshirani) | 1990s–present · Stanford University | GAMs, Lasso (L1 regularization), ESL & ISLR | COPSS Presidents' Award |
+| [Michael I. Jordan](https://en.wikipedia.org/wiki/Michael_I._Jordan) | 1990s–present · UC Berkeley | Graphical models, variational inference, LDA & statistical ML | World Laureates Prize 2022 |
+| [Bernhard Schölkopf](https://en.wikipedia.org/wiki/Bernhard_Sch%C3%B6lkopf) | 1990s–present · Max Planck Institute (Tübingen) | Kernel PCA, kernel methods & causal representation learning | Leibniz Prize · Milner Award |
+| [Christopher M. Bishop](https://www.microsoft.com/en-us/research/people/cmbishop/) | 1990s–present · Microsoft Research AI4Science | Pattern Recognition and Machine Learning (PRML) & probabilistic ML | Royal Academy of Engineering |
+| [Kevin P. Murphy](https://probml.github.io/pml-book/) | 2000s–present · Google DeepMind | Probabilistic Machine Learning (PML 1 & 2) & graphical models | — |
+| [David Blei](https://en.wikipedia.org/wiki/David_Blei) | 2000s–present · Columbia University | Latent Dirichlet Allocation & scalable variational inference | ACM Prize in Computing 2013 |
+| [Tianqi Chen](https://tqchen.com/) | 2014–present · CMU · OctoAI / NVIDIA | XGBoost, TVM & MLC-LLM | — |
+| [Richard Sutton & Andrew Barto](https://amturing.acm.org/award_winners/sutton_4409986.cfm) | 1980s–present · University of Alberta · UMass Amherst | Temporal-difference learning, policy gradients & Reinforcement Learning textbook | Turing Award 2024 |
+
+### Deep Learning, Vision & Generative
+
+The pioneers of backpropagation, neural architectures, computer vision, geometric deep learning, and generative modeling.
+
+| Pioneer | Era · Affiliation | Signature breakthroughs | Honours |
+| --- | --- | --- | --- |
+| [Frank Rosenblatt](https://en.wikipedia.org/wiki/Frank_Rosenblatt) | 1957–1971 · Cornell Aeronautical Laboratory | The Perceptron & hardware neural learning | — |
+| [Geoffrey Hinton](https://en.wikipedia.org/wiki/Geoffrey_Hinton) | 1980s–present · University of Toronto | Backpropagation, Boltzmann machines, AlexNet, Dropout, t-SNE & distillation | Turing Award 2018 · Nobel Prize in Physics 2024 |
+| [Yann LeCun](https://en.wikipedia.org/wiki/Yann_LeCun) | 1980s–present · NYU · Meta FAIR | Convolutional neural networks (LeNet), energy-based models & JEPA | Turing Award 2018 |
+| [Yoshua Bengio](https://en.wikipedia.org/wiki/Yoshua_Bengio) | 1990s–present · Mila · Université de Montréal | Neural language models, attention (Bahdanau), GANs & Deep Learning book | Turing Award 2018 |
+| [Sepp Hochreiter & Jürgen Schmidhuber](https://en.wikipedia.org/wiki/Long_short-term_memory) | 1990s–present · JKU Linz · IDSIA / KAUST | Long Short-Term Memory (LSTM) & vanishing-gradient analysis | — |
+| [Fei-Fei Li](https://en.wikipedia.org/wiki/Fei-Fei_Li) | 2009–present · Stanford University · World Labs | ImageNet, spatial intelligence & Stanford CS231n | Queen Elizabeth Prize 2025 |
+| [Kaiming He](https://people.csail.mit.edu/kaiming/) | 2015–present · MIT (formerly Meta FAIR / MSRA) | ResNet, Mask R-CNN, MoCo & Masked Autoencoders (MAE) | CVPR Best Paper (×3) |
+| [Ian Goodfellow](https://en.wikipedia.org/wiki/Ian_Goodfellow) | 2014–present · DeepMind (formerly OpenAI / Google) | Generative Adversarial Networks (GANs), adversarial examples & Deep Learning book | — |
+| [Diederik P. Kingma](https://dpkingma.com/) | 2013–present · Anthropic (formerly OpenAI / Google) | Variational Autoencoders (VAE) & the Adam optimizer | — |
+| [Michael Bronstein](https://en.wikipedia.org/wiki/Michael_Bronstein) | 2016–present · University of Oxford · AITHYRA | Geometric Deep Learning & graph neural networks | — |
+| [Jonathan Ho & Yang Song](https://yang-song.net/) | 2020–present · Google DeepMind · OpenAI | DDPM, score-based SDEs & modern diffusion models | — |
+| [David Silver](https://en.wikipedia.org/wiki/David_Silver_(computer_scientist)) | 2013–present · Google DeepMind · UCL | DQN, AlphaGo, AlphaZero & model-based search | ACM Prize in Computing 2019 |
+| [John Schulman](https://en.wikipedia.org/wiki/John_Schulman) | 2015–present · Thinking Machines (formerly OpenAI / Anthropic) | TRPO, PPO & RLHF for ChatGPT | — |
+
+### NLP & Language Models
+
+The linguists and researchers behind information retrieval, neural language models, attention, and the Transformer.
+
+| Pioneer | Era · Affiliation | Signature breakthroughs | Honours |
+| --- | --- | --- | --- |
+| [Karen Spärck Jones](https://en.wikipedia.org/wiki/Karen_Sp%C3%A4rck_Jones) | 1970s–2000s · University of Cambridge | Inverse Document Frequency (IDF) & probabilistic information retrieval | ACL Lifetime Achievement Award |
+| [Dan Jurafsky & Christopher Manning](https://web.stanford.edu/~jurafsky/) | 1990s–present · Stanford University | Speech & Language Processing (SLP3), GloVe & Stanford CS224N | MacArthur Fellowship (Jurafsky) · ACL Fellow |
+| [Tomas Mikolov](https://en.wikipedia.org/wiki/Tom%C3%A1%C5%A1_Mikolov) | 2010–present · Google · Meta · CIIRC | RNN language models & word2vec | — |
+| [Dzmitry Bahdanau](https://en.wikipedia.org/wiki/Dzmitry_Bahdanau) | 2014–present · ServiceNow (formerly Mila) | Neural attention mechanism for sequence-to-sequence models | — |
+| [Ashish Vaswani, Noam Shazeer & Transformer Co-Authors](https://arxiv.org/abs/1706.03762) | 2017–present · Google Brain / Google Research | The Transformer ('Attention Is All You Need'), Sparse MoE, MQA & SwiGLU | NeurIPS Test of Time |
+| [Jacob Devlin](https://arxiv.org/abs/1810.04805) | 2018–present · Google | BERT & masked language modeling | NAACL Best Paper |
+
+### Large Language Models & Systems
+
+The architects of scaling laws, GPT/open-weight LLMs, high-efficiency GPU kernels, serving engines, and modern post-training.
+
+| Pioneer | Era · Affiliation | Signature breakthroughs | Honours |
+| --- | --- | --- | --- |
+| [Ilya Sutskever](https://en.wikipedia.org/wiki/Ilya_Sutskever) | 2012–present · SSI (formerly OpenAI / Google Brain) | AlexNet, seq2seq, scaling laws & GPT series | — |
+| [Alec Radford](https://en.wikipedia.org/wiki/Alec_Radford) | 2015–present · Independent (formerly OpenAI) | GPT-1, GPT-2, GPT-3, CLIP & Whisper | — |
+| [Jared Kaplan & Jordan Hoffmann](https://arxiv.org/abs/2203.15556) | 2020–present · Anthropic · Google DeepMind | Neural Scaling Laws & Chinchilla compute-optimal scaling | — |
+| [Andrej Karpathy](https://karpathy.ai/) | 2015–present · Eureka Labs (formerly OpenAI / Tesla / Stanford) | CS231n, Zero to Hero, llm.c, nanochat & 'vibe coding' / autoresearch | — |
+| [Tri Dao](https://tridao.me/) | 2022–present · Princeton · Together AI | FlashAttention 1–4 & Mamba-2 | — |
+| [Albert Gu](https://goombalab.github.io/) | 2021–present · CMU · Cartesia | S4 & Mamba selective state-space models | — |
+| [Woosuk Kwon & Ion Stoica (vLLM)](https://docs.vllm.ai) | 2023–present · UC Berkeley · vLLM | PagedAttention & high-throughput LLM serving (vLLM) | — |
+| [Wenfeng Liang & DeepSeek Research Team](https://github.com/deepseek-ai) | 2024–present · DeepSeek AI | MLA, DeepSeekMoE, GRPO, DeepSeek-R1 & Engram conditional memory | — |
+| [Edward J. Hu](https://arxiv.org/abs/2106.09685) | 2021–present · Microsoft Research · Mila | LoRA (Low-Rank Adaptation) | — |
+
+### The Engineering Ladder
+
+The engineers and researchers who named and formalized prompting, context, harness, loop, and graph engineering.
+
+| Pioneer | Era · Affiliation | Signature breakthroughs | Honours |
+| --- | --- | --- | --- |
+| [Jason Wei](https://www.jasonwei.net/) | 2021–present · OpenAI (formerly Google Brain) | Chain-of-Thought prompting, FLAN instruction tuning & emergent abilities | — |
+| [Anthropic Engineering & Agents Team](https://www.anthropic.com/engineering) | 2024–present · Anthropic | Model Context Protocol (MCP), Building Effective Agents & Context Engineering | — |
+| [Boris Cherny](https://www.anthropic.com/engineering) | 2025–present · Anthropic (Claude Code) | Claude Code, agentic coding harnesses & loop engineering | — |
+| [Harrison Chase & LangChain Team](https://www.langchain.com/) | 2022–present · LangChain | LangChain, LangGraph & graph engineering for stateful agents | — |
+
+### LLM Applications & AI Engineering
+
+The creators and educators behind RAG, tool-using agents, practical AI engineering, and production systems.
+
+| Pioneer | Era · Affiliation | Signature breakthroughs | Honours |
+| --- | --- | --- | --- |
+| [Patrick Lewis](https://arxiv.org/abs/2005.11401) | 2020–present · Cohere (formerly Meta AI) | Retrieval-Augmented Generation (RAG) | — |
+| [Shunyu Yao](https://ysymyth.github.io/) | 2022–present · OpenAI (formerly Princeton) | ReAct, Tree of Thoughts, SWE-bench & τ-bench | — |
+| [Chip Huyen](https://huyenchip.com/) | 2020–present · Stanford · Claypot AI · Voltron Data | AI Engineering (O'Reilly 2025) & Designing Machine Learning Systems | — |
+| [Sebastian Raschka](https://sebastianraschka.com/) | 2015–present · Ahead of AI · Lightning AI | Build a Large Language Model (From Scratch) & Build a Reasoning Model | — |
+| [Simon Willison](https://simonwillison.net/) | 2022–present · Datasette · simonwillison.net | Prompt injection taxonomy, 'lethal trifecta' & open LLM tooling | — |
+| [Omar Khattab](https://omarkhattab.com/) | 2020–present · MIT (formerly Stanford) | ColBERT late-interaction retrieval & DSPy programmatic prompting | — |
+
+### Evaluation, Safety & Interpretability
+
+The pioneers of mechanistic interpretability, RLHF alignment, red-teaming, security, and rigorous evaluation.
+
+| Pioneer | Era · Affiliation | Signature breakthroughs | Honours |
+| --- | --- | --- | --- |
+| [Paul Christiano](https://en.wikipedia.org/wiki/Paul_Christiano) | 2017–present · U.S. AISI (formerly OpenAI / ARC) | Deep RL from Human Preferences (RLHF) & scalable oversight | — |
+| [Chris Olah](https://colah.github.io/) | 2015–present · Anthropic (formerly OpenAI / Google Brain) | Distill journal, Transformer Circuits, superposition & sparse autoencoders | — |
+| [Percy Liang](https://cs.stanford.edu/~pliang/) | 2016–present · Stanford University (CRFM) | SQuAD, HELM holistic evaluation, Foundation Models & Stanford CS336 | — |
+| [Hamel Husain & Shreya Shankar](https://hamel.dev/) | 2024–present · Parlance Labs · UC Berkeley | Error analysis, calibrated LLM-as-judge & practical AI evaluations | — |
+| [Nicholas Carlini](https://nicholas.carlini.com/) | 2017–present · Anthropic (formerly Google DeepMind) | Adversarial ML, training-data extraction & LLM attack evaluation | — |
+
+### Multimodal, World Models & Frontier
+
+The researchers pushing beyond static text-only models toward omni-modal systems, diffusion LMs, world models, and automated discovery.
+
+| Pioneer | Era · Affiliation | Signature breakthroughs | Honours |
+| --- | --- | --- | --- |
+| [Alexey Dosovitskiy](https://arxiv.org/abs/2010.11929) | 2020–present · Inceptive (formerly Google Brain) | Vision Transformer (ViT) | — |
+| [Sergey Levine](https://people.eecs.berkeley.edu/~svlevine/) | 2016–present · UC Berkeley · Physical Intelligence | Deep RL (CS285), SAC, RT-2 & generalist robot foundation models (π0) | — |
+| [Lilian Weng](https://lilianweng.github.io/) | 2018–present · Thinking Machines (formerly OpenAI) | Lil'Log surveys on agents, diffusion, inference & safety | — |
+
 ## Courses
 
 110 courses across 28 universities and leading AI platforms. ★ = start here · 🆕 = new or newly public in 2025–26 · ▶ = lecture videos are public (sometimes from an earlier term than the one listed).
@@ -4097,26 +4636,26 @@ Events on the timeline: ChatGPT (2022-11) · GPT-4 (2023-03) · o1 · reasoning 
 
 | Course | Taught by · term | Level | Covers | Where to stop |
 | --- | --- | --- | --- | --- |
-| ★ [Stanford CS336 · Language Modeling from Scratch](https://cs336.stanford.edu/) ▶ | Tatsunori Hashimoto & Percy Liang · Spring 2026 | advanced | Optimisation & training stability · The Transformer · Tokenization · Pretraining & synthetic data · Modern block: RMSNorm, SwiGLU, GQA, MLA · Position & long context · Mixture of experts · Scaling laws & compute budgets · Distributed training & precision · Preference alignment: RLHF, DPO · RL with verifiable rewards & reasoning · GPU performance & the roofline · Kernels & FlashAttention · Memory maths & the KV cache · Serving: batching, paging, prefix caching · Decoding, sampling & speculation · Benchmarks & contamination | A1 and A2 plus their lectures; A3–A5 are a next project. |
-| ★ [Stanford CME295 · Transformers & Large Language Models](https://cme295.stanford.edu/syllabus/) ▶ | Afshine & Shervine Amidi · Autumn 2026 | intermediate | Reinforcement learning basics · The Transformer · Modern block: RMSNorm, SwiGLU, GQA, MLA · Position & long context · Instruction tuning (SFT) · Preference alignment: RLHF, DPO · RL with verifiable rewards & reasoning · Parameter-efficient fine-tuning · Distillation & small models · Decoding, sampling & speculation · In-context learning & emergence · Context engineering · Tool use & the agent loop · Benchmarks & contamination · Error analysis & LLM judges · Agent evaluation & reliability · Diffusion language models | L3, L6 and L7 earn their time; the rest is the map you consult. |
+| ★ [Stanford CS336 · Language Modeling from Scratch](https://cs336.stanford.edu/) ▶ | Tatsunori Hashimoto & Percy Liang · Spring 2026 | advanced | Optimisation & training stability · Deep learning theory: NTK, μP & feature learning · The Transformer · Tokenization · Pretraining & synthetic data · Modern block: RMSNorm, SwiGLU, GQA, MLA · Position & long context · Mixture of experts · Scaling laws & compute budgets · Distributed training & precision · Preference alignment: RLHF, DPO · RL with verifiable rewards & reasoning · GPU performance & the roofline · Kernels & FlashAttention · Memory maths & the KV cache · Serving: batching, paging, prefix caching · Decoding, sampling & speculation · Benchmarks & contamination | A1 and A2 plus their lectures; A3–A5 are a next project. |
+| ★ [Stanford CME295 · Transformers & Large Language Models](https://cme295.stanford.edu/syllabus/) ▶ | Afshine & Shervine Amidi · Autumn 2026 | intermediate | Reinforcement learning fundamentals · The Transformer · Modern block: RMSNorm, SwiGLU, GQA, MLA · Position & long context · Instruction tuning (SFT) · Preference alignment: RLHF, DPO · RL with verifiable rewards & reasoning · Parameter-efficient fine-tuning · Distillation & small models · Decoding, sampling & speculation · In-context learning & emergence · Context engineering · Tool use & the agent loop · Benchmarks & contamination · Error analysis & LLM judges · Agent evaluation & reliability · Diffusion language models | L3, L6 and L7 earn their time; the rest is the map you consult. |
 | 🆕 [Stanford CS329Z · Engineering AI Agents](https://cs329z.stanford.edu/) ▶ | Diyi Yang, Michael Ryan & John Yang · Fall 2026 | intermediate | Search & retrieval · RAG pipelines · Coding-agent harnesses · Agent evaluation & reliability · Prompt injection & agent security | The lectures that match what you are building. |
 | 🆕 [Stanford CS329A · Self-Improving AI Agents](https://cs329a.stanford.edu/) ▶ | Aakanksha Chowdhery & Azalia Mirhoseini · Autumn 2025 | advanced | Training agents (agentic RL) · Loop engineering · Deep research & self-improving agents · Continual-learning & ephemeral software · Automated research & open-ended discovery | The loop and self-improvement lectures, after you have built one agent. |
-| [Stanford CS224n · Natural Language Processing with Deep Learning](https://web.stanford.edu/class/cs224n/) ▶ | Diyi Yang & Yejin Choi (2026); Christopher Manning (2024 recordings) · Winter 2026 | intermediate | Embeddings & vector spaces · Neural LMs, seq2seq & attention · Pretrain-then-finetune: BERT, GPT, T5 | Word vectors, RNN/seq2seq and the Transformer lectures. |
-| [Stanford CS231n · Deep Learning for Computer Vision](https://cs231n.github.io/) ▶ | Fei-Fei Li, Ehsan Adeli & Justin Johnson · Spring 2026 | intermediate | Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · Vision-language & omni models | The optimisation and backprop notes. |
-| [Stanford CS229 · Machine Learning](https://cs229.stanford.edu/) ▶ | Chris Ré & Tengyu Ma (2026); Andrew Ng (2018 recordings) · Spring 2026 | intermediate | Linear algebra & calculus · Probability, information & loss · Classical models: linear, trees, SVMs · Generalisation & evaluation basics | Use the notes for the piece you need. |
+| [Stanford CS224n · Natural Language Processing with Deep Learning](https://web.stanford.edu/class/cs224n/) ▶ | Diyi Yang & Yejin Choi (2026); Christopher Manning (2024 recordings) · Winter 2026 | intermediate | Classical NLP, linguistics & lexical IR · Embeddings & vector spaces · Neural LMs, seq2seq & attention · Pretrain-then-finetune: BERT, GPT, T5 | Word vectors, RNN/seq2seq and the Transformer lectures. |
+| [Stanford CS231n · Deep Learning for Computer Vision](https://cs231n.github.io/) ▶ | Fei-Fei Li, Ehsan Adeli & Justin Johnson · Spring 2026 | intermediate | Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · Computer vision & 3D: ViT, detection, SAM & 3DGS · Vision-language & omni models | The optimisation and backprop notes. |
+| [Stanford CS229 · Machine Learning](https://cs229.stanford.edu/) ▶ | Chris Ré & Tengyu Ma (2026); Andrew Ng (2018 recordings) · Spring 2026 | intermediate | Linear algebra, calculus & optimization · Probability, information & loss · Model selection, calibration & evaluation · Linear & generalized linear models · Kernel methods, SVMs & Gaussian processes · Trees, ensembles & tabular ML · Causal inference, DAGs & counterfactuals | Use the notes for the piece you need. |
 | [Stanford CS230 · Deep Learning](https://cs230.stanford.edu/) ▶ | Andrew Ng & Kian Katanforoosh · Autumn 2025 | intro | Core architectures: MLP, CNN, RNN, residual | The project-strategy lectures; overlaps CS229 + CS231n. |
 | [Stanford CS25 · Transformers United](https://web.stanford.edu/class/cs25/) ▶ | Seminar: guest speakers · Spring 2026 (V6) | intermediate | Hybrid & sub-quadratic architectures · Mechanistic interpretability · Embodied robotics & spatial/XR assistants · World models & embodied agents (VLA) | One talk when a frontier topic matters. |
-| [Stanford CS234 · Reinforcement Learning](https://web.stanford.edu/class/cs234/) ▶ | Emma Brunskill · Winter 2026 | intermediate | Reinforcement learning basics | Only if RL becomes your edge; CME295 L4 substitutes. |
-| [Stanford CS224R · Deep Reinforcement Learning](https://cs224r.stanford.edu/) ▶ | Chelsea Finn · Spring 2026 | advanced | Reinforcement learning basics · World models & embodied agents (VLA) | The imitation and policy-gradient lectures. |
-| [Stanford CS236 · Deep Generative Models](https://deepgenerativemodels.github.io/) ▶ | Stefano Ermon · Autumn 2023 | advanced | Deep generative models: VAE, GAN, diffusion | After the core stack, if generation is your direction. |
-| 🆕 [Stanford CME296 · Diffusion & Large Vision Models](https://cme296.stanford.edu/) ▶ | Afshine & Shervine Amidi · Spring 2026 | intermediate | Deep generative models: VAE, GAN, diffusion · Vision-language & omni models | The diffusion lectures, as the fast route into image generation. |
+| [Stanford CS234 · Reinforcement Learning](https://web.stanford.edu/class/cs234/) ▶ | Emma Brunskill · Winter 2026 | intermediate | Reinforcement learning fundamentals · Bandits, exploration & Bayesian optimization | Only if RL becomes your edge; CME295 L4 substitutes. |
+| [Stanford CS224R · Deep Reinforcement Learning](https://cs224r.stanford.edu/) ▶ | Chelsea Finn · Spring 2026 | advanced | Reinforcement learning fundamentals · Deep RL: DQN, PPO, actor-critic & AlphaZero · World models & embodied agents (VLA) | The imitation and policy-gradient lectures. |
+| [Stanford CS236 · Deep Generative Models](https://deepgenerativemodels.github.io/) ▶ | Stefano Ermon · Autumn 2023 | advanced | Deep generative models: VAE, GAN, flows & diffusion | After the core stack, if generation is your direction. |
+| 🆕 [Stanford CME296 · Diffusion & Large Vision Models](https://cme296.stanford.edu/) ▶ | Afshine & Shervine Amidi · Spring 2026 | intermediate | Deep generative models: VAE, GAN, flows & diffusion · Vision-language & omni models | The diffusion lectures, as the fast route into image generation. |
 | [Stanford CS149 · Parallel Computing](https://gfxcourses.stanford.edu/cs149/) ▶ | Kayvon Fatahalian & Kunle Olukotun · Fall 2025 | intermediate | GPU performance & the roofline | The GPU lectures, if kernels stop making sense. |
 | [Stanford CS276 · Information Retrieval and Web Search](https://web.stanford.edu/class/cs276/) | Christopher Manning & Pandu Nayak · Spring 2019 | intermediate | Search & retrieval | The scoring and evaluation lectures. |
-| [Stanford CS221 · Artificial Intelligence: Principles and Techniques](https://cs221.stanford.edu/) ▶ | Percy Liang and colleagues · Autumn 2026 | intro | Classical models: linear, trees, SVMs · Reinforcement learning basics | The MDP and learning modules. |
+| [Stanford CS221 · Artificial Intelligence: Principles and Techniques](https://cs221.stanford.edu/) ▶ | Percy Liang and colleagues · Autumn 2026 | intro | Trees, ensembles & tabular ML · Reinforcement learning fundamentals | The MDP and learning modules. |
 | [Stanford CS109 · Probability for Computer Scientists](https://web.stanford.edu/class/cs109/) ▶ | Chris Gregg (2026); Chris Piech (2022 recordings) · Autumn 2026 | intro | Probability, information & loss | The whole course if probability is your gap. |
 | [Stanford EE364A · Convex Optimization I](https://ee364a.stanford.edu/) ▶ | Stephen Boyd (2023 recordings); Logan Bell & Nikhil Devanathan (Summer 2026) · Summer 2026 | advanced | Optimisation & training stability | The first six lectures, with ch. 2–5 of the book. |
 | [Stanford CS324 · Large Language Models](https://stanford-cs324.github.io/winter2022/) | Percy Liang, Tatsunori Hashimoto & Christopher Ré · Winter 2022 | intermediate | Pretraining & synthetic data · Parameter-efficient fine-tuning | The data and adaptation notes. |
-| [Stanford CS329S · Machine Learning Systems Design](https://stanford-cs329s.github.io/) | Chip Huyen · Winter 2022 | intermediate | Generalisation & evaluation basics · Observability & tracing | The lecture notes on data shift and monitoring. |
+| [Stanford CS329S · Machine Learning Systems Design](https://stanford-cs329s.github.io/) | Chip Huyen · Winter 2022 | intermediate | Model selection, calibration & evaluation · Observability & tracing | The lecture notes on data shift and monitoring. |
 | [Stanford CS329H · Machine Learning from Human Preferences](https://web.stanford.edu/class/cs329h/) ▶ | Sanmi Koyejo · Autumn 2026 | advanced | Preference alignment: RLHF, DPO | The RLHF and DPO lectures. |
 | [Stanford CS120 · Introduction to AI Safety](https://stanford-cs120.github.io/fall2026/) | Zachary Robertson (2026); Max Lamparth earlier · Fall 2026 | intro | Mechanistic interpretability · Guardrails & safety training | The interpretability and robustness lectures. |
 | 🆕 [Stanford CS146S · The Modern Software Developer](https://themodernsoftware.dev/) | Mihail Eric · Fall 2026 | intro | Context engineering · Protocols & skills: MCP, A2A · Coding-agent harnesses | The assignments; they are public. |
@@ -4127,29 +4666,29 @@ Events on the timeline: ChatGPT (2022-11) · GPT-4 (2023-03) · o1 · reasoning 
 
 | Course | Taught by · term | Level | Covers | Where to stop |
 | --- | --- | --- | --- | --- |
-| ★ [MIT 18.06 · Linear Algebra](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/) ▶ | Gilbert Strang · OCW (18.06SC) | intro | Linear algebra & calculus | Lectures 1–21 and 29 (SVD). |
-| [MIT 18.065 · Matrix Methods in Data Analysis, Signal Processing, and Machine Learning](https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/) ▶ | Gilbert Strang · OCW Spring 2018 | intermediate | Linear algebra & calculus · Optimisation & training stability | The SVD, low-rank and gradient-descent lectures. |
+| ★ [MIT 18.06 · Linear Algebra](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/) ▶ | Gilbert Strang · OCW (18.06SC) | intro | Linear algebra, calculus & optimization | Lectures 1–21 and 29 (SVD). |
+| [MIT 18.065 · Matrix Methods in Data Analysis, Signal Processing, and Machine Learning](https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/) ▶ | Gilbert Strang · OCW Spring 2018 | intermediate | Linear algebra, calculus & optimization · Optimisation & training stability | The SVD, low-rank and gradient-descent lectures. |
 | [MIT 6.041 · Probabilistic Systems Analysis and Applied Probability](https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/) ▶ | John Tsitsiklis · OCW (6.041SC) | intro | Probability, information & loss | Units 1–2 and the inference unit. |
-| [MIT 6.390 · Introduction to Machine Learning](https://introml.mit.edu/) | Shen Shen · Fall 2026 | intro | Classical models: linear, trees, SVMs · Generalisation & evaluation basics · Backprop & autograd · The Transformer | The notes; they are short and current. |
-| [MIT 6.7960 · Deep Learning](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/) ▶ | Phillip Isola & Kaiming He (2026); Sara Beery & Omar Khattab earlier · Fall 2026; Fall 2024 recordings | advanced | Generalisation & evaluation basics · Optimisation & training stability · Deep generative models: VAE, GAN, diffusion · The Transformer | The generalisation and generative-model lectures. |
-| ★ 🆕 [MIT 6.S184 · Introduction to Flow Matching and Diffusion Models](https://diffusion.csail.mit.edu/) ▶ | Peter Holderrieth & Ezra Erives · January 2026 | intermediate | Deep generative models: VAE, GAN, diffusion · Diffusion language models | All of it: six lectures and three labs. |
+| [MIT 6.390 · Introduction to Machine Learning](https://introml.mit.edu/) | Shen Shen · Fall 2026 | intro | Model selection, calibration & evaluation · Trees, ensembles & tabular ML · Backprop & autograd · The Transformer | The notes; they are short and current. |
+| [MIT 6.7960 · Deep Learning](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/) ▶ | Phillip Isola & Kaiming He (2026); Sara Beery & Omar Khattab earlier · Fall 2026; Fall 2024 recordings | advanced | Model selection, calibration & evaluation · Optimisation & training stability · Deep generative models: VAE, GAN, flows & diffusion · The Transformer | The generalisation and generative-model lectures. |
+| ★ 🆕 [MIT 6.S184 · Introduction to Flow Matching and Diffusion Models](https://diffusion.csail.mit.edu/) ▶ | Peter Holderrieth & Ezra Erives · January 2026 | intermediate | Deep generative models: VAE, GAN, flows & diffusion · Diffusion language models | All of it: six lectures and three labs. |
 | 🆕 [MIT MAS.S60 · How to AI (Almost) Anything](https://mit-mi.github.io/mmai-course/spring2026/) ▶ | Paul Liang, Dimitris Bertsimas, Jinhua Zhao & Sang-Gook Kim · Spring 2026 (taught as Modeling: MultiModal AI) | intermediate | Vision-language & omni models | The fusion and large-multimodal-model lectures. |
 | [MIT 6.5940 · TinyML and Efficient AI Computing](https://hanlab.mit.edu/courses/2026-fall-65940) ▶ | Song Han & Shang Yang · Fall 2026 | advanced | Parameter-efficient fine-tuning · Distillation & small models · Quantization | The quantization and LLM-efficiency lectures. |
-| [MIT 6.S191 · Introduction to Deep Learning](https://introtodeeplearning.com/) ▶ | Alexander Amini & Ava Amini · 2026 edition (March–May) | intro | Core architectures: MLP, CNN, RNN, residual · Deep generative models: VAE, GAN, diffusion | Use as a one-week refresher. |
-| [MIT 6.S978 · Deep Generative Models](https://mit-6s978.github.io/) | Kaiming He · Fall 2024 | advanced | Deep generative models: VAE, GAN, diffusion | The slides, if generative models are your direction. |
+| [MIT 6.S191 · Introduction to Deep Learning](https://introtodeeplearning.com/) ▶ | Alexander Amini & Ava Amini · 2026 edition (March–May) | intro | Core architectures: MLP, CNN, RNN, residual · Deep generative models: VAE, GAN, flows & diffusion | Use as a one-week refresher. |
+| [MIT 6.S978 · Deep Generative Models](https://mit-6s978.github.io/) | Kaiming He · Fall 2024 | advanced | Self-supervised & contrastive learning · Deep generative models: VAE, GAN, flows & diffusion | The slides, if generative models are your direction. |
 
 ### Carnegie Mellon
 
 | Course | Taught by · term | Level | Covers | Where to stop |
 | --- | --- | --- | --- | --- |
 | ★ 🆕 [CMU 10-202 · Introduction to Modern AI](https://modernaicourse.org/) ▶ | Zico Kolter · Spring 2026 | intro | Backprop & autograd · The Transformer | The whole course, as an alternative first pass to Karpathy's series. |
-| [CMU 10-301/601 · Introduction to Machine Learning](https://www.mlcourse.org/10601) | Matt Gormley & Bryan Wilder · Fall 2026 | intro | Probability, information & loss · Classical models: linear, trees, SVMs · Generalisation & evaluation basics | The slides for the piece you need. |
+| [CMU 10-301/601 · Introduction to Machine Learning](https://www.mlcourse.org/10601) | Matt Gormley & Bryan Wilder · Fall 2026 | intro | Probability, information & loss · Model selection, calibration & evaluation · Trees, ensembles & tabular ML | The slides for the piece you need. |
 | [CMU 11-785 · Introduction to Deep Learning](https://deeplearning.cs.cmu.edu/) ▶ | Bhiksha Raj & Rita Singh · Fall 2026 | intermediate | Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · Neural LMs, seq2seq & attention | The backprop and optimisation lectures, and HW1. |
 | ★ [CMU 10-714 · Deep Learning Systems: Algorithms and Implementation](https://dlsyscourse.org/) ▶ | Tianqi Chen & Tim Dettmers (2026); Zico Kolter in the 2022 recordings · Fall 2026 | advanced | Backprop & autograd · Core architectures: MLP, CNN, RNN, residual · GPU performance & the roofline | HW1–HW3. Building autodiff and the array backend is the point. |
 | [CMU 11-667 · Large Language Models: Methods and Applications](https://2025.cmu-llms.org/) | Jaromir Savelka & Yubin Kim · Fall 2025 | intermediate | Pretrain-then-finetune: BERT, GPT, T5 · Parameter-efficient fine-tuning · RAG pipelines · Benchmarks & contamination | The slides for the topic in front of you. |
-| [CMU 10-423/623 · Generative AI](https://www.mlcourse.org/10423) | Matt Gormley & Aran Nayebi · Fall 2026 | intermediate | Deep generative models: VAE, GAN, diffusion · The Transformer · Preference alignment: RLHF, DPO · Parameter-efficient fine-tuning | The slides on PEFT and diffusion. |
-| [CMU 17-645 · Machine Learning in Production / AI Engineering](https://mlip-cmu.github.io/) ▶ | Christian Kästner & Bogdan Vasilescu · Fall 2026 | intermediate | Generalisation & evaluation basics · Guardrails & safety training · Observability & tracing | The model-quality and monitoring lectures. |
-| [CMU 11-711 · Advanced NLP](https://cmu-anlp.org/) ▶ | Fernando Diaz & Daphne Ippolito (Fall 2026); Sean Welleck (Spring 2026); Graham Neubig (2024 recordings) · Fall 2026 | advanced | Pretrain-then-finetune: BERT, GPT, T5 · RL with verifiable rewards & reasoning · Prompt engineering | The prompting, retrieval and agents lectures. |
+| [CMU 10-423/623 · Generative AI](https://www.mlcourse.org/10423) | Matt Gormley & Aran Nayebi · Fall 2026 | intermediate | Deep generative models: VAE, GAN, flows & diffusion · The Transformer · Preference alignment: RLHF, DPO · Parameter-efficient fine-tuning | The slides on PEFT and diffusion. |
+| [CMU 17-645 · Machine Learning in Production / AI Engineering](https://mlip-cmu.github.io/) ▶ | Christian Kästner & Bogdan Vasilescu · Fall 2026 | intermediate | Model selection, calibration & evaluation · Guardrails & safety training · Observability & tracing | The model-quality and monitoring lectures. |
+| [CMU 11-711 · Advanced NLP](https://cmu-anlp.org/) ▶ | Fernando Diaz & Daphne Ippolito (Fall 2026); Sean Welleck (Spring 2026); Graham Neubig (2024 recordings) · Fall 2026 | advanced | Pretrain-then-finetune: BERT, GPT, T5 · Core NLP tasks: extraction, QA & translation · RL with verifiable rewards & reasoning · Prompt engineering | The prompting, retrieval and agents lectures. |
 | [CMU 11-868 · Large Language Model Systems](https://llmsystem.github.io/llmsystem2026fall/) | Lei Li · Fall 2026 | advanced | Distributed training & precision · GPU performance & the roofline · Kernels & FlashAttention · Serving: batching, paging, prefix caching · Quantization | A second view of CS336 A2 and the inference stack. |
 | 🆕 [CMU 11-768 · AI Agents](https://cmu-agents.com/) ▶ | Graham Neubig & Daniel Fried · Fall 2026 | advanced | Tool use & the agent loop · Coding-agent harnesses · GUI & OS computer-use agents · Agent evaluation & reliability | The slides on coding and web agents. |
 
@@ -4159,10 +4698,10 @@ Events on the timeline: ChatGPT (2022-11) · GPT-4 (2023-03) · o1 · reasoning 
 | --- | --- | --- | --- | --- |
 | ★ [Berkeley LLM Agents MOOCs · LLM Agents (F24) · Advanced LLM Agents (Sp25) · Agentic AI (F25)](https://agenticai-learning.org/f25) ▶ | Dawn Song & Xinyun Chen, with guest lecturers · Fall 2025 | intermediate | Training agents (agentic RL) · Tool use & the agent loop · Evaluating coding agents · GUI & OS computer-use agents · Prompt injection & agent security · World models & embodied agents (VLA) | Pick lectures by topic; recordings are public. |
 | [Berkeley CS182/282A · Deep Neural Networks](https://berkeley-cs182.github.io/fa26/) | Gireeja Ranade (2026); with Anant Sahai to 2025 · Fall 2026 | intermediate | Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · The Transformer · In-context learning & emergence | The optimisation and Transformer lectures. |
-| [Berkeley CS285 · Deep Reinforcement Learning](https://rail.eecs.berkeley.edu/deeprlcourse/) ▶ | Sergey Levine · Spring 2026 | advanced | Reinforcement learning basics · World models & embodied agents (VLA) | Lectures on policy gradients and actor-critic, with HW2. |
-| [Berkeley CS294-158 · Deep Unsupervised Learning](https://sites.google.com/view/berkeley-cs294-158-sp24/home) ▶ | Pieter Abbeel and colleagues · Spring 2024 | advanced | Deep generative models: VAE, GAN, diffusion · Vision-language & omni models | The autoregressive and diffusion lectures. |
-| [Berkeley CS189/289A · Introduction to Machine Learning](https://eecs189.org/) | Joseph Gonzalez and colleagues · Fall 2026 | intermediate | Probability, information & loss · Classical models: linear, trees, SVMs · Generalisation & evaluation basics | The notes and discussion sheets. |
-| [Berkeley CS188 · Introduction to Artificial Intelligence](https://inst.eecs.berkeley.edu/~cs188/) ▶ | Emma Pierson & Peyrin Kao (Fall 2026) · Fall 2026 | intro | Probability, information & loss · Reinforcement learning basics | The MDP and RL lectures and project 3. |
+| [Berkeley CS285 · Deep Reinforcement Learning](https://rail.eecs.berkeley.edu/deeprlcourse/) ▶ | Sergey Levine · Spring 2026 | advanced | Reinforcement learning fundamentals · Deep RL: DQN, PPO, actor-critic & AlphaZero · World models & embodied agents (VLA) | Lectures on policy gradients and actor-critic, with HW2. |
+| [Berkeley CS294-158 · Deep Unsupervised Learning](https://sites.google.com/view/berkeley-cs294-158-sp24/home) ▶ | Pieter Abbeel and colleagues · Spring 2024 | advanced | Self-supervised & contrastive learning · Deep generative models: VAE, GAN, flows & diffusion · Vision-language & omni models | The autoregressive and diffusion lectures. |
+| [Berkeley CS189/289A · Introduction to Machine Learning](https://eecs189.org/) | Joseph Gonzalez and colleagues · Fall 2026 | intermediate | Probability, information & loss · Model selection, calibration & evaluation · Trees, ensembles & tabular ML | The notes and discussion sheets. |
+| [Berkeley CS188 · Introduction to Artificial Intelligence](https://inst.eecs.berkeley.edu/~cs188/) ▶ | Emma Pierson & Peyrin Kao (Fall 2026) · Fall 2026 | intro | Probability, information & loss · Reinforcement learning fundamentals | The MDP and RL lectures and project 3. |
 | [Berkeley CS288 · Advanced Natural Language Processing](https://cal-cs288.github.io/sp26/) | Sewon Min & Alane Suhr · Spring 2026 | advanced | The Transformer · Search & retrieval | The slides on retrieval and reasoning. |
 
 ### Princeton
@@ -4170,14 +4709,14 @@ Events on the timeline: ChatGPT (2022-11) · GPT-4 (2023-03) · o1 · reasoning 
 | Course | Taught by · term | Level | Covers | Where to stop |
 | --- | --- | --- | --- | --- |
 | [Princeton COS 597R · Deep Dive into Large Language Models](https://princeton-cos597r.github.io/) | Danqi Chen & Sanjeev Arora · Fall 2024 | advanced | Pretrain-then-finetune: BERT, GPT, T5 · Preference alignment: RLHF, DPO | Use the reading list as a second opinion on this map's papers. |
-| [Princeton COS 484 · Natural Language Processing](https://princeton-nlp.github.io/cos484/) | Tri Dao & Karthik Narasimhan · Spring 2026 | intermediate | Statistical LMs & perplexity · Embeddings & vector spaces · The Transformer | The language-model and attention lectures. |
+| [Princeton COS 484 · Natural Language Processing](https://princeton-nlp.github.io/cos484/) | Tri Dao & Karthik Narasimhan · Spring 2026 | intermediate | Classical NLP, linguistics & lexical IR · Statistical LMs & perplexity · Embeddings & vector spaces · The Transformer | The language-model and attention lectures. |
 | [Princeton COS 597G · Understanding Large Language Models](https://www.cs.princeton.edu/courses/archive/fall22/cos597G/) | Danqi Chen · Fall 2022 | advanced | Pretrain-then-finetune: BERT, GPT, T5 · Parameter-efficient fine-tuning · In-context learning & emergence | The reading list, for the 2018–2022 canon. |
 
 ### Harvard
 
 | Course | Taught by · term | Level | Covers | Where to stop |
 | --- | --- | --- | --- | --- |
-| [Harvard CS50 AI · Introduction to Artificial Intelligence with Python](https://cs50.harvard.edu/ai/) ▶ | Brian Yu & David Malan · self-paced; 2023 recordings | intro | Probability, information & loss · Classical models: linear, trees, SVMs · The Transformer | The learning, neural-network and language weeks. |
+| [Harvard CS50 AI · Introduction to Artificial Intelligence with Python](https://cs50.harvard.edu/ai/) ▶ | Brian Yu & David Malan · self-paced; 2023 recordings | intro | Probability, information & loss · Trees, ensembles & tabular ML · The Transformer | The learning, neural-network and language weeks. |
 | [Harvard Stat 110 · Probability](https://www.youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo) ▶ | Joe Blitzstein · taught every fall; 2011 recordings | intro | Probability, information & loss | Lectures 1–20. |
 | 🆕 [Harvard CS 2881R · AI Safety](https://boazbk.github.io/mltheoryseminar/) ▶ | Boaz Barak · Fall 2026 | advanced | Mechanistic interpretability · Prompt injection & agent security · Guardrails & safety training | The lectures on adversarial robustness and on evaluations. |
 | ★ 🆕 [Harvard CS249r · Machine Learning Systems & Agentic AI Systems (MLSysBook)](https://mlsysbook.ai/) | Vijay Janapa Reddi · 2025–2026 | intermediate | Serving: batching, paging, prefix caching · Agent sandboxes, code execution & permissions · Embodied robotics & spatial/XR assistants · Observability & tracing · Cost, unit economics & model lifecycle | Volume III (Agentic AI Systems) for sandboxes, scheduling, RLVR and tokenomics. |
@@ -4186,7 +4725,7 @@ Events on the timeline: ChatGPT (2022-11) · GPT-4 (2023-03) · o1 · reasoning 
 
 | Course | Taught by · term | Level | Covers | Where to stop |
 | --- | --- | --- | --- | --- |
-| [Tübingen · Mathematics for Machine Learning](https://www.youtube.com/playlist?list=PL05umP7R6ij1a6KdEy8PVE9zoCv6SlHRS) ▶ | Ulrike von Luxburg · Winter 2020/21 recordings | intro | Linear algebra & calculus · Probability, information & loss | The linear algebra and probability blocks. |
+| [Tübingen · Mathematics for Machine Learning](https://www.youtube.com/playlist?list=PL05umP7R6ij1a6KdEy8PVE9zoCv6SlHRS) ▶ | Ulrike von Luxburg · Winter 2020/21 recordings | intro | Linear algebra, calculus & optimization · Probability, information & loss | The linear algebra and probability blocks. |
 | [Tübingen · Probabilistic Machine Learning](https://www.youtube.com/playlist?list=PL05umP7R6ij0hPfU7Yuz8J9WXjlb3MFjm) ▶ | Philipp Hennig · Summer 2025 recordings | advanced | Probability, information & loss | The opening lectures, up to Gaussian inference. |
 | [Tübingen · Deep Learning](https://www.youtube.com/playlist?list=PL05umP7R6ij3NTWIdtMbfvX7Z-4WEXRqD) ▶ | Andreas Geiger · Winter 2020/21 recordings | intermediate | Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual | The computation-graph and optimisation lectures. |
 | 🆕 [Tübingen · AI Safety](https://github.com/aisa-group/tue-ai-safety-course) ▶ | Maksym Andriushchenko, Jonas Geiping & Sahar Abdelnabi · Summer 2026 | intermediate | Prompt injection & agent security · Guardrails & safety training | The agent-safety lectures. |
@@ -4195,19 +4734,19 @@ Events on the timeline: ChatGPT (2022-11) · GPT-4 (2023-03) · o1 · reasoning 
 
 | Course | Taught by · term | Level | Covers | Where to stop |
 | --- | --- | --- | --- | --- |
-| [NYU DS-GA 1008 · Deep Learning](https://atcold.github.io/NYU-DLSP21/) ▶ | Yann LeCun & Alfredo Canziani · Spring 2021 recordings | intermediate | Backprop & autograd · Core architectures: MLP, CNN, RNN, residual · Deep generative models: VAE, GAN, diffusion · World models & embodied agents (VLA) | The energy-based model lectures; nobody else teaches them. |
-| [Cornell CS4780 · Machine Learning for Intelligent Systems](https://www.cs.cornell.edu/courses/cs4780/2018fa/) ▶ | Kilian Weinberger · recordings from 2018 | intermediate | Classical models: linear, trees, SVMs · Generalisation & evaluation basics | The notes on bias–variance, kernels and boosting. |
-| [Cornell CS 5785 · Applied Machine Learning](https://github.com/kuleshov/cornell-cs5785-2025-applied-ml) ▶ | Volodymyr Kuleshov · Fall 2025 | intro | Classical models: linear, trees, SVMs · Generalisation & evaluation basics | The notebooks for the algorithm you are using. |
-| [Michigan EECS 498-007 · Deep Learning for Computer Vision](https://www.youtube.com/playlist?list=PL5-TkQAfAZFbzxjBHtzdVCWE0Zbhomg7r) ▶ | Justin Johnson · recordings from Fall 2019 | intermediate | Backprop & autograd · Core architectures: MLP, CNN, RNN, residual · Deep generative models: VAE, GAN, diffusion · The Transformer | The backpropagation, CNN-architecture and attention lectures. |
+| [NYU DS-GA 1008 · Deep Learning](https://atcold.github.io/NYU-DLSP21/) ▶ | Yann LeCun & Alfredo Canziani · Spring 2021 recordings | intermediate | Backprop & autograd · Core architectures: MLP, CNN, RNN, residual · Deep generative models: VAE, GAN, flows & diffusion · World models & embodied agents (VLA) | The energy-based model lectures; nobody else teaches them. |
+| [Cornell CS4780 · Machine Learning for Intelligent Systems](https://www.cs.cornell.edu/courses/cs4780/2018fa/) ▶ | Kilian Weinberger · recordings from 2018 | intermediate | Model selection, calibration & evaluation · Trees, ensembles & tabular ML | The notes on bias–variance, kernels and boosting. |
+| [Cornell CS 5785 · Applied Machine Learning](https://github.com/kuleshov/cornell-cs5785-2025-applied-ml) ▶ | Volodymyr Kuleshov · Fall 2025 | intro | Model selection, calibration & evaluation · Trees, ensembles & tabular ML | The notebooks for the algorithm you are using. |
+| [Michigan EECS 498-007 · Deep Learning for Computer Vision](https://www.youtube.com/playlist?list=PL5-TkQAfAZFbzxjBHtzdVCWE0Zbhomg7r) ▶ | Justin Johnson · recordings from Fall 2019 | intermediate | Backprop & autograd · Core architectures: MLP, CNN, RNN, residual · Computer vision & 3D: ViT, detection, SAM & 3DGS · Deep generative models: VAE, GAN, flows & diffusion · The Transformer | The backpropagation, CNN-architecture and attention lectures. |
 | [UT Austin CS388 · Natural Language Processing](https://www.cs.utexas.edu/~gdurrett/courses/online-course/materials.html) ▶ | Greg Durrett · online edition | intermediate | Neural LMs, seq2seq & attention · The Transformer · Pretrain-then-finetune: BERT, GPT, T5 | The Transformer and pretraining units. |
 | [UMass CS685 · Advanced Natural Language Processing](https://people.cs.umass.edu/~miyyer/cs685/) ▶ | Mohit Iyyer (recorded lectures) · recordings to 2024 | intermediate | Pretrain-then-finetune: BERT, GPT, T5 · Parameter-efficient fine-tuning · In-context learning & emergence | The lectures on prompting and on evaluation. |
 | [JHU 601.471/671 · NLP: Self-Supervised Models](https://self-supervised.cs.jhu.edu/fa2026/) ▶ | Daniel Khashabi · Fall 2026 | intermediate | The Transformer · Pretrain-then-finetune: BERT, GPT, T5 · In-context learning & emergence | The Transformer and prompting lectures. |
 | [Penn CIS 7000 · Large Language Models](https://llm-class.github.io/) | Mayur Naik · Fall 2024 | intermediate | The Transformer · Pretrain-then-finetune: BERT, GPT, T5 · Parameter-efficient fine-tuning · RAG pipelines | The homework. |
-| [Caltech CS156 · Learning from Data](https://work.caltech.edu/telecourse) ▶ | Yaser Abu-Mostafa · telecourse | intermediate | Classical models: linear, trees, SVMs · Generalisation & evaluation basics | Lectures 2 and 5–8. |
+| [Caltech CS156 · Learning from Data](https://work.caltech.edu/telecourse) ▶ | Yaser Abu-Mostafa · telecourse | intermediate | Statistical learning theory & double descent · Model selection, calibration & evaluation · Trees, ensembles & tabular ML | Lectures 2 and 5–8. |
 | 🆕 [UW CSE 599K · LLM Serving Systems](https://courses.cs.washington.edu/courses/cse599k/25sp/) | Baris Kasikci · Spring 2025 | advanced | Serving: batching, paging, prefix caching · Decoding, sampling & speculation | The reading list, as a path through the serving papers. |
 | [Toronto CSC413/2516 · Neural Networks and Deep Learning](https://github.com/craffel/csc413-2516-deep-learning-fall-2026) | Colin Raffel (2026); Roger Grosse & Jimmy Ba earlier · Fall 2026 | intermediate | Backprop & autograd · Optimisation & training stability · The Transformer | The notes on backprop and optimisation. |
-| [Waterloo CS886 · Recent Advances on Foundation Models](https://cs.uwaterloo.ca/~wenhuche/teaching/cs886/) ▶ | Wenhu Chen · Winter 2024 | advanced | Deep generative models: VAE, GAN, diffusion · Pretrain-then-finetune: BERT, GPT, T5 · Vision-language & omni models | The vision-language and diffusion sessions. |
-| [Mila IFT6135 · Representation Learning](https://sites.google.com/view/ift6135b-h2026/course-description) ▶ | Aaron Courville · Winter 2026 | advanced | Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · Deep generative models: VAE, GAN, diffusion | The generative-model lectures. |
+| [Waterloo CS886 · Recent Advances on Foundation Models](https://cs.uwaterloo.ca/~wenhuche/teaching/cs886/) ▶ | Wenhu Chen · Winter 2024 | advanced | Deep generative models: VAE, GAN, flows & diffusion · Pretrain-then-finetune: BERT, GPT, T5 · Vision-language & omni models | The vision-language and diffusion sessions. |
+| [Mila IFT6135 · Representation Learning](https://sites.google.com/view/ift6135b-h2026/course-description) ▶ | Aaron Courville · Winter 2026 | advanced | Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · Deep generative models: VAE, GAN, flows & diffusion | The generative-model lectures. |
 
 ### Other European universities
 
@@ -4216,12 +4755,12 @@ Events on the timeline: ChatGPT (2022-11) · GPT-4 (2023-03) · o1 · reasoning 
 | [ETH 263-5354 · Large Language Models](https://rycolab.io/classes/llm-s26/) | Mrinmaya Sachan, Ryan Cotterell & Florian Tramèr · Spring 2026 | advanced | Statistical LMs & perplexity · The Transformer · Decoding, sampling & speculation · RAG pipelines · Prompt injection & agent security | The lecture notes (Formal Aspects of Language Modeling), part 1. |
 | [EPFL CS-552 · Modern Natural Language Processing](https://nlp.epfl.ch/cs-552-modern-nlp/) ▶ | Antoine Bosselut · Spring 2026 | intermediate | The Transformer · Pretrain-then-finetune: BERT, GPT, T5 | The pretraining and generation lectures. |
 | [Geneva · Deep Learning Course](https://fleuret.org/dlc/) ▶ | François Fleuret · recordings and slides | intermediate | Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · The Transformer | Lectures 3–5 and the attention lecture. |
-| [UvA DL1/DL2 · Deep Learning notebooks](https://uvadlc-notebooks.readthedocs.io/) ▶ | Phillip Lippe · 2025–26 | intermediate | Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · Deep generative models: VAE, GAN, diffusion · The Transformer | Tutorials 3–6. |
+| [UvA DL1/DL2 · Deep Learning notebooks](https://uvadlc-notebooks.readthedocs.io/) ▶ | Phillip Lippe · 2025–26 | intermediate | Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · Deep generative models: VAE, GAN, flows & diffusion · The Transformer | Tutorials 3–6. |
 | [TUM IN2346 · Introduction to Deep Learning](https://www.3dunderstanding.org/i2dl-w26/) ▶ | Angela Dai (2026/27); Matthias Nießner earlier · Winter 2026/27 | intro | Backprop & autograd · Optimisation & training stability | The backprop and optimisation lectures. |
-| [UCL · Reinforcement Learning Lecture Series](https://www.youtube.com/playlist?list=PLqYmG7hTraZDVH599EItlEWsUOsJbAodm) ▶ | Hado van Hasselt, Diana Borsa & Matteo Hessel · 2021 | intermediate | Reinforcement learning basics | Lectures 1–9. |
-| [UCL · Reinforcement Learning (David Silver)](https://davidstarsilver.wordpress.com/teaching/) ▶ | David Silver · 2015 | intermediate | Reinforcement learning basics | Lectures 1–7. |
+| [UCL · Reinforcement Learning Lecture Series](https://www.youtube.com/playlist?list=PLqYmG7hTraZDVH599EItlEWsUOsJbAodm) ▶ | Hado van Hasselt, Diana Borsa & Matteo Hessel · 2021 | intermediate | Reinforcement learning fundamentals | Lectures 1–9. |
+| [UCL · Reinforcement Learning (David Silver)](https://davidstarsilver.wordpress.com/teaching/) ▶ | David Silver · 2015 | intermediate | Reinforcement learning fundamentals | Lectures 1–7. |
 | [Cambridge · Information Theory, Pattern Recognition and Neural Networks](https://www.inference.org.uk/itprnn_lectures/) ▶ | David MacKay · 2012 recordings | intermediate | Probability, information & loss | Lectures 1–8 with the first six chapters of the book. |
-| 🆕 [Oxford GeoDL · Geometric Deep Learning](https://www.cs.ox.ac.uk/teaching/courses/2025-2026/geodl/) | Michael Bronstein · Hilary Term 2026 | advanced | Core architectures: MLP, CNN, RNN, residual · The Transformer · Biology, chemistry & materials AI | The symmetry blueprint and equivariant/graph-Transformer lectures. |
+| 🆕 [Oxford GeoDL · Geometric Deep Learning](https://www.cs.ox.ac.uk/teaching/courses/2025-2026/geodl/) | Michael Bronstein · Hilary Term 2026 | advanced | Core architectures: MLP, CNN, RNN, residual · Graph neural networks & geometric deep learning · The Transformer · Biology, chemistry & materials AI | The symmetry blueprint and equivariant/graph-Transformer lectures. |
 
 ### Asia
 
@@ -4233,7 +4772,7 @@ Events on the timeline: ChatGPT (2022-11) · GPT-4 (2023-03) · o1 · reasoning 
 
 | Course | Taught by · term | Level | Covers | Where to stop |
 | --- | --- | --- | --- | --- |
-| ★ [Coursera · DeepLearning.AI · Machine Learning Specialization](https://www.coursera.org/specializations/machine-learning-introduction) ▶ | Andrew Ng (Stanford × DeepLearning.AI) · Updated 2025 | intro | Classical models: linear, trees, SVMs · Generalisation & evaluation basics · Reinforcement learning basics | Course 1 & 2 if you want the cleanest zero-to-one classical ML ramp. |
+| ★ [Coursera · DeepLearning.AI · Machine Learning Specialization](https://www.coursera.org/specializations/machine-learning-introduction) ▶ | Andrew Ng (Stanford × DeepLearning.AI) · Updated 2025 | intro | Model selection, calibration & evaluation · Trees, ensembles & tabular ML · Reinforcement learning fundamentals | Course 1 & 2 if you want the cleanest zero-to-one classical ML ramp. |
 | ★ [Coursera · DeepLearning.AI · Deep Learning Specialization](https://www.coursera.org/specializations/deep-learning) ▶ | Andrew Ng · 5-course specialization | intro | Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · Neural LMs, seq2seq & attention | Courses 1, 3 (Structuring ML Projects) and 5 (Sequence Models). |
 | [Coursera · DeepLearning.AI × AWS · Generative AI with Large Language Models](https://www.coursera.org/learn/generative-ai-with-llms) ▶ | AWS & DeepLearning.AI · 3-week full course | intermediate | Pretrain-then-finetune: BERT, GPT, T5 · Preference alignment: RLHF, DPO · Parameter-efficient fine-tuning | Weeks 2–3 on PEFT, RLHF and deployment. |
 | ★ 🆕 [DeepLearning.AI · Coursera · Agentic AI](https://www.deeplearning.ai/courses/agentic-ai) ▶ | Andrew Ng · Oct 2025 (5 modules, ~10 h) | intermediate | Tool use & the agent loop · Workflow patterns, durable execution & human-in-the-loop · Planning & reasoning in agents · Agent evaluation & reliability | All 5 modules — especially the error-analysis and component-eval lessons. |
@@ -4270,7 +4809,7 @@ Events on the timeline: ChatGPT (2022-11) · GPT-4 (2023-03) · o1 · reasoning 
 | --- | --- | --- | --- | --- |
 | ★ 🆕 [Maven Cohort · AI Evals For Engineers & PMs](https://maven.com/parlance-labs/evals) ▶ | Hamel Husain & Shreya Shankar · 2025–2026 live cohort | intermediate | Evaluating RAG · Data flywheels, HITL & continuous improvement · Error analysis & LLM judges · Agent evaluation & reliability | Even if you only study the syllabus + open FAQ, adopt the error-analysis loop first. |
 | ★ 🆕 [Maven Cohort · Systematically Improving RAG Applications](https://maven.com/applied-llms/rag-playbook) ▶ | Jason Liu · 2025–2026 live cohort | intermediate | RAG pipelines · Query understanding & agentic RAG · Evaluating RAG · Document AI & multimodal RAG | The synthetic-eval, query-routing and feedback-loop modules. |
-| ★ [fast.ai · Practical Deep Learning for Coders (Parts 1 & 2)](https://course.fast.ai/) ▶ | Jeremy Howard · Free online (2 parts) | intro | Backprop & autograd · Core architectures: MLP, CNN, RNN, residual · Deep generative models: VAE, GAN, diffusion | Part 1 lessons 1–4 for fast practical intuition; Part 2 for diffusion from scratch. |
+| ★ [fast.ai · Practical Deep Learning for Coders (Parts 1 & 2)](https://course.fast.ai/) ▶ | Jeremy Howard · Free online (2 parts) | intro | Backprop & autograd · Core architectures: MLP, CNN, RNN, residual · Deep generative models: VAE, GAN, flows & diffusion | Part 1 lessons 1–4 for fast practical intuition; Part 2 for diffusion from scratch. |
 | [Full Stack Deep Learning · LLM Bootcamp](https://fullstackdeeplearning.com/llm-bootcamp/) ▶ | Josh Tobin, Pieter Abbeel & Sergey Karayev · Free online recordings | intermediate | Prompt engineering · AI product & UX: streaming, generative UI, trust · Observability & tracing | The LLMOps, UX and production-architecture lectures. |
 
 ## The library: books, playbooks, guides & tutorials
@@ -4287,13 +4826,13 @@ Linear algebra, probability, information and optimisation: the four things every
 
 | Title | Format | Authors · edition | Level | Covers | Where to start and stop |
 | --- | --- | --- | --- | --- | --- |
-| ★ [Mathematics for Machine Learning](https://mml-book.github.io/) · **free** | Book | Deisenroth, Faisal & Ong · Cambridge University Press, 2020 | intro | Linear algebra & calculus · Probability, information & loss · Classical models: linear, trees, SVMs · Optimisation & training stability | Part I (ch. 2–7). Part II is a bonus once Part I is solid. |
-| [Introduction to Linear Algebra](https://math.mit.edu/~gs/linearalgebra/ila6/indexila6.html) | Book | Gilbert Strang · Wellesley-Cambridge Press, 6th ed., 2023 | intro | Linear algebra & calculus | Ch. 1–7, alongside the free 18.06 lectures. |
-| [Linear Algebra Done Right](https://linear.axler.net/) · **free** | Book | Sheldon Axler · Springer, 4th ed., 2024 (open access) | advanced | Linear algebra & calculus | Only after a first course; ch. 1–3 and 5–7. |
+| ★ [Mathematics for Machine Learning](https://mml-book.github.io/) · **free** | Book | Deisenroth, Faisal & Ong · Cambridge University Press, 2020 | intro | Linear algebra, calculus & optimization · Probability, information & loss · Trees, ensembles & tabular ML · Dimensionality reduction & manifold learning · Optimisation & training stability | Part I (ch. 2–7). Part II is a bonus once Part I is solid. |
+| [Introduction to Linear Algebra](https://math.mit.edu/~gs/linearalgebra/ila6/indexila6.html) | Book | Gilbert Strang · Wellesley-Cambridge Press, 6th ed., 2023 | intro | Linear algebra, calculus & optimization | Ch. 1–7, alongside the free 18.06 lectures. |
+| [Linear Algebra Done Right](https://linear.axler.net/) · **free** | Book | Sheldon Axler · Springer, 4th ed., 2024 (open access) | advanced | Linear algebra, calculus & optimization | Only after a first course; ch. 1–3 and 5–7. |
 | [Introduction to Probability](https://probabilitybook.net) · **free** | Book | Blitzstein & Hwang · Chapman & Hall/CRC, 2nd ed., 2019 | intro | Probability, information & loss | Ch. 1–5, 7 and 9, with the Stat 110 lectures. |
-| [Information Theory, Inference, and Learning Algorithms](http://www.inference.org.uk/mackay/itila/) · **free** | Book | David J. C. MacKay · Cambridge University Press, 2003 | intermediate | Probability, information & loss · Generalisation & evaluation basics | Ch. 1–6 for information theory; Part IV for inference. |
+| [Information Theory, Inference, and Learning Algorithms](http://www.inference.org.uk/mackay/itila/) · **free** | Book | David J. C. MacKay · Cambridge University Press, 2003 | intermediate | Probability, information & loss · Model selection, calibration & evaluation · Bayesian inference, graphical models & MCMC | Ch. 1–6 for information theory; Part IV for inference. |
 | [Convex Optimization](https://web.stanford.edu/~boyd/cvxbook/) · **free** | Book | Boyd & Vandenberghe · Cambridge University Press, 2004 | advanced | Optimisation & training stability | Ch. 2–5 and 9; the rest is reference. |
-| 🆕 [Alice's Adventures in a Differentiable Wonderland](https://www.sscardapane.it/alice-book/) · **free** | Book | Simone Scardapane · arXiv 2404.17625, v3 2025 | intermediate | Linear algebra & calculus · Backprop & autograd · Core architectures: MLP, CNN, RNN, residual · The Transformer | Part I for the maths and autodiff; the attention chapters as a second view. |
+| 🆕 [Alice's Adventures in a Differentiable Wonderland](https://www.sscardapane.it/alice-book/) · **free** | Book | Simone Scardapane · arXiv 2404.17625, v3 2025 | intermediate | Linear algebra, calculus & optimization · Backprop & autograd · Core architectures: MLP, CNN, RNN, residual · The Transformer | Part I for the maths and autodiff; the attention chapters as a second view. |
 
 ### Classical machine learning
 
@@ -4301,18 +4840,18 @@ Models, losses and honest evaluation, before any network. Still what wins on tab
 
 | Title | Format | Authors · edition | Level | Covers | Where to start and stop |
 | --- | --- | --- | --- | --- | --- |
-| ★ [An Introduction to Statistical Learning](https://www.statlearning.com/) · **free** | Book | James, Witten, Hastie, Tibshirani & Taylor · Springer, Python ed. (ISLP) 2023; R 2nd ed. 2021 | intro | Probability, information & loss · Classical models: linear, trees, SVMs · Generalisation & evaluation basics | The chapters on regression, classification, resampling and trees. |
-| [The Elements of Statistical Learning](https://hastie.su.domains/ElemStatLearn/) · **free** | Book | Hastie, Tibshirani & Friedman · Springer, 2nd ed., 2009 | advanced | Classical models: linear, trees, SVMs · Generalisation & evaluation basics | Ch. 7 (model assessment), 10 (boosting) and 15 (random forests) when you need the derivation. |
-| [Pattern Recognition and Machine Learning](https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/) · **free** | Book | Christopher M. Bishop · Springer, 2006 | advanced | Probability, information & loss · Classical models: linear, trees, SVMs · Generalisation & evaluation basics | Ch. 1–4. Use the rest as reference. |
-| [Probabilistic Machine Learning: An Introduction](https://probml.github.io/pml-book/book1.html) · **free** | Book | Kevin P. Murphy · MIT Press, 2022 (online draft updated 2025) | intermediate | Probability, information & loss · Classical models: linear, trees, SVMs · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual | The chapter for the gap in front of you; it is 800 pages. |
-| [Probabilistic Machine Learning: Advanced Topics](https://probml.github.io/pml-book/book2.html) · **free** | Book | Kevin P. Murphy · MIT Press, 2023 | advanced | Reinforcement learning basics · Deep generative models: VAE, GAN, diffusion | Part IV when you need a generative-model family explained properly. |
-| [Understanding Machine Learning: From Theory to Algorithms](https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/) · **free** | Book | Shalev-Shwartz & Ben-David · Cambridge University Press, 2014 | advanced | Classical models: linear, trees, SVMs · Generalisation & evaluation basics | Part I (ch. 2–7). |
-| 🆕 [Hands-On Machine Learning with Scikit-Learn and PyTorch](https://github.com/ageron/handson-mlp) | Book | Aurélien Géron · O'Reilly, 2025 | intro | Classical models: linear, trees, SVMs · Generalisation & evaluation basics · Core architectures: MLP, CNN, RNN, residual · The Transformer | Part I for classical ML end to end; skim Part II if you follow Karpathy. |
-| [Machine Learning with PyTorch and Scikit-Learn](https://github.com/rasbt/machine-learning-book) | Book | Raschka, Liu & Mirjalili · Packt, 2022 | intro | Classical models: linear, trees, SVMs · Backprop & autograd · Core architectures: MLP, CNN, RNN, residual · The Transformer | Ch. 2–7 for classical models; ch. 11–13 if you have not written a network from scratch. |
-| [The Hundred-Page Machine Learning Book](https://themlbook.com/) · **free** | Book | Andriy Burkov · self-published, 2019 | intro | Classical models: linear, trees, SVMs · Generalisation & evaluation basics | Read it whole, once, as a map before ISLR. |
-| [Patterns, Predictions, and Actions](https://mlstory.org/) · **free** | Book | Hardt & Recht · Princeton University Press, 2022 | advanced | Generalisation & evaluation basics · Optimisation & training stability · Benchmarks & contamination | The generalisation and datasets chapters. |
-| [Interpretable Machine Learning](https://christophm.github.io/interpretable-ml-book/) · **free** | Book | Christoph Molnar · self-published, 3rd ed., 2025 | intermediate | Classical models: linear, trees, SVMs | The SHAP and feature-importance chapters when a stakeholder asks why. |
-| [Artificial Intelligence: A Modern Approach](https://aima.cs.berkeley.edu/) | Book | Russell & Norvig · Pearson, 4th ed., 2020 | intermediate | Classical models: linear, trees, SVMs · Reinforcement learning basics · Tool use & the agent loop | Ch. 2 for the agent vocabulary; ch. 17 and 22 for decision making. |
+| ★ [An Introduction to Statistical Learning](https://www.statlearning.com/) · **free** | Book | James, Witten, Hastie, Tibshirani & Taylor · Springer, Python ed. (ISLP) 2023; R 2nd ed. 2021 | intro | Probability, information & loss · Model selection, calibration & evaluation · Linear & generalized linear models · Trees, ensembles & tabular ML · Dimensionality reduction & manifold learning | The chapters on regression, classification, resampling and trees. |
+| [The Elements of Statistical Learning](https://hastie.su.domains/ElemStatLearn/) · **free** | Book | Hastie, Tibshirani & Friedman · Springer, 2nd ed., 2009 | advanced | Statistical learning theory & double descent · Model selection, calibration & evaluation · Trees, ensembles & tabular ML · Clustering, mixture models & EM · Time series, state spaces & forecasting | Ch. 7 (model assessment), 10 (boosting) and 15 (random forests) when you need the derivation. |
+| [Pattern Recognition and Machine Learning](https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/) · **free** | Book | Christopher M. Bishop · Springer, 2006 | advanced | Probability, information & loss · Model selection, calibration & evaluation · Kernel methods, SVMs & Gaussian processes · Trees, ensembles & tabular ML · Clustering, mixture models & EM · Bayesian inference, graphical models & MCMC | Ch. 1–4. Use the rest as reference. |
+| [Probabilistic Machine Learning: An Introduction](https://probml.github.io/pml-book/book1.html) · **free** | Book | Kevin P. Murphy · MIT Press, 2022 (online draft updated 2025) | intermediate | Probability, information & loss · Linear & generalized linear models · Kernel methods, SVMs & Gaussian processes · Trees, ensembles & tabular ML · Clustering, mixture models & EM · Dimensionality reduction & manifold learning · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual | The chapter for the gap in front of you; it is 800 pages. |
+| [Probabilistic Machine Learning: Advanced Topics](https://probml.github.io/pml-book/book2.html) · **free** | Book | Kevin P. Murphy · MIT Press, 2023 | advanced | Bayesian inference, graphical models & MCMC · Reinforcement learning fundamentals · Bandits, exploration & Bayesian optimization · Causal inference, DAGs & counterfactuals · Time series, state spaces & forecasting · Deep generative models: VAE, GAN, flows & diffusion | Part IV when you need a generative-model family explained properly. |
+| [Understanding Machine Learning: From Theory to Algorithms](https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/) · **free** | Book | Shalev-Shwartz & Ben-David · Cambridge University Press, 2014 | advanced | Statistical learning theory & double descent · Model selection, calibration & evaluation · Trees, ensembles & tabular ML | Part I (ch. 2–7). |
+| 🆕 [Hands-On Machine Learning with Scikit-Learn and PyTorch](https://github.com/ageron/handson-mlp) | Book | Aurélien Géron · O'Reilly, 2025 | intro | Model selection, calibration & evaluation · Trees, ensembles & tabular ML · Feature engineering, data & explainability · Time series, state spaces & forecasting · Core architectures: MLP, CNN, RNN, residual · The Transformer | Part I for classical ML end to end; skim Part II if you follow Karpathy. |
+| [Machine Learning with PyTorch and Scikit-Learn](https://github.com/rasbt/machine-learning-book) | Book | Raschka, Liu & Mirjalili · Packt, 2022 | intro | Trees, ensembles & tabular ML · Backprop & autograd · Core architectures: MLP, CNN, RNN, residual · The Transformer | Ch. 2–7 for classical models; ch. 11–13 if you have not written a network from scratch. |
+| [The Hundred-Page Machine Learning Book](https://themlbook.com/) · **free** | Book | Andriy Burkov · self-published, 2019 | intro | Model selection, calibration & evaluation · Trees, ensembles & tabular ML | Read it whole, once, as a map before ISLR. |
+| [Patterns, Predictions, and Actions](https://mlstory.org/) · **free** | Book | Hardt & Recht · Princeton University Press, 2022 | advanced | Model selection, calibration & evaluation · Causal inference, DAGs & counterfactuals · Optimisation & training stability · Benchmarks & contamination | The generalisation and datasets chapters. |
+| [Interpretable Machine Learning](https://christophm.github.io/interpretable-ml-book/) · **free** | Book | Christoph Molnar · self-published, 3rd ed., 2025 | intermediate | Trees, ensembles & tabular ML · Feature engineering, data & explainability | The SHAP and feature-importance chapters when a stakeholder asks why. |
+| [Artificial Intelligence: A Modern Approach](https://aima.cs.berkeley.edu/) | Book | Russell & Norvig · Pearson, 4th ed., 2020 | intermediate | Trees, ensembles & tabular ML · Reinforcement learning fundamentals · Tool use & the agent loop | Ch. 2 for the agent vocabulary; ch. 17 and 22 for decision making. |
 
 ### Deep learning
 
@@ -4320,15 +4859,15 @@ Backprop, optimisation and the architectures, from first principles to the Trans
 
 | Title | Format | Authors · edition | Level | Covers | Where to start and stop |
 | --- | --- | --- | --- | --- | --- |
-| ★ [Understanding Deep Learning](https://udlbook.github.io/udlbook/) · **free** | Book | Simon J. D. Prince · MIT Press, 2023 (free PDF updated 2026) | intermediate | Probability, information & loss · Generalisation & evaluation basics · Reinforcement learning basics · Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · Deep generative models: VAE, GAN, diffusion · The Transformer | The chapter that matches the gap. |
-| [Deep Learning](https://www.deeplearningbook.org/) · **free** | Book | Goodfellow, Bengio & Courville · MIT Press, 2016 | advanced | Linear algebra & calculus · Probability, information & loss · Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual | Part I and ch. 6–8. Skip Part III. |
-| [Deep Learning: Foundations and Concepts](https://www.bishopbook.com/) · **free** | Book | Bishop & Bishop · Springer, 2024 | advanced | Probability, information & loss · Backprop & autograd · Optimisation & training stability · Deep generative models: VAE, GAN, diffusion · The Transformer | Reference, not cover-to-cover. |
+| ★ [Understanding Deep Learning](https://udlbook.github.io/udlbook/) · **free** | Book | Simon J. D. Prince · MIT Press, 2023 (free PDF updated 2026) | intermediate | Probability, information & loss · Statistical learning theory & double descent · Model selection, calibration & evaluation · Reinforcement learning fundamentals · Backprop & autograd · Optimisation & training stability · Deep learning theory: NTK, μP & feature learning · Core architectures: MLP, CNN, RNN, residual · Graph neural networks & geometric deep learning · Deep generative models: VAE, GAN, flows & diffusion · The Transformer | The chapter that matches the gap. |
+| [Deep Learning](https://www.deeplearningbook.org/) · **free** | Book | Goodfellow, Bengio & Courville · MIT Press, 2016 | advanced | Linear algebra, calculus & optimization · Probability, information & loss · Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual | Part I and ch. 6–8. Skip Part III. |
+| [Deep Learning: Foundations and Concepts](https://www.bishopbook.com/) · **free** | Book | Bishop & Bishop · Springer, 2024 | advanced | Probability, information & loss · Backprop & autograd · Optimisation & training stability · Graph neural networks & geometric deep learning · Deep generative models: VAE, GAN, flows & diffusion · The Transformer | Reference, not cover-to-cover. |
 | [Dive into Deep Learning](https://d2l.ai/) · **free** | Book | Zhang, Lipton, Li & Smola · Cambridge University Press, 2023 | intermediate | Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · The Transformer · Pretrain-then-finetune: BERT, GPT, T5 | The chapter you are implementing. |
 | [The Little Book of Deep Learning](https://fleuret.org/public/lbdl.pdf) · **free** | Book | François Fleuret · self-published, 2023 | intro | Backprop & autograd · Core architectures: MLP, CNN, RNN, residual · The Transformer | Read it whole in two evenings. |
 | 🆕 [Deep Learning with Python](https://deeplearningwithpython.io/) · **free** | Book | Chollet & Watson · Manning, 3rd ed., 2025 | intro | Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · The Transformer | The chapters on the workflow and on getting more out of your models. |
 | [Deep Learning for Coders with fastai and PyTorch](https://github.com/fastai/fastbook) · **free** | Book | Howard & Gugger · O'Reilly, 2020 | intro | Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · Pretrain-then-finetune: BERT, GPT, T5 | Ch. 4 and ch. 13–17 for the from-scratch half. |
 | [Neural Networks and Deep Learning](http://neuralnetworksanddeeplearning.com/) · **free** | Book | Michael Nielsen · Determination Press, 2015 | intro | Backprop & autograd · Optimisation & training stability | Ch. 1–3. |
-| [The Principles of Deep Learning Theory](https://arxiv.org/abs/2106.10165) · **free** | Book | Roberts & Yaida, with Hanin · Cambridge University Press, 2022 | advanced | Optimisation & training stability | The introduction and the criticality chapters, if you want a theory of initialisation. |
+| [The Principles of Deep Learning Theory](https://arxiv.org/abs/2106.10165) · **free** | Book | Roberts & Yaida, with Hanin · Cambridge University Press, 2022 | advanced | Optimisation & training stability · Deep learning theory: NTK, μP & feature learning | The introduction and the criticality chapters, if you want a theory of initialisation. |
 
 ### Generative models, vision & multimodal
 
@@ -4336,11 +4875,11 @@ Diffusion, flow matching and vision-language models: the other half of generativ
 
 | Title | Format | Authors · edition | Level | Covers | Where to start and stop |
 | --- | --- | --- | --- | --- | --- |
-| 🆕 [The Principles of Diffusion Models](https://the-principles-of-diffusion-models.github.io/) · **free** | Book | Lai, Song, Kim, Mitsufuji & Ermon · arXiv 2510.21890, 2025 | advanced | Deep generative models: VAE, GAN, diffusion · Image & video generation in products · Diffusion language models | Parts A–B for the three views; the sampling and distillation parts when you need speed. |
-| 🆕 [An Introduction to Flow Matching and Diffusion Models](https://arxiv.org/abs/2506.02070) · **free** | Book | Holderrieth & Erives · arXiv 2506.02070, v3 2026 | intermediate | Deep generative models: VAE, GAN, diffusion · Diffusion language models | Read with the 6.S184 lectures and labs. |
-| [Foundations of Computer Vision](https://visionbook.mit.edu/) · **free** | Book | Torralba, Isola & Freeman · MIT Press, 2024 | intermediate | Core architectures: MLP, CNN, RNN, residual · Deep generative models: VAE, GAN, diffusion · Vision-language & omni models | The representation-learning and vision-language parts. |
-| [Generative Deep Learning](https://github.com/davidADSP/Generative_Deep_Learning_2nd_Edition) | Book | David Foster · O'Reilly, 2nd ed., 2023 | intro | Deep generative models: VAE, GAN, diffusion | Part II, one family per sitting. |
-| [Hands-On Generative AI with Transformers and Diffusion Models](https://github.com/genaibook/genaibook) | Book | Sanseviero, Cuenca, Passos & Whitaker · O'Reilly, 2024 | intermediate | Deep generative models: VAE, GAN, diffusion · Parameter-efficient fine-tuning · Speech-to-text (ASR) · Text-to-speech & voice design · Vision-language & omni models | The diffusion and fine-tuning chapters. |
+| 🆕 [The Principles of Diffusion Models](https://the-principles-of-diffusion-models.github.io/) · **free** | Book | Lai, Song, Kim, Mitsufuji & Ermon · arXiv 2510.21890, 2025 | advanced | Deep generative models: VAE, GAN, flows & diffusion · Image & video generation in products · Diffusion language models | Parts A–B for the three views; the sampling and distillation parts when you need speed. |
+| 🆕 [An Introduction to Flow Matching and Diffusion Models](https://arxiv.org/abs/2506.02070) · **free** | Book | Holderrieth & Erives · arXiv 2506.02070, v3 2026 | intermediate | Deep generative models: VAE, GAN, flows & diffusion · Diffusion language models | Read with the 6.S184 lectures and labs. |
+| [Foundations of Computer Vision](https://visionbook.mit.edu/) · **free** | Book | Torralba, Isola & Freeman · MIT Press, 2024 | intermediate | Core architectures: MLP, CNN, RNN, residual · Computer vision & 3D: ViT, detection, SAM & 3DGS · Self-supervised & contrastive learning · Deep generative models: VAE, GAN, flows & diffusion · Vision-language & omni models | The representation-learning and vision-language parts. |
+| [Generative Deep Learning](https://github.com/davidADSP/Generative_Deep_Learning_2nd_Edition) | Book | David Foster · O'Reilly, 2nd ed., 2023 | intro | Deep generative models: VAE, GAN, flows & diffusion | Part II, one family per sitting. |
+| [Hands-On Generative AI with Transformers and Diffusion Models](https://github.com/genaibook/genaibook) | Book | Sanseviero, Cuenca, Passos & Whitaker · O'Reilly, 2024 | intermediate | Deep generative models: VAE, GAN, flows & diffusion · Parameter-efficient fine-tuning · Speech-to-text (ASR) · Text-to-speech & voice design · Vision-language & omni models | The diffusion and fine-tuning chapters. |
 | 🆕 [Vision Language Models](https://www.oreilly.com/library/view/vision-language-models/9798341624030/) | Book | Noyan, Marafioti, Farré & Zohar · O'Reilly, 2026 | intermediate | Document AI & multimodal RAG · Vision-language apps: images, documents, video & screens · Vision-language & omni models | The fine-tuning and multimodal-retrieval chapters. |
 
 ### NLP & language models
@@ -4349,9 +4888,9 @@ The text side of the story: n-grams, embeddings, retrieval, pretraining.
 
 | Title | Format | Authors · edition | Level | Covers | Where to start and stop |
 | --- | --- | --- | --- | --- | --- |
-| ★ [Speech and Language Processing](https://web.stanford.edu/~jurafsky/slp3/) · **free** | Book | Jurafsky & Martin · 3rd ed. draft, August 2026 | intermediate | Statistical LMs & perplexity · Embeddings & vector spaces · Neural LMs, seq2seq & attention · The Transformer · Pretrain-then-finetune: BERT, GPT, T5 · Tokenization · Ingestion, chunking & vector databases · Search & retrieval · Speech-to-text (ASR) · Text-to-speech & voice design | The n-gram and embeddings chapters. |
+| ★ [Speech and Language Processing](https://web.stanford.edu/~jurafsky/slp3/) · **free** | Book | Jurafsky & Martin · 3rd ed. draft, August 2026 | intermediate | Classical NLP, linguistics & lexical IR · Statistical LMs & perplexity · Embeddings & vector spaces · Neural LMs, seq2seq & attention · The Transformer · Pretrain-then-finetune: BERT, GPT, T5 · Core NLP tasks: extraction, QA & translation · Tokenization · Ingestion, chunking & vector databases · Search & retrieval · Speech-to-text (ASR) · Text-to-speech & voice design | The n-gram and embeddings chapters. |
 | [Introduction to Information Retrieval](https://nlp.stanford.edu/IR-book/) · **free** | Book | Manning, Raghavan & Schütze · Cambridge University Press, 2008 | intermediate | Ingestion, chunking & vector databases · Search & retrieval · Evaluating RAG | The scoring, evaluation and ranking chapters. |
-| [Natural Language Processing with Transformers](https://github.com/nlp-with-transformers/notebooks) | Book | Tunstall, von Werra & Wolf · O'Reilly, revised ed., 2022 | intermediate | Pretrain-then-finetune: BERT, GPT, T5 · Distillation & small models | Ch. 1–4 and ch. 8. |
+| [Natural Language Processing with Transformers](https://github.com/nlp-with-transformers/notebooks) | Book | Tunstall, von Werra & Wolf · O'Reilly, revised ed., 2022 | intermediate | Pretrain-then-finetune: BERT, GPT, T5 · Core NLP tasks: extraction, QA & translation · Distillation & small models | Ch. 1–4 and ch. 8. |
 | 🆕 [Foundations of Large Language Models](https://arxiv.org/abs/2501.09223) · **free** | Book | Xiao & Zhu · arXiv 2501.09223, v4 October 2026 | intermediate | Pretrain-then-finetune: BERT, GPT, T5 · Preference alignment: RLHF, DPO · RL with verifiable rewards & reasoning · Decoding, sampling & speculation · Prompt engineering | One chapter at a time, as the overview before the papers. |
 | ★ 🆕 [AI-Powered Search](https://www.manning.com/books/ai-powered-search) | Book | Grainger, Turnbull & Irwin · Manning, 2024 | intermediate | Ingestion, chunking & vector databases · Search & retrieval · RAG pipelines · Evaluating RAG · Search, recommendations & conversational commerce | The sparse-vs-dense and hybrid parts, then learning to rank. |
 
@@ -4395,8 +4934,8 @@ Prompts, context, retrieval, evaluation, security and production. What you ship 
 | Title | Format | Authors · edition | Level | Covers | Where to start and stop |
 | --- | --- | --- | --- | --- | --- |
 | ★ [AI Engineering: Building Applications with Foundation Models](https://github.com/chiphuyen/aie-book) | Book | Chip Huyen · O'Reilly, 2025 | intermediate | Pretraining & synthetic data · Parameter-efficient fine-tuning · Serving: batching, paging, prefix caching · Prompt engineering · Routing, caching & the gateway · Choosing models: APIs, open weights & self-hosting · RAG pipelines · Evaluating RAG · Text-to-SQL & structured data · Tool use & the agent loop · AI product & UX: streaming, generative UI, trust · Benchmarks & contamination · Error analysis & LLM judges | The two evaluation chapters first, then the chapter for what you are building. |
-| [Designing Machine Learning Systems](https://github.com/chiphuyen/dmls-book) | Book | Chip Huyen · O'Reilly, 2022 | intermediate | Generalisation & evaluation basics · Observability & tracing | Ch. 8–9 on shift and monitoring. |
-| 🆕 [Machine Learning in Production: From Models to Products](https://mlip-cmu.github.io/book/) · **free** | Book | Christian Kästner · MIT Press, 2025 (open access) | intermediate | Generalisation & evaluation basics · Guardrails & safety training · Observability & tracing | The quality-assurance and operations parts. |
+| [Designing Machine Learning Systems](https://github.com/chiphuyen/dmls-book) | Book | Chip Huyen · O'Reilly, 2022 | intermediate | Model selection, calibration & evaluation · Feature engineering, data & explainability · Observability & tracing | Ch. 8–9 on shift and monitoring. |
+| 🆕 [Machine Learning in Production: From Models to Products](https://mlip-cmu.github.io/book/) · **free** | Book | Christian Kästner · MIT Press, 2025 (open access) | intermediate | Model selection, calibration & evaluation · Guardrails & safety training · Observability & tracing | The quality-assurance and operations parts. |
 | ★ 🆕 [Evals for AI Engineers](https://www.oreilly.com/library/view/evals-for-ai/9798341660717/) | Book | Shankar & Husain · O'Reilly, 2026 | intermediate | Evaluating RAG · Error analysis & LLM judges · Agent evaluation & reliability · Observability & tracing | The error-analysis chapters before anything else. |
 | [LLM Engineer's Handbook](https://github.com/PacktPublishing/LLM-Engineers-Handbook) | Book | Iusztin & Labonne · Packt, 2024 | intermediate | Parameter-efficient fine-tuning · Ingestion, chunking & vector databases · RAG pipelines · Evaluating RAG · Error analysis & LLM judges · Observability & tracing | Follow the one project through; skip the tooling you do not use. |
 | [Prompt Engineering for LLMs](https://www.oreilly.com/library/view/prompt-engineering-for/9781098156145/) | Book | Berryman & Ziegler · O'Reilly, 2024 | intermediate | Prompt engineering · Context engineering · Tool use & the agent loop | Part II on assembling the prompt. |
@@ -4439,9 +4978,9 @@ The theory under RLHF, RL with verifiable rewards and agent training.
 
 | Title | Format | Authors · edition | Level | Covers | Where to start and stop |
 | --- | --- | --- | --- | --- | --- |
-| [Reinforcement Learning: An Introduction](http://incompleteideas.net/book/the-book-2nd.html) · **free** | Book | Sutton & Barto · MIT Press, 2nd ed., 2018 | intermediate | Reinforcement learning basics | Ch. 3 (MDPs) and ch. 13 (policy gradients). |
-| 🆕 [Reinforcement Learning: An Overview](https://arxiv.org/abs/2412.05265) · **free** | Guide | Kevin P. Murphy · arXiv 2412.05265, v5 2025 | advanced | Reinforcement learning basics · Training agents (agentic RL) | The policy-gradient chapter and the LLM chapter. |
-| 🆕 [Mathematical Foundations of Reinforcement Learning](https://github.com/MathFoundationRL/Book-Mathematical-Foundation-of-Reinforcement-Learning) · **free** | Book | Shiyu Zhao · Springer / Tsinghua University Press, 2025 | intermediate | Reinforcement learning basics | Ch. 1–3 and 9. |
+| [Reinforcement Learning: An Introduction](http://incompleteideas.net/book/the-book-2nd.html) · **free** | Book | Sutton & Barto · MIT Press, 2nd ed., 2018 | intermediate | Reinforcement learning fundamentals · Bandits, exploration & Bayesian optimization | Ch. 3 (MDPs) and ch. 13 (policy gradients). |
+| 🆕 [Reinforcement Learning: An Overview](https://arxiv.org/abs/2412.05265) · **free** | Guide | Kevin P. Murphy · arXiv 2412.05265, v5 2025 | advanced | Reinforcement learning fundamentals · Training agents (agentic RL) | The policy-gradient chapter and the LLM chapter. |
+| 🆕 [Mathematical Foundations of Reinforcement Learning](https://github.com/MathFoundationRL/Book-Mathematical-Foundation-of-Reinforcement-Learning) · **free** | Book | Shiyu Zhao · Springer / Tsinghua University Press, 2025 | intermediate | Reinforcement learning fundamentals | Ch. 1–3 and 9. |
 
 ### Safety, limits & the big picture
 
@@ -4451,8 +4990,8 @@ What can go wrong, what the field does not know yet, and how it got here.
 | --- | --- | --- | --- | --- | --- |
 | [Introduction to AI Safety, Ethics, and Society](https://www.aisafetybook.com/) · **free** | Book | Dan Hendrycks · CRC Press, 2025 | intro | Guardrails & safety training | The single-agent safety chapter. |
 | 🆕 [AI Safety Atlas](https://ai-safety-atlas.com/) · **free** | Guide | Markov Grey, Charbel-Raphaël Segerie et al. · open textbook, 2025, updated quarterly | intro | Mechanistic interpretability · Agent evaluation & reliability · Guardrails & safety training | The evaluations and interpretability chapters. |
-| [The Alignment Problem](https://brianchristian.org/the-alignment-problem/) | Book | Brian Christian · W. W. Norton, 2020 | intro | Reinforcement learning basics · Guardrails & safety training | Part II on agency reads as the backstory of reinforcement learning. |
-| [Why Machines Learn](https://anilananthaswamy.com/why-machines-learn) | Book | Anil Ananthaswamy · Dutton, 2024 | intro | Linear algebra & calculus · Classical models: linear, trees, SVMs · Backprop & autograd | Read before or beside a textbook, for the why. |
+| [The Alignment Problem](https://brianchristian.org/the-alignment-problem/) | Book | Brian Christian · W. W. Norton, 2020 | intro | Reinforcement learning fundamentals · Guardrails & safety training | Part II on agency reads as the backstory of reinforcement learning. |
+| [Why Machines Learn](https://anilananthaswamy.com/why-machines-learn) | Book | Anil Ananthaswamy · Dutton, 2024 | intro | Linear algebra, calculus & optimization · Trees, ensembles & tabular ML · Backprop & autograd | Read before or beside a textbook, for the why. |
 | [AI Snake Oil](https://press.princeton.edu/books/hardcover/9780691249131/ai-snake-oil) | Book | Narayanan & Kapoor · Princeton University Press, 2024 | intro | Benchmarks & contamination | The chapters on prediction and on why benchmark results mislead. |
 
 ### Repo tutorials & from-scratch builds
@@ -4473,7 +5012,7 @@ Runnable GitHub repositories and GPU/tensor puzzles that teach LLMs, kernels, se
 | 🆕 [TorchTitan: PyTorch-Native 4D Parallel Pretraining](https://github.com/pytorch/torchtitan) · **free** | Repo tutorial | PyTorch Team (Meta) · GitHub repo, 2024–26 | advanced | Distributed training & precision · A pretraining run, end to end · Quantization | Trace parallelize_llama.py to see composable 3D/4D parallelism in clean PyTorch. |
 | ★ [Triton Puzzles: Interactive GPU Kernel Exercises](https://github.com/gpu-mode/Triton-Puzzles) · **free** | Repo tutorial | Sasha Rush & GPU MODE · GitHub repo, 2024–26 | intermediate | GPU performance & the roofline · Kernels & FlashAttention | Solve puzzles 1–12 in order without peeking; use the built-in interpreter mode to debug. |
 | [GPU Puzzles: Learn CUDA Threading in 14 Exercises](https://github.com/srush/GPU-Puzzles) · **free** | Repo tutorial | Sasha Rush · GitHub repo, 2022–25 | intro | GPU performance & the roofline · Kernels & FlashAttention | Complete all 14 puzzles before opening PMPP or writing raw CUDA C++. |
-| [Tensor Puzzles: 21 PyTorch Broadcasting Exercises](https://github.com/srush/Tensor-Puzzles) · **free** | Repo tutorial | Sasha Rush · GitHub repo, 2022–25 | intro | Linear algebra & calculus · Backprop & autograd | Finish all 21 puzzles in one weekend. |
+| [Tensor Puzzles: 21 PyTorch Broadcasting Exercises](https://github.com/srush/Tensor-Puzzles) · **free** | Repo tutorial | Sasha Rush · GitHub repo, 2022–25 | intro | Linear algebra, calculus & optimization · Backprop & autograd | Finish all 21 puzzles in one weekend. |
 | 🆕 [GenAI_Agents: 64 Runnable Agent Tutorial Notebooks](https://github.com/NirDiamant/GenAI_Agents) · **free** | Repo tutorial | Nir Diamant · GitHub repo, 2024–26 | intro | Loop engineering · Structured output & function calling · Tool use & the agent loop · Multi-agent systems | Pick 3–4 patterns that match your use case; compare minimal Python vs graph implementations. |
 | ★ 🆕 [Stanford CS336 Assignments: LM, Triton, DDP & RL](https://github.com/stanford-cs336) · **free** | Repo tutorial | Stanford CS336 (Hashimoto & Liang) · GitHub org, 2025–26 | advanced | Tokenization · Distributed training & precision · RL with verifiable rewards & reasoning · Kernels & FlashAttention | Do A1 (BPE + Transformer) and A2 (FlashAttention-2 + DDP) with all pytest suites green. |
 | 🆕 [LeRobot: Open Robotics & VLA Training Tutorials](https://github.com/huggingface/lerobot) · **free** | Repo tutorial | Hugging Face · GitHub repo, 2024–26 | intermediate | Vision-language & omni models · World models & embodied agents (VLA) | Run the simulated PushT / ALOHA policy tutorial, then inspect the VLA training script. |
@@ -4485,9 +5024,9 @@ Side-by-side annotated paper implementations, visual architecture comparisons an
 
 | Title | Format | Authors · edition | Level | Covers | Where to start and stop |
 | --- | --- | --- | --- | --- | --- |
-| ★ [Annotated Deep Learning Paper Implementations](https://nn.labml.ai/) · **free** | Paper tutorial | labml.ai · open web guide, 2020–26 | intermediate | Optimisation & training stability · Deep generative models: VAE, GAN, diffusion · The Transformer · Modern block: RMSNorm, SwiGLU, GQA, MLA | Keep open beside any paper you read; start with Transformer, RoPE, LoRA and DDPM. |
+| ★ [Annotated Deep Learning Paper Implementations](https://nn.labml.ai/) · **free** | Paper tutorial | labml.ai · open web guide, 2020–26 | intermediate | Optimisation & training stability · Deep generative models: VAE, GAN, flows & diffusion · The Transformer · Modern block: RMSNorm, SwiGLU, GQA, MLA | Keep open beside any paper you read; start with Transformer, RoPE, LoRA and DDPM. |
 | [The Annotated S4](https://srush.github.io/annotated-s4/) · **free** | Paper tutorial | Sasha Rush & Sidd Karamcheti · web walkthrough, 2022 | advanced | Neural LMs, seq2seq & attention · Hybrid & sub-quadratic architectures | Read Parts 1–2 to unlock every Mamba, DeltaNet and hybrid architecture paper. |
-| [The Annotated Diffusion Model](https://huggingface.co/blog/annotated-diffusion) · **free** | Paper tutorial | Niels Rogge & Kashif Rasul (Hugging Face) · web walkthrough, 2022 | intermediate | Deep generative models: VAE, GAN, diffusion · Image & video generation in products | Read alongside the DDPM paper before moving to flow matching and DiT. |
+| [The Annotated Diffusion Model](https://huggingface.co/blog/annotated-diffusion) · **free** | Paper tutorial | Niels Rogge & Kashif Rasul (Hugging Face) · web walkthrough, 2022 | intermediate | Deep generative models: VAE, GAN, flows & diffusion · Image & video generation in products | Read alongside the DDPM paper before moving to flow matching and DiT. |
 | ★ 🆕 [The Big LLM Architecture Comparison](https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison) · **free** | Paper tutorial | Sebastian Raschka · Ahead of AI, 2025–26 | intermediate | Modern block: RMSNorm, SwiGLU, GQA, MLA · Position & long context · Mixture of experts · Hybrid & sub-quadratic architectures | Use as your visual cheat-sheet whenever a new open model report drops. |
 | 🆕 [Understanding Reasoning LLMs](https://magazine.sebastianraschka.com/p/understanding-reasoning-llms) · **free** | Paper tutorial | Sebastian Raschka · Ahead of AI, 2025–26 | intro | RL with verifiable rewards & reasoning · Distillation & small models · Decoding, sampling & speculation | Read before diving into DeepSeek-R1, DAPO and GSPO. |
 | 🆕 [Deep (Learning) Focus: Frontier Paper Walkthroughs](https://cameronrwolfe.substack.com/) · **free** | Paper tutorial | Cameron R. Wolfe · Substack monograph series, 2023–26 | intermediate | RL with verifiable rewards & reasoning · Training agents (agentic RL) · In-context learning & emergence · Context engineering | Read the monograph for the paper cluster you are studying. |
@@ -4502,13 +5041,13 @@ Continuously updated engineering guides, interactive documentation tutorials and
 | ★ 🆕 [Hugging Face Smol Course: Hands-On Post-Training](https://github.com/huggingface/smol-course) · **free** | Tutorial | Hugging Face · GitHub tutorial course, 2025–26 | intro | Instruction tuning (SFT) · Preference alignment: RLHF, DPO · Parameter-efficient fine-tuning · Quantization | Complete modules 1–4 end to end on a 1B–3B model. |
 | 🆕 [Hugging Face MCP Course (with Anthropic)](https://huggingface.co/learn/mcp-course/unit0/introduction) · **free** | Tutorial | Hugging Face & Anthropic · interactive course, 2025–26 | intro | Structured output & function calling · Tool use & the agent loop · Protocols & skills: MCP, A2A | Units 1–3, building and deploying one real MCP server. |
 | 🆕 [Hugging Face AI Agents Course](https://huggingface.co/learn/agents-course/unit0/introduction) · **free** | Tutorial | Hugging Face · interactive course, 2025–26 | intro | Harness engineering · Tool use & the agent loop · Agent evaluation & reliability | Unit 1 (fundamentals), Unit 2 (frameworks) and the final GAIA evaluation unit. |
-| [Hugging Face Diffusion Models Class](https://github.com/huggingface/diffusion-models-class) · **free** | Tutorial | Hugging Face · GitHub tutorial course, 2023–25 | intro | Deep generative models: VAE, GAN, diffusion · Image & video generation in products · Diffusion language models | Units 1–2 for from-scratch diffusion + guidance; Units 3–4 for Stable Diffusion. |
+| [Hugging Face Diffusion Models Class](https://github.com/huggingface/diffusion-models-class) · **free** | Tutorial | Hugging Face · GitHub tutorial course, 2023–25 | intro | Deep generative models: VAE, GAN, flows & diffusion · Image & video generation in products · Diffusion language models | Units 1–2 for from-scratch diffusion + guidance; Units 3–4 for Stable Diffusion. |
 | 🆕 [Unsloth RL & GRPO Fine-Tuning Playbook](https://unsloth.ai/docs/get-started/reinforcement-learning-rl-guide) · **free** | Playbook | Unsloth AI · living docs & notebooks, 2025–26 | intro | RL with verifiable rewards & reasoning · Parameter-efficient fine-tuning · Local & on-device LLM apps | Follow the reward-function design section and run one 1.5B–7B GRPO notebook. |
 | ★ 🆕 [Modal GPU Glossary & Performance Guide](https://modal.com/gpu-glossary) · **free** | Guide | Modal · living reference guide, 2025–26 | intro | GPU performance & the roofline · Kernels & FlashAttention · Memory maths & the KV cache | Read the Device Hardware and Programming Model sections front to back; bookmark the rest. |
 | [Triton Official Kernel Tutorials](https://triton-lang.org/main/getting-started/tutorials/index.html) · **free** | Tutorial | OpenAI / Triton Team · official tutorials, 2024–26 | intermediate | GPU performance & the roofline · Kernels & FlashAttention | Run and modify tutorials 01–06; benchmark each against PyTorch eager and torch.compile. |
 | 🆕 [DSPy Interactive Tutorials](https://dspy.ai/tutorials/) · **free** | Tutorial | Stanford NLP / DSPy Team · living tutorials, 2025–26 | intro | Prompt engineering · Context engineering · RAG pipelines · Evaluating coding agents | Work through the RAG, ReAct agent and MIPROv2/GEPA optimiser tutorials. |
 | 🆕 [Agent Skills Specification & Authoring Guide](https://agentskills.io/home) · **free** | Guide | Agent Skills Open Standard · living spec & guide, 2025–26 | intro | Context engineering · Harness engineering · Protocols & skills: MCP, A2A | Read the specification and author one real reusable skill for your own repo. |
-| ★ [ARENA 3.0: Transformers, RL & Interpretability Tutorials](https://www.arena.education/) · **free** | Tutorial | Callum McDougall & ARENA Team · interactive curriculum, 2024–26 | intermediate | Reinforcement learning basics · The Transformer · Mechanistic interpretability · Guardrails & safety training | Chapter 1 (Transformers & Mechanistic Interpretability) is the gold-standard hands-on tutorial. |
+| ★ [ARENA 3.0: Transformers, RL & Interpretability Tutorials](https://www.arena.education/) · **free** | Tutorial | Callum McDougall & ARENA Team · interactive curriculum, 2024–26 | intermediate | Reinforcement learning fundamentals · The Transformer · Mechanistic interpretability · Guardrails & safety training | Chapter 1 (Transformers & Mechanistic Interpretability) is the gold-standard hands-on tutorial. |
 | 🆕 [Chroma Context Rot Research & Long-Context Guide](https://www.trychroma.com/research/context-rot) · **free** | Guide | Chroma Research · interactive research guide, 2025–26 | intro | Position & long context · Context engineering · RAG pipelines | Read the interactive charts and apply the findings to your chunking and compaction budgets. |
 
 ## Guides and feeds
@@ -4548,9 +5087,9 @@ Teachers who publish outside a university timetable.
 
 | Source | By · when | Covers | Where to stop |
 | --- | --- | --- | --- |
-| ★ [3Blue1Brown · Neural Networks & Essence of Calculus](https://www.3blue1brown.com/topics/neural-networks) | Grant Sanderson · 2016–2025 | Linear algebra & calculus · Backprop & autograd · The Transformer | The neural-network series. |
-| [StatQuest with Josh Starmer](https://statquest.org/video-index/) | Josh Starmer · 2016–2026 | Probability, information & loss · Classical models: linear, trees, SVMs · Generalisation & evaluation basics · Backprop & autograd | The video for the method you are about to use. |
-| [Welch Labs](https://www.youtube.com/@WelchLabs) | Stephen Welch · 2024–2026 | Generalisation & evaluation basics · Core architectures: MLP, CNN, RNN, residual · Deep generative models: VAE, GAN, diffusion · Mechanistic interpretability | The AlexNet and the double-descent videos. |
+| ★ [3Blue1Brown · Neural Networks & Essence of Calculus](https://www.3blue1brown.com/topics/neural-networks) | Grant Sanderson · 2016–2025 | Linear algebra, calculus & optimization · Backprop & autograd · The Transformer | The neural-network series. |
+| [StatQuest with Josh Starmer](https://statquest.org/video-index/) | Josh Starmer · 2016–2026 | Probability, information & loss · Model selection, calibration & evaluation · Trees, ensembles & tabular ML · Backprop & autograd | The video for the method you are about to use. |
+| [Welch Labs](https://www.youtube.com/@WelchLabs) | Stephen Welch · 2024–2026 | Model selection, calibration & evaluation · Core architectures: MLP, CNN, RNN, residual · Deep generative models: VAE, GAN, flows & diffusion · Mechanistic interpretability | The AlexNet and the double-descent videos. |
 | [Umar Jamil · papers coded from scratch](https://www.youtube.com/@umarjamilai) | Umar Jamil · 2023–2025 | The Transformer · Position & long context · Preference alignment: RLHF, DPO · Parameter-efficient fine-tuning · Memory maths & the KV cache · Quantization · Vision-language & omni models | The LLaMA-from-scratch video. |
 | [Yannic Kilcher · paper walkthroughs](https://www.youtube.com/@YannicKilcher) | Yannic Kilcher · 2019–2026 | The Transformer · Pretrain-then-finetune: BERT, GPT, T5 · Vision-language & omni models | Search the channel for the paper you are reading. |
 
@@ -4560,13 +5099,13 @@ Free courses on how models are built and trained.
 
 | Source | By · when | Covers | Where to stop |
 | --- | --- | --- | --- |
-| [Hugging Face · LLM Course · Agents Course · smol course · Deep RL Course](https://huggingface.co/learn) | Hugging Face · updated 2026 | Reinforcement learning basics · Instruction tuning (SFT) · Tool use & the agent loop · Agent frameworks & SDKs · Protocols & skills: MCP, A2A | The Agents Course and the fine-tuning units. |
+| [Hugging Face · LLM Course · Agents Course · smol course · Deep RL Course](https://huggingface.co/learn) | Hugging Face · updated 2026 | Reinforcement learning fundamentals · Deep RL: DQN, PPO, actor-critic & AlphaZero · Instruction tuning (SFT) · Tool use & the agent loop · Agent frameworks & SDKs · Protocols & skills: MCP, A2A | The Agents Course and the fine-tuning units. |
 | [Labonne · LLM Course (GitHub)](https://github.com/mlabonne/llm-course) | Maxime Labonne · updated 2026 | Parameter-efficient fine-tuning | Use as a checklist against this map. |
 | [fast.ai · Practical Deep Learning for Coders](https://course.fast.ai/) | Jeremy Howard · 2022 | Core architectures: MLP, CNN, RNN, residual | Part 1 if bottom-up is not working for you. |
 | [GPU MODE lectures · Modal GPU Glossary](https://github.com/gpu-mode/lectures) | GPU MODE community · 2024–2026 | GPU performance & the roofline · Kernels & FlashAttention | The Triton and FlashAttention lectures. |
-| [Andrew Ng · Machine Learning and Deep Learning Specializations](https://www.deeplearning.ai/courses/machine-learning-specialization/) | Andrew Ng (DeepLearning.AI · Stanford Online) · 2021–2022 editions | Classical models: linear, trees, SVMs · Generalisation & evaluation basics · Backprop & autograd · Optimisation & training stability | The ML Specialization if you are new; skip if CS229 notes read easily. |
+| [Andrew Ng · Machine Learning and Deep Learning Specializations](https://www.deeplearning.ai/courses/machine-learning-specialization/) | Andrew Ng (DeepLearning.AI · Stanford Online) · 2021–2022 editions | Model selection, calibration & evaluation · Trees, ensembles & tabular ML · Backprop & autograd · Optimisation & training stability | The ML Specialization if you are new; skip if CS229 notes read easily. |
 | [Lena Voita · NLP Course \| For You](https://lena-voita.github.io/nlp_course.html) | Lena Voita · 2020–2023 | Statistical LMs & perplexity · Embeddings & vector spaces · Neural LMs, seq2seq & attention · Pretrain-then-finetune: BERT, GPT, T5 | The seq2seq-and-attention chapter. |
-| [OpenAI · Spinning Up in Deep RL](https://spinningup.openai.com/) | Joshua Achiam · 2018 | Reinforcement learning basics | Parts 1–3 of the introduction and the PPO page. |
+| [OpenAI · Spinning Up in Deep RL](https://spinningup.openai.com/) | Joshua Achiam · 2018 | Reinforcement learning fundamentals | Parts 1–3 of the introduction and the PPO page. |
 | 🆕 [Hugging Face · Audio Course](https://huggingface.co/learn/audio-course/) | Hugging Face · 2023 | Speech-to-text (ASR) · Text-to-speech & voice design | Units 5 and 6. |
 
 ### Open courses & repos · Building with LLMs
@@ -4627,7 +5166,7 @@ Hands-on programmes for looking inside models and making them safe.
 
 | Source | By · when | Covers | Where to stop |
 | --- | --- | --- | --- |
-| ★ [ARENA · Alignment Research Engineer Accelerator](https://github.com/callummcdougall/ARENA_3.0) | Callum McDougall and the ARENA team · version 3.0, 2024–2026 | Reinforcement learning basics · The Transformer · Mechanistic interpretability · Guardrails & safety training | Chapter 1, sections 1.1 and 1.2. |
+| ★ [ARENA · Alignment Research Engineer Accelerator](https://github.com/callummcdougall/ARENA_3.0) | Callum McDougall and the ARENA team · version 3.0, 2024–2026 | Reinforcement learning fundamentals · The Transformer · Mechanistic interpretability · Guardrails & safety training | Chapter 1, sections 1.1 and 1.2. |
 | [Neel Nanda · mechanistic interpretability guides](https://www.neelnanda.io/mechanistic-interpretability/getting-started) | Neel Nanda · 2022–2025 | Mechanistic interpretability | The getting-started guide, then the annotated paper list. |
 | [BlueDot Impact · AI safety courses](https://bluedot.org/) | BlueDot Impact · 2022–2026 | Mechanistic interpretability · Guardrails & safety training | The technical AI safety syllabus, as a reading list. |
 
@@ -4652,7 +5191,7 @@ What people who ship these systems wrote down.
 | --- | --- | --- | --- |
 | ★ [Anthropic · engineering essays & API docs](https://www.anthropic.com/engineering) | Anthropic · 2024–2026 | Graph engineering · Structured output & function calling · Routing, caching & the gateway · Ingestion, chunking & vector databases · Search & retrieval · RAG pipelines · Query understanding & agentic RAG · Document AI & multimodal RAG · Tool use & the agent loop · Agent frameworks & SDKs · Workflow patterns, durable execution & human-in-the-loop · Planning & reasoning in agents · Agent memory · Protocols & skills: MCP, A2A · Multi-agent systems · Deep research & self-improving agents · Customer support & service agents · Agent evaluation & reliability · Cost, unit economics & model lifecycle | One essay per question. |
 | ★ [Husain & Shankar · Evals FAQ, LLM-as-judge, AI Evals course](https://hamel.dev/blog/posts/evals-faq/) | Hamel Husain & Shreya Shankar · 2024–2026 | Evaluating RAG · Data flywheels, HITL & continuous improvement · Legal, contract & compliance AI · Error analysis & LLM judges | The FAQ and the judge post. |
-| [Eugene Yan · Patterns for Building LLM-based Systems](https://eugeneyan.com/writing/llm-patterns/) | Eugene Yan · 2023 | Classical models: linear, trees, SVMs · Structured output & function calling · Routing, caching & the gateway · Prompt, RAG or fine-tune? Adapting a model to your product · AI product & UX: streaming, generative UI, trust · Search, recommendations & conversational commerce · Guardrails & safety training | Read once; return to the pattern you need. |
+| [Eugene Yan · Patterns for Building LLM-based Systems](https://eugeneyan.com/writing/llm-patterns/) | Eugene Yan · 2023 | Trees, ensembles & tabular ML · Structured output & function calling · Routing, caching & the gateway · Prompt, RAG or fine-tune? Adapting a model to your product · AI product & UX: streaming, generative UI, trust · Search, recommendations & conversational commerce · Guardrails & safety training | Read once; return to the pattern you need. |
 | [Horace He · Making DL go brrrr · Kipply · inference arithmetic · EleutherAI · Transformer math](https://horace.io/brrr_intro.html) | Horace He · Kipply · EleutherAI · 2022–2023 | Scaling laws & compute budgets · GPU performance & the roofline · Memory maths & the KV cache | All three, in that order. |
 | [Ahmad Osman · LLMs 101, GPU Memory Math, Memory Bandwidth, Step-by-Step LLM Projects](https://x.com/TheAhmadOsman/status/2057590224729911346) | Ahmad Osman · 2026 | Tokenization · Memory maths & the KV cache · Cost, unit economics & model lifecycle | GPU Memory Math. |
 | [vLLM 0.32 · SGLang · TensorRT-LLM · Dynamo · llama.cpp](https://docs.vllm.ai) | vLLM, SGLang and NVIDIA projects · 2026 | Serving: batching, paging, prefix caching · Quantization · Local & on-device LLM apps | The architecture overview and the flags you set. |
@@ -4707,7 +5246,7 @@ How to stay current without reading everything.
 
 | Source | By · when | Covers | Where to stop |
 | --- | --- | --- | --- |
-| [Lilian Weng · Lil'Log](https://lilianweng.github.io/) | Lilian Weng · 2017–2026 | Deep generative models: VAE, GAN, diffusion · Planning & reasoning in agents · Agent memory | The survey for the topic in front of you. |
+| [Lilian Weng · Lil'Log](https://lilianweng.github.io/) | Lilian Weng · 2017–2026 | Deep generative models: VAE, GAN, flows & diffusion · Planning & reasoning in agents · Agent memory | The survey for the topic in front of you. |
 | [Raschka · Ahead of AI (LLM research lists, architecture comparisons)](https://magazine.sebastianraschka.com/) | Sebastian Raschka · weekly | Modern block: RMSNorm, SwiGLU, GQA, MLA · Hybrid & sub-quadratic architectures · Diffusion language models · Continual learning & test-time training | The yearly paper list. |
 | [Lambert · Interconnects](https://www.interconnects.ai/) | Nathan Lambert · weekly | Preference alignment: RLHF, DPO | Posts on RLVR and open recipes. |
 | ★ [swyx & Alessio · Latent Space](https://www.latent.space/) | swyx & Alessio Fanelli · weekly | Context engineering · Real-time voice agents | The weekly AINews summary. |

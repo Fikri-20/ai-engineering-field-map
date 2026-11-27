@@ -1,0 +1,605 @@
+"""Expanded authoritative foundations for ML, Deep Learning, and Language Models (v3).
+
+Authoritative taxonomic bases:
+  - Machine Learning: Murphy (Probabilistic ML, 2022-23), Bishop (PRML), Hastie-Tibshirani-Friedman (ESL),
+    Shalev-Shwartz & Ben-David (UML), Sutton & Barto (RL, 2nd ed.), Pearl (Causality) + 2025-26 TabPFN v2
+  - Deep Learning: Goodfellow-Bengio-Courville (DL), Prince (UDL, 2023-26), Bishop & Bishop (DL, 2024),
+    Bronstein et al. (Geometric DL) + 2025-26 Muon, JEPA/DINOv3 & flow matching
+  - Language Models: Jurafsky & Martin (SLP3, 2026), Eisenstein (NLP), Vaswani et al. (2017)
+
+Merged into map_data by build_map.py without altering existing topic IDs.
+"""
+
+
+def topic(id, dom, name, tier, q, know, pre, core, more=(), res=(), now="", stage=None, group=None):
+    return dict(id=id, dom=dom, stage=stage, group=group, rung=None, era=None, unit=None,
+                name=name, tier=tier, q=q, know=know, now=now, pre=list(pre),
+                core=list(core), more=list(more), res=list(res), wk=[], ch=[])
+
+
+# Authoritative taxonomy anchors per domain (rendered in domain headers and RESOURCE-MAP.md)
+DOMAIN_BASES = {
+    "ml": dict(
+        base="Murphy (Probabilistic ML, 2022–23) · Bishop (PRML) · Hastie–Tibshirani–Friedman (ESL) · Shalev-Shwartz & Ben-David (UML) · Sutton & Barto (RL) · Pearl (Causality)",
+        additive="Tabular foundation models (TabPFN v2), conformal prediction & modern double descent",
+        stages=[
+            ("math", "Foundations & theory", "Maths, loss & generalization"),
+            ("sup", "Supervised learning", "Predicting labels & values"),
+            ("unsup", "Unsupervised & probabilistic", "Structure, latents & uncertainty"),
+            ("seq", "Sequential, causal & time", "Decisions, interventions & dynamics"),
+        ],
+    ),
+    "dl": dict(
+        base="Goodfellow, Bengio & Courville (Deep Learning) · Prince (UDL, 2023–26) · Bishop & Bishop (DL, 2024) · Bronstein et al. (Geometric DL)",
+        additive="Muon orthogonalized optimizers, JEPA / DINOv3 self-supervision & rectified flow matching",
+        stages=[
+            ("mech", "Mechanics & theory", "Gradients, stability & scaling geometry"),
+            ("arch", "Architectures & modalities", "Grids, sequences, vision, 3D & graphs"),
+            ("paradigm", "Self-supervision, generation & control", "SSL, generative models & deep RL"),
+        ],
+    ),
+    "lm": dict(
+        base="Jurafsky & Martin (Speech & Language Processing, 3rd ed. 2026) · Eisenstein (Intro to NLP) · Vaswani et al. (2017)",
+        additive="Modern multilingual tokenization & dense retrieval embedding geometry",
+        stages=[
+            ("classic", "Classical NLP & lexical IR", "Linguistics, BM25 & n-grams"),
+            ("repr", "Distributional & recurrent", "Word vectors, seq2seq & attention"),
+            ("trans", "Transformers & pretraining", "Self-attention, transfer & NLP tasks"),
+        ],
+    ),
+    "llm": dict(
+        base="Stanford CS336 (Liang & Hashimoto) · Zhao et al. (Survey of LLMs, 2303.18223) · Raschka (Build an LLM / Reasoning)",
+        additive="MoE + conditional memory (Engram), RLVR/GSPO, FlashAttention-4 & linear-attention hybrids",
+    ),
+    "ladder": dict(
+        base="Schulhoff et al. (The Prompt Report) · Anthropic (Context Engineering, 2025) · OpenAI (Harness Engineering, 2026) · Osmani/Cherny (Loop Engineering, 2026) · Graph Engineering Survey (2026)",
+        additive="Five-rung abstraction ladder from single prompt calls to coordinated agent graphs",
+    ),
+    "app": dict(
+        base="Huyen (AI Engineering, O'Reilly 2025) · Anthropic (Building Effective Agents) · Weng (LLM Powered Autonomous Agents)",
+        additive="2026–27 autonomous coding/OS agents, enterprise verticals, neural worlds & agentic commerce",
+    ),
+    "x": dict(
+        base="Liang et al. (HELM) · OWASP Top 10 for LLM Apps (2026) · NIST AI RMF / EU AI Act · Sculley et al. (Hidden Technical Debt) · Huyen (Designing ML Systems)",
+        additive="Live agentic benchmarks, indirect injection defences (CaMeL) & LLM cost telemetry",
+    ),
+    "front": dict(
+        base="2025–26 frontier surveys & landmark papers (Native Omni, Discrete Diffusion LMs, World Models/VLA, Automated Discovery, Continual/TTT)",
+        additive="Test-time weight updates, generalist simulators (Cosmos 3) & open-ended scientific search",
+    ),
+}
+
+# Stage assignments & refined metadata for existing ML/DL/LM topics
+EXISTING_UPDATES = {
+    # ML
+    "linalg": dict(stage="math", name="Linear algebra, calculus & optimization"),
+    "mlmath": dict(stage="math"),
+    "generalise": dict(stage="math", name="Model selection, calibration & evaluation"),
+    "mlmodels": dict(
+        stage="sup",
+        name="Trees, ensembles & tabular ML",
+        tier="core",
+        q="Why do gradient-boosted trees — and now tabular foundation models — still dominate structured data?",
+        know="You can build and tune Random Forests, XGBoost/LightGBM/CatBoost, and know when TabPFN v2 beats hand-tuned GBDTs.",
+        now="TabPFN v2 (Nature 2025) brought in-context tabular foundation models to small/medium datasets, competing directly with tuned XGBoost and CatBoost.",
+    ),
+    "rlbasics": dict(stage="seq", name="Reinforcement learning fundamentals"),
+    # DL
+    "autograd": dict(stage="mech"),
+    "optim": dict(stage="mech"),
+    "dlarchs": dict(stage="arch", tier="core"),
+    "genmodels": dict(stage="paradigm", name="Deep generative models: VAE, GAN, flows & diffusion"),
+    # LM
+    "ngram": dict(stage="classic"),
+    "embed": dict(stage="repr"),
+    "seqmodel": dict(stage="repr"),
+    "attention": dict(stage="trans"),
+    "pretrainft": dict(stage="trans"),
+}
+
+# Order inside ML, DL, LM so tiles read logically left-to-right / top-to-bottom within stages
+STAGE_TOPIC_ORDER = {
+    "ml": [
+        "linalg", "mlmath", "slt", "generalise",
+        "linmodels", "kernels", "mlmodels", "features",
+        "clustering", "dimred", "bayesml",
+        "rlbasics", "bandits", "causal", "timeseries",
+    ],
+    "dl": [
+        "autograd", "optim", "dltheory",
+        "dlarchs", "cvarchs", "gnn",
+        "ssl", "genmodels", "deeprl",
+    ],
+    "lm": [
+        "nlpclassic", "ngram",
+        "embed", "seqmodel",
+        "attention", "pretrainft", "nlptasks",
+    ],
+}
+
+# 17 new foundational topics (10 ML, 5 DL, 2 LM)
+NEW_TOPICS = [
+    # ── Machine Learning: Foundations & Theory ─────────────────────────────
+    topic(
+        id="slt", dom="ml", stage="math", name="Statistical learning theory & double descent", tier="working",
+        q="When — and why — does a model trained on finite samples generalize to unseen data?",
+        know="You can explain ERM, bias–variance, VC dimension / Rademacher complexity, L1/L2 regularization, and why overparameterized models exhibit double descent.",
+        pre=["mlmath", "linalg"],
+        core=["pac-1984", "doubledescent-2019"],
+        more=["vapnik-1971", "lasso-1996"],
+        now="Classical bias–variance governs small tabular models; implicit regularization, benign overfitting, and double descent explain why huge neural nets generalize.",
+        res=[
+            ("uml", "Part I · Foundations (PAC, VC, Rademacher)", "The rigorous theory textbook"),
+            ("esl", "Ch. 7 · Model assessment & bias–variance", "Classical statistical frame"),
+            ("udl", "Ch. 8–9 · Double descent & regularization", "Bridges classical and deep learning"),
+            ("caltech-cs156", "VC dimension & generalization lectures", "Crystal-clear derivation"),
+        ],
+    ),
+    # ── Machine Learning: Supervised Learning ──────────────────────────────
+    topic(
+        id="linmodels", dom="ml", stage="sup", name="Linear & generalized linear models", tier="core",
+        q="How far do linear hypotheses, link functions, and shrinkage penalties take you?",
+        know="You can derive OLS, Ridge, Lasso, logistic regression, and softmax GLMs — and diagnose collinearity and feature scaling.",
+        pre=["linalg", "mlmath"],
+        core=["lasso-1996"],
+        more=["glm-1972"],
+        res=[
+            ("islr", "Ch. 3–4 & 6 · Linear, logistic & shrinkage", "Clear applied treatment"),
+            ("pml1", "Ch. 10–12 · Logistic, linear & GLMs", "Probabilistic view"),
+            ("cs229", "Supervised learning & GLMs lectures", "The classic derivation"),
+        ],
+    ),
+    topic(
+        id="kernels", dom="ml", stage="sup", name="Kernel methods, SVMs & Gaussian processes", tier="working",
+        q="How do you learn nonlinear decision boundaries and calibrated uncertainty in infinite-dimensional feature spaces?",
+        know="You can explain the kernel trick, max-margin SVMs, RKHS, and Gaussian process posterior mean and variance.",
+        pre=["linmodels", "slt"],
+        core=["svm-1995", "gpml-2006"],
+        more=["kernel-pca-1998"],
+        res=[
+            ("prml", "Ch. 6–7 · Kernel methods & sparse kernel machines", "Bishop's canonical treatment"),
+            ("pml1", "Ch. 17 · Kernel methods & GPs", "Modern probabilistic treatment"),
+            ("cs229", "SVMs & kernels notes", "Dual problem and Mercer's theorem"),
+        ],
+    ),
+    topic(
+        id="features", dom="ml", stage="sup", name="Feature engineering, data & explainability", tier="working",
+        q="How do you turn messy real-world tables into signal — and explain individual predictions?",
+        know="You can handle missingness, leakage, class imbalance, target encoding, and audit feature attributions with SHAP and permutation importance.",
+        pre=["mlmodels", "generalise"],
+        core=["shap-2017", "lime-2016"],
+        more=["smote-2002"],
+        res=[
+            ("molnar", "SHAP, LIME & permutation importance chapters", "The interpretability reference"),
+            ("geron", "Ch. 2–3 · End-to-end ML & pipelines", "Practical scikit-learn workflow"),
+            ("huyen-dmls", "Ch. 5 · Feature engineering & data leakage", "Production perspective"),
+        ],
+    ),
+    # ── Machine Learning: Unsupervised & Probabilistic ─────────────────────
+    topic(
+        id="clustering", dom="ml", stage="unsup", name="Clustering, mixture models & EM", tier="working",
+        q="How do you discover groups and latent sub-populations without labels?",
+        know="You can implement k-means and Gaussian Mixture Models via Expectation–Maximization, and choose between centroid, density (DBSCAN), and hierarchical methods.",
+        pre=["mlmath", "linalg"],
+        core=["em-1977", "dbscan-1996"],
+        more=["kmeanspp-2007"],
+        res=[
+            ("prml", "Ch. 9 · Mixture models and EM", "The clearest derivation of EM"),
+            ("pml1", "Ch. 21 · Clustering", "K-means, hierarchical, GMMs"),
+            ("esl", "Ch. 14 · Unsupervised learning", "Statistical perspective"),
+        ],
+    ),
+    topic(
+        id="dimred", dom="ml", stage="unsup", name="Dimensionality reduction & manifold learning", tier="working",
+        q="How do you compress high-dimensional data while preserving variance or local geometry?",
+        know="You can derive PCA via SVD, contrast linear projections (PCA, ICA, NMF) with nonlinear neighborhood embeddings (t-SNE, UMAP), and avoid projection myths.",
+        pre=["linalg", "mlmath"],
+        core=["tsne-2008", "umap-2018"],
+        more=["nmf-1999", "kernel-pca-1998"],
+        res=[
+            ("mml", "Ch. 10 · Dimensionality reduction with PCA", "Clean geometric derivation"),
+            ("pml1", "Ch. 20 · Dimensionality reduction", "PCA, factor analysis, t-SNE, UMAP"),
+            ("islr", "Ch. 12 · Unsupervised learning & PCA", "Applied intuition"),
+        ],
+    ),
+    topic(
+        id="bayesml", dom="ml", stage="unsup", name="Bayesian inference, graphical models & MCMC", tier="deep",
+        q="How do you represent structured dependencies and infer intractable posteriors?",
+        know="You can read Bayesian networks and factor graphs, explain the ELBO in variational inference, and contrast HMC/NUTS sampling with amortized VI.",
+        pre=["mlmath", "clustering"],
+        core=["vi-review-2017", "nuts-2014"],
+        more=["pearl-bp-1988", "lda-2003"],
+        res=[
+            ("prml", "Ch. 8 & 10–11 · Graphical models, VI & sampling", "Bishop's gold standard"),
+            ("pml2", "Part II · Inference (VI, MCMC, HMC)", "Modern probabilistic inference"),
+            ("mackay", "Part IV · Monte Carlo & variational methods", "Deep intuition"),
+        ],
+    ),
+    # ── Machine Learning: Sequential, Causal & Time ────────────────────────
+    topic(
+        id="bandits", dom="ml", stage="seq", name="Bandits, exploration & Bayesian optimization", tier="working",
+        q="How do you balance exploring unknown options with exploiting the best one found so far?",
+        know="You can implement ε-greedy, UCB, Thompson sampling, and contextual bandits, and use Gaussian-process Bayesian optimization for expensive black-box tuning.",
+        pre=["mlmath", "kernels"],
+        core=["ucb-2002", "linucb-2010"],
+        more=["bayesopt-2012"],
+        res=[
+            ("suttonbarto", "Ch. 2 · Multi-armed bandits", "Essential starting point"),
+            ("pml2", "Ch. 34 · Bandits & Bayesian optimization", "Unified modern view"),
+            ("cs234", "Exploration & bandits lectures", "Regret bounds and algorithms"),
+        ],
+    ),
+    topic(
+        id="causal", dom="ml", stage="seq", name="Causal inference, DAGs & counterfactuals", tier="deep",
+        q="When does correlation fail, and how do you estimate what happens if you intervene?",
+        know="You can draw a causal DAG, apply the backdoor criterion, distinguish ATE from CATE, and run Double/Debiased ML or difference-in-differences.",
+        pre=["mlmath", "linmodels"],
+        core=["pearl-causal-1995", "dml-2018"],
+        more=["double-robust-1994"],
+        res=[
+            ("pml2", "Ch. 36 · Causality", "SCM, do-calculus & uplift"),
+            ("ppa", "Causality & feedback chapters", "ML-native causal reasoning"),
+            ("cs229", "Causal & counterfactual discussions", "Applied framing"),
+        ],
+    ),
+    topic(
+        id="timeseries", dom="ml", stage="seq", name="Time series, state spaces & forecasting", tier="working",
+        q="How do you model temporal autocorrelation, seasonality, regimes, and anomalies without leaking future data?",
+        know="You can build rolling-origin backtests, state-space / Kalman and ARIMA baselines, GBDT lag models, and evaluate probabilistic time-series foundation models.",
+        pre=["linmodels", "generalise"],
+        core=["kalman-1960", "chronos-2024"],
+        more=["timesfm-2024"],
+        now="Zero-shot time-series foundation models (Chronos, TimesFM, Moirai) now rival tuned statistical & GBDT forecasters on cold-start series — always benchmark against seasonal naive.",
+        res=[
+            ("pml2", "Ch. 8–9 · State-space models & HMMs/Kalman", "Probabilistic temporal models"),
+            ("geron", "Time-series forecasting chapters", "Practical backtesting"),
+            ("esl", "Time-ordered validation notes", "Avoiding temporal leakage"),
+        ],
+    ),
+
+    # ── Deep Learning: Mechanics & Theory ──────────────────────────────────
+    topic(
+        id="dltheory", dom="dl", stage="mech", name="Deep learning theory: NTK, μP & feature learning", tier="deep",
+        q="Why do overparameterized deep networks optimize smoothly and transfer hyperparameters across widths?",
+        know="You can contrast lazy (NTK) vs rich feature-learning regimes, explain Maximal Update Parametrization (μP), and trace loss-landscape geometry.",
+        pre=["optim", "slt"],
+        core=["ntk-2018", "mup-2022"],
+        more=["lottery-2018"],
+        now="μP and its extensions are standard in frontier pretraining to transfer learning rates from cheap proxy models to 100B+ runs without sweeping at scale.",
+        res=[
+            ("pdlt", "The whole book", "Effective theory of deep networks"),
+            ("udl", "Ch. 20 · Why does deep learning work?", "Accessible synthesis"),
+            ("cs336", "Scaling & μP hyperparameter transfer notes", "Practical LLM use"),
+        ],
+    ),
+    # ── Deep Learning: Architectures & Modalities ──────────────────────────
+    topic(
+        id="cvarchs", dom="dl", stage="arch", name="Computer vision & 3D: ViT, detection, SAM & 3DGS", tier="working",
+        q="How do neural architectures localize objects, segment anything, and reconstruct 3D scenes?",
+        know="You can contrast CNN vs Vision Transformer backbones, explain anchor/DETR detection, promptable segmentation (SAM), and NeRF vs 3D Gaussian Splatting.",
+        pre=["dlarchs", "attention"],
+        core=["vit-2020", "sam-2023"],
+        more=["maskrcnn-2017", "detr-2020", "nerf-2020", "3dgs-2023"],
+        now="Vision Transformers (ViT/DINOv3) and promptable foundation segmenters (SAM 2/3) unify 2D/video perception, while 3D Gaussian Splatting dominates real-time 3D scene reconstruction.",
+        res=[
+            ("focv", "Detection, segmentation & 3D chapters", "Modern MIT vision textbook"),
+            ("cs231n", "Detection, segmentation, ViT & 3D lectures", "Canonical CV course"),
+            ("eecs498", "Object detection & vision transformer lectures", "Step-by-step code"),
+        ],
+    ),
+    topic(
+        id="gnn", dom="dl", stage="arch", name="Graph neural networks & geometric deep learning", tier="deep",
+        q="How do you generalize convolutions and symmetries to graphs, molecules, and manifolds?",
+        know="You can write message-passing layers (GCN, GAT, MPNN), explain oversmoothing and 1-WL expressivity limits, and state why SE(3) equivariance matters for 3D science.",
+        pre=["dlarchs", "linalg"],
+        core=["gcn-2017", "geomdl-2021"],
+        more=["gat-2018", "mpnn-2017"],
+        res=[
+            ("bishop", "Ch. 13 · Graph neural networks", "Clean textbook intro"),
+            ("udl", "Ch. 13 · Graph neural networks", "Visual diagrams"),
+            ("ox-geodl", "Geometric Deep Learning lectures", "Bronstein's Oxford/Proto-book course"),
+        ],
+    ),
+    # ── Deep Learning: Representation, Generation & Control ────────────────
+    topic(
+        id="ssl", dom="dl", stage="paradigm", name="Self-supervised & contrastive learning", tier="working",
+        q="How do models learn general visual and multimodal representations without human labels?",
+        know="You can contrast contrastive learning (SimCLR/CLIP), masked modeling (MAE), self-distillation (DINO), and joint-embedding predictive architectures (JEPA).",
+        pre=["dlarchs", "optim"],
+        core=["simclr-2020", "mae-2021"],
+        more=["dinov2-2023", "dinov3-2025", "jepa-2022"],
+        now="DINOv2/v3 and V-JEPA 2 show frozen self-supervised visual encoders outperform supervised backbones across depth, segmentation, robotics, and world modeling.",
+        res=[
+            ("mit-6s978", "Self-supervised visual learning lectures", "Kaiming He's perspective"),
+            ("ucb-cs294-158", "Self-supervised & representation lectures", "Deep unsupervised learning"),
+            ("focv", "Self-supervised representation chapter", "Textbook treatment"),
+        ],
+    ),
+    topic(
+        id="deeprl", dom="dl", stage="paradigm", name="Deep RL: DQN, PPO, actor-critic & AlphaZero", tier="deep",
+        q="How do neural value functions, policy gradients, and tree search solve high-dimensional control?",
+        know="You can explain replay buffers and target nets (DQN), clipped surrogate updates (PPO), off-policy actor-critic (SAC), and MCTS + self-play (AlphaZero).",
+        pre=["rlbasics", "optim"],
+        core=["dqn-2013", "ppo-2017", "alphago-2016"],
+        more=["trpo-2015", "sac-2018", "alphazero-2017"],
+        res=[
+            ("ucb-cs285", "Full deep RL lecture series", "Sergey Levine's canonical course"),
+            ("cs224r", "Deep RL & offline/online RL lectures", "Modern Stanford course"),
+            ("hfcourse", "Deep RL Course", "Hands-on PPO & DQN"),
+        ],
+    ),
+
+    # ── Language Models & Classical NLP ────────────────────────────────────
+    topic(
+        id="nlpclassic", dom="lm", stage="classic", name="Classical NLP, linguistics & lexical IR", tier="working",
+        q="What linguistic structure and exact-match retrieval algorithms underpin language processing?",
+        know="You can explain tokenization vs morphology, POS/dependency structure, CRFs, inverted indexes, and why BM25 remains a crucial partner to dense vector search.",
+        pre=["mlmath"],
+        core=["bm25-2009", "crf-2001"],
+        more=["tfidf-1972"],
+        res=[
+            ("slp3", "Ch. 2, 8 & 14 · Text normalization, sequence labeling & IR", "Jurafsky & Martin"),
+            ("cs224n", "Foundations & classical baselines", "Context for neural NLP"),
+            ("cos484", "Classical NLP & sequence labeling lectures", "Princeton NLP"),
+        ],
+    ),
+    topic(
+        id="nlptasks", dom="lm", stage="trans", name="Core NLP tasks: extraction, QA & translation", tier="working",
+        q="How did task-specific NLP pipelines unify into promptable and fine-tunable sequence-to-sequence models?",
+        know="You can map classic NLP tasks (classification, NER, extractive/generative QA, machine translation, summarization) to encoder-only vs decoder-only architectures and task metrics (F1, BLEU, chrF).",
+        pre=["pretrainft", "nlpclassic"],
+        core=["squad-2016", "t5-2019"],
+        more=["bleu-2002"],
+        res=[
+            ("slp3", "Information extraction, QA & machine translation chapters", "End-to-end NLP canon"),
+            ("nlpt", "Ch. 2–6 · Classification, NER, summarization & QA", "Hands-on Transformers"),
+            ("cmu-anlp", "Multitask & sequence-to-sequence lectures", "Modern NLP view"),
+        ],
+    ),
+]
+
+# Classic & foundational papers added for the new topics (tuple format matches lib_papers.V4_PAPERS)
+# (key, topic_id, slot, title, authors, year, month, ref, why)
+FOUNDATION_PAPERS = [
+    # ML foundations & theory
+    ("vapnik-1971", "slt", "more", "On the Uniform Convergence of Relative Frequencies of Events to Their Probabilities",
+     "Vapnik & Chervonenkis", 1971, None, "https://doi.org/10.1137/1116025",
+     "Introduced VC dimension and uniform convergence — the mathematical foundation of statistical learning theory."),
+    ("pac-1984", "slt", "core", "A Theory of the Learnable",
+     "Leslie G. Valiant", 1984, 11, "https://doi.org/10.1145/1968.1972",
+     "Founded Probably Approximately Correct (PAC) learning, linking sample complexity to computational learnability."),
+    ("lasso-1996", "linmodels", "core", "Regression Shrinkage and Selection via the Lasso",
+     "Robert Tibshirani", 1996, None, "https://doi.org/10.1111/j.2517-6161.1996.tb02080.x",
+     "L1 regularization for simultaneous shrinkage and sparse feature selection in linear models."),
+    ("glm-1972", "linmodels", "more", "Generalized Linear Models",
+     "Nelder & Wedderburn", 1972, None, "https://doi.org/10.2307/2344614",
+     "Unified linear, logistic, and Poisson regression via exponential-family distributions and link functions."),
+    # Kernels & GPs
+    ("gpml-2006", "kernels", "core", "Gaussian Processes for Machine Learning",
+     "Rasmussen & Williams", 2006, None, "https://gaussianprocess.org/gpml/",
+     "The canonical reference for nonparametric Bayesian regression and kernel-based uncertainty estimation."),
+    ("kernel-pca-1998", "kernels", "more", "Nonlinear Component Analysis as a Kernel Eigenvalue Problem",
+     "Schölkopf, Smola & Müller", 1998, 7, "https://doi.org/10.1162/089976698300017467",
+     "Extended PCA into nonlinear reproducing kernel Hilbert spaces via the kernel trick."),
+    # Trees & Tabular ML (extra classic + 2025 frontier on existing mlmodels)
+    ("gbm-2001", "mlmodels", "core", "Greedy Function Approximation: A Gradient Boosting Machine",
+     "Jerome H. Friedman", 2001, 10, "https://doi.org/10.1214/aos/1013203451",
+     "Invented gradient boosting — the algorithmic parent of XGBoost, LightGBM, and CatBoost."),
+    ("tabpfn2-2025", "mlmodels", "more", "Accurate Predictions on Small Data with a Tabular Foundation Model (TabPFN v2)",
+     "Hollmann et al.", 2025, 1, "https://www.nature.com/articles/s41586-024-08328-6",
+     "Nature 2025: a pretrained in-context transformer that matches or beats tuned GBDTs on small-to-medium tabular datasets in seconds."),
+    # Feature engineering & explainability
+    ("shap-2017", "features", "core", "A Unified Approach to Interpreting Model Predictions (SHAP)",
+     "Lundberg & Lee", 2017, 5, "1705.07874",
+     "Unified feature attribution methods via game-theoretic Shapley values with exact fast TreeSHAP."),
+    ("lime-2016", "features", "core", "“Why Should I Trust You?”: Explaining the Predictions of Any Classifier (LIME)",
+     "Ribeiro, Singh & Guestrin", 2016, 2, "1602.04938",
+     "Local surrogate explanations for black-box classifiers and regressors."),
+    ("smote-2002", "features", "more", "SMOTE: Synthetic Minority Over-sampling Technique",
+     "Chawla et al.", 2002, 6, "1106.1813",
+     "Classic technique for handling severe class imbalance in tabular datasets."),
+    # Clustering & EM
+    ("em-1977", "clustering", "core", "Maximum Likelihood from Incomplete Data via the EM Algorithm",
+     "Dempster, Laird & Rubin", 1977, None, "https://doi.org/10.1111/j.2517-6161.1977.tb01600.x",
+     "Formalized Expectation–Maximization for latent-variable models including GMMs and HMMs."),
+    ("dbscan-1996", "clustering", "core", "A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise",
+     "Ester, Kriegel, Sander & Xu", 1996, 8, "https://cdn.aaai.org/KDD/1996/KDD96-037.pdf",
+     "Density-based clustering that discovers arbitrary shapes and outliers without pre-specifying k."),
+    ("kmeanspp-2007", "clustering", "more", "k-means++: The Advantages of Careful Seeding",
+     "Arthur & Vassilvitskii", 2007, 1, "https://theory.stanford.edu/~sergei/papers/kMeansPP-soda.pdf",
+     "Probabilistic seeding that gives k-means O(log k)-competitive guarantees and is the universal default."),
+    # Dimred
+    ("tsne-2008", "dimred", "core", "Visualizing Data using t-SNE",
+     "van der Maaten & Hinton", 2008, 11, "https://jmlr.org/papers/v9/vandermaaten08a.html",
+     "Heavy-tailed Student-t neighborhood embedding for visualizing high-dimensional clusters."),
+    ("umap-2018", "dimred", "core", "UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction",
+     "McInnes, Healy & Melville", 2018, 2, "1802.03426",
+     "Riemannian-geometry manifold projection that scales cleanly and preserves broader structure than t-SNE."),
+    ("nmf-1999", "dimred", "more", "Learning the Parts of Objects by Non-negative Matrix Factorization",
+     "Lee & Seung", 1999, 10, "https://doi.org/10.1038/44565",
+     "Parts-based additive matrix decomposition widely used in topic modeling and audio/image factorizations."),
+    # Bayesian ML & Graphical models
+    ("vi-review-2017", "bayesml", "core", "Variational Inference: A Review for Statisticians",
+     "Blei, Kucukelbir & McAuliffe", 2017, 2, "1601.00670",
+     "The clearest modern guide to turning intractable posterior inference into ELBO optimization."),
+    ("nuts-2014", "bayesml", "core", "The No-U-Turn Sampler: Adaptively Setting Path Lengths in Hamiltonian Monte Carlo",
+     "Hoffman & Gelman", 2014, 4, "1111.4246",
+     "Made gradient-based HMC practical without manual step-length tuning (powers Stan and PyMC)."),
+    ("pearl-bp-1988", "bayesml", "more", "Probabilistic Reasoning in Intelligent Systems",
+     "Judea Pearl", 1988, None, "https://dl.acm.org/doi/book/10.5555/534975",
+     "Introduced Bayesian networks and belief propagation, uniting probability with structured AI reasoning."),
+    ("lda-2003", "bayesml", "more", "Latent Dirichlet Allocation",
+     "Blei, Ng & Jordan", 2003, 1, "https://jmlr.org/papers/v3/blei03a.html",
+     "Canonical hierarchical Bayesian topic model and landmark showcase for variational inference."),
+    # RL & Bandits
+    ("sutton-1988", "rlbasics", "more", "Learning to Predict by the Methods of Temporal Differences",
+     "Richard S. Sutton", 1988, 8, "https://doi.org/10.1007/BF00115009",
+     "Introduced TD(λ) — bootstrapping value predictions from subsequent predictions without waiting for episode end."),
+    ("qlearn-1992", "rlbasics", "more", "Q-Learning",
+     "Watkins & Dayan", 1992, 5, "https://doi.org/10.1007/BF00992698",
+     "Proved convergence of off-policy model-free action-value learning."),
+    ("ucb-2002", "bandits", "core", "Finite-time Analysis of the Multiarmed Bandit Problem",
+     "Auer, Cesa-Bianchi & Fischer", 2002, 5, "https://doi.org/10.1023/A:1013689704352",
+     "UCB1: optimism in the face of uncertainty with logarithmic finite-time regret bounds."),
+    ("linucb-2010", "bandits", "core", "A Contextual-Bandit Approach to Personalized News Article Recommendation",
+     "Li, Chu, Langford & Schapire", 2010, 4, "1003.0146",
+     "Brought contextual bandits into large-scale online recommendation and routing systems."),
+    ("bayesopt-2012", "bandits", "more", "Practical Bayesian Optimization of Machine Learning Algorithms",
+     "Snoek, Larochelle & Adams", 2012, 6, "1206.2944",
+     "Established Gaussian-process Bayesian optimization for expensive hyperparameter tuning."),
+    # Causal inference
+    ("pearl-causal-1995", "causal", "core", "Causal Diagrams for Empirical Research",
+     "Judea Pearl", 1995, 12, "https://doi.org/10.1093/biomet/82.4.669",
+     "Introduced do-calculus and the backdoor/frontdoor criteria for identifying causal effects from graphs."),
+    ("dml-2018", "causal", "core", "Double/Debiased Machine Learning for Treatment and Structural Parameters",
+     "Chernozhukov et al.", 2018, 2, "1608.00060",
+     "Uses cross-fitting and Neyman orthogonality so arbitrary ML models can estimate valid causal effects."),
+    ("double-robust-1994", "causal", "more", "Estimation of Regression Coefficients When Some Regressors are Not Always Observed",
+     "Robins, Rotnitzky & Zhao", 1994, None, "https://doi.org/10.1080/01621459.1994.10476818",
+     "Foundation of inverse-propensity weighting and doubly robust treatment-effect estimators."),
+    # Time series
+    ("kalman-1960", "timeseries", "core", "A New Approach to Linear Filtering and Prediction Problems",
+     "Rudolf E. Kálmán", 1960, 3, "https://doi.org/10.1115/1.3662552",
+     "The Kalman filter — recursive optimal Bayesian filtering for linear Gaussian state-space systems."),
+    ("chronos-2024", "timeseries", "core", "Chronos: Learning the Language of Time Series",
+     "Ansari et al.", 2024, 3, "2403.07815",
+     "Tokenizes scaled time series into discrete bins so language-model architectures forecast zero-shot."),
+    ("timesfm-2024", "timeseries", "more", "A Decoder-Only Foundation Model for Time-Series Forecasting",
+     "Das et al.", 2024, 2, "2310.10688",
+     "Patch-based decoder-only foundation model achieving strong zero-shot forecasting across domains."),
+    # Deep learning theory
+    ("ntk-2018", "dltheory", "core", "Neural Tangent Kernel: Convergence and Generalization in Neural Networks",
+     "Jacot, Gabriel & Hongler", 2018, 6, "1806.07572",
+     "Showed infinitely wide neural nets evolve as linear kernel machines under gradient descent."),
+    ("mup-2022", "dltheory", "core", "Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer (μP)",
+     "Yang et al.", 2022, 3, "2203.03466",
+     "Maximal Update Parametrization: tune learning rates on a small proxy model and transfer zero-shot to huge scale."),
+    ("lottery-2018", "dltheory", "more", "The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks",
+     "Frankle & Carbin", 2018, 3, "1803.03635",
+     "Dense networks contain sparse subnetworks that can train to full accuracy in isolation."),
+    # Computer Vision & 3D
+    ("maskrcnn-2017", "cvarchs", "more", "Mask R-CNN",
+     "He, Gkioxari, Dollár & Girshick", 2017, 3, "1703.06870",
+     "Landmark two-stage framework unifying object detection and pixel-level instance segmentation."),
+    ("detr-2020", "cvarchs", "more", "End-to-End Object Detection with Transformers (DETR)",
+     "Carion et al.", 2020, 5, "2005.12872",
+     "Replaced hand-designed anchor boxes and NMS with set-prediction bipartite matching and Transformers."),
+    ("nerf-2020", "cvarchs", "more", "NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis",
+     "Mildenhall et al.", 2020, 3, "2003.08934",
+     "Implicit neural volumetric rendering that sparked the modern 3D vision revolution."),
+    ("3dgs-2023", "cvarchs", "more", "3D Gaussian Splatting for Real-Time Radiance Field Rendering",
+     "Kerbl, Kopanas, Leimkühler & Drettakis", 2023, 8, "2308.04079",
+     "Explicit anisotropic 3D Gaussians achieving photorealistic real-time (>100 fps) novel-view synthesis."),
+    # GNN & Geometric DL
+    ("gcn-2017", "gnn", "core", "Semi-Supervised Classification with Graph Convolutional Networks",
+     "Kipf & Welling", 2017, 9, "1609.02907",
+     "Simple spectral-inspired neighborhood aggregation that launched modern deep learning on graphs."),
+    ("geomdl-2021", "gnn", "core", "Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges",
+     "Bronstein, Bruna, Cohen & Veličković", 2021, 4, "2104.13478",
+     "The unifying Erlangener-program blueprint deriving CNNs, GNNs, and Transformers from symmetry and equivariance."),
+    ("gat-2018", "gnn", "more", "Graph Attention Networks",
+     "Veličković et al.", 2018, 10, "1710.10903",
+     "Brought self-attention weighting to graph neighborhoods without fixed graph structure."),
+    ("mpnn-2017", "gnn", "more", "Neural Message Passing for Quantum Chemistry",
+     "Gilmer, Schoenholz, Riley, Vinyals & Dahl", 2017, 4, "1704.01212",
+     "Unified graph neural architectures under the message-passing framework for molecular science."),
+    # Self-supervised learning
+    ("simclr-2020", "ssl", "core", "A Simple Framework for Contrastive Learning of Visual Representations (SimCLR)",
+     "Chen, Kornblith, Norouzi & Hinton", 2020, 2, "2002.05709",
+     "Showed simple data augmentations + InfoNCE contrastive loss rival supervised ImageNet representations."),
+    ("mae-2021", "ssl", "core", "Masked Autoencoders Are Scalable Vision Learners (MAE)",
+     "He et al.", 2021, 11, "2111.06377",
+     "Masking 75% of image patches yields scalable self-supervised Vision Transformers."),
+    ("dinov2-2023", "ssl", "more", "DINOv2: Learning Robust Visual Features without Supervision",
+     "Oquab et al.", 2023, 4, "2304.07193",
+     "Curated self-distillation producing general-purpose visual features that transfer out of the box."),
+    # Deep RL
+    ("trpo-2015", "deeprl", "more", "Trust Region Policy Optimization",
+     "Schulman, Levine, Moritz, Jordan & Abbeel", 2015, 2, "1502.05477",
+     "KL-constrained policy updates guaranteeing monotonic improvement — direct precursor to PPO."),
+    ("sac-2018", "deeprl", "more", "Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning",
+     "Haarnoja, Zhou, Abbeel & Levine", 2018, 1, "1801.01290",
+     "Maximum-entropy off-policy actor-critic — the workhorse for continuous robotic control."),
+    ("alphazero-2017", "deeprl", "more", "Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm",
+     "Silver et al.", 2017, 12, "1712.01815",
+     "Pure tabula-rasa self-play + MCTS + neural value/policy network surpassing human and engine play across games."),
+    # Classical NLP & Core Tasks
+    ("crf-2001", "nlpclassic", "core", "Conditional Random Fields: Probabilistic Models for Segmenting and Labeling Sequence Data",
+     "Lafferty, McCallum & Pereira", 2001, 6, "https://repository.upenn.edu/handle/20.500.14332/6052",
+     "Discriminative sequence labeling solving the label-bias problem of HMMs and powering classic NER/POS."),
+    ("tfidf-1972", "nlpclassic", "more", "A Statistical Interpretation of Term Specificity and Its Application in Retrieval",
+     "Karen Spärck Jones", 1972, None, "https://doi.org/10.1108/eb026526",
+     "Introduced Inverse Document Frequency (IDF) — the core idea behind TF-IDF and modern lexical search."),
+    ("squad-2016", "nlptasks", "core", "SQuAD: 100,000+ Questions for Machine Comprehension of Text",
+     "Rajpurkar, Zhang, Lopyrev & Liang", 2016, 6, "1606.05250",
+     "Defined modern neural reading comprehension and catalyzed the BERT era of NLP benchmarks."),
+    ("bleu-2002", "nlptasks", "more", "BLEU: a Method for Automatic Evaluation of Machine Translation",
+     "Papineni, Roukos, Ward & Zhu", 2002, 7, "https://aclanthology.org/P02-1040/",
+     "N-gram precision metric that drove two decades of machine translation progress (and revealed automatic-metric limits)."),
+]
+
+FOUNDATION_SHORT = {
+    "vapnik-1971": "VC dimension",
+    "pac-1984": "PAC learning",
+    "lasso-1996": "Lasso (L1)",
+    "glm-1972": "GLMs",
+    "gpml-2006": "Gaussian Processes",
+    "kernel-pca-1998": "Kernel PCA",
+    "gbm-2001": "Gradient boosting",
+    "tabpfn2-2025": "TabPFN v2",
+    "shap-2017": "SHAP",
+    "lime-2016": "LIME",
+    "smote-2002": "SMOTE",
+    "em-1977": "EM algorithm",
+    "dbscan-1996": "DBSCAN",
+    "kmeanspp-2007": "k-means++",
+    "tsne-2008": "t-SNE",
+    "umap-2018": "UMAP",
+    "nmf-1999": "NMF",
+    "vi-review-2017": "Variational inference",
+    "nuts-2014": "NUTS (HMC)",
+    "pearl-bp-1988": "Bayesian networks",
+    "lda-2003": "LDA",
+    "sutton-1988": "TD(λ)",
+    "qlearn-1992": "Q-learning",
+    "ucb-2002": "UCB1",
+    "linucb-2010": "LinUCB",
+    "bayesopt-2012": "BayesOpt",
+    "pearl-causal-1995": "do-calculus",
+    "dml-2018": "Double ML",
+    "double-robust-1994": "Doubly robust",
+    "kalman-1960": "Kalman filter",
+    "chronos-2024": "Chronos",
+    "timesfm-2024": "TimesFM",
+    "ntk-2018": "NTK",
+    "mup-2022": "μP scaling",
+    "lottery-2018": "Lottery ticket",
+    "maskrcnn-2017": "Mask R-CNN",
+    "detr-2020": "DETR",
+    "nerf-2020": "NeRF",
+    "3dgs-2023": "3D Gaussian Splatting",
+    "gcn-2017": "GCN",
+    "geomdl-2021": "Geometric DL",
+    "gat-2018": "GAT",
+    "mpnn-2017": "MPNN",
+    "simclr-2020": "SimCLR",
+    "mae-2021": "MAE",
+    "dinov2-2023": "DINOv2",
+    "trpo-2015": "TRPO",
+    "sac-2018": "SAC",
+    "alphazero-2017": "AlphaZero",
+    "crf-2001": "CRFs",
+    "tfidf-1972": "IDF / TF-IDF",
+    "squad-2016": "SQuAD",
+    "bleu-2002": "BLEU",
+}
+
+# One new lineage for Classical ML -> Modern Foundations
+FOUNDATION_LINEAGES = [
+    ("ml-foundations", "Statistical ML & foundations",
+     "From information theory and VC dimension to SVMs, ensembles, variational inference, and tabular foundation models.",
+     ["shannon-1948", "vapnik-1971", "em-1977", "pac-1984", "svm-1995", "rf-2001", "gbm-2001", "xgboost-2016", "shap-2017", "doubledescent-2019", "tabpfn2-2025"]),
+    ("vision-ssl", "Vision & self-supervised learning",
+     "From LeNet and AlexNet to ResNet, Vision Transformers, contrastive/masked SSL, SAM, and DINOv3.",
+     ["lecun-1998", "alexnet-2012", "resnet-2015", "vit-2020", "simclr-2020", "clip-2021", "mae-2021", "sam-2023", "dinov2-2023", "dinov3-2025"]),
+]

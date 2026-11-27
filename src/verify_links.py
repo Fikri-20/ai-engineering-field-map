@@ -75,9 +75,11 @@ def arxiv():
 
 def urls():
     import build_map
+    import lib_pioneers
     rows = [(s["id"], s["url"]) for s in build_map.sources]
     rows += [(f"{t['id']}:{r[0]}", r[3]) for t in build_map.topics for r in t["res"] if len(r) > 3]
     rows += [("paper:" + k, p["u"]) for k, p in build_map.papers.items() if not re.search(r"arxiv\.org/abs/\d{4}\.\d{4,5}", p["u"])]
+    rows += [("pioneer:" + p["id"], p["url"]) for p in lib_pioneers.PIONEERS if p.get("url")]
     todo = [x for x in dict.fromkeys(rows) if "u:" + x[1] not in cache]
 
     def head(x):

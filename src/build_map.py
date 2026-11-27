@@ -11,6 +11,9 @@ Reads
   src/lib_guides.py     videos, open courses, essays & feeds
   src/lib_apps.py       LLM application stack extensions
   src/lib_apps_v7.py    whole-field & frontier extensions
+  src/lib_foundations.py expanded ML/DL/LM taxonomy, bases & classic papers
+  src/lib_pioneers.py   pioneering figures by Atlas category
+  src/book_covers.json  verified local cover thumbnails for Books & Tutorials
 and writes
   index.html            the interactive visual atlas (self-contained, works offline)
   RESOURCE-MAP.md       the full text version, for reading in the repo
@@ -26,7 +29,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-VERSION = (ROOT / "VERSION").read_text().strip() if (ROOT / "VERSION").exists() else "2.0.0"
+VERSION = (ROOT / "VERSION").read_text().strip() if (ROOT / "VERSION").exists() else "3.0.0"
 sys.path.insert(0, str(HERE))
 import map_data as m  # noqa: E402
 import lib_books  # noqa: E402
@@ -35,6 +38,21 @@ import lib_guides  # noqa: E402
 import lib_papers  # noqa: E402
 import lib_apps  # noqa: E402
 import lib_apps_v7  # noqa: E402
+import lib_foundations  # noqa: E402
+import lib_pioneers  # noqa: E402
+
+# ---- v3 Atlas: authoritative domain bases + expanded ML/DL/LM foundations -----
+for _d in m.DOMAINS:
+    _b = lib_foundations.DOMAIN_BASES.get(_d["id"])
+    if _b:
+        _d["base"] = _b["base"]
+        _d["additive"] = _b["additive"]
+        if "stages" in _b:
+            _d["stages"] = _b["stages"]
+for _tid, _upd in lib_foundations.EXISTING_UPDATES.items():
+    _t = next(t for t in m.TOPICS if t["id"] == _tid)
+    _t.update(_upd)
+m.TOPICS.extend(lib_foundations.NEW_TOPICS)
 
 # ---- v5 + v7: merge the enriched LLM Applications & whole-field layers --------
 m.TOPICS.extend(lib_apps.TOPICS)
@@ -49,13 +67,21 @@ for _ed_map in (lib_apps.EDITS, lib_apps_v7.EDITS):
         _t["res"] = list(_t["res"]) + list(_ed.get("res", []))
         if _ed.get("now"):
             _t["now"] = (_t["now"] + " " if _t["now"] else "") + _ed["now"]
+# Sort ML, DL, LM by stage topic order and App by v7 order
+for _dom_id, _ord in lib_foundations.STAGE_TOPIC_ORDER.items():
+    _sub = [t for t in m.TOPICS if t["dom"] == _dom_id]
+    _rk = {tid: i for i, tid in enumerate(_ord)}
+    _first = m.TOPICS.index(_sub[0])
+    _rest = [t for t in m.TOPICS if t["dom"] != _dom_id]
+    _sub.sort(key=lambda t: _rk.get(t["id"], len(_rk)))
+    m.TOPICS[:] = _rest[:_first] + _sub + _rest[_first:]
 _app = [t for t in m.TOPICS if t["dom"] == "app"]
 _rank = {tid: i for i, tid in enumerate(lib_apps_v7.ORDER)}
 _first = m.TOPICS.index(_app[0])
 _rest = [t for t in m.TOPICS if t["dom"] != "app"]
 _app.sort(key=lambda t: _rank.get(t["id"], len(_rank)))
 m.TOPICS[:] = _rest[:_first] + _app + _rest[_first:]
-lib_papers.V4_PAPERS += lib_apps.PAPERS + lib_apps_v7.PAPERS
+lib_papers.V4_PAPERS += lib_foundations.FOUNDATION_PAPERS + lib_apps.PAPERS + lib_apps_v7.PAPERS
 lib_guides.GUIDES += lib_apps.GUIDES + lib_apps_v7.GUIDES
 lib_books.BOOKS += lib_apps.BOOKS
 lib_courses.COURSES += lib_apps.COURSES
@@ -96,7 +122,7 @@ SHORT_MORE = {
     "camel-2025": "CaMeL", "gcg-2023": "GCG attack", "saltzer-1975": "Saltzer & Schroeder", "constclass-2025": "Constitutional classifiers",
     "alignfaking-2024": "Alignment faking", "hidden-debt-2015": "Hidden technical debt", "llava-2023": "LLaVA", "qwenomni-2025": "Qwen2.5-Omni", "llada-2025": "LLaDA",
 }
-SHORT = {**SHORT_MORE, **m.SHORT, **lib_papers.V4_SHORT, **lib_apps_v7.SHORT}
+SHORT = {**SHORT_MORE, **m.SHORT, **lib_papers.V4_SHORT, **lib_apps_v7.SHORT, **lib_foundations.FOUNDATION_SHORT}
 
 # ---- lineages: the v3 lines, extended, plus six frontier lines ---------------
 EXTEND = {
@@ -123,7 +149,7 @@ NEW_LINES = [
 ]
 when = lambda k: (papers[k]["y"], papers[k].get("m") or 0)  # noqa: E731
 LINEAGES = []
-for lid, name, desc, ks in list(m.LINEAGES) + NEW_LINES:
+for lid, name, desc, ks in list(m.LINEAGES) + NEW_LINES + list(lib_foundations.FOUNDATION_LINEAGES):
     ks = list(ks) + EXTEND.get(lid, [])
     errors += [f"lineage {lid}: unknown paper: {k}" for k in ks if k not in papers]
     LINEAGES.append((lid, name, desc, ks))
@@ -162,12 +188,16 @@ for c in lib_courses.COURSES:
         c["sec"] = False
     sources.append(c)
 _book_fmts = {x[0] for x in lib_books.FORMATS}
+_covers_file = HERE / "book_covers.json"
+_book_covers = json.loads(_covers_file.read_text()) if _covers_file.exists() else {}
 for b in lib_books.BOOKS:
     years = re.findall(r"\b(?:19|20)\d\d\b", b["when"])
     fmt = b.get("fmt", "book")
     if fmt not in _book_fmts:
         errors.append(f"book {b['id']}: unknown format {fmt}")
-    sources.append(dict(b, fmt=fmt, full=b["title"], year=years[-1] if years else "", video=False))
+    cov_rel = _book_covers.get(b["id"])
+    sources.append(dict(b, fmt=fmt, full=b["title"], year=years[-1] if years else "", video=False,
+                        **({"cover": cov_rel} if cov_rel and (ROOT / cov_rel).exists() else {})))
 
 src_by_id = {}
 for s in sources:
@@ -257,6 +287,21 @@ def short(k):
 # Eight hues the palette validator passes in both themes; a ninth line onward reuses them dashed.
 LINE_COLORS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"]
 
+# ---- pioneers validation -----------------------------------------------------
+_pio_bad = []
+_pio_ids = set()
+for _p in lib_pioneers.PIONEERS:
+    if _p["id"] in _pio_ids:
+        _pio_bad.append(f"duplicate pioneer id: {_p['id']}")
+    _pio_ids.add(_p["id"])
+    if _p["dom"] not in dom_by_id:
+        _pio_bad.append(f"pioneer {_p['id']}: unknown domain {_p['dom']}")
+    _pio_bad += [f"pioneer {_p['id']}: unknown topic {t}" for t in _p["topics"] if t not in by_id]
+    _pio_bad += [f"pioneer {_p['id']}: unknown paper {k}" for k in _p["papers"] if k not in papers]
+    _pio_bad += [f"pioneer {_p['id']}: unknown source {s}" for s in _p["sources"] if s not in src_by_id]
+if _pio_bad:
+    sys.exit("\n".join(_pio_bad))
+
 data = dict(
     version=f"v{VERSION}",
     updated=m.UPDATED,
@@ -276,6 +321,8 @@ data = dict(
     events=m.EVENTS,
     ribbon=m.RIBBON,
     loops=[dict(name=a, steps=b, q=c) for a, b, c in m.LOOPS],
+    pioneer_cats=[list(x) for x in lib_pioneers.PIONEER_CATS],
+    pioneers=lib_pioneers.PIONEERS,
     weekdirs={int(d.name[1:3]): d.name for d in (ROOT / "curriculum").glob("w[0-9][0-9]-*") if d.is_dir()} if (ROOT / "curriculum").is_dir() else {},
     chdirs={d.name[:2]: d.name for d in (ROOT / "archive" / "challenges").glob("[0-9][0-9]-*") if d.is_dir()} if (ROOT / "archive" / "challenges").is_dir() else {},
     course_providers=[list(x) for x in lib_courses.PROVIDERS],
@@ -304,30 +351,37 @@ def section_for(sel):
     return [t for t in topics if sel(t)]
 
 
+def domain_intro(d):
+    parts = [f"*{d['q']}* {d['gives']}"]
+    if d.get("base"):
+        parts.append(f"**Authoritative taxonomy base:** {d['base']}." + (f" *+ {d['additive']}.*" if d.get("additive") else ""))
+    return " ".join(parts)
+
+
 # The map's reading order: (heading, level, intro, topics)
 SECTIONS = []
-for did in ("ml", "dl", "lm"):
+for did in ("ml", "dl", "lm", "llm"):
     d = dom_by_id[did]
-    SECTIONS.append((d["name"], 2, f"*{d['q']}* {d['gives']}", section_for(lambda t, did=did: t["dom"] == did)))
-llm = dom_by_id["llm"]
-SECTIONS.append((llm["name"], 2, f"*{llm['q']}* {llm['gives']} Inside it, the topics follow the model's life: "
-                 + " → ".join(s[1] for s in llm["stages"]) + ".", []))
-for sid, nm, sub in llm["stages"]:
-    SECTIONS.append((f"LLM · {nm}", 3, f"*{sub}.*", section_for(lambda t, sid=sid: t["dom"] == "llm" and t["stage"] == sid)))
+    if d.get("stages"):
+        SECTIONS.append((d["name"], 2, domain_intro(d) + " Sub-areas: " + " · ".join(s[1] for s in d["stages"]) + ".", []))
+        for sid, nm, sub in d["stages"]:
+            SECTIONS.append((f"{d['short']} · {nm}", 3, f"*{sub}.*", section_for(lambda t, did=did, sid=sid: t["dom"] == did and t.get("stage") == sid)))
+    else:
+        SECTIONS.append((d["name"], 2, domain_intro(d), section_for(lambda t, did=did: t["dom"] == did)))
 app = dom_by_id["app"]
-SECTIONS.append((app["name"], 2, f"*{app['q']}* {app['gives']} Two parts: the engineering ladder (how you engineer around the model) "
+SECTIONS.append((app["name"], 2, domain_intro(app) + " Two parts: the engineering ladder (how you engineer around the model) "
                  "and the application families (what you build).", []))
 lad = dom_by_id["ladder"]
-SECTIONS.append((lad["name"], 3, f"*{lad['q']}* {lad['gives']}",
+SECTIONS.append((lad["name"], 3, domain_intro(lad),
                  sorted(section_for(lambda t: t["dom"] == "ladder"), key=lambda t: t["rung"])))
 for gid, nm, sub in app["groups"]:
     SECTIONS.append((nm, 3, f"*{sub}.*", section_for(lambda t, gid=gid: t["dom"] == "app" and t["group"] == gid)))
 x = dom_by_id["x"]
-SECTIONS.append((x["name"], 2, f"*{x['q']}* {x['gives']}", []))
+SECTIONS.append((x["name"], 2, domain_intro(x), []))
 for gid, nm, sub in x["groups"]:
     SECTIONS.append((nm, 3, f"*{sub}*", section_for(lambda t, gid=gid: t["dom"] == "x" and t["group"] == gid)))
 fr = dom_by_id["front"]
-SECTIONS.append((fr["name"], 2, f"*{fr['q']}* {fr['gives']}", section_for(lambda t: t["dom"] == "front")))
+SECTIONS.append((fr["name"], 2, domain_intro(fr), section_for(lambda t: t["dom"] == "front")))
 
 out = []
 w = out.append
@@ -464,6 +518,25 @@ for a, b, nm, desc in m.ERAS:
 w("")
 w("Events on the timeline: " + " · ".join(f"{nm} ({y}-{int(mo):02d})" for y, mo, nm, _ in m.EVENTS) + ".")
 w("")
+w("## Pioneers of the field")
+w("")
+w(f"{len(lib_pioneers.PIONEERS)} pioneering researchers, authors, and engineers acknowledged across every category of the Atlas.")
+w("")
+for cid, cname, cdesc in lib_pioneers.PIONEER_CATS:
+    rows = [p for p in lib_pioneers.PIONEERS if p["dom"] == cid]
+    if not rows:
+        continue
+    w(f"### {cname}")
+    w("")
+    w(cdesc)
+    w("")
+    w("| Pioneer | Era · Affiliation | Signature breakthroughs | Honours |")
+    w("| --- | --- | --- | --- |")
+    for p in rows:
+        nm = f"[{p['name']}]({p['url']})" if p["url"] else f"**{p['name']}**"
+        aw = " · ".join(p["awards"]) if p["awards"] else "—"
+        w(f"| {nm} | {p['era']} · {p['role']} | {p['known_for']} | {aw} |")
+    w("")
 
 LEVELS = {1: "intro", 2: "intermediate", 3: "advanced"}
 
@@ -541,6 +614,8 @@ for ty in types:
             w(f"| {marks(s)}[{cell(s['full'])}]({s['url']}) | {cell(who)} | {cell(covers_of(s))} | {cell(s['stop'])} |")
         w("")
 
+n_covers = sum(1 for s in of_type("book") if s.get("cover"))
 (ROOT / "RESOURCE-MAP.md").write_text("\n".join(out) + "\n")
 print(f"v{VERSION} — index.html and RESOURCE-MAP.md written: {len(topics)} topics, {len(papers)} papers, "
-      f"{len(of_type('course'))} courses, {len(of_type('book'))} books & tutorials, {n_other} guides and feeds, {len(LINEAGES)} lineages")
+      f"{len(lib_pioneers.PIONEERS)} pioneers, {len(of_type('course'))} courses, "
+      f"{len(of_type('book'))} books & tutorials ({n_covers} with covers), {n_other} guides and feeds, {len(LINEAGES)} lineages")

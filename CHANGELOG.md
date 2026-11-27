@@ -7,6 +7,14 @@ This project uses [Semantic Versioning](https://semver.org/):
 - **MINOR** (`x.Y.0`) — new topics, eras, lineages, or substantial batches of papers/resources
 - **PATCH** (`x.y.Z`) — link fixes, metadata updates, UI/CSS fixes, and wording improvements
 
+## [3.0.0] - 2026-11-28
+
+### Added
+- **Authoritative Deep Categorization (`src/lib_foundations.py`):** Expanded **Machine Learning** (5 → 15 topics across 4 stages: Foundations & theory, Supervised learning, Unsupervised & probabilistic, Sequential/causal/time), **Deep Learning** (4 → 9 topics across 3 stages: Mechanics & theory, Architectures & modalities, Self-supervision/generation/control), and **Language Models & NLP** (5 → 7 topics across 3 stages: Classical NLP & lexical IR, Distributional & recurrent, Transformers & pretraining) — growing the Atlas from 111 to **128 topics**, **711 papers**, and **16 lineages**.
+- **Canonical Taxonomy Bases:** Every domain box on The Map and in `RESOURCE-MAP.md` now explicitly cites the authoritative textbooks/papers it builds upon (Murphy, Bishop, ESL, UML, Sutton & Barto, Pearl, Goodfellow, Prince, Bronstein, SLP3, CS336, Huyen, OWASP, HELM) plus 2025–2026 additive frontier work.
+- **Pioneers of the Field (`src/lib_pioneers.py`):** Acknowledged **61 pioneering researchers, authors, and engineers** across every Atlas category — represented in a dedicated **Pioneers** tab, per-domain Pioneer strips directly on **The Map**, Topic drawers, a dedicated Pioneer drawer, and global search (`/`).
+- **Real Book Covers (`assets/covers/` & `src/book_covers.json`):** Fetched, visually verified, and bundled **74 real book cover photos** into **Books & Tutorials** bookshelves and book detail drawers (with automatic graceful fallback to typographic book spines if offline or un-covered).
+
 ## [2.0.0] - 2026-11-27
 
 ### Changed

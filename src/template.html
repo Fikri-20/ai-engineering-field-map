@@ -139,8 +139,33 @@ input.search:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .dh .nm{font:600 17px/1.1 var(--serif)}
 .dh .q{color:var(--ink2);font-size:12.5px}
 .dh .gv{color:var(--ink3);font-size:12px;margin-left:auto}
+.dom-base{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;padding:4px 8px;border-radius:7px;background:color-mix(in srgb,var(--c) 8%,var(--panel));border:1px solid color-mix(in srgb,var(--c) 24%,transparent);font-size:11.5px;color:var(--ink2);line-height:1.35}
+.dom-base .bt{font:700 9.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:color-mix(in srgb,var(--c) 22%,var(--panel));border-radius:4px;padding:2px 5px;flex:0 0 auto}
+.dom-base .add{color:var(--ink3)}
+.pio-strip{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:5px 8px;border-radius:8px;background:color-mix(in srgb,var(--ink) 3.5%,var(--panel));border:1px solid var(--line);font-size:11.5px}
+.pio-strip .plab{font:700 9.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-right:2px;display:inline-flex;align-items:center;gap:4px}
+.pio-chip{border:1px solid var(--line2);background:var(--raise);color:var(--ink);border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:border-color .15s,background .15s,transform .1s}
+.pio-chip:hover{border-color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,var(--ink)) 12%,var(--raise));transform:translateY(-1px)}
+.pio-chip .aw{font-size:10.5px}
+.pio-all{margin-left:auto;border:0;background:none;color:var(--ink3);font:600 11px ui-sans-serif,system-ui,sans-serif;cursor:pointer;padding:2px 5px;border-radius:5px}
+.pio-all:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.pio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px;margin-bottom:20px}
+.pio-card{background:var(--panel);border:1px solid var(--line2);border-left:4px solid var(--c);border-radius:10px;padding:11px 13px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow);text-align:left;cursor:pointer;transition:border-color .15s,transform .14s,box-shadow .15s}
+.pio-card:hover{border-color:var(--ink3);border-left-color:var(--c);transform:translateY(-1px)}
+.pio-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pio-head b{font:650 15.5px/1.2 var(--serif);color:var(--ink)}
+.pio-head .era{font:600 11px var(--mono);color:var(--ink3);white-space:nowrap}
+.pio-aff{font-size:11.5px;color:var(--ink3);margin-top:-2px}
+.pio-kf{font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.35}
+.pio-bio{font-size:12px;color:var(--ink2);line-height:1.42}
+.pio-aws{display:flex;flex-wrap:wrap;gap:4px}
+.pio-aw{font:600 10.5px/1.2 var(--mono);color:var(--ink);background:color-mix(in srgb,var(--front) 22%,var(--panel));border:1px solid color-mix(in srgb,var(--front) 55%,transparent);border-radius:999px;padding:2px 8px}
+.pio-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:auto;padding-top:5px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--ink3)}
+.pio-sec-h{font:600 19px/1.2 var(--serif);margin:18px 0 3px;display:flex;align-items:center;gap:9px}
+.pio-sec-h small{font:400 12px ui-sans-serif,system-ui,sans-serif;color:var(--ink3)}
+.pio-sec-d{color:var(--ink2);font-size:12.5px;margin:0 0 10px;max-width:920px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
-.stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.stages{display:grid;grid-template-columns:repeat(var(--cols,6),minmax(0,1fr));gap:8px}
 .stage{display:flex;flex-direction:column;gap:7px;background:color-mix(in srgb,var(--c) 5%,var(--panel));border:1px dashed color-mix(in srgb,var(--c) 40%,transparent);border-radius:9px;padding:7px}
 .stage .sh{font-weight:700;font-size:12.5px;color:var(--ink);line-height:1.15}
 .stage .sh small{display:block;font-weight:400;color:var(--ink3);font-size:11px;margin-top:1px}
@@ -287,8 +312,21 @@ table.ug{border-collapse:separate;border-spacing:3px;font-size:12px}
 .book .bm{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--ink3);margin-top:5px}
 .book .bm .strip{margin-left:auto}
 .book .bm .strip i{width:6px;height:6px;border-radius:1px}
-.book .free{position:absolute;top:-1px;right:8px;background:var(--ink);color:var(--bg);font:700 8.5px var(--mono);letter-spacing:.07em;padding:3px 4px 4px;border-radius:0 0 3px 3px}
-.book .pk{position:absolute;top:3px;left:10px;font-size:12px;color:var(--ink)}
+.book .free{position:absolute;top:-1px;right:8px;background:var(--ink);color:var(--bg);font:700 8.5px var(--mono);letter-spacing:.07em;padding:3px 4px 4px;border-radius:0 0 3px 3px;z-index:3;box-shadow:0 2px 6px rgba(0,0,0,.28)}
+.book .pk{position:absolute;top:3px;left:10px;font-size:12px;color:var(--ink);z-index:3}
+.book.has-cover{padding:0;border-left:4px solid var(--c);overflow:hidden;background:var(--raise)}
+.book.has-cover:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(90deg,rgba(0,0,0,.22) 0,rgba(255,255,255,.16) 6px,rgba(0,0,0,.06) 11px,transparent 22px)}
+.book .bcov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1}
+.book.has-cover .bfmt,.book.has-cover .bt,.book.has-cover .ba{display:none}
+.book.has-cover .pk{left:6px;top:5px;width:20px;height:20px;border-radius:999px;background:rgba(18,18,18,.84);color:#ffd54f;display:grid;place-items:center;font-size:11px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.book.has-cover .bm{position:absolute;left:0;right:0;bottom:0;margin:0;padding:18px 8px 6px;z-index:2;background:linear-gradient(to top,rgba(12,12,14,.92) 45%,rgba(12,12,14,.55) 80%,transparent);color:#f0efec}
+.book.has-cover .bm .lv i{background:rgba(255,255,255,.32)}
+.book.has-cover .bm .lv i.on{background:#f0efec}
+.book.has-cover .bm .strip i{background:rgba(255,255,255,.22)}
+.src-hero{display:flex;gap:16px;align-items:flex-start;margin:6px 0 10px}
+.src-hero-cov{width:116px;flex:0 0 116px;border-radius:4px 7px 7px 4px;border:1px solid var(--line2);box-shadow:0 8px 22px rgba(0,0,0,.22);display:block;object-fit:cover}
+.src-hero-meta{flex:1;min-width:0}
+.src-hero-meta h2{margin-top:4px}
 .yr26{display:inline-block;font:700 9.5px var(--mono);letter-spacing:.04em;padding:1px 5px;border-radius:4px;background:color-mix(in srgb,var(--front) 18%,transparent);color:var(--ink);border:1px solid color-mix(in srgb,var(--front) 48%,var(--line2));margin-left:5px;vertical-align:middle}
 .starts{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px 0;margin-bottom:20px;box-shadow:var(--shadow)}
 .starts h3{font:600 16px var(--serif);margin:0}
@@ -694,6 +732,7 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
   <symbol id="i-skill" viewBox="0 0 16 16"><path d="M2.5 8.5l2.5 2.5 5-5.5M10.5 3.5h3v3M2.5 13h11"/></symbol>
   <symbol id="i-industry" viewBox="0 0 16 16"><path d="M2 12.5l4-4 3 2.5 5-6.5M10.5 4.5H14V8"/></symbol>
   <symbol id="i-product" viewBox="0 0 16 16"><path d="M8 1.8L14 5v6l-6 3.2L2 11V5z"/><path d="M2 5l6 3.2L14 5M8 8.2v6"/></symbol>
+  <symbol id="i-pioneer" viewBox="0 0 16 16"><circle cx="8" cy="5.2" r="2.7"/><path d="M2.8 13.8c.7-2.6 2.7-4 5.2-4s4.5 1.4 5.2 4"/></symbol>
   <symbol id="i-github" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
 <!--graph:icon-->
   <symbol id="i-graph" viewBox="0 0 16 16"><circle cx="3.5" cy="4.5" r="1.9"/><circle cx="12.5" cy="3.5" r="1.9"/><circle cx="8.5" cy="12.5" r="1.9"/><path d="M5.3 4.3l5.3-.6M4.6 6.1l2.9 4.7M11.7 5.2l-2.4 5.5"/></symbol>
@@ -712,7 +751,7 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
       <a class="ver-badge" id="verbadge" href="https://github.com/Fikri-20/ai-engineering-field-map/releases" target="_blank" rel="noopener" title="Version &amp; release history"></a>
       <a class="gh-btn" href="https://github.com/Fikri-20/ai-engineering-field-map" target="_blank" rel="noopener" title="Open repository on GitHub"><svg class="gh-ic" aria-hidden="true"><use href="#i-github"/></svg>GitHub <span>Fikri-20/ai-engineering-field-map ↗</span></a>
     </div>
-    <div class="sub">An interactive <b>atlas</b> of modern AI engineering — mapping nested domains (ML ⊃ DL ⊃ language models ⊃ LLMs) and the LLM application stack to their load-bearing <b>papers</b>, <b>university &amp; platform courses</b>, <b>books &amp; tutorials</b>, and <b>guides &amp; feeds</b>. Built as a reference atlas of the field, not a prescribed route.</div>
+    <div class="sub">An interactive <b>atlas</b> of modern AI engineering — anchored in canonical textbooks and landmark papers across nested domains (ML ⊃ DL ⊃ language models ⊃ LLMs) and the LLM application stack, acknowledging the <b>pioneers</b> of each era and linking every topic to its <b>papers</b>, <b>courses</b>, <b>books</b>, and <b>guides</b>.</div>
   </div>
   <div class="stats" id="stats"></div>
 </header>
@@ -721,7 +760,7 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
   <div class="tabs" id="tabs"></div>
   <div class="gs">
     <svg class="ic mag"><use href="#i-search"/></svg>
-    <input id="gs" placeholder="Search topics, papers, courses, books…" autocomplete="off" aria-label="Search everything">
+    <input id="gs" placeholder="Search topics, pioneers, papers, courses, books…" autocomplete="off" aria-label="Search everything">
     <kbd>/</kbd>
     <a class="theme" href="https://github.com/Fikri-20/ai-engineering-field-map" target="_blank" rel="noopener" title="View repository on GitHub" aria-label="View repository on GitHub"><svg class="gh-ic" aria-hidden="true"><use href="#i-github"/></svg></a>
     <button class="theme" id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg class="ic"><use href="#i-theme"/></svg></button>
@@ -800,6 +839,8 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
   </div>
 </section>
 
+<!-- PIONEERS -->
+<section class="view" id="v-pioneers"></section>
 <!-- COURSES -->
 <section class="view" id="v-courses"></section>
 <!-- BOOKS -->
@@ -865,8 +906,19 @@ const DOMS = ["ml", "dl", "lm", "llm", "ladder", "app", "x", "front"];
 const color = id => getComputedStyle(document.documentElement).getPropertyValue("--" + id).trim();
 const TIER = {core: "Core", working: "Working", deep: "Deep"};
 const LEVEL = ["", "Introductory", "Intermediate", "Advanced"];
-const stageName = t => t.stage ? DOM.llm.stages.find(s => s[0] === t.stage)[1] : t.group ? DOM[t.dom].groups.find(g => g[0] === t.group)[1] : null;
+const stageName = t => t.stage && DOM[t.dom].stages ? (DOM[t.dom].stages.find(s => s[0] === t.stage) || [])[1] : t.group && DOM[t.dom].groups ? (DOM[t.dom].groups.find(g => g[0] === t.group) || [])[1] : null;
 const where = t => DOM[t.dom].name + (stageName(t) ? " · " + stageName(t) : "");
+
+// pioneers lookups
+const PIO = D.pioneers || [], PIO_CATS = D.pioneer_cats || [];
+const PIO_BY_ID = Object.fromEntries(PIO.map(p => [p.id, p]));
+const TOPIC_PIONEERS = {}, DOM_PIONEERS = {};
+D.topics.forEach(t => TOPIC_PIONEERS[t.id] = []);
+DOMS.forEach(d => DOM_PIONEERS[d] = []);
+PIO.forEach(p => {
+  if (DOM_PIONEERS[p.dom]) DOM_PIONEERS[p.dom].push(p);
+  (p.topics || []).forEach(tid => { if (TOPIC_PIONEERS[tid]) TOPIC_PIONEERS[tid].push(p); });
+});
 
 // which topics each source covers, and its spread over the eight domains
 const SRC_TOPICS = {}, COV = {};
@@ -884,6 +936,7 @@ const VIEWS = [
   ["map", "The map", "map", D.topics.length],
   ["graph", "Graph", "graph", D.topics.length],
   ["papers", "Papers", "paper", Object.keys(D.papers).length],
+  ["pioneers", "Pioneers", "pioneer", PIO.length],
   ["courses", "Courses", "course", ofType("course").length],
   ["books", "Books & Tutorials", "book", ofType("book").length],
   ["guides", "Guides & feeds", "video", guideSources.length],
@@ -892,11 +945,13 @@ const VIEWS = [
 $("#tabs").innerHTML = VIEWS.map(([id, nm, ic, n], i) => `<button class="tab${i ? "" : " on"}" data-v="${id}">${ico(ic)}${esc(nm)}${n ? `<i>${n}</i>` : ""}</button>`).join("");
 const uniCourses = ofType("course").filter(s => s.kind !== "thirdparty");
 const unis = new Set(uniCourses.map(s => s.uni)), provCnt = (D.course_providers || []).length, freeBooks = ofType("book").filter(s => s.free).length;
+const bookCovers = ofType("book").filter(s => s.cover).length;
 $("#stats").innerHTML = [
-  ["map", D.topics.length, "map", "topics", "8 domains · 5 ladder rungs"],
+  ["map", D.topics.length, "map", "topics", "8 domains · canonical taxonomy"],
   ["papers", Object.keys(D.papers).length, "paper", "papers", `${D.lineages.length} lineages · 2026 frontier`],
+  ["pioneers", PIO.length, "pioneer", "pioneers", "foundations to 2026 frontier"],
   ["courses", ofType("course").length, "course", "courses", `${unis.size} unis · ${provCnt} platforms`],
-  ["books", ofType("book").length, "book", "books & tutorials", `${freeBooks} free · 6 formats`],
+  ["books", ofType("book").length, "book", "books & tutorials", `${freeBooks} free · ${bookCovers} covers`],
   ["guides", guideSources.length, "video", "guides & feeds", "videos, repos, essays & feeds"],
 ].map(([v, n, ic, s, sm]) => `<button class="stat" data-v="${v}"><b>${n}</b><span>${ico(ic)}${s}</span><small>${sm}</small></button>`).join("");
 const built = {};
@@ -904,7 +959,7 @@ function showView(v, keepHash) {
   if (!VIEWS.some(x => x[0] === v)) v = "map";
   $$(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === v));
   $$(".view").forEach(x => x.classList.toggle("on", x.id === "v-" + v));
-  if (!built[v]) { built[v] = 1; ({courses: () => catalogue("course"), books: () => catalogue("book"), guides: () => catalogue("guide"), matrix: buildMatrix, graph: () => G.build()}[v] || (() => {}))(); }
+  if (!built[v]) { built[v] = 1; ({pioneers: buildPioneers, courses: () => catalogue("course"), books: () => catalogue("book"), guides: () => catalogue("guide"), matrix: buildMatrix, graph: () => G.build()}[v] || (() => {}))(); }
   if (v === "papers") drawPapers();
   if (v === "map") requestAnimationFrame(redrawEdges);
   if (v === "graph") G.show();
@@ -920,7 +975,7 @@ $("#theme").onclick = () => {
   if (curView() === "papers") drawPapers();
 };
 try { const th = localStorage.getItem("fieldmap-theme"); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
-$("#foot").innerHTML = `${D.version ? `<b>${esc(D.version)}</b> · ` : ""}Checked ${esc(D.updated)}. Atlas of AI Engineering: ${D.topics.length} topics across 8 domains, ${Object.keys(D.papers).length} papers across ${D.lineages.length} lineages, ${ofType("course").length} courses, ${ofType("book").length} books &amp; tutorials, and ${guideSources.length} guides &amp; feeds. Repo: <a href="https://github.com/Fikri-20/ai-engineering-field-map" target="_blank" rel="noopener">Fikri-20/ai-engineering-field-map</a> · <a href="https://github.com/Fikri-20/ai-engineering-field-map/releases" target="_blank" rel="noopener">Releases</a> · Text edition: <a href="https://github.com/Fikri-20/ai-engineering-field-map/blob/main/RESOURCE-MAP.md" target="_blank" rel="noopener">RESOURCE-MAP.md</a> · Rebuild: <code>python3 src/build_map.py</code>.`;
+$("#foot").innerHTML = `${D.version ? `<b>${esc(D.version)}</b> · ` : ""}Checked ${esc(D.updated)}. Atlas of AI Engineering: ${D.topics.length} topics across 8 domains, ${Object.keys(D.papers).length} papers across ${D.lineages.length} lineages, ${PIO.length} pioneers, ${ofType("course").length} courses, ${ofType("book").length} books &amp; tutorials, and ${guideSources.length} guides &amp; feeds. Repo: <a href="https://github.com/Fikri-20/ai-engineering-field-map" target="_blank" rel="noopener">Fikri-20/ai-engineering-field-map</a> · <a href="https://github.com/Fikri-20/ai-engineering-field-map/releases" target="_blank" rel="noopener">Releases</a> · Text edition: <a href="https://github.com/Fikri-20/ai-engineering-field-map/blob/main/RESOURCE-MAP.md" target="_blank" rel="noopener">RESOURCE-MAP.md</a> · Rebuild: <code>python3 src/build_map.py</code>.`;
 $("#ribboncnt").textContent = `${D.ribbon.length} highlights`;
 $("#ribbonprev").textContent = D.ribbon.slice(0, 3).map(x => x[1]).join(" · ") + "…";
 $("#ribbon").innerHTML = D.ribbon.map(([id, h]) => `<button class="rc" data-go="${id}" style="--c:var(--${T[id].dom})"><b>${esc(h)}</b><span>${esc(T[id].name)} →</span></button>`).join("");
@@ -960,12 +1015,25 @@ function tile(t) {
 }
 const tilesOf = f => { const g = el("div", {class: "tiles"}); D.topics.filter(f).forEach(t => g.appendChild(tile(t))); return g; };
 const head = (d, extra = "") => el("div", {class: "dh"}, `<span class="tag">${esc(d.short)}</span><span class="nm">${esc(d.name)}</span><span class="q">${esc(d.q)}</span><span class="gv">${esc(d.gives)}</span>${extra}`);
+const domBaseEl = d => d.base ? el("div", {class: "dom-base"}, `<span class="bt">Taxonomy base</span><span>${esc(d.base)}</span>${d.additive ? `<span class="add">· + 2025–26: ${esc(d.additive)}</span>` : ""}`) : null;
+function domPioEl(id) {
+  const list = DOM_PIONEERS[id] || [];
+  if (!list.length) return null;
+  const bar = el("div", {class: "pio-strip", style: `--c:var(--${id})`},
+    `<span class="plab">${ico("pioneer")}Pioneers (${list.length})</span>`
+    + list.map(p => `<button class="pio-chip" type="button" data-pio="${p.id}" title="${esc(p.known_for)}">${esc(p.name)}${p.awards.some(a => /Turing|Nobel/i.test(a)) ? '<span class="aw" title="' + esc(p.awards.join(" · ")) + '">🏆</span>' : ""}</button>`).join("")
+    + `<button class="pio-all" type="button" data-piocat="${id}" title="View all pioneers in this category">all →</button>`);
+  bar.querySelectorAll("[data-pio]").forEach(b => b.onclick = () => nav("pioneer", b.dataset.pio));
+  bar.querySelector("[data-piocat]").onclick = () => { showView("pioneers"); if (window._focusPioneerCat) window._focusPioneerCat(id); };
+  return bar;
+}
 const main = el("div", {class: "main"});
 function domBox(id) {
   const d = DOM[id], box = el("div", {class: "dom", style: `--c:var(--${id})`, id: "dom-" + id});
   box.appendChild(head(d));
+  const bs = domBaseEl(d); if (bs) box.appendChild(bs);
   if (d.stages) {
-    const st = el("div", {class: "stages"});
+    const st = el("div", {class: "stages", style: `--cols:${d.stages.length}`});
     d.stages.forEach(([sid, nm, sub]) => {
       const c = el("div", {class: "stage"}, `<div class="sh">${esc(nm)}<small>${esc(sub)}</small></div>`);
       D.topics.filter(t => t.dom === id && t.stage === sid).forEach(t => c.appendChild(tile(t)));
@@ -973,6 +1041,7 @@ function domBox(id) {
     });
     box.appendChild(st);
   } else box.appendChild(tilesOf(t => t.dom === id));
+  const ps = domPioEl(id); if (ps) box.appendChild(ps);
   const child = D.domains.find(c => c.parent === id && c.id !== "ladder");
   if (child) box.appendChild(domBox(child.id));
   return box;
@@ -981,8 +1050,10 @@ main.appendChild(domBox("ml"));
 main.appendChild(el("div", {class: "built"}, `<b>↓</b> built on the model: what you engineer around it, and what you make with it`));
 const app = DOM.app, appBox = el("div", {class: "dom", style: "--c:var(--app)", id: "dom-app"});
 appBox.appendChild(head(app));
+{ const bs = domBaseEl(app); if (bs) appBox.appendChild(bs); }
 const lad = DOM.ladder, ladBox = el("div", {class: "ladder", style: "--c:var(--ladder)"});
 ladBox.appendChild(el("div", {class: "dh"}, `<span class="tag">LADDER</span><span class="nm">${esc(lad.name)}</span><span class="q">${esc(lad.q)}</span><span class="gv">${esc(lad.gives)}</span>`));
+{ const bs = domBaseEl(lad); if (bs) { bs.style.marginBottom = "6px"; ladBox.appendChild(bs); } }
 const rungs = el("div", {class: "rungs"});
 D.topics.filter(t => t.dom === "ladder").sort((a, b) => a.rung - b.rung).forEach((t, i) => {
   const c = el("div", {class: "rungcell", style: `padding-bottom:${i * 18}px`});
@@ -991,6 +1062,7 @@ D.topics.filter(t => t.dom === "ladder").sort((a, b) => a.rung - b.rung).forEach
   rungs.appendChild(c);
 });
 ladBox.appendChild(rungs);
+{ const ps = domPioEl("ladder"); if (ps) { ps.style.marginTop = "7px"; ladBox.appendChild(ps); } }
 appBox.appendChild(ladBox);
 const appGroupById = Object.fromEntries(app.groups.map(g => [g[0], g]));
 const appBands = app.bands || [["all", "Application pools", "", app.groups.map(g => g[0])]];
@@ -1040,10 +1112,13 @@ appBands.forEach(([bid, bnm, bsub, gids], bi) => {
   bandEls.push([bid, band]);
   appBox.appendChild(band);
 });
+{ const ps = domPioEl("app"); if (ps) appBox.appendChild(ps); }
 main.appendChild(appBox);
 const fr = DOM.front, frBox = el("div", {class: "dom front", style: "--c:var(--front)", id: "dom-front"});
 frBox.appendChild(head(fr));
+{ const bs = domBaseEl(fr); if (bs) frBox.appendChild(bs); }
 frBox.appendChild(tilesOf(t => t.dom === "front"));
+{ const ps = domPioEl("front"); if (ps) frBox.appendChild(ps); }
 main.appendChild(frBox);
 map.appendChild(main);
 const xd = DOM.x, xc = el("div", {class: "xcol", style: "--c:var(--x)"});
@@ -1053,12 +1128,14 @@ xc.appendChild(el("div", {class: "legend"}, `<div class="row"><span class="sw"><
 <div class="row">${ico("paper")}papers ${ico("course")}courses ${ico("book")}books ${ico("essay")}guides</div>
 <div class="row"><span class="nowb" style="position:static">NOW</span>changed recently</div>`));
 xc.appendChild(el("div", {class: "dh", style: "flex-direction:column;align-items:flex-start;gap:3px"}, `<span class="tag">CROSS-CUTS</span><span class="nm">${esc(xd.name)}</span><span class="q">${esc(xd.q)} These apply at every level, from a classifier to a graph of agents.</span>`));
+{ const bs = domBaseEl(xd); if (bs) xc.appendChild(bs); }
 xd.groups.forEach(([gid, nm, sub]) => {
   const cnt = D.topics.filter(t => t.dom === "x" && t.group === gid).length;
   const g = el("div", {class: "grp-card", style: "--c:var(--x)"}, `<div class="gh"><b>${esc(nm)}</b><span class="gcnt">${cnt}</span><span>${esc(sub)}</span></div>`);
   g.appendChild(tilesOf(t => t.dom === "x" && t.group === gid));
   xc.appendChild(g);
 });
+{ const ps = domPioEl("x"); if (ps) xc.appendChild(ps); }
 map.appendChild(xc);
 $("#loops").innerHTML = D.loops.map(l => `<div class="loop"><b>${esc(l.name)}</b><span>${esc(l.q)}</span>
   <div class="steps">${l.steps.map(s => `<em>${esc(s)}</em>`).join('<span class="ar">→</span>')}<span class="ar">↺</span></div></div>`).join("");
@@ -1265,17 +1342,68 @@ function renderFlow(root, cfg) {
   draw();
 }
 
+// ---------- PIONEERS TAB ----------
+function buildPioneers() {
+  const v = $("#v-pioneers");
+  let catF = "all", awOnly = false, q = "";
+  v.innerHTML = `<div class="bar">
+      <div class="grp"><span class="lab">Category</span>
+        <button class="chip on" data-pcat="all">All <span class="n">${PIO.length}</span></button>
+        ${PIO_CATS.map(([cid, cnm]) => `<button class="chip dc" data-pcat="${cid}" style="--c:var(--${cid})">${esc(DOM[cid].short)} · ${esc(cnm.split("&")[0].trim())} <span class="n">${(DOM_PIONEERS[cid] || []).length}</span></button>`).join("")}
+      </div>
+    </div>
+    <div class="bar" style="padding:7px 12px">
+      <div class="grp"><span class="lab">Find</span><input class="search" id="pioq" placeholder="name, breakthrough, affiliation…"></div>
+      <div class="grp"><button class="chip" id="pioaw">🏆 Turing / Nobel / major awards</button></div>
+      <span class="count" id="piocnt"></span>
+    </div>
+    <div class="hint">Acknowledging the researchers, authors, and engineers whose ideas built each layer of the Atlas — from Alan Turing and Claude Shannon through modern Transformers, serving systems, and agent harnesses. Click any card for their topics, landmark papers, and courses/books.</div>
+    <div id="piobody"></div>`;
+  const draw = () => {
+    const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const ok = p => (catF === "all" || p.dom === catF)
+      && (!awOnly || (p.awards && p.awards.length > 0))
+      && (!words.length || words.every(w => (p.name + " " + p.role + " " + p.known_for + " " + p.bio + " " + p.awards.join(" ") + " " + p.topics.map(t => T[t] ? T[t].name : "").join(" ")).toLowerCase().includes(w)));
+    const shown = PIO.filter(ok);
+    $("#piocnt").textContent = `${shown.length} of ${PIO.length} pioneers`;
+    v.querySelectorAll("[data-pcat]").forEach(b => b.classList.toggle("on", b.dataset.pcat === catF));
+    $("#pioaw").classList.toggle("on", awOnly);
+    const html = PIO_CATS.map(([cid, cnm, cdesc]) => {
+      const list = shown.filter(p => p.dom === cid);
+      if (!list.length) return "";
+      return `<h3 class="pio-sec-h"><span class="tag" style="--c:var(--${cid})">${esc(DOM[cid].short)}</span>${esc(cnm)} <small>${list.length}</small></h3>
+        <p class="pio-sec-d">${esc(cdesc)}</p>
+        <div class="pio-grid">${list.map(p => `<button class="pio-card" type="button" data-pio="${p.id}" style="--c:var(--${p.dom})">
+          <div class="pio-head"><b>${esc(p.name)}</b><span class="era">${esc(p.era)}</span></div>
+          <div class="pio-aff">${esc(p.role)}</div>
+          ${p.awards.length ? `<div class="pio-aws">${p.awards.map(a => `<span class="pio-aw">🏆 ${esc(a)}</span>`).join("")}</div>` : ""}
+          <div class="pio-kf">${esc(p.known_for)}</div>
+          <div class="pio-bio">${esc(p.bio)}</div>
+          <div class="pio-foot"><span>${p.topics.length} topic${p.topics.length === 1 ? "" : "s"}</span>${p.papers.length ? `<span>· ${p.papers.length} paper${p.papers.length === 1 ? "" : "s"}</span>` : ""}${p.sources.length ? `<span>· ${p.sources.length} source${p.sources.length === 1 ? "" : "s"}</span>` : ""}</div>
+        </button>`).join("")}</div>`;
+    }).join("") || `<div class="hint">No pioneers match that filter.</div>`;
+    $("#piobody").innerHTML = html;
+    $("#piobody").querySelectorAll("[data-pio]").forEach(b => b.onclick = () => nav("pioneer", b.dataset.pio));
+  };
+  v.querySelectorAll("[data-pcat]").forEach(b => b.onclick = () => { catF = b.dataset.pcat; draw(); });
+  $("#pioaw").onclick = () => { awOnly = !awOnly; draw(); };
+  $("#pioq").oninput = e => { q = e.target.value; draw(); };
+  window._focusPioneerCat = cid => { catF = cid || "all"; draw(); };
+  draw();
+}
+
 // ---------- drawer, with back history ----------
 const hist = [];
 const lineOf = k => D.lineages.filter(l => l.papers.includes(k));
 function nav(kind, id, replace) {
   if (!replace) hist.push([kind, id]);
-  ({topic: renderTopic, paper: renderPaper, source: renderSource})[kind](id);
+  ({topic: renderTopic, paper: renderPaper, source: renderSource, pioneer: renderPioneer})[kind](id);
   const din = $("#din");
   din.insertAdjacentHTML("afterbegin", `<div class="dtop"><button id="dback" ${hist.length > 1 ? "" : "disabled"} title="Back">← back</button><button id="dclose" title="Close (Esc)">✕</button></div>`);
   $("#dback").onclick = () => { hist.pop(); const [k, i] = hist[hist.length - 1]; nav(k, i, true); };
   $("#dclose").onclick = closeDrawer;
   din.querySelectorAll("[data-go]").forEach(b => b.onclick = () => nav("topic", b.dataset.go));
+  din.querySelectorAll("[data-pio]").forEach(b => b.onclick = () => nav("pioneer", b.dataset.pio));
   din.querySelectorAll("[data-paper]").forEach(b => b.onclick = () => nav("paper", b.dataset.paper));
   din.querySelectorAll("[data-tl]").forEach(b => b.onclick = () => showOnTimeline(b.dataset.tl));
   din.querySelectorAll("[data-so]").forEach(b => b.onclick = () => nav("source", b.dataset.so));
@@ -1300,17 +1428,30 @@ function renderTopic(id) {
   const ch = (t.ch || []).map(c => D.chdirs[c] ? `<a href="../archive/challenges/${D.chdirs[c]}/">${esc(D.chdirs[c])}</a>` : "").join("");
   const resRow = ([sid, part, why, url]) => `<button class="srcb" data-so="${sid}" title="${esc(S[sid].full)}">${esc(S[sid].name)}</button><div>${url ? `<a class="pt" href="${esc(url)}" target="_blank" rel="noopener">${esc(part)} ↗</a>` : `<span class="pt">${esc(part)}</span>`} <span class="wy">— ${esc(why)}</span></div>`;
   const byType = D.types.map(ty => [ty, t.res.filter(r => S[r[0]].type === ty.id)]).filter(x => x[1].length);
+  const pios = TOPIC_PIONEERS[id] || [];
   $("#din").innerHTML = `<span class="pill dot" style="--c:var(--${t.dom})">${esc(where(t))}</span><span class="pill">${TIER[t.tier]}</span>${t.rung ? `<span class="pill dot" style="--c:var(--ladder)">Rung ${t.rung} · ${esc(t.era)}</span>` : ""}
     <h2>${esc(t.name)}</h2><p class="qq">${esc(t.q)}</p>
     <div class="know" style="--c:var(--${t.dom})"><b>You have it when</b> ${esc(t.know[0].toLowerCase() + t.know.slice(1))}</div>
     ${t.unit ? `<div class="know" style="--c:var(--ladder);margin-top:8px"><b>The unit you engineer:</b> ${esc(t.unit)}</div>` : ""}
     ${t.now ? `<div class="nowbox"><b>Now · Nov 2026.</b> ${esc(t.now)}</div>` : ""}
     <h4>Needs</h4>${relBtns(t.pre)}<h4>Unlocks</h4>${relBtns(t.post_)}
+    ${pios.length ? `<h4>${ico("pioneer")}Pioneers</h4><div class="rel">${pios.map(p => `<button style="--c:var(--${p.dom})" data-pio="${p.id}">${esc(p.name)}</button>`).join("")}</div>` : ""}
     <h4>${ico("paper")}Papers · ★ = read these first</h4>
     ${t.core.map(k => `<div class="paper core">${paperHTML(k)}</div>`).join("")}
     ${t.more.map(k => `<div class="paper">${paperHTML(k)}</div>`).join("")}
     ${byType.map(([ty, rs]) => `<h4>${ico(ty.icon)}${esc(ty.name)} · ${rs.length}</h4><div class="res">${rs.map(resRow).join("")}</div>`).join("")}
     ${(wk || ch) ? `<h4>Where the curriculum practises it</h4><div class="cwk">${wk}${ch}</div>` : ""}`;
+}
+function renderPioneer(id) {
+  const p = PIO_BY_ID[id];
+  $("#din").innerHTML = `<span class="pill dot" style="--c:var(--${p.dom})">${ico("pioneer")}${esc(DOM[p.dom].name)}</span><span class="pill">${esc(p.era)}</span>${p.awards.map(a => `<span class="pill" style="--c:var(--front)">🏆 ${esc(a)}</span>`).join("")}
+    <h2>${esc(p.name)}</h2><p class="qq">${esc(p.role)}</p>
+    <div class="know" style="--c:var(--${p.dom})"><b>Signature breakthroughs:</b> ${esc(p.known_for)}</div>
+    <div class="nowbox">${esc(p.bio)}</div>
+    ${p.url ? `<a class="open" href="${esc(p.url)}" target="_blank" rel="noopener">${ico("pioneer")}Profile &amp; biography ↗</a>` : ""}
+    <h4>Topics shaped on the Atlas</h4>${relBtns(p.topics)}
+    ${p.papers.length ? `<h4>${ico("paper")}Landmark papers on the Atlas · ${p.papers.length}</h4>${p.papers.map(k => `<div class="paper core">${paperHTML(k)}</div>`).join("")}` : ""}
+    ${p.sources.length ? `<h4>${ico("book")}Books, courses &amp; guides in the Atlas</h4><div class="rel">${p.sources.map(sid => `<button style="--c:var(--${S[sid].dom})" data-so="${sid}">${esc(S[sid].full)}</button>`).join("")}</div>` : ""}`;
 }
 function renderPaper(k) {
   const p = D.papers[k], [hid, core] = D.home[k], ht = T[hid];
@@ -1338,8 +1479,11 @@ function renderSource(id) {
   const byDom = DOMS.map(d => [d, cov.filter(x => x.t.dom === d)]).filter(x => x[1].length);
   const typeLabel = s.type === "book" ? (FMT[s.fmt] || "Book") : ty.one;
   const stopHead = s.type !== "book" ? "Where to stop." : s.fmt === "repo" ? "How to work through it." : s.fmt === "paper" ? "How to read it." : "What to read.";
-  $("#din").innerHTML = `<span class="pill">${ico(ty.icon)}${esc(typeLabel)}</span><span class="pill dot" style="--c:var(--${s.dom})">${esc(grpName(s))}</span>${s.pick ? `<span class="pill">★ start here</span>` : ""}${s.isnew ? `<span class="pill">new 2025–26</span>` : ""}
-    <h2>${esc(s.full)}</h2>
+  const pills = `<span class="pill">${ico(ty.icon)}${esc(typeLabel)}</span><span class="pill dot" style="--c:var(--${s.dom})">${esc(grpName(s))}</span>${s.pick ? `<span class="pill">★ start here</span>` : ""}${s.isnew ? `<span class="pill">new 2025–26</span>` : ""}`;
+  const headHTML = s.cover
+    ? `<div class="src-hero"><img class="src-hero-cov" src="${esc(s.cover)}" alt="${esc(s.full)}" onerror="this.remove()"><div class="src-hero-meta">${pills}<h2>${esc(s.full)}</h2></div></div>`
+    : `${pills}<h2>${esc(s.full)}</h2>`;
+  $("#din").innerHTML = `${headHTML}
     <div class="know" style="--c:var(--${s.dom})">${esc(s.what)}</div>
     ${s.stop ? `<div class="nowbox"><b>${stopHead}</b> ${esc(s.stop)}</div>` : ""}
     <dl class="facts">${facts.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
@@ -1362,6 +1506,7 @@ function showOnTimeline(k) {
 // ---------- global search ----------
 const INDEX = [
   ...D.topics.map(t => ({kind: "topic", id: t.id, name: t.name, sub: where(t), hay: (t.name + " " + t.q + " " + t.now).toLowerCase(), ic: "map"})),
+  ...PIO.map(p => ({kind: "pioneer", id: p.id, name: p.name, sub: DOM[p.dom].short + " · " + p.known_for, hay: (p.name + " " + p.role + " " + p.known_for + " " + p.bio + " " + p.awards.join(" ")).toLowerCase(), ic: "pioneer"})),
   ...D.sources.map(s => ({kind: "source", id: s.id, name: s.full, sub: (s.type === "book" ? (FMT[s.fmt] || "Book") : TYPE[s.type].one) + (srcMeta(s) ? " · " + srcMeta(s) : ""), hay: (s.full + " " + s.name + " " + (s.by || "") + " " + (s.uni || "") + " " + (s.fmt ? (FMT[s.fmt] || "") : "") + " " + s.what).toLowerCase(), ic: TYPE[s.type].icon, ty: s.type})),
   ...Object.entries(D.papers).map(([k, p]) => ({kind: "paper", id: k, name: p.t, sub: p.a + " · " + p.y, hay: (p.t + " " + p.a + " " + p.y + " " + D.short[k]).toLowerCase(), ic: "paper"})),
 ];
@@ -1375,7 +1520,7 @@ function runSearch() {
   const score = x => !words.every(w => x.hay.includes(w)) ? -1 : (x.low.startsWith(q) ? 3 : x.low.includes(q) ? 2 : 1);
   const hits = INDEX.map(x => [score(x), x]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]);
   hits.filter(x => x[1].kind === "topic").forEach(x => tileEl[x[1].id].classList.add("match"));
-  const sect = [["Topics", x => x.kind === "topic", 7], ["Courses", x => x.ty === "course", 6], ["Books & tutorials", x => x.ty === "book", 6], ["Guides & feeds", x => x.kind === "source" && !["course", "book"].includes(x.ty), 6], ["Papers", x => x.kind === "paper", 8]];
+  const sect = [["Topics", x => x.kind === "topic", 7], ["Pioneers", x => x.kind === "pioneer", 5], ["Courses", x => x.ty === "course", 6], ["Books & tutorials", x => x.ty === "book", 6], ["Guides & feeds", x => x.kind === "source" && !["course", "book"].includes(x.ty), 6], ["Papers", x => x.kind === "paper", 8]];
   gsHits = []; let h = "";
   sect.forEach(([nm, f, n]) => {
     const all = hits.filter(x => f(x[1])), xs = all.slice(0, n);
@@ -1420,8 +1565,9 @@ function card(s) {
 }
 function cover(s) {
   const fm = s.fmt || "book";
-  return `<button class="book${s.free ? "" : " nofree"}" data-so="${s.id}" style="--c:var(--${s.dom})" title="${esc(s.full + " (" + (FMT[fm] || "Book") + ")")}">
-    ${s.free ? '<span class="free" title="Free online">FREE</span>' : ""}${s.pick ? '<span class="pk" title="Start here">★</span>' : ""}
+  const img = s.cover ? `<img class="bcov" src="${esc(s.cover)}" alt="${esc(s.title || s.full)}" loading="lazy" onerror="this.closest('.book').classList.remove('has-cover');this.remove()">` : "";
+  return `<button class="book${s.cover ? " has-cover" : ""}${s.free ? "" : " nofree"}" data-so="${s.id}" style="--c:var(--${s.dom})" title="${esc((s.title || s.full) + (s.by ? " — " + s.by : "") + " (" + (FMT[fm] || "Book") + ")")}">
+    ${img}${s.free ? '<span class="free" title="Free online">FREE</span>' : ""}${s.pick ? '<span class="pk" title="Start here">★</span>' : ""}
     <div class="bfmt${fm !== "book" ? " alt" : ""}">${esc(FMT_SHORT[fm] || "Book")}</div>
     <div class="bt">${esc(s.title || s.full)}</div><div class="ba">${esc(s.by || "")}</div>
     <div class="bm"><span>${esc(s.year || "")}</span>${lv(s.level)}${strip(s.id)}</div></button>`;
@@ -2628,6 +2774,7 @@ function applyHash() {
   if (kind === "topic" && T[id]) nav("topic", id);
   if (kind === "paper" && D.papers[id]) nav("paper", id);
   if (kind === "source" && S[id]) nav("source", id);
+  if (kind === "pioneer" && PIO_BY_ID[id]) nav("pioneer", id);
 }
 applyHash();
 window.addEventListener("hashchange", applyHash);
