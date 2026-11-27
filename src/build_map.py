@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Build the AI Engineering Field Map.
+"""Build the AI Engineering Field Map (Atlas).
 
 Reads
+  VERSION               semantic version (e.g. 2.0.0)
   src/map_data.py       domains, topics, eras, lineages, papers and guides
   src/papers.json       core papers dataset
   src/lib_papers.py     extended papers catalogue
@@ -10,15 +11,9 @@ Reads
   src/lib_guides.py     videos, open courses, essays & feeds
   src/lib_apps.py       LLM application stack extensions
   src/lib_apps_v7.py    whole-field & frontier extensions
-  src/lib_skills.py     skills & portfolio projects
-  src/lib_industry.py   industry shifts, roles & benchmarks
-  src/lib_products.py   AI product architecture teardowns
-  src/usecases_data.py  real-world use cases & startup radar
-  src/route_data.py     the Route: every topic ordered and labelled essential / nice / optional
 and writes
-  index.html            the interactive visual map (self-contained, works offline)
+  index.html            the interactive visual atlas (self-contained, works offline)
   RESOURCE-MAP.md       the full text version, for reading in the repo
-  ROUTE.md              the learning Route as text
 
 Run from anywhere:  python3 src/build_map.py
 Check the links:    python3 src/verify_links.py arxiv | urls
@@ -30,19 +25,16 @@ from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+VERSION = (ROOT / "VERSION").read_text().strip() if (ROOT / "VERSION").exists() else "2.0.0"
 sys.path.insert(0, str(HERE))
 import map_data as m  # noqa: E402
 import lib_books  # noqa: E402
 import lib_courses  # noqa: E402
 import lib_guides  # noqa: E402
 import lib_papers  # noqa: E402
-import route_data  # noqa: E402
-import usecases_data as ucd  # noqa: E402
 import lib_apps  # noqa: E402
 import lib_apps_v7  # noqa: E402
-import lib_skills  # noqa: E402
-import lib_industry  # noqa: E402
-import lib_products  # noqa: E402
 
 # ---- v5 + v7: merge the enriched LLM Applications & whole-field layers --------
 m.TOPICS.extend(lib_apps.TOPICS)
@@ -67,13 +59,6 @@ lib_papers.V4_PAPERS += lib_apps.PAPERS + lib_apps_v7.PAPERS
 lib_guides.GUIDES += lib_apps.GUIDES + lib_apps_v7.GUIDES
 lib_books.BOOKS += lib_apps.BOOKS
 lib_courses.COURSES += lib_apps.COURSES
-_R = lambda row: route_data.R(*row)  # noqa: E731
-for _rmap in (lib_apps.ROUTE, lib_apps_v7.ROUTE):
-    for _sid, _rows in _rmap.items():
-        next(st for st in route_data.STEPS if st["id"] == _sid)["rows"] += [_R(r) for r in _rows]
-for _after, _st in list(lib_apps.NEW_STEPS) + list(lib_apps_v7.NEW_STEPS):
-    _i = next(i for i, st in enumerate(route_data.STEPS) if st["id"] == _after)
-    route_data.STEPS.insert(_i + 1, dict(_st, rows=[_R(r) for r in _st["rows"]]))
 
 topics = m.TOPICS
 by_id = {t["id"]: t for t in topics}
@@ -273,6 +258,7 @@ def short(k):
 LINE_COLORS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"]
 
 data = dict(
+    version=f"v{VERSION}",
     updated=m.UPDATED,
     domains=m.DOMAINS,
     types=types,
@@ -290,122 +276,14 @@ data = dict(
     events=m.EVENTS,
     ribbon=m.RIBBON,
     loops=[dict(name=a, steps=b, q=c) for a, b, c in m.LOOPS],
-    weekdirs={int(d.name[1:3]): d.name for d in (HERE.parent / "curriculum").glob("w[0-9][0-9]-*") if d.is_dir()} if (HERE.parent / "curriculum").is_dir() else {},
-    chdirs={d.name[:2]: d.name for d in (HERE.parent / "archive" / "challenges").glob("[0-9][0-9]-*") if d.is_dir()} if (HERE.parent / "archive" / "challenges").is_dir() else {},
+    weekdirs={int(d.name[1:3]): d.name for d in (ROOT / "curriculum").glob("w[0-9][0-9]-*") if d.is_dir()} if (ROOT / "curriculum").is_dir() else {},
+    chdirs={d.name[:2]: d.name for d in (ROOT / "archive" / "challenges").glob("[0-9][0-9]-*") if d.is_dir()} if (ROOT / "archive" / "challenges").is_dir() else {},
+    course_providers=[list(x) for x in lib_courses.PROVIDERS],
 )
-
-# ---- what people build + the startup radar ------------------------------------
-uc_bad = [f"{a['id']}: unknown stack topic {t}" for a in ucd.USECASES for t in a["stack"] if t not in by_id]
-uc_bad += [f"build-first: unknown topic {t}" for _, _, ts in ucd.BUILD_FIRST for t in ts if t not in by_id]
-uc_bad += [f"startup {s_['name']}: unknown topic {t}" for s_ in ucd.STARTUPS for t in s_["stack"] if t not in by_id]
-uc_bad += [f"startup {s_['name']}: unknown group {s_['grp']}" for s_ in ucd.STARTUPS if s_["grp"] not in {g[0] for g in ucd.STARTUP_GROUPS}]
-if uc_bad:
-    sys.exit("\n".join(uc_bad))
-data["usecases"] = dict(sources=ucd.UC_SOURCES, headlines=ucd.HEADLINES, areas=ucd.USECASES, mena=ucd.MENA,
-                        build_first=[list(x) for x in ucd.BUILD_FIRST], radar_note=ucd.RADAR_NOTE,
-                        startup_groups=ucd.STARTUP_GROUPS, startups=ucd.STARTUPS, themes=ucd.THEMES,
-                        oss=ucd.OSS, follow=ucd.FOLLOW, skills=ucd.SKILLS)
-
-# ---- v6: skills & projects, industry (pace & outpace), products --------------
-v6_bad = []
-_track_ids = {x[0] for x in lib_skills.SKILL_TRACKS}
-_skill_ids = {s["id"] for s in lib_skills.SKILLS}
-_tier_ids = {x[0] for x in lib_skills.PROJECT_TIERS}
-_proj_ids = {p["id"] for p in lib_skills.PROJECTS}
-_pcat_ids = {x[0] for x in lib_products.PRODUCT_CATEGORIES}
-for _sk in lib_skills.SKILLS:
-    if _sk["track"] not in _track_ids:
-        v6_bad.append(f"skill {_sk['id']}: unknown track {_sk['track']}")
-    if _sk["level"] not in lib_skills.SKILL_LEVELS:
-        v6_bad.append(f"skill {_sk['id']}: unknown level {_sk['level']}")
-    v6_bad += [f"skill {_sk['id']}: unknown topic {t}" for t in _sk["topics"] if t not in by_id]
-for _pr in lib_skills.PROJECTS:
-    if _pr["tier"] not in _tier_ids:
-        v6_bad.append(f"project {_pr['id']}: unknown tier {_pr['tier']}")
-    v6_bad += [f"project {_pr['id']}: unknown topic {t}" for t in _pr["topics"] if t not in by_id]
-    v6_bad += [f"project {_pr['id']}: unknown skill {k}" for k in _pr["skills"] if k not in _skill_ids]
-for _k in ("pace", "outpace"):
-    for _sh in lib_industry.SHIFTS[_k]:
-        v6_bad += [f"industry shift {_sh['title']}: unknown topic {t}" for t in _sh["topics"] if t not in by_id]
-for _rl in lib_industry.ROLES:
-    v6_bad += [f"role {_rl['id']}: unknown topic {t}" for t in _rl["topics"] if t not in by_id]
-    v6_bad += [f"role {_rl['id']}: unknown project {p}" for p in _rl["projects"] if p not in _proj_ids]
-for _tr in lib_industry.PRODUCTION_TRAPS:
-    v6_bad += [f"trap {_tr[0]}: unknown topic {t}" for t in _tr[2] if t not in by_id]
-for _pd in lib_products.PRODUCTS:
-    if _pd["cat"] not in _pcat_ids:
-        v6_bad.append(f"product {_pd['id']}: unknown category {_pd['cat']}")
-    if _pd["kind"] not in lib_products.PRODUCT_KINDS:
-        v6_bad.append(f"product {_pd['id']}: unknown kind {_pd['kind']}")
-    v6_bad += [f"product {_pd['id']}: unknown topic {t}" for t in _pd["topics"] if t not in by_id]
-
-# validate learning flows cover every skill, project and product cleanly
-_sf_sk, _sf_pr = set(), set()
-for _st in lib_skills.SKILLS_FLOW["steps"]:
-    if _st.get("capstone"):
-        _cid, _ = _st["capstone"]
-        if _cid not in _proj_ids:
-            v6_bad.append(f"skills flow {_st['id']}: unknown capstone {_cid}")
-        _sf_pr.add(_cid)
-    for _kind, _iid, *_ in _st["rows"]:
-        if _kind == "skill":
-            if _iid not in _skill_ids:
-                v6_bad.append(f"skills flow {_st['id']}: unknown skill {_iid}")
-            _sf_sk.add(_iid)
-        elif _kind == "project":
-            if _iid not in _proj_ids:
-                v6_bad.append(f"skills flow {_st['id']}: unknown project {_iid}")
-            _sf_pr.add(_iid)
-v6_bad += [f"skill missing from SKILLS_FLOW: {x}" for x in sorted(_skill_ids - _sf_sk)]
-v6_bad += [f"project missing from SKILLS_FLOW: {x}" for x in sorted(_proj_ids - _sf_pr)]
-
-_pf_ids = set()
-_prod_ids = {p["id"] for p in lib_products.PRODUCTS}
-for _st in lib_products.PRODUCTS_FLOW["steps"]:
-    for _pid, *_ in _st["rows"]:
-        if _pid not in _prod_ids:
-            v6_bad.append(f"products flow {_st['id']}: unknown product {_pid}")
-        _pf_ids.add(_pid)
-v6_bad += [f"product missing from PRODUCTS_FLOW: {x}" for x in sorted(_prod_ids - _pf_ids)]
-
-if v6_bad:
-    sys.exit("\n".join(v6_bad))
-
-data["skills_layer"] = dict(
-    levels={k: list(v) for k, v in lib_skills.SKILL_LEVELS.items()},
-    tracks=[list(x) for x in lib_skills.SKILL_TRACKS],
-    skills=lib_skills.SKILLS,
-    tiers=[list(x) for x in lib_skills.PROJECT_TIERS],
-    projects=lib_skills.PROJECTS,
-    flow=lib_skills.SKILLS_FLOW,
-)
-data["industry"] = dict(
-    intro=lib_industry.INDUSTRY_INTRO,
-    shifts=lib_industry.SHIFTS,
-    roles=lib_industry.ROLES,
-    benchmarks=lib_industry.BENCHMARKS,
-    traps=[list(x) for x in lib_industry.PRODUCTION_TRAPS],
-    signal_diet=[[cat, [list(it) for it in items]] for cat, items in lib_industry.SIGNAL_DIET],
-    flow=lib_industry.INDUSTRY_FLOW,
-)
-data["products"] = dict(
-    categories=[list(x) for x in lib_products.PRODUCT_CATEGORIES],
-    kinds=lib_products.PRODUCT_KINDS,
-    radars=lib_products.PRODUCT_RADARS,
-    radar_links=[list(x) for x in lib_products.RADAR_LINKS],
-    items=lib_products.PRODUCTS,
-    flow=lib_products.PRODUCTS_FLOW,
-)
-data["course_providers"] = [list(x) for x in lib_courses.PROVIDERS]
-
-data["route"] = route_data.build(set(by_id), {t["id"]: t["pre"] for t in topics}, data["weekdirs"])
-for x in data["route"]["warnings"]:
-    print("route: note:", x)
-(HERE.parent / "ROUTE.md").write_text(route_data.markdown(data["route"], {t["id"]: t["name"] for t in topics}, data["weekdirs"]))
 
 template = (HERE / "template.html").read_text()
 html = template.replace("/*__DATA__*/null", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
-(HERE.parent / "index.html").write_text(html)
+(ROOT / "index.html").write_text(html)
 
 # ---------------------------------------------------------------------------
 # Markdown version
@@ -466,11 +344,11 @@ w("**A map, not a plan.** Large language models sit inside language models, insi
   "by university, the library by shelf, coverage matrix — is [index.html](index.html).")
 w("")
 of_type = lambda ty: [s for s in sources if s["type"] == ty]  # noqa: E731
-n_uni = len({s["uni"] for s in of_type("course")})
+n_uni = len({s["uni"] for s in of_type("course") if s.get("kind", "university") != "thirdparty"})
 n_free = sum(1 for s in of_type("book") if s["free"])
 n_other = len(sources) - len(of_type("course")) - len(of_type("book"))
-w(f"> Checked {m.UPDATED}: {len(topics)} topics, {len(papers)} papers, {len(of_type('course'))} university courses from {n_uni} "
-  f"universities, {len(of_type('book'))} books, playbooks, guides, repo & paper tutorials ({n_free} free to read online) and {n_other} videos, open courses, essays and feeds. "
+w(f"> Version v{VERSION} · Checked {m.UPDATED}: {len(topics)} topics, {len(papers)} papers, {len(of_type('course'))} courses across {n_uni} "
+  f"universities & leading AI platforms, {len(of_type('book'))} books, playbooks, guides, repo & paper tutorials ({n_free} free to read online) and {n_other} videos, open courses, essays and feeds. "
   "Every arXiv id was verified against its title, and every link was fetched (a few publisher pages refuse automated checks). "
   "Regenerate with `python3 src/build_map.py`.")
 w("")
@@ -602,142 +480,9 @@ def marks(s):
     return ("★ " if s["pick"] else "") + ("🆕 " if s["isnew"] else "")
 
 
-tname = lambda t: by_id[t]["name"]  # noqa: E731
-w("## What people build with LLMs (November 2026)")
+w("## Courses")
 w("")
-w("Application areas ranked by evidence of spend and adoption, not hype. **[P]** = read in the primary source · **[S]** = press or "
-  "estimator figure · **[C]** = sources conflict. Sources: " + " · ".join(f"[{n}]({u})" for n, u in ucd.UC_SOURCES) + ".")
-w("")
-for h in ucd.HEADLINES:
-    w(f"- {h}")
-w("")
-w("| # | Area | Maturity | The number that proves it | Leaders | The stack (map topics) | The hard part |")
-w("| --- | --- | --- | --- | --- | --- | --- |")
-for i, a in enumerate(ucd.USECASES, 1):
-    w(f"| {i} | **{cell(a['name'])}** — {cell(a['what'])} | {a['maturity']} | {cell(a['stat'])} | {cell(a['leaders'])} | "
-      f"{cell(', '.join(tname(t) for t in a['stack']))} | {cell(a['hard'])} |")
-w("")
-w("**How each is built:** " + " · ".join(f"{a['name']}: " + ", ".join(f"[{n}]({u})" for n, u in a["learn"]) for a in ucd.USECASES if a["learn"]) + ".")
-w("")
-w("**The Arab world (MENA).** " + ucd.MENA["adoption"] + " " + ucd.MENA["models"] + " " + " ".join(ucd.MENA["advice"]))
-w("")
-w("**What to build first to be employable or fundable:**")
-w("")
-for i, (h, d, ts) in enumerate(ucd.BUILD_FIRST, 1):
-    w(f"{i}. **{h}.** {d} *Topics: {', '.join(tname(t) for t in ts)}.*")
-w("")
-w("## The startup radar (November 2026)")
-w("")
-w(ucd.RADAR_NOTE)
-w("")
-for h, d in ucd.THEMES:
-    w(f"- **{h}.** {d}")
-w("")
-for gid, gn, gd in ucd.STARTUP_GROUPS:
-    w(f"### {gn}")
-    w("")
-    w(gd)
-    w("")
-    w("| Company | What it does | Stage · numbers | Why it is rising | Map topics |")
-    w("| --- | --- | --- | --- | --- |")
-    for s_ in [x for x in ucd.STARTUPS if x["grp"] == gid]:
-        nm = f"[{cell(s_['name'])}]({s_['url']})" if s_["url"] else f"**{cell(s_['name'])}**"
-        w(f"| {nm} | {cell(s_['what'])} | {cell(s_['stage'])} | {cell(s_['why'])} | {cell(', '.join(tname(t) for t in s_['stack']))} |")
-    w("")
-w("### Open-source projects rising among builders")
-w("")
-w("| Project | What it is | Signal |")
-w("| --- | --- | --- |")
-for n, u, d, sig in ucd.OSS:
-    w(f"| [{cell(n)}]({u}) | {cell(d)} | {cell(sig)} |")
-w("")
-w("### What these startups hire for")
-w("")
-for x in ucd.SKILLS:
-    w(f"- {x}")
-w("")
-w("### Where to follow the frontier")
-w("")
-for n, u, d in ucd.FOLLOW:
-    w(f"- [{n}]({u}): {d}")
-w("")
-
-w("## Skills & portfolio projects (November 2026)")
-w("")
-w(f"{len(lib_skills.SKILLS)} concrete engineering skills across {len(lib_skills.SKILL_TRACKS)} tracks, plus {len(lib_skills.PROJECTS)} non-toy portfolio and capstone projects.")
-w("")
-for tid_, tname_, _, tdesc in lib_skills.SKILL_TRACKS:
-    w(f"### Skill track · {tname_}")
-    w("")
-    w(tdesc)
-    w("")
-    w("| Skill | Leverage | What you do | Proof of mastery | Stack | Map topics |")
-    w("| --- | --- | --- | --- | --- | --- |")
-    for sk in [x for x in lib_skills.SKILLS if x["track"] == tid_]:
-        w(f"| **{cell(sk['name'])}** | {cell(lib_skills.SKILL_LEVELS[sk['level']][0])} | {cell(sk['what'])} | {cell(sk['proof'])} | {cell(', '.join(sk['stack']))} | {cell(', '.join(tname(t) for t in sk['topics']))} |")
-    w("")
-w("### Portfolio & mastery projects")
-w("")
-for tier_id, tier_nm, _, tier_desc in lib_skills.PROJECT_TIERS:
-    w(f"#### {tier_nm}")
-    w("")
-    w(tier_desc)
-    w("")
-    for pr in [x for x in lib_skills.PROJECTS if x["tier"] == tier_id]:
-        w(f"- **{pr['name']}** (~{pr['hours']} h) — {pr['tagline']} *Done when:* {pr['done']} *Break it:* {pr['break_it']}")
-    w("")
-
-w("## Industry: pace & outpace (November 2026)")
-w("")
-w(lib_industry.INDUSTRY_INTRO)
-w("")
-w("### Pace the industry (table stakes now)")
-w("")
-for sh in lib_industry.SHIFTS["pace"]:
-    w(f"- **{sh['title']}.** {sh['summary']} *Why:* {sh['why']} ([{sh['source'][0]}]({sh['source'][1]}))")
-w("")
-w("### Outpace the industry (top-5% edge, 2026–2027)")
-w("")
-for sh in lib_industry.SHIFTS["outpace"]:
-    w(f"- **{sh['title']}.** {sh['summary']} *Why:* {sh['why']} ([{sh['source'][0]}]({sh['source'][1]}))")
-w("")
-w("### Commoditizing / fading (don't over-invest)")
-w("")
-for sh in lib_industry.SHIFTS["fading"]:
-    w(f"- **{sh['title']}.** {sh['why']}")
-w("")
-w("### Role archetypes & hiring bar")
-w("")
-w("| Role | Demand signal | What they own | Hiring bar |")
-w("| --- | --- | --- | --- |")
-for rl in lib_industry.ROLES:
-    w(f"| **{cell(rl['name'])}** | {cell(rl['demand'])} | {cell(rl['owns'])} | {cell(rl['hiring_bar'])} |")
-w("")
-w("### Live vs. saturated benchmarks")
-w("")
-w("| Category | Live & load-bearing | Saturated / dead | Why |")
-w("| --- | --- | --- | --- |")
-for bm in lib_industry.BENCHMARKS:
-    w(f"| [{cell(bm['cat'])}]({bm['url']}) | {cell(bm['live'])} | {cell(bm['dead'])} | {cell(bm['why'])} |")
-w("")
-
-w("## Products exploiting AI advancements (November 2026)")
-w("")
-w(f"{len(lib_products.PRODUCTS)} prominent products across {len(lib_products.PRODUCT_CATEGORIES)} categories — showing the exact AI breakthroughs under the hood and why they win.")
-w("")
-for cid, cname, _, cdesc in lib_products.PRODUCT_CATEGORIES:
-    w(f"### {cname}")
-    w("")
-    w(cdesc)
-    w("")
-    w("| Product | Maker | Type | Advancements exploited | Engineering & product moat | Map topics |")
-    w("| --- | --- | --- | --- | --- | --- |")
-    for pd in [x for x in lib_products.PRODUCTS if x["cat"] == cid]:
-        w(f"| [{cell(pd['name'])}]({pd['url']}) | {cell(pd['maker'])} | {cell(lib_products.PRODUCT_KINDS[pd['kind']])} | {cell(pd['tech'])} | {cell(pd['moat'])} | {cell(', '.join(tname(t) for t in pd['topics']))} |")
-    w("")
-w("## University courses")
-w("")
-w(f"{len(of_type('course'))} courses from {n_uni} universities. ★ = start here · 🆕 = new or newly public in 2025–26 · ▶ = lecture videos are public "
+w(f"{len(of_type('course'))} courses across {n_uni} universities and leading AI platforms. ★ = start here · 🆕 = new or newly public in 2025–26 · ▶ = lecture videos are public "
   "(sometimes from an earlier term than the one listed).")
 w("")
 for g in next(t for t in types if t["id"] == "course")["groups"]:
@@ -796,7 +541,6 @@ for ty in types:
             w(f"| {marks(s)}[{cell(s['full'])}]({s['url']}) | {cell(who)} | {cell(covers_of(s))} | {cell(s['stop'])} |")
         w("")
 
-(HERE.parent / "RESOURCE-MAP.md").write_text("\n".join(out) + "\n")
-print(f"index.html and RESOURCE-MAP.md written: {len(topics)} topics, {len(papers)} papers, {len(of_type('course'))} courses, "
-      f"{len(of_type('book'))} books & tutorials, {n_other} guides and feeds, {len(LINEAGES)} lineages, "
-      f"{len(lib_skills.SKILLS)} skills, {len(lib_skills.PROJECTS)} projects, {len(lib_products.PRODUCTS)} products")
+(ROOT / "RESOURCE-MAP.md").write_text("\n".join(out) + "\n")
+print(f"v{VERSION} — index.html and RESOURCE-MAP.md written: {len(topics)} topics, {len(papers)} papers, "
+      f"{len(of_type('course'))} courses, {len(of_type('book'))} books & tutorials, {n_other} guides and feeds, {len(LINEAGES)} lineages")

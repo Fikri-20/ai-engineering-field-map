@@ -75,20 +75,9 @@ def arxiv():
 
 def urls():
     import build_map
-    import lib_skills
-    import lib_industry
-    import lib_products
     rows = [(s["id"], s["url"]) for s in build_map.sources]
     rows += [(f"{t['id']}:{r[0]}", r[3]) for t in build_map.topics for r in t["res"] if len(r) > 3]
     rows += [("paper:" + k, p["u"]) for k, p in build_map.papers.items() if not re.search(r"arxiv\.org/abs/\d{4}\.\d{4,5}", p["u"])]
-    rows += [(f"skill:{sk['id']}", u) for sk in lib_skills.SKILLS for _, u in sk["resources"]]
-    rows += [(f"proj:{pr['id']}", u) for pr in lib_skills.PROJECTS for _, u in pr["refs"]]
-    rows += [("ind:shift", sh["source"][1]) for k in ("pace", "outpace") for sh in lib_industry.SHIFTS[k]]
-    rows += [(f"ind:{r['id']}", u) for r in lib_industry.ROLES for _, u in r["sources"]]
-    rows += [("ind:bench", b["url"]) for b in lib_industry.BENCHMARKS]
-    rows += [("ind:feed", u) for _, items in lib_industry.SIGNAL_DIET for _, u, _ in items]
-    rows += [(f"prod:{p['id']}", p["url"]) for p in lib_products.PRODUCTS]
-    rows += [(f"prod-td:{p['id']}", u) for p in lib_products.PRODUCTS for _, u in p["teardowns"]]
     todo = [x for x in dict.fromkeys(rows) if "u:" + x[1] not in cache]
 
     def head(x):

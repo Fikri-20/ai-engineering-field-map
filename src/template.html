@@ -44,6 +44,8 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align
 .gh-btn:hover{border-color:var(--ink);background:var(--raise);transform:translateY(-1px)}
 .gh-ic{width:15px;height:15px;fill:currentColor;flex:0 0 auto}
 .gh-btn span{color:var(--ink3);font-weight:500}
+.ver-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--llm) 45%,transparent);background:color-mix(in srgb,var(--llm) 12%,var(--panel));color:var(--ink);text-decoration:none;font:600 12px var(--mono);transition:border-color .15s, transform .15s}
+.ver-badge:hover{border-color:var(--llm);transform:translateY(-1px)}
 h1{font:600 31px/1.1 var(--serif);margin:0;letter-spacing:-.01em}
 .sub{color:var(--ink2);margin-top:6px;max-width:860px}
 .stats{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
@@ -700,16 +702,17 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
 
 <div class="wrap">
 <div class="dedication" role="note" aria-label="Dedication">
-  <span class="en">Dedicated as a <b>Sadaqah Jariyah</b> (ongoing charity) in memory of <b>Amal Abdelrazek</b> — please keep her in your prayers.</span>
-  <span class="ar" lang="ar">صدقة جارية على روح أمل عبدالرازق — نسألكم الدعاء لها بالرحمة والمغفرة</span>
+  <span class="en">Dedicated as beneficial knowledge (<b>ʿIlm Yuntafaʿu Bihi</b>) in memory of <b>Amal Abdelrazek</b> — please keep her in your prayers.</span>
+  <span class="ar" lang="ar">علم ينتفع به على روح أمل عبدالرازق — نسألكم الدعاء لها بالرحمة والمغفرة</span>
 </div>
 <header>
   <div>
     <div class="hrow">
       <h1>The AI Engineering Field Map</h1>
+      <a class="ver-badge" id="verbadge" href="https://github.com/Fikri-20/ai-engineering-field-map/releases" target="_blank" rel="noopener" title="Version &amp; release history"></a>
       <a class="gh-btn" href="https://github.com/Fikri-20/ai-engineering-field-map" target="_blank" rel="noopener" title="Open repository on GitHub"><svg class="gh-ic" aria-hidden="true"><use href="#i-github"/></svg>GitHub <span>Fikri-20/ai-engineering-field-map ↗</span></a>
     </div>
-    <div class="sub">Four connected layers of AI mastery: the <b>knowledge map</b> (topics, papers, courses, books), <b>skills &amp; projects</b> (what to practise and ship), <b>industry</b> (how to pace and outpace the field, roles, live benchmarks and startups), and <b>products</b> (how real systems exploit AI breakthroughs). Every skill, project, role and product links straight back to the topics it builds on.</div>
+    <div class="sub">An interactive <b>atlas</b> of modern AI engineering — mapping nested domains (ML ⊃ DL ⊃ language models ⊃ LLMs) and the LLM application stack to their load-bearing <b>papers</b>, <b>university &amp; platform courses</b>, <b>books &amp; tutorials</b>, and <b>guides &amp; feeds</b>. Built as a reference atlas of the field, not a prescribed route.</div>
   </div>
   <div class="stats" id="stats"></div>
 </header>
@@ -718,7 +721,7 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
   <div class="tabs" id="tabs"></div>
   <div class="gs">
     <svg class="ic mag"><use href="#i-search"/></svg>
-    <input id="gs" placeholder="Search topics, skills, products, papers…" autocomplete="off" aria-label="Search everything">
+    <input id="gs" placeholder="Search topics, papers, courses, books…" autocomplete="off" aria-label="Search everything">
     <kbd>/</kbd>
     <a class="theme" href="https://github.com/Fikri-20/ai-engineering-field-map" target="_blank" rel="noopener" title="View repository on GitHub" aria-label="View repository on GitHub"><svg class="gh-ic" aria-hidden="true"><use href="#i-github"/></svg></a>
     <button class="theme" id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg class="ic"><use href="#i-theme"/></svg></button>
@@ -749,7 +752,7 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
     </div>
     <div class="grp" style="color:var(--ink3);font-size:12px">Each tile counts its <svg class="ic"><use href="#i-paper"/></svg> papers, <svg class="ic"><use href="#i-course"/></svg> courses, <svg class="ic"><use href="#i-book"/></svg> books and <svg class="ic"><use href="#i-essay"/></svg> other guides.</div>
   </div>
-  <div class="hint">Hover over a topic to see what it <b>needs</b> (solid line) and what it <b>unlocks</b> (dashed line). Click it for its papers, courses, books — plus the <b>skills, projects and products</b> that practise or exploit it.</div>
+  <div class="hint">Hover over a topic to see what it <b>needs</b> (solid line) and what it <b>unlocks</b> (dashed line). Click any topic for its papers, courses, books and guides.</div>
   <div id="lenscard"></div>
   <div class="mapwrap" id="mapwrap">
     <svg id="edges"><defs>
@@ -760,28 +763,18 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
   <div class="loops" id="loops"></div>
 </section>
 
-<!-- SKILLS & PROJECTS -->
-<section class="view" id="v-skills"></section>
-<!-- INDUSTRY: PACE & OUTPACE + STARTUP RADAR -->
-<section class="view" id="v-industry"></section>
-<!-- PRODUCTS & TECH EXPLOITATION + MARKET MAP -->
-<section class="view" id="v-products"></section>
-
-<!-- ROUTE -->
-<section class="view" id="v-route"></section>
-
 <!-- PAPERS -->
 <section class="view" id="v-papers">
   <div class="bar" id="pbar-top">
     <div class="grp"><span class="lab">View</span>
-      <button class="chip on" data-pv="flow">Learning flow</button>
-      <button class="chip" data-pv="tl">Timeline</button>
+      <button class="chip on" data-pv="tl">Timeline</button>
       <button class="chip" data-pv="list">Reading list</button>
+      <button class="chip" data-pv="flow">Learning flow</button>
     </div>
-    <div class="grp" id="linchips" style="display:none"><span class="lab">Lineages</span></div>
+    <div class="grp" id="linchips"><span class="lab">Lineages</span></div>
   </div>
   <div class="pstats is-open" id="pstats"></div>
-  <div class="bar" id="pbar-filters" style="padding:7px 12px;display:none">
+  <div class="bar" id="pbar-filters" style="padding:7px 12px">
     <div class="grp" id="lanechips"><span class="lab">Lanes</span></div>
     <div class="grp" id="yrchips"><span class="lab">Era</span>
       <button class="chip on" data-yr="all">All</button>
@@ -793,8 +786,8 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
     <div class="grp"><span class="lab">Find</span><input class="search" id="tq" placeholder="title, author or year…"></div>
   </div>
   <div id="linedesc"></div>
-  <div id="pv-flow"></div>
-  <div id="pv-tl" style="display:none">
+  <div id="pv-flow" style="display:none"></div>
+  <div id="pv-tl">
     <div class="tl-ctl" id="tlctl"></div>
     <div class="hint" id="tlhint">Every paper in the map, placed by year and domain. Click any year chip above or year label along the bottom axis to zoom into a clean 12-month view. Use horizontal zoom to spread dense eras apart.</div>
     <div class="tl-wrap" id="tlwrap"><svg id="tl"></svg></div>
@@ -884,31 +877,16 @@ const strip = sid => `<span class="strip" title="${esc(DOMS.filter(d => COV[sid]
 const lv = n => n ? `<span class="lv" title="${LEVEL[n]}">${[1, 2, 3].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span>` : "";
 const stripKey = () => `<div class="stripkey"><b style="font-weight:600">Where it sits:</b>${DOMS.map(d => `<span><i style="--c:var(--${d})"></i>${esc(DOM[d].short)}</span>`).join("")}<span>${lv(1)} intro ${lv(2)} intermediate ${lv(3)} advanced</span></div>`;
 
-// v6 lookup tables
-const SKL = D.skills_layer || {levels: {}, tracks: [], skills: [], tiers: [], projects: []};
-const IND = D.industry || {intro: "", shifts: {pace: [], outpace: [], fading: []}, roles: [], benchmarks: [], traps: [], signal_diet: []};
-const PRD = D.products || {categories: [], kinds: {}, items: []};
-const SK_BY_ID = Object.fromEntries(SKL.skills.map(x => [x.id, x]));
-const PRJ_BY_ID = Object.fromEntries(SKL.projects.map(x => [x.id, x]));
-const PRD_BY_ID = Object.fromEntries(PRD.items.map(x => [x.id, x]));
-const TOPIC_SKILLS = {}, TOPIC_PROJECTS = {}, TOPIC_PRODUCTS = {};
-D.topics.forEach(t => { TOPIC_SKILLS[t.id] = []; TOPIC_PROJECTS[t.id] = []; TOPIC_PRODUCTS[t.id] = []; });
-SKL.skills.forEach(sk => sk.topics.forEach(tid => { if (TOPIC_SKILLS[tid]) TOPIC_SKILLS[tid].push(sk); }));
-SKL.projects.forEach(pr => pr.topics.forEach(tid => { if (TOPIC_PROJECTS[tid]) TOPIC_PROJECTS[tid].push(pr); }));
-PRD.items.forEach(pd => pd.topics.forEach(tid => { if (TOPIC_PRODUCTS[tid]) TOPIC_PRODUCTS[tid].push(pd); }));
-
 // ---------- header, tabs, theme ----------
+if ($("#verbadge")) $("#verbadge").textContent = D.version || "";
+const guideSources = D.sources.filter(s => !["course", "book"].includes(s.type));
 const VIEWS = [
   ["map", "The map", "map", D.topics.length],
-  ["skills", "Skills & Projects", "skill", SKL.skills.length + SKL.projects.length],
-  ["industry", "Industry", "industry", IND.roles.length + ((D.usecases || {}).startups || []).length],
-  ["products", "Products", "product", PRD.items.length],
-  ["route", "Route", "route", null],
   ["graph", "Graph", "graph", D.topics.length],
   ["papers", "Papers", "paper", Object.keys(D.papers).length],
   ["courses", "Courses", "course", ofType("course").length],
   ["books", "Books & Tutorials", "book", ofType("book").length],
-  ["guides", "Guides & feeds", "video", D.sources.filter(s => !["course", "book"].includes(s.type)).length],
+  ["guides", "Guides & feeds", "video", guideSources.length],
   ["matrix", "Coverage", "grid", null],
 ];
 $("#tabs").innerHTML = VIEWS.map(([id, nm, ic, n], i) => `<button class="tab${i ? "" : " on"}" data-v="${id}">${ico(ic)}${esc(nm)}${n ? `<i>${n}</i>` : ""}</button>`).join("");
@@ -916,27 +894,17 @@ const uniCourses = ofType("course").filter(s => s.kind !== "thirdparty");
 const unis = new Set(uniCourses.map(s => s.uni)), provCnt = (D.course_providers || []).length, freeBooks = ofType("book").filter(s => s.free).length;
 $("#stats").innerHTML = [
   ["map", D.topics.length, "map", "topics", "8 domains · 5 ladder rungs"],
-  ["skills", `${SKL.skills.length}+${SKL.projects.length}`, "skill", "skills & projects", `${SKL.tracks.length} tracks · 4 project tiers`],
-  ["industry", IND.shifts.pace.length + IND.shifts.outpace.length, "industry", "industry shifts", `${IND.roles.length} roles · ${((D.usecases || {}).startups || []).length} startups`],
-  ["products", PRD.items.length, "product", "products", `${PRD.categories.length} categories · consumer, PH & OSS`],
   ["papers", Object.keys(D.papers).length, "paper", "papers", `${D.lineages.length} lineages · 2026 frontier`],
   ["courses", ofType("course").length, "course", "courses", `${unis.size} unis · ${provCnt} platforms`],
   ["books", ofType("book").length, "book", "books & tutorials", `${freeBooks} free · 6 formats`],
+  ["guides", guideSources.length, "video", "guides & feeds", "videos, repos, essays & feeds"],
 ].map(([v, n, ic, s, sm]) => `<button class="stat" data-v="${v}"><b>${n}</b><span>${ico(ic)}${s}</span><small>${sm}</small></button>`).join("");
 const built = {};
-let indSub = "flow", prdSub = "teardowns", skSub = "skills";
 function showView(v, keepHash) {
-  if (v === "build") { v = "products"; prdSub = "market"; }
-  if (v === "radar") { v = "industry"; indSub = "radar"; }
   if (!VIEWS.some(x => x[0] === v)) v = "map";
   $$(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === v));
   $$(".view").forEach(x => x.classList.toggle("on", x.id === "v-" + v));
-  if (!built[v]) { built[v] = 1; ({skills: buildSkills, industry: buildIndustry, products: buildProducts, route: buildRoute, courses: () => catalogue("course"), books: () => catalogue("book"), guides: () => catalogue("guide"), matrix: buildMatrix, graph: () => G.build()}[v] || (() => {}))(); }
-  else {
-    if (v === "industry" && window._syncIndSub) window._syncIndSub();
-    if (v === "products" && window._syncPrdSub) window._syncPrdSub();
-    if (v === "skills" && window._syncSkSub) window._syncSkSub();
-  }
+  if (!built[v]) { built[v] = 1; ({courses: () => catalogue("course"), books: () => catalogue("book"), guides: () => catalogue("guide"), matrix: buildMatrix, graph: () => G.build()}[v] || (() => {}))(); }
   if (v === "papers") drawPapers();
   if (v === "map") requestAnimationFrame(redrawEdges);
   if (v === "graph") G.show();
@@ -952,7 +920,7 @@ $("#theme").onclick = () => {
   if (curView() === "papers") drawPapers();
 };
 try { const th = localStorage.getItem("fieldmap-theme"); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
-$("#foot").innerHTML = `Checked ${esc(D.updated)}. Four integrated layers: Knowledge (${D.topics.length} topics, ${Object.keys(D.papers).length} papers, ${D.sources.length} courses/books/guides), Skills &amp; Projects (${SKL.skills.length} skills, ${SKL.projects.length} projects), Industry (${IND.roles.length} roles, live benchmarks, ${((D.usecases || {}).startups || []).length} startups), and Products (${PRD.items.length} architecture teardowns). Repo: <a href="https://github.com/Fikri-20/ai-engineering-field-map" target="_blank" rel="noopener">Fikri-20/ai-engineering-field-map</a> · Text version: <a href="https://github.com/Fikri-20/ai-engineering-field-map/blob/main/RESOURCE-MAP.md" target="_blank" rel="noopener">RESOURCE-MAP.md</a> · Route: <a href="https://github.com/Fikri-20/ai-engineering-field-map/blob/main/ROUTE.md" target="_blank" rel="noopener">ROUTE.md</a> · Rebuild: <code>python3 src/build_map.py</code>.`;
+$("#foot").innerHTML = `${D.version ? `<b>${esc(D.version)}</b> · ` : ""}Checked ${esc(D.updated)}. Atlas of AI Engineering: ${D.topics.length} topics across 8 domains, ${Object.keys(D.papers).length} papers across ${D.lineages.length} lineages, ${ofType("course").length} courses, ${ofType("book").length} books &amp; tutorials, and ${guideSources.length} guides &amp; feeds. Repo: <a href="https://github.com/Fikri-20/ai-engineering-field-map" target="_blank" rel="noopener">Fikri-20/ai-engineering-field-map</a> · <a href="https://github.com/Fikri-20/ai-engineering-field-map/releases" target="_blank" rel="noopener">Releases</a> · Text edition: <a href="https://github.com/Fikri-20/ai-engineering-field-map/blob/main/RESOURCE-MAP.md" target="_blank" rel="noopener">RESOURCE-MAP.md</a> · Rebuild: <code>python3 src/build_map.py</code>.`;
 $("#ribboncnt").textContent = `${D.ribbon.length} highlights`;
 $("#ribbonprev").textContent = D.ribbon.slice(0, 3).map(x => x[1]).join(" · ") + "…";
 $("#ribbon").innerHTML = D.ribbon.map(([id, h]) => `<button class="rc" data-go="${id}" style="--c:var(--${T[id].dom})"><b>${esc(h)}</b><span>${esc(T[id].name)} →</span></button>`).join("");
@@ -1173,42 +1141,26 @@ function applyTier() {
   requestAnimationFrame(redrawEdges);
 }
 
-// ---------- ROUTE ----------
-const RT = D.route, PRANK = {e: 0, n: 1, o: 2};
-const TRACKS = [["e", "Fast track", "essentials only"], ["n", "Practitioner", "+ nice to have"], ["o", "Complete", "+ optional"]];
-let track = "e", rtDone = {};
-try { track = localStorage.getItem("fieldmap-route-track") || "e"; rtDone = JSON.parse(localStorage.getItem("fieldmap-route-done") || "{}") || {}; } catch (e) {}
-if (!(track in PRANK)) track = "e";
-const inTrack = p => PRANK[p] <= PRANK[track];
-const trackHours = k => Object.keys(RT.hours).filter(p => PRANK[p] <= PRANK[k]).reduce((a, p) => a + RT.hours[p], 0);
-const capOf = s => s.capstone && inTrack(s.capstone.pri) ? s.capstone : null;
-function saveRoute() { try { localStorage.setItem("fieldmap-route-track", track); localStorage.setItem("fieldmap-route-done", JSON.stringify(rtDone)); } catch (e) {} }
-function routeProgress() {
-  let tot = 0, got = 0;
-  RT.steps.forEach(s => { s.rows.filter(r => inTrack(r.pri)).forEach(r => { tot += r.h; if (rtDone[r.topic]) got += r.h; });
-    const c = capOf(s); if (c) { tot += c.h; if (rtDone["cap:" + s.id]) got += c.h; } });
-  $("#rtprog").innerHTML = `<span><b>${got}</b> of ${tot} h done</span><span class="tr"><i style="width:${tot ? (100 * got / tot).toFixed(1) : 0}%"></i></span>`;
-}
-// ---------- SHARED CROSS-LINK HELPERS ----------
-const MAT = {mainstream: ["Mainstream", "app"], growing: ["Growing", "llm"], early: ["Early", "front"]};
-const chipT = id => T[id] ? `<button class="rt-t" style="--c:var(--${T[id].dom})" data-go="${id}" title="${esc(where(T[id]))}">${esc(T[id].name)}</button>` : "";
-const chipPrj = id => PRJ_BY_ID[id] ? `<button class="rt-t" style="--c:var(--front)" data-prj="${id}" title="Open project spec">${esc(PRJ_BY_ID[id].name)}</button>` : "";
-const chipSk = id => SK_BY_ID[id] ? `<button class="rt-t" style="--c:var(--ladder)" data-sk="${id}" title="Open skill details">${esc(SK_BY_ID[id].name)}</button>` : "";
-const chipPrd = id => PRD_BY_ID[id] ? `<button class="rt-t" style="--c:var(--app)" data-prd="${id}" title="Open product teardown">${esc(PRD_BY_ID[id].name)}</button>` : "";
-function wireGo(root) {
-  root.querySelectorAll("[data-go]").forEach(b => b.onclick = () => nav("topic", b.dataset.go));
-  root.querySelectorAll("[data-sk]").forEach(b => b.onclick = () => nav("skill", b.dataset.sk));
-  root.querySelectorAll("[data-prj]").forEach(b => b.onclick = () => nav("project", b.dataset.prj));
-  root.querySelectorAll("[data-prd]").forEach(b => b.onclick = () => nav("product", b.dataset.prd));
-}
+// ---------- FLOW DEFAULTS & SHARED HELPERS ----------
+const FLOW_PRIORITY = {
+  e: ["Essential", "Start here — core foundations."],
+  n: ["Practitioner", "Depth that pays back in practice."],
+  o: ["Reference", "Specialist & frontier on demand."],
+};
+const FLOW_DEPTH = {
+  build: ["Build", "Write it yourself and measure it."],
+  grasp: ["Grasp", "Explain it with numbers; use it in a decision."],
+  skim: ["Skim", "One sitting: what it is, when you would need it."],
+};
+const FLOW_TRACKS = [["e", "Essential", "start here"], ["n", "Practitioner", "+ core depth"], ["o", "Complete", "all items"]];
 
-// ---------- REUSABLE ROUTE-STYLE LEARNING FLOW ENGINE ----------
+// ---------- REUSABLE READING/CATALOGUE FLOW ENGINE ----------
 const FLOW_CACHE = {};
 function renderFlow(root, cfg) {
   const PR = {e: 0, n: 1, o: 2};
-  const P = cfg.priority || RT.priority;
-  const DP = cfg.depth || RT.depth;
-  const tracks = cfg.tracks || TRACKS;
+  const P = cfg.priority || FLOW_PRIORITY;
+  const DP = cfg.depth || FLOW_DEPTH;
+  const tracks = cfg.tracks || FLOW_TRACKS;
   const storeTrack = "fieldmap-flow-" + cfg.id + "-track";
   const storeDone = "fieldmap-flow-" + cfg.id + "-done";
   let trk = "e", doneMap = {};
@@ -1284,11 +1236,7 @@ function renderFlow(root, cfg) {
     root.querySelectorAll("[data-ftrk-btn]").forEach(b => b.classList.toggle("on", b.dataset.ftrkBtn === trk));
     root.querySelectorAll("[data-ftrk-row]").forEach(r => r.classList.toggle("on", r.dataset.ftrkRow === trk));
     root.querySelectorAll("[data-ftrk]").forEach(b => b.onclick = () => setTrk(b.dataset.ftrk));
-    root.querySelectorAll("[data-fnav]").forEach(b => b.onclick = () => {
-      const k = b.dataset.fnav, id = b.dataset.fid;
-      if (k === "role") { indSub = "roles"; showView("industry"); }
-      else nav(k, id);
-    });
+    root.querySelectorAll("[data-fnav]").forEach(b => b.onclick = () => nav(b.dataset.fnav, b.dataset.fid));
     root.querySelectorAll("[data-furl]").forEach(b => b.onclick = () => window.open(b.dataset.furl, "_blank", "noopener"));
     root.querySelectorAll("[data-fchk]").forEach(c => c.onchange = () => {
       setDone(c.dataset.fchk, c.checked);
@@ -1317,485 +1265,17 @@ function renderFlow(root, cfg) {
   draw();
 }
 
-// ---------- SKILLS & PROJECTS ----------
-let skDone = {}, prjDone = {};
-try { skDone = JSON.parse(localStorage.getItem("fieldmap-skills-done") || "{}") || {}; prjDone = JSON.parse(localStorage.getItem("fieldmap-projects-done") || "{}") || {}; } catch (e) {}
-const saveSk = () => { try { localStorage.setItem("fieldmap-skills-done", JSON.stringify(skDone)); localStorage.setItem("fieldmap-projects-done", JSON.stringify(prjDone)); } catch (e) {} };
-function buildSkills() {
-  const v = $("#v-skills");
-  let lvF = "all", trF = "all", tierF = "all", q = "";
-  const trackCol = Object.fromEntries(SKL.tracks.map(t => [t[0], t[2]]));
-  const tierCol = Object.fromEntries(SKL.tiers.map(t => [t[0], t[2]]));
-  v.innerHTML = `<div class="sk-dash" id="skdash"></div>
-    <div class="subtabs" id="sktabs">
-      <button class="stab" data-sksub="skills">${ico("skill")}Skills Matrix <i>${SKL.skills.length}</i></button>
-      <button class="stab" data-sksub="projects">${ico("grid")}Portfolio Projects <i>${SKL.projects.length}</i></button>
-      <button class="stab" data-sksub="flow">${ico("route")}Guided Build Path <i>${SKL.skills.length + SKL.projects.length}</i></button>
-      <div class="rt-prog" id="skprog"></div>
-    </div>
-    <div id="skbar"></div>
-    <div class="hint" id="skhint"></div>
-    <div id="skbody"></div>`;
-  const renderDash = () => {
-    const sTot = SKL.skills.length, sGot = SKL.skills.filter(s => skDone[s.id]).length;
-    const pTot = SKL.projects.length, pGot = SKL.projects.filter(p => prjDone[p.id]).length;
-    const totH = SKL.projects.reduce((a, p) => a + p.hours, 0);
-    const gotH = SKL.projects.filter(p => prjDone[p.id]).reduce((a, p) => a + p.hours, 0);
-    const allTot = sTot + pTot, allGot = sGot + pGot, pct = allTot ? Math.round(100 * allGot / allTot) : 0;
-    $("#skdash").innerHTML = `<div class="sk-dash-top">
-        <div class="sk-kpis">
-          <div class="sk-kpi"><b>${sGot}<small style="font-size:14px;color:var(--ink3)">/${sTot}</small></b><span>skills mastered</span></div>
-          <div class="sk-kpi"><b>${pGot}<small style="font-size:14px;color:var(--ink3)">/${pTot}</small></b><span>projects shipped</span></div>
-          <div class="sk-kpi"><b>${gotH}<small style="font-size:14px;color:var(--ink3)">/${totH} h</small></b><span>portfolio hours</span></div>
-          <div class="sk-kpi"><b>${pct}%</b><span>overall mastery</span></div>
-        </div>
-        <div class="rt-prog" style="margin-left:0"><span><b>${allGot}</b> of ${allTot} completed</span><span class="tr"><i style="width:${pct}%"></i></span></div>
-      </div>
-      <div class="sk-tracks">${SKL.tracks.map(([tid, tnm, tc]) => {
-        const list = SKL.skills.filter(s => s.track === tid), done = list.filter(s => skDone[s.id]).length;
-        const p = list.length ? Math.round(100 * done / list.length) : 0;
-        return `<button class="sk-trk-card${skSub === "skills" && trF === tid ? " on" : ""}" data-dtrk="${tid}" style="--c:var(--${tc})">
-          <div class="stn">${esc(tnm)}<span>${done}/${list.length}</span></div>
-          <div class="stbar"><i style="width:${p}%"></i></div>
-        </button>`;
-      }).join("")}</div>`;
-    $("#skdash").querySelectorAll("[data-dtrk]").forEach(b => b.onclick = () => {
-      const tid = b.dataset.dtrk;
-      if (skSub === "skills" && trF === tid) trF = "all";
-      else { skSub = "skills"; trF = tid; }
-      draw();
-    });
-  };
-  const prog = () => {
-    const sTot = SKL.skills.length, sGot = SKL.skills.filter(s => skDone[s.id]).length;
-    const pTot = SKL.projects.length, pGot = SKL.projects.filter(p => prjDone[p.id]).length;
-    renderDash();
-    if (skSub === "flow") {
-      $("#skprog").innerHTML = `<span><b>${sGot}/${sTot}</b> skills · <b>${pGot}/${pTot}</b> projects</span>`;
-      return;
-    }
-    const tot = skSub === "skills" ? sTot : pTot, got = skSub === "skills" ? sGot : pGot, noun = skSub === "skills" ? "skills mastered" : "projects shipped";
-    $("#skprog").innerHTML = `<span><b>${got}</b> of ${tot} ${noun}</span><span class="tr"><i style="width:${tot ? (100 * got / tot).toFixed(1) : 0}%"></i></span>`;
-  };
-  const draw = () => {
-    v.querySelectorAll("[data-sksub]").forEach(b => b.classList.toggle("on", b.dataset.sksub === skSub));
-    prog();
-    if (skSub === "flow") {
-      $("#skbar").style.display = "none";
-      $("#skbar").innerHTML = "";
-      $("#skhint").innerHTML = "";
-      const sf = SKL.flow;
-      renderFlow($("#skbody"), {
-        id: "skills",
-        tracks: sf.tracks,
-        gives: sf.gives,
-        skips: sf.skips,
-        priority: {e: ["Pace", "Table stakes every 2026 AI engineer needs."], n: ["Practitioner", "Production depth that wins jobs & clients."], o: ["Outpace", "Top-5% frontier differentiators."]},
-        hint: "Every skill and portfolio project in build order — with golden capstone projects anchoring each stage. Click any skill or project for its full spec, proof of mastery, and break-it lab. Ticks sync automatically with the Matrix and Projects views.",
-        getDone: k => k.startsWith("p:") ? !!prjDone[k.slice(2)] : !!skDone[k.slice(2)],
-        setDone: (k, val) => { const m = k.startsWith("p:") ? prjDone : skDone, id = k.slice(2); if (val) m[id] = 1; else delete m[id]; saveSk(); },
-        onToggle: prog,
-        steps: sf.steps.map(st => ({
-          id: st.id, title: st.title, after: st.after, done: st.done,
-          capstone: st.capstone ? (() => {
-            const pr = PRJ_BY_ID[st.capstone[0]];
-            return {key: "p:" + pr.id, pri: st.capstone[1], h: pr.hours, label: pr.name, nav: ["project", pr.id], text: pr.tagline + " — Shipped when: " + pr.done, url: pr.refs[0] && pr.refs[0][1], src: pr.refs[0] && pr.refs[0][0]};
-          })() : null,
-          rows: st.rows.map(([kind, iid, pri, depth, h]) => {
-            if (kind === "skill") {
-              const sk = SK_BY_ID[iid];
-              return {key: "s:" + sk.id, pri, depth, h, label: sk.name, dom: trackCol[sk.track], nav: ["skill", sk.id], src: sk.resources[0] ? sk.resources[0][0] : sk.stack.join(" · "), url: sk.resources[0] ? sk.resources[0][1] : "", note: "Proof: " + sk.proof};
-            }
-            const pr = PRJ_BY_ID[iid];
-            return {key: "p:" + pr.id, pri, depth, h: pr.hours, label: "Project: " + pr.name, dom: tierCol[pr.tier], nav: ["project", pr.id], src: pr.refs[0] ? pr.refs[0][0] : pr.stack.join(" · "), url: pr.refs[0] ? pr.refs[0][1] : "", note: pr.tagline};
-          }),
-        })),
-      });
-      return;
-    }
-    $("#skbar").style.display = "";
-    if (skSub === "skills") {
-      $("#skbar").innerHTML = `<div class="bar">
-        <div class="grp"><span class="lab">Leverage</span>${[["all", "All"], ...Object.entries(SKL.levels).map(([k, [nm]]) => [k, nm])].map(([k, nm]) => `<button class="chip${lvF === k ? " on" : ""}" data-lv="${k}">${esc(nm)}</button>`).join("")}</div>
-        <div class="grp"><span class="lab">Find</span><input class="search" id="skq" value="${esc(q)}" placeholder="skill, tool, topic…"></div>
-        ${trF !== "all" ? `<button class="chip on" id="skclrtr">✕ ${esc((SKL.tracks.find(t => t[0] === trF) || ["", ""])[1])}</button>` : ""}
-      </div>`;
-      $("#skhint").innerHTML = `Click any track card above to filter, or inspect all tracks below. Each skill names <b>what you actually do</b>, the observable <b>proof of mastery</b>, and its 2026 stack. Labelled by career leverage: <b>Pace</b> · <b>Practitioner</b> · <b>Outpace</b>.`;
-      const match = s => (lvF === "all" || s.level === lvF) && (trF === "all" || s.track === trF) && (!q || q.split(/\s+/).every(w => [s.name, s.what, s.proof, ...s.stack, ...s.topics.map(t => (T[t] || {}).name)].join(" ").toLowerCase().includes(w)));
-      const html = SKL.tracks.map(([tid, tnm, tc, tdesc]) => {
-        const list = SKL.skills.filter(s => s.track === tid && match(s));
-        if (!list.length) return "";
-        return `<div class="sec"><h3>${esc(tnm)} <small>${list.length} skill${list.length === 1 ? "" : "s"}</small></h3><div class="sd">${esc(tdesc)}</div>
-          <div class="sk-grid">${list.map(s => `<div class="sk-card${skDone[s.id] ? " done" : ""}" style="--c:var(--${tc})">
-            <div class="sk-head"><input type="checkbox" ${skDone[s.id] ? "checked" : ""} data-skchk="${s.id}" aria-label="Mastered: ${esc(s.name)}">
-              <button class="sk-t" data-sk="${s.id}">${esc(s.name)}</button>
-              <span class="lvl ${s.level}" title="${esc(SKL.levels[s.level][1])}">${esc(s.level)}</span></div>
-            <div class="sk-what">${esc(s.what)}</div>
-            <div class="sk-proof"><b>Proof:</b> ${esc(s.proof)}</div>
-            <div class="tags">${s.stack.map(x => `<span>${esc(x)}</span>`).join("")}</div>
-            <div class="stk">${s.topics.map(chipT).join("")}</div>
-            <div class="sk-links">${s.resources.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div>
-          </div>`).join("")}</div></div>`;
-      }).join("");
-      $("#skbody").innerHTML = html || `<div class="empty">No skills match these filters.</div>`;
-      $("#skbar").querySelectorAll("[data-lv]").forEach(b => b.onclick = () => { lvF = b.dataset.lv; draw(); });
-      const clr = $("#skclrtr"); if (clr) clr.onclick = () => { trF = "all"; draw(); };
-      $("#skq").oninput = e => { q = e.target.value.toLowerCase().trim(); draw(); $("#skq").focus(); const len = $("#skq").value.length; $("#skq").setSelectionRange(len, len); };
-      $("#skbody").querySelectorAll("[data-skchk]").forEach(c => c.onchange = () => { if (c.checked) skDone[c.dataset.skchk] = 1; else delete skDone[c.dataset.skchk]; c.closest(".sk-card").classList.toggle("done", c.checked); saveSk(); prog(); });
-    } else {
-      $("#skbar").innerHTML = `<div class="bar">
-        <div class="grp"><span class="lab">Tier</span><button class="chip${tierF === "all" ? " on" : ""}" data-pt="all">All tiers <span class="n">${SKL.projects.length}</span></button>${SKL.tiers.map(([id, nm, c]) => `<button class="chip dc${tierF === id ? " on" : ""}" data-pt="${id}" style="--c:var(--${c})">${esc(nm)} <span class="n">${SKL.projects.filter(p => p.tier === id).length}</span></button>`).join("")}</div>
-        <div class="grp"><span class="lab">Find</span><input class="search" id="skq" value="${esc(q)}" placeholder="project, stack, topic…"></div>
-      </div>`;
-      $("#skhint").innerHTML = `Non-toy builds designed to prove real engineering judgment — every project includes a <b>concrete spec</b>, a measurable <b>shipped-when bar</b>, and a deliberate <b>break-it experiment</b>. Click any project title for the full drawer view.`;
-      const match = p => (tierF === "all" || p.tier === tierF) && (!q || q.split(/\s+/).every(w => [p.name, p.tagline, p.why, p.done, ...p.stack, ...p.topics.map(t => (T[t] || {}).name)].join(" ").toLowerCase().includes(w)));
-      const html = SKL.tiers.map(([tid, tnm, tc, tdesc]) => {
-        const list = SKL.projects.filter(p => p.tier === tid && match(p));
-        if (!list.length) return "";
-        return `<div class="sec"><h3>${esc(tnm)} <small>${list.length} project${list.length === 1 ? "" : "s"}</small></h3><div class="sd">${esc(tdesc)}</div>
-          <div class="prj-grid">${list.map(p => `<div class="sk-card${prjDone[p.id] ? " done" : ""}" style="--c:var(--${tc})">
-            <div class="sk-head"><input type="checkbox" ${prjDone[p.id] ? "checked" : ""} data-pchk="${p.id}" aria-label="Shipped: ${esc(p.name)}">
-              <button class="sk-t" data-prj="${p.id}">${esc(p.name)}</button>
-              <span class="lvl">~${p.hours} h</span></div>
-            <div class="sk-what"><b style="color:var(--ink)">${esc(p.tagline)}</b><br>${esc(p.why)}</div>
-            <ul class="prj-spec">${p.spec.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-            <div class="sk-proof"><b>Shipped when:</b> ${esc(p.done)}</div>
-            <div class="sk-break"><b>Break it:</b> ${esc(p.break_it)}</div>
-            <div class="tags">${p.stack.map(x => `<span>${esc(x)}</span>`).join("")}</div>
-            <div class="stk">${p.topics.map(chipT).join("")}</div>
-            <div class="sk-links">${p.refs.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div>
-          </div>`).join("")}</div></div>`;
-      }).join("");
-      $("#skbody").innerHTML = html || `<div class="empty">No projects match these filters.</div>`;
-      $("#skbar").querySelectorAll("[data-pt]").forEach(b => b.onclick = () => { tierF = b.dataset.pt; draw(); });
-      $("#skq").oninput = e => { q = e.target.value.toLowerCase().trim(); draw(); $("#skq").focus(); const len = $("#skq").value.length; $("#skq").setSelectionRange(len, len); };
-      $("#skbody").querySelectorAll("[data-pchk]").forEach(c => c.onchange = () => { if (c.checked) prjDone[c.dataset.pchk] = 1; else delete prjDone[c.dataset.pchk]; c.closest(".sk-card").classList.toggle("done", c.checked); saveSk(); prog(); });
-    }
-    wireGo($("#skbody"));
-  };
-  v.querySelectorAll("[data-sksub]").forEach(b => b.onclick = () => { skSub = b.dataset.sksub; draw(); });
-  window._syncSkSub = draw;
-  draw();
-}
-
-// ---------- INDUSTRY: LEARNING FLOW + PACE & OUTPACE + ROLES + BENCHMARKS + RADAR ----------
-function buildIndustry() {
-  const v = $("#v-industry"), U = D.usecases || {};
-  v.innerHTML = `<div class="subtabs" id="indtabs">
-      <button class="stab" data-isub="flow">${ico("route")}Learning flow</button>
-      <button class="stab" data-isub="shifts">${ico("industry")}Pace vs. Outpace <i>${IND.shifts.pace.length + IND.shifts.outpace.length}</i></button>
-      <button class="stab" data-isub="roles">${ico("skill")}Roles &amp; Hiring Bar <i>${IND.roles.length}</i></button>
-      <button class="stab" data-isub="bench">${ico("feed")}Live Benchmarks &amp; Signal Diet</button>
-      <button class="stab" data-isub="radar">${ico("grid")}Startup Radar <i>${(U.startups || []).length}</i></button>
-    </div>
-    <div id="indbody"></div>`;
-  const draw = () => {
-    v.querySelectorAll("[data-isub]").forEach(b => b.classList.toggle("on", b.dataset.isub === indSub));
-    const body = $("#indbody");
-    if (indSub === "flow") {
-      const fl = IND.flow;
-      renderFlow(body, {
-        id: "industry",
-        tracks: fl.tracks,
-        gives: fl.gives,
-        skips: fl.skips,
-        priority: {e: ["Pace", "Match the 2026 bar."], n: ["Outpace", "Top-5% edge over the next 12–24 months."], o: ["Complete", "Specialist roles & deep frontier."]},
-        hint: "A structured path to pace and outpace the 2026 AI industry: table stakes → production traps → live benchmarks → Outpace multipliers → role hiring bars. Click any item to open its primary topic, role, or source.",
-        steps: fl.steps.map(st => ({
-          id: st.id, title: st.title, after: st.after, done: st.done,
-          rows: st.rows.map(([kind, a, b, pri, depth, h]) => {
-            if (kind === "shift") {
-              const sh = IND.shifts[a][b];
-              return {key: `sh:${a}:${b}`, pri, depth, h, label: sh.title, dom: a === "pace" ? "app" : "front", nav: sh.topics[0] ? ["topic", sh.topics[0]] : null, src: sh.source[0], url: sh.source[1], note: sh.summary + " — " + sh.why};
-            }
-            if (kind === "trap") {
-              const tr = IND.traps[a];
-              return {key: `tr:${a}`, pri, depth, h, label: tr[0], dom: "ladder", nav: tr[2][0] ? ["topic", tr[2][0]] : null, src: "Production reality check", url: "", note: tr[1]};
-            }
-            if (kind === "bench") {
-              const bm = IND.benchmarks[a];
-              return {key: `bm:${a}`, pri, depth, h, label: bm.cat + " benchmarks", dom: "x", url: bm.url, src: "Live: " + bm.live, note: "Dead: " + bm.dead + " · " + bm.why};
-            }
-            const rl = IND.roles.find(x => x.id === a);
-            return {key: `rl:${rl.id}`, pri, depth, h, label: rl.name, dom: "llm", nav: ["role", rl.id], src: rl.sources[0] ? rl.sources[0][0] : "", url: rl.sources[0] ? rl.sources[0][1] : "", note: rl.pace_vs_outpace};
-          }),
-        })),
-      });
-      return;
-    }
-    if (indSub === "shifts") {
-      body.innerHTML = `<div class="rt-card" style="margin-bottom:12px"><h3>The state of the AI engineering industry (November 2026)</h3><p style="margin:0;color:var(--ink2)">${esc(IND.intro)}</p></div>
-        <div class="ind-2col">
-          <div class="ind-col" style="--c:var(--app)"><h3><span class="tag" style="--c:var(--app)">PACE</span> Table stakes now (2026)</h3>
-            <div class="subh">What every credible AI engineer is expected to execute cleanly today.</div>
-            ${IND.shifts.pace.map(s => `<div class="sh-card" style="--c:var(--app)"><b class="stitle">${esc(s.title)}</b><p>${esc(s.summary)}</p><div class="why"><b>Why mandatory:</b> ${esc(s.why)}</div>
-              <div class="stk">${s.topics.map(chipT).join("")}</div>
-              <div style="font-size:12px"><a href="${esc(s.source[1])}" target="_blank" rel="noopener">${esc(s.source[0])} ↗</a></div></div>`).join("")}
-          </div>
-          <div class="ind-col" style="--c:var(--front)"><h3><span class="tag" style="--c:var(--front)">OUTPACE</span> Top-5% edge (2026–2027)</h3>
-            <div class="subh">What puts you ahead of the market over the next 12–24 months.</div>
-            ${IND.shifts.outpace.map(s => `<div class="sh-card" style="--c:var(--front)"><b class="stitle">${esc(s.title)}</b><p>${esc(s.summary)}</p><div class="why"><b>Why it compounds:</b> ${esc(s.why)}</div>
-              <div class="stk">${s.topics.map(chipT).join("")}</div>
-              <div style="font-size:12px"><a href="${esc(s.source[1])}" target="_blank" rel="noopener">${esc(s.source[0])} ↗</a></div></div>`).join("")}
-          </div>
-        </div>
-        <div class="sec"><h3>Commoditizing or fading <small>Don't over-invest here</small></h3>
-          <div class="fade-grid">${IND.shifts.fading.map(f => `<div class="fade-card"><b>${esc(f.title)}</b>${esc(f.why)}</div>`).join("")}</div></div>
-        <div class="sec"><h3>Six production traps that break real systems <small>Not benchmarks</small></h3>
-          <div class="sk-grid">${IND.traps.map(([h, d, ts]) => `<div class="sk-card" style="--c:var(--ladder)"><b style="font-size:14px">${esc(h)}</b><div class="sk-what">${esc(d)}</div><div class="stk">${ts.map(chipT).join("")}</div></div>`).join("")}</div></div>`;
-      wireGo(body);
-    } else if (indSub === "roles") {
-      body.innerHTML = `<div class="hint">Seven real AI engineering archetypes in 2026 — what each role owns, how interviews actually filter candidates, what gets you hired (<b>Pace</b>) vs what makes you irreplaceable (<b>Outpace</b>), and the portfolio projects that prove it.</div>
-        <div class="role-grid">${IND.roles.map(r => `<div class="sk-card" style="--c:var(--llm)">
-          <div class="sk-head"><b style="font:650 16px/1.2 var(--serif);flex:1">${esc(r.name)}</b></div>
-          <div class="st" style="font-size:12.5px;font-weight:600;background:color-mix(in srgb,var(--llm) 11%,transparent);border-radius:6px;padding:5px 8px">${esc(r.demand)}</div>
-          <div class="sk-what"><b style="color:var(--ink)">Owns:</b> ${esc(r.owns)}</div>
-          <div class="sk-proof" style="--c:var(--x)"><b>Hiring bar:</b> ${esc(r.hiring_bar)}</div>
-          <div class="sk-proof" style="--c:var(--front)"><b>Pace vs Outpace:</b> ${esc(r.pace_vs_outpace)}</div>
-          <div class="tags">${r.stack.map(x => `<span>${esc(x)}</span>`).join("")}</div>
-          <div><div style="font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">Map topics</div><div class="stk">${r.topics.map(chipT).join("")}</div></div>
-          <div><div style="font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">Projects that prove it</div><div class="stk">${r.projects.map(chipPrj).join("")}</div></div>
-          <div class="sk-links">${r.sources.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div>
-        </div>`).join("")}</div>`;
-      wireGo(body);
-    } else if (indSub === "bench") {
-      body.innerHTML = `<div class="sec"><h3>Live vs. saturated benchmarks (late 2026) <small>Stop citing dead benchmarks</small></h3>
-          <div class="sd">Use public leaderboards 20 minutes a month as a shortlist generator — then always decide on your own private eval set.</div>
-          <div class="sr-wrap"><table class="sr-tbl"><thead><tr><th>Category</th><th>Live &amp; load-bearing (2026)</th><th>Saturated / dead</th><th>Why it matters</th></tr></thead><tbody>
-          ${IND.benchmarks.map(b => `<tr><td class="nm"><a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.cat)} ↗</a></td><td data-l="Live">${esc(b.live)}</td><td data-l="Dead" style="color:var(--ink3)">${esc(b.dead)}</td><td data-l="Why">${esc(b.why)}</td></tr>`).join("")}
-          </tbody></table></div></div>
-        <div class="sec"><h3>The zero-hype signal diet <small>Most updated, prominent &amp; trustworthy primary sources</small></h3>
-          <div class="sd">Mute generic AI aggregator threads. Follow primary engineering teams, independent benchmarks, and empirical reports on a disciplined cadence.</div>
-          <div class="diet-grid">${IND.signal_diet.map(([cat, items]) => `<div class="diet-card"><h4>${esc(cat)}</h4><ul>${items.map(([n, u, d]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a> — ${esc(d)}</li>`).join("")}</ul></div>`).join("")}</div></div>`;
-    } else {
-      renderRadarInto(body);
-    }
-  };
-  v.querySelectorAll("[data-isub]").forEach(b => b.onclick = () => { indSub = b.dataset.isub; draw(); });
-  window._syncIndSub = draw;
-  draw();
-}
-
-function renderRadarInto(v) {
-  const U = D.usecases || {}, R = U.startups || [];
-  if (!R.length) { v.innerHTML = `<div class="hint">The startup radar is being researched.</div>`; return; }
-  const G = U.startup_groups || [];
-  let q = "";
-  v.innerHTML = `<div class="uc-intro">
-      <div class="rt-card"><h3>The startup radar (November 2026)</h3>
-        <div style="color:var(--ink2);font-size:13px;margin-bottom:6px">${esc(U.radar_note || "")}</div>
-        <ul>${(U.themes || []).map(([h, d]) => `<li><b style="color:var(--ink)">${esc(h)}.</b> ${esc(d)}</li>`).join("")}</ul></div>
-      <div class="rt-card"><h3>What they hire for</h3><ul>${(U.skills || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-        <h3 style="margin-top:12px">Where to follow the frontier</h3><ul>${(U.follow || []).map(([n, u, d]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>: ${esc(d)}</li>`).join("")}</ul></div>
-    </div>
-    <div class="bar"><div class="grp"><span class="lab">Filter</span><input id="srq" placeholder="Name, category, topic…" style="border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:8px;padding:4px 9px;font:inherit;width:240px"></div></div>
-    <div id="srbody"></div>
-    ${(U.oss || []).length ? `<div class="sr-grp">Open-source projects rising among builders</div><div class="sr-wrap"><table class="sr-tbl"><thead><tr><th>Project</th><th>What it is</th><th>Signal</th></tr></thead><tbody>${U.oss.map(([n, u, d, sig]) => `<tr><td class="nm"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></td><td data-l="What it is">${esc(d)}</td><td data-l="Signal">${esc(sig)}</td></tr>`).join("")}</tbody></table></div>` : ""}`;
-  const draw = () => {
-    const hit = s => !q || q.split(/\s+/).every(w => [s.name, s.what, s.why, s.stage, (G.find(g => g[0] === s.grp) || [])[1], ...s.stack.map(t => (T[t] || {}).name)].join(" ").toLowerCase().includes(w));
-    $("#srbody").innerHTML = G.map(([gid, gn, gd]) => { const ss = R.filter(s => s.grp === gid && hit(s)); return ss.length ? `
-      <div class="sr-grp">${esc(gn)}</div><div class="sr-gd">${esc(gd)}</div>
-      <div class="sr-wrap"><table class="sr-tbl"><thead><tr><th>Company</th><th>What it does</th><th>Stage · numbers</th><th>Why it is rising</th><th>Map topics</th></tr></thead><tbody>
-      ${ss.map(s => `<tr><td class="nm">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</td><td data-l="What it does">${esc(s.what)}</td><td data-l="Stage · numbers">${esc(s.stage)}</td><td data-l="Why it is rising">${esc(s.why)}</td><td data-l="Map topics"><div class="stk">${s.stack.map(chipT).join("")}</div></td></tr>`).join("")}</tbody></table></div>` : ""; }).join("") || `<div class="hint">No match.</div>`;
-    wireGo($("#srbody"));
-  };
-  $("#srq").oninput = e => { q = e.target.value.toLowerCase().trim(); draw(); };
-  draw();
-}
-
-// ---------- PRODUCTS: TECH TEARDOWNS + MARKET & SPEND MAP + LEARNING FLOW ----------
-function buildProducts() {
-  const v = $("#v-products"), U = D.usecases || {};
-  const catCol = Object.fromEntries(PRD.categories.map(c => [c[0], c[2]]));
-  const RADAR_META = {
-    frontier: ["Frontier", "llm"],
-    consumer: ["Consumer AI", "app"],
-    producthunt: ["Product Hunt", "ladder"],
-    trendshift: ["Trendshift OSS", "lm"],
-    enterprise: ["Enterprise", "x"],
-  };
-  let catF = "all", kindF = "all", radarF = "all", domF = null, q = "";
-  v.innerHTML = `<div class="subtabs" id="prdtabs">
-      <button class="stab" data-psub="teardowns">${ico("product")}Product Teardowns <i>${PRD.items.length}</i></button>
-      <button class="stab" data-psub="market">${ico("grid")}Market &amp; Spend Map <i>${(U.areas || []).length}</i></button>
-      <button class="stab" data-psub="flow">${ico("route")}Learning flow <i>${PRD.items.length}</i></button>
-    </div>
-    <div id="prdbody"></div>`;
-  const draw = () => {
-    v.querySelectorAll("[data-psub]").forEach(b => b.classList.toggle("on", b.dataset.psub === prdSub));
-    const body = $("#prdbody");
-    if (prdSub === "flow") {
-      const fl = PRD.flow;
-      renderFlow(body, {
-        id: "products",
-        tracks: fl.tracks,
-        gives: fl.gives,
-        skips: fl.skips,
-        priority: {e: ["Core flagship", "Category-defining architecture every AI engineer should know."], n: ["Full stack", "Consumer, Product Hunt, OSS, vertical & infra leaders."], o: ["Frontier", "Science, evolutionary agents & embodied AI."]},
-        hint: "Study real AI products in architectural order — from everyday consumer AI and coding harnesses to Product Hunt breakouts, Trendshift OSS leaders, serving infra, and science/robotics. Click any product to open its full teardown drawer.",
-        steps: fl.steps.map(st => ({
-          id: st.id, title: st.title, after: st.after, done: st.done,
-          rows: st.rows.map(([pid, pri, depth, h, takeaway]) => {
-            const p = PRD_BY_ID[pid];
-            return {key: "pd:" + p.id, pri, depth, h, label: p.name, dom: catCol[p.cat] || "app", nav: ["product", p.id], src: p.teardowns[0] ? p.teardowns[0][0] : p.maker, url: p.teardowns[0] ? p.teardowns[0][1] : p.url, note: takeaway};
-          }),
-        })),
-      });
-      return;
-    }
-    if (prdSub === "market") { renderUsecasesInto(body); return; }
-    const hit = p => (catF === "all" || p.cat === catF) && (kindF === "all" || p.kind === kindF)
-      && (radarF === "all" || (p.radars || []).includes(radarF))
-      && (!domF || p.topics.some(tid => T[tid] && T[tid].dom === domF))
-      && (!q || q.split(/\s+/).every(w => [p.name, p.maker, p.what, p.tech, p.moat, p.arch, ...(p.radars || []), ...p.topics.map(t => (T[t] || {}).name)].join(" ").toLowerCase().includes(w)));
-    const shown = PRD.items.filter(hit);
-    const radarLinks = PRD.radar_links || [];
-    const radars = PRD.radars || {};
-    body.innerHTML = `${radarLinks.length ? `<div class="radar-strip"><span class="lab">Live radars</span>${radarLinks.map(([nm, u, desc]) => `<a class="radar-link" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(desc)}">${esc(nm)} ↗</a>`).join("")}</div>` : ""}
-      <div class="bar">
-        <div class="grp"><span class="lab">Radar</span><button class="chip${radarF === "all" ? " on" : ""}" data-pr="all">All <span class="n">${PRD.items.length}</span></button>${Object.entries(radars).map(([k, nm]) => {
-          const [, rc] = RADAR_META[k] || [nm, "app"];
-          const cnt = PRD.items.filter(p => (p.radars || []).includes(k)).length;
-          return `<button class="chip dc${radarF === k ? " on" : ""}" data-pr="${k}" style="--c:var(--${rc})">${esc(nm)} <span class="n">${cnt}</span></button>`;
-        }).join("")}</div>
-        <span class="count">${shown.length} of ${PRD.items.length} products</span>
-      </div>
-      <div class="bar" style="padding:7px 12px">
-        <div class="grp"><span class="lab">Find</span><input class="search" id="prdq" value="${esc(q)}" placeholder="product, tech, architecture, topic…"></div>
-        <div class="grp"><span class="lab">Type</span><button class="chip${kindF === "all" ? " on" : ""}" data-pk="all">All</button>${Object.entries(PRD.kinds).map(([k, nm]) => `<button class="chip${kindF === k ? " on" : ""}" data-pk="${k}">${esc(nm)}</button>`).join("")}</div>
-        <div class="grp"><span class="lab">Exploits</span>${DOMS.map(d => `<button class="chip dc${domF === d ? " on" : ""}" data-pd="${d}" style="--c:var(--${d})">${esc(DOM[d].short)}</button>`).join("")}</div>
-      </div>
-      <div class="bar" style="padding:7px 12px"><div class="grp"><span class="lab">Category</span><button class="chip${catF === "all" ? " on" : ""}" data-pc="all">All categories</button>${PRD.categories.map(([id, nm, c]) => `<button class="chip dc${catF === id ? " on" : ""}" data-pc="${id}" style="--c:var(--${c})">${esc(nm)} <span class="n">${PRD.items.filter(p => p.cat === id).length}</span></button>`).join("")}</div></div>
-      <div class="hint">Real-world AI products spanning <b>everyday consumer AI</b>, <b>Product Hunt breakouts</b>, <b>Trendshift OSS repositories</b>, and <b>enterprise/frontier flagships</b> — showing what technology they exploit under the hood, their engineering moat, and architecture pattern.</div>
-      ${PRD.categories.map(([cid, cnm, cc, cdesc]) => {
-        const list = shown.filter(p => p.cat === cid);
-        if (!list.length) return "";
-        return `<div class="sec"><h3>${esc(cnm)} <small>${list.length} product${list.length === 1 ? "" : "s"}</small></h3><div class="sd">${esc(cdesc)}</div>
-          <div class="prod-grid">${list.map(p => `<div class="prod-card" style="--c:var(--${cc})">
-            <div class="prod-top"><button class="pt-btn" data-prd="${p.id}">${esc(p.name)}</button><span class="badge">${esc(PRD.kinds[p.kind] || p.kind)}</span></div>
-            <div class="prod-mk"><span>${esc(p.maker)}</span><a href="${esc(p.url)}" target="_blank" rel="noopener">site ↗</a>${(p.radars && p.radars.length) ? `<span class="rbadges">${p.radars.map(r => { const [rl, rc] = RADAR_META[r] || [r, "ink3"]; return `<span class="rbadge" style="--rc:var(--${rc})">${esc(rl)}</span>`; }).join("")}</span>` : ""}</div>
-            <div class="sk-what">${esc(p.what)}</div>
-            <div style="font-size:12px;color:var(--ink3)"><b>Signal:</b> ${esc(p.traction)}</div>
-            <div class="prod-tech"><b>Advancements exploited</b>${esc(p.tech)}</div>
-            <div class="sk-what"><b style="color:var(--ink)">Moat:</b> ${esc(p.moat)}</div>
-            <div class="prod-arch">${esc(p.arch)}</div>
-            <div class="stk">${p.topics.map(chipT).join("")}</div>
-            <div class="sk-links">${p.teardowns.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div>
-          </div>`).join("")}</div></div>`;
-      }).join("") || `<div class="empty">No products match these filters.</div>`}`;
-    body.querySelectorAll("[data-pr]").forEach(b => b.onclick = () => { radarF = b.dataset.pr; draw(); });
-    body.querySelectorAll("[data-pk]").forEach(b => b.onclick = () => { kindF = b.dataset.pk; draw(); });
-    body.querySelectorAll("[data-pc]").forEach(b => b.onclick = () => { catF = b.dataset.pc; draw(); });
-    body.querySelectorAll("[data-pd]").forEach(b => b.onclick = () => { domF = domF === b.dataset.pd ? null : b.dataset.pd; draw(); });
-    $("#prdq").oninput = e => { q = e.target.value.toLowerCase().trim(); draw(); $("#prdq").focus(); const len = $("#prdq").value.length; $("#prdq").setSelectionRange(len, len); };
-    wireGo(body);
-  };
-  v.querySelectorAll("[data-psub]").forEach(b => b.onclick = () => { prdSub = b.dataset.psub; draw(); });
-  window._syncPrdSub = draw;
-  draw();
-}
-
-function renderUsecasesInto(v) {
-  const U = D.usecases;
-  if (!U) { v.innerHTML = `<div class="hint">No data.</div>`; return; }
-  let mf = "all";
-  v.innerHTML = `<div class="uc-intro">
-      <div class="rt-card"><h3>What people actually build with LLMs (November 2026)</h3>
-        <div style="color:var(--ink2);font-size:13px;margin-bottom:6px">Application areas ranked by evidence of spend and adoption, not hype. Each card names the leading products, the hard engineering problem, and the map topics you need to build one. <b>[P]</b> = read in the primary source · <b>[S]</b> = press or estimator figure · <b>[C]</b> = sources conflict.</div>
-        <ul>${U.headlines.map(h => `<li>${esc(h)}</li>`).join("")}</ul>
-        <div style="font-size:12px;color:var(--ink3);margin-top:6px">Sources: ${U.sources.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}</div></div>
-      <div class="rt-card"><h3>What to build first to be employable or fundable</h3>
-        <ol style="margin:0;padding-left:18px;color:var(--ink2)">${U.build_first.map(([h, d, ts]) => `<li style="margin:4px 0"><b style="color:var(--ink)">${esc(h)}.</b> ${esc(d)}<div class="stk" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:3px">${ts.map(chipT).join("")}</div></li>`).join("")}</ol>
-        <h3 style="margin-top:12px">The Arab world (MENA)</h3>
-        <ul><li>${esc(U.mena.adoption)}</li><li>${esc(U.mena.models)}</li>${U.mena.advice.map(a => `<li>${esc(a)}</li>`).join("")}</ul></div>
-    </div>
-    <div class="bar"><div class="grp" id="ucmat"><span class="lab">Maturity</span>${[["all", "All"], ...Object.entries(MAT).map(([k, [n]]) => [k, n])].map(([k, n]) => `<button class="chip${k === "all" ? " on" : ""}" data-m="${k}">${esc(n)} <span class="n">${k === "all" ? U.areas.length : U.areas.filter(a => a.maturity === k).length}</span></button>`).join("")}</div></div>
-    <div class="uc-grid" id="ucgrid"></div>`;
-  const draw = () => {
-    $("#ucgrid").innerHTML = U.areas.map((a, i) => ({a, i})).filter(({a}) => mf === "all" || a.maturity === mf).map(({a, i}) => `
-      <div class="uc" style="--c:var(--${MAT[a.maturity][1]})">
-        <h3><span><span class="rk">#${i + 1}</span> ${esc(a.name)}</span><span class="mt">${esc(MAT[a.maturity][0])}</span></h3>
-        <div class="wh">${esc(a.what)}</div>
-        <div class="st">${esc(a.stat)}</div>
-        <dl><dt>Leaders</dt><dd>${esc(a.leaders)}</dd>${a.oss && a.oss !== "—" ? `<dt>Open source</dt><dd>${esc(a.oss)}</dd>` : ""}<dt>Hard part</dt><dd>${esc(a.hard)}</dd></dl>
-        <div><div style="font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">The stack: topics on the map</div><div class="stk">${a.stack.map(chipT).join("")}</div></div>
-        <details><summary>Evidence${a.learn.length ? " · how it is built" : ""}</summary><ul>${a.evidence.map(e => `<li>${esc(e)}</li>`).join("")}</ul>
-        ${a.learn.length ? `<div style="margin-top:5px">${a.learn.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("<br>")}</div>` : ""}</details>
-      </div>`).join("");
-    wireGo($("#ucgrid"));
-  };
-  v.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { mf = b.dataset.m; v.querySelectorAll("[data-m]").forEach(x => x.classList.toggle("on", x === b)); draw(); });
-  wireGo(v);
-  draw();
-}
-function buildRoute() {
-  const v = $("#v-route"), P = RT.priority, DP = RT.depth;
-  const weeks = h => `~${Math.round(h / 15)} weeks at 15 h · ~${Math.round(h / 25)} at 25 h`;
-  const rowHTML = r => { const t = T[r.topic];
-    return `<div class="rr${rtDone[r.topic] ? " done" : ""}" data-row="${r.topic}">
-      <input type="checkbox" ${rtDone[r.topic] ? "checked" : ""} data-chk="${r.topic}" aria-label="Done: ${esc(t.name)}">
-      <span class="pr"><i class="pm ${r.pri}"></i>${esc(P[r.pri][0])}</span>
-      <button class="rt-t" style="--c:var(--${t.dom})" data-go="${t.id}" title="${esc(where(t))}: open the topic">${esc(t.name)}</button>
-      <span class="dpw"><span class="dp ${r.depth}" title="${esc(DP[r.depth][1])}">${esc(DP[r.depth][0])}</span></span>
-      <span class="h">${r.h} h</span>
-      <div class="rt-s"><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.src)} ↗</a><br><span>${esc(r.stop)}</span></div></div>`; };
-  const draw = () => {
-    const rows = RT.steps.map((s, i) => {
-      const shown = s.rows.filter(r => inTrack(r.pri)), hidden = s.rows.length - shown.length, cap = capOf(s);
-      if (!shown.length && !cap) return "";
-      const h = shown.reduce((a, r) => a + r.h, 0) + (cap ? cap.h : 0);
-      return `<div class="rs${s.capstone ? " cap" : ""}"><div class="num"><b>${i + 1}</b></div><div class="rs-body">
-        <div class="rs-h"><h3>${esc(s.title)}</h3><span class="hh"><b>${h}</b> h</span></div>
-        <div class="rs-after">After this step you can: ${esc(s.after)}</div>
-        ${cap ? `<label class="rs-cap"><input type="checkbox" ${rtDone["cap:" + s.id] ? "checked" : ""} data-chk="cap:${s.id}" style="margin-top:3px;accent-color:var(--ink)"><span><span class="pr" style="display:inline-flex;gap:6px;align-items:center;font-size:12px"><i class="pm ${cap.pri}"></i>${esc(P[cap.pri][0])} · ${cap.h} h</span><br>${esc(cap.text)} <a href="${esc(cap.url)}" target="_blank" rel="noopener">${esc(cap.src)} ↗</a></span></label>` : ""}
-        ${shown.map(rowHTML).join("")}
-        ${hidden ? `<div class="rs-more">${hidden} more topic${hidden > 1 ? "s" : ""} here in the longer routes · <button data-track="${s.rows.some(r => !inTrack(r.pri) && r.pri === "n") ? "n" : "o"}">show the ${s.rows.some(r => !inTrack(r.pri) && r.pri === "n") ? "practitioner" : "complete"} route</button></div>` : ""}
-        <div class="rs-done"><b>Done when:</b> ${esc(s.done)}${s.weeks.some(w => D.weekdirs[w]) ? `<span class="wk">Curriculum: ${s.weeks.filter(w => D.weekdirs[w]).map(w => `<a href="../curriculum/${esc(D.weekdirs[w])}/README.md">week ${w}</a>`).join("")}</span>` : ""}</div>
-      </div></div>`; }).join("");
-    $("#rtsteps").innerHTML = rows;
-    $$("#rttrack .chip").forEach(c => c.classList.toggle("on", c.dataset.track === track));
-    $$("#rttbl tr[data-k]").forEach(r => r.classList.toggle("on", r.dataset.k === track));
-    $$("#rtsteps [data-go]").forEach(b => b.onclick = () => nav("topic", b.dataset.go));
-    $$("#rtsteps [data-track]").forEach(b => b.onclick = () => setTrack(b.dataset.track));
-    $$("#rtsteps [data-chk]").forEach(c => c.onchange = () => { if (c.checked) rtDone[c.dataset.chk] = 1; else delete rtDone[c.dataset.chk];
-      const row = c.closest(".rr"); if (row) row.classList.toggle("done", c.checked); saveRoute(); routeProgress(); });
-    routeProgress();
-  };
-  const setTrack = k => { track = k; saveRoute(); draw(); };
-  v.innerHTML = `
-    <div class="bar"><div class="grp" id="rttrack"><span class="lab">Route</span>${TRACKS.map(([k, nm, sub]) => `<button class="chip" data-track="${k}">${esc(nm)} <span class="n">${esc(sub)} · ~${trackHours(k)} h</span></button>`).join("")}</div>
-      <div class="rt-prog" id="rtprog"></div></div>
-    <div class="hint">The map in learning order. Every one of its ${D.topics.length} topics appears once, in the step where it first pays off, labelled by how much it matters for someone who <b>builds AI products</b>. The fast track is the least study that makes you competent; the longer routes add depth in the same order. Click a topic for all its papers, courses and books. Ticks are saved in this browser only.</div>
-    <div class="rt-top">
-      <div class="rt-card"><h3>After the fast track you can</h3><ul>${RT.gives.map(g => `<li>${esc(g)}</li>`).join("")}</ul>
-        <h3 style="margin-top:10px">Left for the longer routes</h3><ul>${RT.skips.map(g => `<li>${esc(g)}</li>`).join("")}</ul></div>
-      <div class="rt-card"><h3>How long</h3>
-        <table class="rt-tbl" id="rttbl"><tr><th>Route</th><th>Covers</th><th style="text-align:right">Hours</th><th>Pace</th></tr>
-        ${TRACKS.map(([k, nm, sub]) => `<tr data-k="${k}"><td>${esc(nm)}</td><td>${esc(sub)}</td><td class="n">~${trackHours(k)}</td><td>${weeks(trackHours(k))}</td></tr>`).join("")}</table>
-        <div class="rt-legend">${Object.entries(P).map(([k, [nm, d]]) => `<span><i class="pm ${k}"></i> <b>${esc(nm)}</b> · ${esc(d)}</span>`).join("")}</div>
-        <div class="rt-legend">${Object.entries(DP).map(([k, [nm, d]]) => `<span><span class="dp ${k}">${esc(nm)}</span> ${esc(d)}</span>`).join("")}</div>
-        <div class="rt-legend" style="color:var(--ink3)">Hours are study plus build at the stated depth.</div>
-      </div>
-    </div>
-    <div id="rtsteps"></div>`;
-  $$("#rttrack [data-track]").forEach(b => b.onclick = () => setTrack(b.dataset.track));
-  draw();
-}
-
 // ---------- drawer, with back history ----------
 const hist = [];
 const lineOf = k => D.lineages.filter(l => l.papers.includes(k));
 function nav(kind, id, replace) {
   if (!replace) hist.push([kind, id]);
-  ({topic: renderTopic, paper: renderPaper, source: renderSource, skill: renderSkill, project: renderProject, product: renderProduct})[kind](id);
+  ({topic: renderTopic, paper: renderPaper, source: renderSource})[kind](id);
   const din = $("#din");
   din.insertAdjacentHTML("afterbegin", `<div class="dtop"><button id="dback" ${hist.length > 1 ? "" : "disabled"} title="Back">← back</button><button id="dclose" title="Close (Esc)">✕</button></div>`);
   $("#dback").onclick = () => { hist.pop(); const [k, i] = hist[hist.length - 1]; nav(k, i, true); };
   $("#dclose").onclick = closeDrawer;
   din.querySelectorAll("[data-go]").forEach(b => b.onclick = () => nav("topic", b.dataset.go));
-  din.querySelectorAll("[data-sk]").forEach(b => b.onclick = () => nav("skill", b.dataset.sk));
-  din.querySelectorAll("[data-prj]").forEach(b => b.onclick = () => nav("project", b.dataset.prj));
-  din.querySelectorAll("[data-prd]").forEach(b => b.onclick = () => nav("product", b.dataset.prd));
   din.querySelectorAll("[data-paper]").forEach(b => b.onclick = () => nav("paper", b.dataset.paper));
   din.querySelectorAll("[data-tl]").forEach(b => b.onclick = () => showOnTimeline(b.dataset.tl));
   din.querySelectorAll("[data-so]").forEach(b => b.onclick = () => nav("source", b.dataset.so));
@@ -1820,59 +1300,17 @@ function renderTopic(id) {
   const ch = (t.ch || []).map(c => D.chdirs[c] ? `<a href="../archive/challenges/${D.chdirs[c]}/">${esc(D.chdirs[c])}</a>` : "").join("");
   const resRow = ([sid, part, why, url]) => `<button class="srcb" data-so="${sid}" title="${esc(S[sid].full)}">${esc(S[sid].name)}</button><div>${url ? `<a class="pt" href="${esc(url)}" target="_blank" rel="noopener">${esc(part)} ↗</a>` : `<span class="pt">${esc(part)}</span>`} <span class="wy">— ${esc(why)}</span></div>`;
   const byType = D.types.map(ty => [ty, t.res.filter(r => S[r[0]].type === ty.id)]).filter(x => x[1].length);
-  const sks = TOPIC_SKILLS[id] || [], prjs = TOPIC_PROJECTS[id] || [], prds = TOPIC_PRODUCTS[id] || [];
   $("#din").innerHTML = `<span class="pill dot" style="--c:var(--${t.dom})">${esc(where(t))}</span><span class="pill">${TIER[t.tier]}</span>${t.rung ? `<span class="pill dot" style="--c:var(--ladder)">Rung ${t.rung} · ${esc(t.era)}</span>` : ""}
     <h2>${esc(t.name)}</h2><p class="qq">${esc(t.q)}</p>
     <div class="know" style="--c:var(--${t.dom})"><b>You have it when</b> ${esc(t.know[0].toLowerCase() + t.know.slice(1))}</div>
     ${t.unit ? `<div class="know" style="--c:var(--ladder);margin-top:8px"><b>The unit you engineer:</b> ${esc(t.unit)}</div>` : ""}
     ${t.now ? `<div class="nowbox"><b>Now · Nov 2026.</b> ${esc(t.now)}</div>` : ""}
     <h4>Needs</h4>${relBtns(t.pre)}<h4>Unlocks</h4>${relBtns(t.post_)}
-    ${(sks.length || prjs.length) ? `<h4>${ico("skill")}Skills &amp; projects practising this topic</h4><div class="rel">${sks.map(s => `<button style="--c:var(--ladder)" data-sk="${s.id}">${esc(s.name)}</button>`).join("")}${prjs.map(p => `<button style="--c:var(--front)" data-prj="${p.id}">Project: ${esc(p.name)}</button>`).join("")}</div>` : ""}
-    ${prds.length ? `<h4>${ico("product")}Products exploiting this topic · ${prds.length}</h4><div class="rel">${prds.map(p => `<button style="--c:var(--app)" data-prd="${p.id}">${esc(p.name)}</button>`).join("")}</div>` : ""}
     <h4>${ico("paper")}Papers · ★ = read these first</h4>
     ${t.core.map(k => `<div class="paper core">${paperHTML(k)}</div>`).join("")}
     ${t.more.map(k => `<div class="paper">${paperHTML(k)}</div>`).join("")}
     ${byType.map(([ty, rs]) => `<h4>${ico(ty.icon)}${esc(ty.name)} · ${rs.length}</h4><div class="res">${rs.map(resRow).join("")}</div>`).join("")}
     ${(wk || ch) ? `<h4>Where the curriculum practises it</h4><div class="cwk">${wk}${ch}</div>` : ""}`;
-}
-function renderSkill(id) {
-  const s = SK_BY_ID[id], tr = SKL.tracks.find(x => x[0] === s.track) || ["", s.track, "ladder"];
-  const prjs = SKL.projects.filter(p => p.skills.includes(id));
-  $("#din").innerHTML = `<span class="pill dot" style="--c:var(--${tr[2]})">${ico("skill")}${esc(tr[1])}</span><span class="pill">${esc(SKL.levels[s.level][0])}</span>
-    <h2>${esc(s.name)}</h2>
-    <p class="qq">${esc(s.what)}</p>
-    <div class="know" style="--c:var(--${tr[2]})"><b>Proof of mastery:</b> ${esc(s.proof)}</div>
-    <h4>Production stack</h4><div class="tags">${s.stack.map(x => `<span>${esc(x)}</span>`).join("")}</div>
-    <h4>Map topics</h4>${relBtns(s.topics)}
-    ${prjs.length ? `<h4>Projects that build this skill</h4><div class="rel">${prjs.map(p => `<button style="--c:var(--front)" data-prj="${p.id}">${esc(p.name)}</button>`).join("")}</div>` : ""}
-    <h4>Primary resources</h4>${s.resources.map(([n, u]) => `<a class="open ghost" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}`;
-}
-function renderProject(id) {
-  const p = PRJ_BY_ID[id], ti = SKL.tiers.find(x => x[0] === p.tier) || ["", p.tier, "front"];
-  $("#din").innerHTML = `<span class="pill dot" style="--c:var(--${ti[2]})">${ico("grid")}${esc(ti[1])}</span><span class="pill">~${p.hours} h</span>
-    <h2>${esc(p.name)}</h2>
-    <p class="qq">${esc(p.tagline)}</p>
-    <div class="know" style="--c:var(--${ti[2]})"><b>Why it matters:</b> ${esc(p.why)}</div>
-    <h4>Build spec</h4><ul class="prj-spec" style="font-size:13px">${p.spec.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-    <div class="nowbox"><b>Shipped when:</b> ${esc(p.done)}</div>
-    <div class="sk-break" style="margin-top:8px;font-size:13px"><b>Break it (deliberate failure experiment):</b> ${esc(p.break_it)}</div>
-    <h4>Stack</h4><div class="tags">${p.stack.map(x => `<span>${esc(x)}</span>`).join("")}</div>
-    <h4>Skills practised</h4><div class="rel">${p.skills.map(k => `<button style="--c:var(--ladder)" data-sk="${k}">${esc(SK_BY_ID[k].name)}</button>`).join("")}</div>
-    <h4>Map topics</h4>${relBtns(p.topics)}
-    <h4>Reference repos &amp; primary guides</h4>${p.refs.map(([n, u]) => `<a class="open ghost" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}`;
-}
-function renderProduct(id) {
-  const p = PRD_BY_ID[id], cat = PRD.categories.find(x => x[0] === p.cat) || ["", p.cat, "app"];
-  $("#din").innerHTML = `<span class="pill dot" style="--c:var(--${cat[2]})">${ico("product")}${esc(cat[1])}</span><span class="pill">${esc(PRD.kinds[p.kind])}</span>
-    <h2>${esc(p.name)}</h2><p class="qq">${esc(p.maker)} — ${esc(p.what)}</p>
-    <div class="nowbox"><b>Traction &amp; prominence:</b> ${esc(p.traction)}</div>
-    <div class="know" style="--c:var(--${cat[2]});margin-top:10px"><b>Advancements exploited:</b> ${esc(p.tech)}</div>
-    <div class="know" style="--c:var(--ladder);margin-top:8px"><b>Engineering &amp; product moat:</b> ${esc(p.moat)}</div>
-    <h4>Architecture pattern</h4><div class="prod-arch" style="font-size:12.5px">${esc(p.arch)}</div>
-    <h4>Map topics exploited</h4>${relBtns(p.topics)}
-    <h4>Official site &amp; technical teardowns</h4>
-    <a class="open" href="${esc(p.url)}" target="_blank" rel="noopener">${ico("product")}Official site ↗</a>
-    ${p.teardowns.map(([n, u]) => `<a class="open ghost" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}`;
 }
 function renderPaper(k) {
   const p = D.papers[k], [hid, core] = D.home[k], ht = T[hid];
@@ -1924,10 +1362,6 @@ function showOnTimeline(k) {
 // ---------- global search ----------
 const INDEX = [
   ...D.topics.map(t => ({kind: "topic", id: t.id, name: t.name, sub: where(t), hay: (t.name + " " + t.q + " " + t.now).toLowerCase(), ic: "map"})),
-  ...SKL.skills.map(s => ({kind: "skill", id: s.id, name: s.name, sub: SKL.levels[s.level][0] + " · " + s.stack.slice(0, 3).join(", "), hay: (s.name + " " + s.what + " " + s.proof + " " + s.stack.join(" ")).toLowerCase(), ic: "skill"})),
-  ...SKL.projects.map(p => ({kind: "project", id: p.id, name: p.name, sub: `~${p.hours} h · ` + p.tagline, hay: (p.name + " " + p.tagline + " " + p.why + " " + p.stack.join(" ")).toLowerCase(), ic: "grid"})),
-  ...PRD.items.map(p => ({kind: "product", id: p.id, name: p.name, sub: p.maker + " · " + PRD.kinds[p.kind], hay: (p.name + " " + p.maker + " " + p.what + " " + p.tech + " " + p.moat + " " + p.arch).toLowerCase(), ic: "product"})),
-  ...IND.roles.map(r => ({kind: "role", id: r.id, name: r.name, sub: "Industry role · " + r.demand, hay: (r.name + " " + r.owns + " " + r.hiring_bar + " " + r.stack.join(" ")).toLowerCase(), ic: "industry"})),
   ...D.sources.map(s => ({kind: "source", id: s.id, name: s.full, sub: (s.type === "book" ? (FMT[s.fmt] || "Book") : TYPE[s.type].one) + (srcMeta(s) ? " · " + srcMeta(s) : ""), hay: (s.full + " " + s.name + " " + (s.by || "") + " " + (s.uni || "") + " " + (s.fmt ? (FMT[s.fmt] || "") : "") + " " + s.what).toLowerCase(), ic: TYPE[s.type].icon, ty: s.type})),
   ...Object.entries(D.papers).map(([k, p]) => ({kind: "paper", id: k, name: p.t, sub: p.a + " · " + p.y, hay: (p.t + " " + p.a + " " + p.y + " " + D.short[k]).toLowerCase(), ic: "paper"})),
 ];
@@ -1941,7 +1375,7 @@ function runSearch() {
   const score = x => !words.every(w => x.hay.includes(w)) ? -1 : (x.low.startsWith(q) ? 3 : x.low.includes(q) ? 2 : 1);
   const hits = INDEX.map(x => [score(x), x]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]);
   hits.filter(x => x[1].kind === "topic").forEach(x => tileEl[x[1].id].classList.add("match"));
-  const sect = [["Topics", x => x.kind === "topic", 6], ["Products", x => x.kind === "product", 6], ["Skills", x => x.kind === "skill", 6], ["Projects", x => x.kind === "project", 5], ["Industry roles", x => x.kind === "role", 4], ["Courses", x => x.ty === "course", 5], ["Books & tutorials", x => x.ty === "book", 5], ["Guides & feeds", x => x.kind === "source" && !["course", "book"].includes(x.ty), 5], ["Papers", x => x.kind === "paper", 7]];
+  const sect = [["Topics", x => x.kind === "topic", 7], ["Courses", x => x.ty === "course", 6], ["Books & tutorials", x => x.ty === "book", 6], ["Guides & feeds", x => x.kind === "source" && !["course", "book"].includes(x.ty), 6], ["Papers", x => x.kind === "paper", 8]];
   gsHits = []; let h = "";
   sect.forEach(([nm, f, n]) => {
     const all = hits.filter(x => f(x[1])), xs = all.slice(0, n);
@@ -1953,7 +1387,7 @@ function runSearch() {
   box.querySelectorAll("button").forEach(b => b.onclick = () => pick(+b.dataset.i));
 }
 const markCur = () => $("#gsres").querySelectorAll("button").forEach((b, i) => { b.classList.toggle("cur", i === gsCur); if (i === gsCur) b.scrollIntoView({block: "nearest"}); });
-function pick(i) { const x = gsHits[i]; if (!x) return; closeSearch(); if (x.kind === "role") { indSub = "roles"; showView("industry"); return; } if (x.kind === "topic" && curView() !== "graph") showView("map"); nav(x.kind, x.id); }
+function pick(i) { const x = gsHits[i]; if (!x) return; closeSearch(); if (x.kind === "topic" && curView() !== "graph") showView("map"); nav(x.kind, x.id); }
 function closeSearch() { $("#gsres").classList.remove("on"); $("#gs").blur(); }
 $("#gs").oninput = runSearch;
 $("#gs").onfocus = runSearch;
@@ -2064,16 +1498,16 @@ function catalogue(kind) {
   const groupsOf = () => cfg.types.flatMap(ty => TYPE[ty].groups.map(g => ({...g, ty})));
   const uniAll = isCourse ? all.filter(s => s.kind !== "thirdparty") : [];
   const provs = isCourse ? (D.course_providers || []) : [];
-  let mode = isCourse ? "browse" : "flow";
+  let mode = "browse";
   root.innerHTML = `<div class="subtabs" data-cattabs>
       ${isCourse
         ? `<button class="stab on" data-cmode="browse">${ico("course")}Catalogue &amp; Uni Grid <i>${all.length}</i></button>
            <button class="stab" data-cmode="flow">${ico("route")}Learning flow <i>${all.length}</i></button>`
-        : `<button class="stab on" data-cmode="flow">${ico("route")}Learning flow <i>${all.length}</i></button>
-           <button class="stab" data-cmode="browse">${ico(isBook ? "book" : "grid")}${isBook ? "Shelves &amp; Paths" : "Catalogue"} <i>${all.length}</i></button>`}
+        : `<button class="stab on" data-cmode="browse">${ico(isBook ? "book" : "grid")}${isBook ? "Shelves &amp; Paths" : "Catalogue"} <i>${all.length}</i></button>
+           <button class="stab" data-cmode="flow">${ico("route")}Learning flow <i>${all.length}</i></button>`}
     </div>
-    <div data-cflow style="${mode === "flow" ? "" : "display:none"}"></div>
-    <div data-cbrowse style="${mode === "browse" ? "" : "display:none"}">
+    <div data-cflow style="display:none"></div>
+    <div data-cbrowse>
       ${isCourse ? `<div class="bar" style="padding:7px 12px">
         <div class="grp"><span class="lab">Category</span>
           <button class="chip on" data-f="prov" data-val="all">All courses <span class="n">${all.length}</span></button>
@@ -2186,7 +1620,7 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 const ZOOM_STEPS = [1, 1.5, 2.5, 4];
 const laneOn = new Set(LANES.map(l => l[0]));
 const linOn = new Set();
-let coreOnly = false, yr = "all", tq = "", pv = "flow", paperFlowBuilt = false;
+let coreOnly = false, yr = "all", tq = "", pv = "tl", paperFlowBuilt = false;
 let tlYear = null, tlZoom = 1, pstatsOpen = true;
 const yrOk = it => yr === "all" || (yr === "2026" ? it.p.y >= 2026 : yr === "2526" ? it.p.y >= 2025 : yr === "pre25" ? it.p.y <= 2024 : yr === "pre20" ? it.p.y <= 2019 : String(it.p.y) === yr);
 $("#lanechips").innerHTML += LANES.map(([id, nm, , c]) => `<button class="chip dc on" data-lane="${id}" style="--c:var(--${c})">${esc(nm.replace("LLM · ", "LLM: "))}</button>`).join("");
@@ -3194,9 +2628,6 @@ function applyHash() {
   if (kind === "topic" && T[id]) nav("topic", id);
   if (kind === "paper" && D.papers[id]) nav("paper", id);
   if (kind === "source" && S[id]) nav("source", id);
-  if (kind === "skill" && SK_BY_ID[id]) nav("skill", id);
-  if (kind === "project" && PRJ_BY_ID[id]) nav("project", id);
-  if (kind === "product" && PRD_BY_ID[id]) nav("product", id);
 }
 applyHash();
 window.addEventListener("hashchange", applyHash);
