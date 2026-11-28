@@ -7,6 +7,16 @@ This project uses [Semantic Versioning](https://semver.org/):
 - **MINOR** (`x.Y.0`) — new topics, eras, lineages, or substantial batches of papers/resources
 - **PATCH** (`x.y.Z`) — link fixes, metadata updates, UI/CSS fixes, and wording improvements
 
+## [4.0.0] - 2026-11-28
+
+### Changed
+- **Chronicle · Formal Redesign (`src/template.html`):**
+  - Replaced the landing view with **Chronicle (1948–2026)** — an interactive editorial timeline of all 717 papers, 61 pioneers, and 132 books with scrubber navigation, keyboard controls, and playback.
+  - **Formal Editorial Typography:** Upgraded across all views to *Source Serif 4* (display & headings), *Source Sans 3* (UI & reading copy), and *Noto Naskh Arabic* (bilingual dedication).
+  - **Rounded Geometry & Oval Navigation:** Replaced sharp borders with a consistent nested rounded-rectangle radius scale (`16/12/8/6/999px`) and a unified oval capsule navigation bar spanning all 9 views in light and dark themes.
+- **Interactive 8-Domain Color Legend:** Added a domain color key directly above the Chronicle strip (`Machine Learning`, `Deep Learning`, `Language Models`, `LLMs`, `Ladder`, `Applications`, `Cross-cuts`, `Frontier`) with live period counts, hover tracing across 1948–2026, click-to-filter across the strip and papers list, and detailed color breakdowns in bar tooltips.
+- **Monthly 2024–2026 Segmentation:** Split the Chronicle timeline into a 3-zone piecewise axis — compressed `1948–2011`, yearly `2012–2023`, and **35 individual monthly bars (`Jan 2024 – Nov 2026`)** — with per-month milestone markers, an `All <year> / Jan…Nov` pill quick-switcher, and 1-click month zoom directly into the 24× Papers Timeline.
+
 ## [3.3.1] - 2026-11-28
 
 ### Updated

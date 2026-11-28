@@ -4,7 +4,7 @@
 >
 > *This work is dedicated as beneficial knowledge (**ʿIlm Yuntafaʿu Bihi**) in memory of **Amal Abdelrazek (أمل عبدالرازق)**. If you find it helpful, please keep her in your prayers.*
 
-[![Version](https://img.shields.io/badge/version-v3.3.1-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
+[![Version](https://img.shields.io/badge/version-v4.0.0-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
 [![Live Atlas](https://img.shields.io/badge/live_atlas-GitHub_Pages-1baf7a)](https://fikri-20.github.io/ai-engineering-field-map/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-5b6472)](LICENSE)
 
@@ -29,10 +29,11 @@ LLM Applications:
 Cross-cutting: Evaluation · Safety & Security · Governance & Privacy · Operations
 ```
 
-### What's Inside (8 Interactive Views)
+### What's Inside (9 Interactive Views)
 
 | Tab | What You Get |
 | --- | --- |
+| **Chronicle** | Interactive **1948–2026** editorial timeline — yearly through 2023 and segmented **month by month across 2024–2026** — with an interactive **8-domain color legend** (hover to trace, click to filter), per-month milestone markers, period scrubber/playback, and 1-click month zoom into the Papers Timeline. |
 | **The Map** | All **128 topics** arranged in nested domains with authoritative textbook/paper taxonomy bases, sub-stages across ML, DL, LM & LLMs, prerequisite/unlock dependency arrows, per-category **Pioneers** strips, a "What changed in 2026" snapshot, and a **source lens**. |
 | **Graph** | Interactive pan-and-zoom prerequisite dependency graph across all 128 topics. |
 | **Papers** | **717 papers** on a zoomable interactive timeline with **16 paper lineages** (Statistical ML, Vision & SSL, Transformers, Reasoning, Context, Agents, Efficiency, Diffusion, Interpretability, World Models, and more), plus category breakdowns and a sortable reading list. |
@@ -109,7 +110,7 @@ All content is authored in Python modules under `src/` and compiled into `index.
 ## Versioning & Releases
 
 This project follows [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`):
-- Current version lives in [`VERSION`](VERSION) (`v3.3.1`) and is embedded automatically into `index.html` and `RESOURCE-MAP.md` on build.
+- Current version lives in [`VERSION`](VERSION) (`v4.0.0`) and is embedded automatically into `index.html` and `RESOURCE-MAP.md` on build.
 - Full version history is tracked in [`CHANGELOG.md`](CHANGELOG.md) and published on [GitHub Releases](https://github.com/Fikri-20/ai-engineering-field-map/releases).
 - Looking for the earlier `v1.0.0` edition that included the opinionated Skills, Industry, Products, and Route tabs? It remains archived under the [`v1.0.0` release tag](https://github.com/Fikri-20/ai-engineering-field-map/releases/tag/v1.0.0).
 

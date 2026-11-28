@@ -11,3 +11,7 @@ src/.verify_cache.json
 Thumbs.db
 .vscode/
 .idea/
+
+# Local design prototypes & promo video studio
+variants/
+promo-video/

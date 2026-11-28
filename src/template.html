@@ -3,32 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The AI Engineering Field Map</title>
+<title>The AI Engineering Field Map · Chronicle (formal)</title>
+<meta name="description" content="The AI Engineering Field Map as a chronicle: 717 papers from 1948 to 2026 with their pioneers and books, plus the full map, graph, courses, guides and coverage matrix.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23c8362c' stroke-width='3'/%3E%3Ccircle cx='17' cy='16.5' r='5' fill='%23c8362c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Source+Sans+3:ital,wght@0,400..700;1,400..600&family=Noto+Naskh+Arabic:wght@400..600&display=swap" rel="stylesheet">
 <style>
-/* Domain hues are the eight-slot reference palette, ordered so neighbours on the map
-   stay apart for colour-blind readers (checked with the dataviz validator, light and dark).
-   Colour always means "which part of the field"; text stays in ink. */
-:root{
-  color-scheme:light;
-  --bg:#f6f5f1; --panel:#fcfcfb; --raise:#ffffff; --ink:#191816; --ink2:#52514e; --ink3:#85837c; --line:#e6e3da; --line2:#d2cec2;
-  --ml:#6250d6; --dl:#e87ba4; --lm:#008300; --llm:#2a78d6; --ladder:#eb6834; --app:#1baf7a; --x:#5b6472; --front:#eda100;
-  --hl:#f5b800;
-  --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){color-scheme:dark;
-    --bg:#131312; --panel:#1a1a19; --raise:#232321; --ink:#f0efec; --ink2:#c3c2b7; --ink3:#8d8b83; --line:#2c2b28; --line2:#3f3e39;
-    --ml:#9085e9; --dl:#d55181; --lm:#0ca30c; --llm:#3987e5; --ladder:#d95926; --app:#199e70; --x:#94a3b8; --front:#c98500;
-    --hl:#f5b800; --shadow:0 1px 2px rgba(0,0,0,.4)}
-}
-:root[data-theme="dark"]{color-scheme:dark;
-  --bg:#131312; --panel:#1a1a19; --raise:#232321; --ink:#f0efec; --ink2:#c3c2b7; --ink3:#8d8b83; --line:#2c2b28; --line2:#3f3e39;
-  --ml:#9085e9; --dl:#d55181; --lm:#0ca30c; --llm:#3987e5; --ladder:#d95926; --app:#199e70; --x:#94a3b8; --front:#c98500;
-  --hl:#f5b800; --shadow:0 1px 2px rgba(0,0,0,.4)}
+/* ===== production components (sanitised) ===== */
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--font-ui)}
 a{color:inherit}
 button{font:inherit;color:inherit}
 .wrap{max-width:1600px;margin:0 auto;padding:20px 22px 60px}
@@ -38,7 +22,7 @@ button{font:inherit;color:inherit}
 .dedication{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;font-size:13px;color:var(--ink2);box-shadow:var(--shadow)}
 .dedication .ar{direction:rtl;font-size:14px;color:var(--ink);font-weight:600}
 .dedication .en{font-size:12.5px;color:var(--ink2)}
-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:end;margin-bottom:14px}
+.x-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:end;margin-bottom:14px}
 .hrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
 .gh-btn{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);text-decoration:none;font-size:12.5px;font-weight:600;box-shadow:var(--shadow);transition:border-color .15s, transform .15s, background .15s}
 .gh-btn:hover{border-color:var(--ink);background:var(--raise);transform:translateY(-1px)}
@@ -83,7 +67,7 @@ h1{font:600 31px/1.1 var(--serif);margin:0;letter-spacing:-.01em}
 .ribbon-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:0 0 12px;box-shadow:var(--shadow);overflow:hidden}
 .ribbon-bar{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:8px 12px;cursor:pointer;text-align:left;transition:background .15s}
 .ribbon-bar:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
-.ribbon-bar .rh-tag{font:600 13.5px/1.2 var(--serif);color:var(--ink);display:inline-flex;align-items:center;gap:7px;white-space:nowrap;border-left:3px solid var(--ink);padding-left:9px}
+.ribbon-bar .rh-tag{font:600 13.5px/1.2 var(--serif);color:var(--ink);display:inline-flex;align-items:center;gap:7px;white-space:nowrap;border-left-width:1px;padding-left:9px}
 .ribbon-bar .rh-cnt{font:600 11px var(--mono);color:var(--ink3);background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:999px;padding:1px 7px;white-space:nowrap}
 .ribbon-bar .rh-prev{color:var(--ink3);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
 .ribbon-bar .rh-btn{margin-left:auto;font-size:12px;font-weight:600;color:var(--ink2);border:1px solid var(--line2);background:var(--bg);border-radius:999px;padding:2px 10px;white-space:nowrap;flex:0 0 auto}
@@ -91,8 +75,8 @@ h1{font:600 31px/1.1 var(--serif);margin:0;letter-spacing:-.01em}
 .ribbon-box.is-open .ribbon-body{display:block}
 .ribbon-box.is-open .rh-prev{opacity:.5}
 .ribbon{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0}
-.rc{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px;cursor:pointer;font-size:12.5px;line-height:1.3;text-align:left;border-top:3px solid var(--c);transition:border-color .15s, transform .12s}
-.rc:hover{border-color:var(--ink3);border-top-color:var(--c);transform:translateY(-1px)}
+.rc{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px;cursor:pointer;font-size:12.5px;line-height:1.3;text-align:left;border-top-width:1px;transition:border-color .15s, transform .12s}
+.rc:hover{border-color:var(--ink3);transform:translateY(-1px)}
 .rc b{display:block;font-size:12.5px;font-weight:600}
 .rc span{color:var(--ink3);font-size:11px}
 
@@ -118,7 +102,7 @@ input.search:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .count{margin-left:auto;color:var(--ink3);font-size:12px;white-space:nowrap}
 
 /* lens card */
-#lenscard{display:none;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:10px;padding:10px 14px;margin-bottom:12px;box-shadow:var(--shadow)}
+#lenscard{display:none;background:var(--panel);border:1px solid var(--line);border-left-width:1px;border-radius:10px;padding:10px 14px;margin-bottom:12px;box-shadow:var(--shadow)}
 #lenscard.on{display:block}
 #lenscard h3{margin:0 0 4px;font-size:15px}
 #lenscard p{margin:2px 0;color:var(--ink2)}
@@ -149,10 +133,10 @@ input.search:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .pio-chip:hover{border-color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,var(--ink)) 12%,var(--raise));transform:translateY(-1px)}
 .pio-chip-av{width:18px;height:18px;border-radius:50%;object-fit:cover;object-position:center 20%;flex:0 0 auto;border:1px solid color-mix(in srgb,var(--c,var(--ink)) 40%,var(--line2));background:var(--bg)}
 .pio-chip .aw{font-size:10.5px}
-.pio-all{margin-left:auto;border:0;background:none;color:var(--ink3);font:600 11px ui-sans-serif,system-ui,sans-serif;cursor:pointer;padding:2px 5px;border-radius:5px}
+.pio-all{margin-left:auto;border:0;background:none;color:var(--ink3);font:600 11px var(--font-ui);cursor:pointer;padding:2px 5px;border-radius:5px}
 .pio-all:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent)}
 .pio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(345px,1fr));gap:12px;margin-bottom:22px}
-.pio-card{background:var(--panel);border:1px solid var(--line2);border-left:4px solid var(--c);border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);text-align:left;cursor:pointer;transition:border-color .15s,transform .14s,box-shadow .15s}
+.pio-card{background:var(--panel);border:1px solid var(--line2);border-left-width:1px;border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);text-align:left;cursor:pointer;transition:border-color .15s,transform .14s,box-shadow .15s}
 .pio-card:hover,.pio-card:focus-visible{border-color:var(--ink3);border-left-color:var(--c);transform:translateY(-1px);outline:none}
 .pio-top{display:flex;gap:11px;align-items:flex-start}
 .pio-avwrap{width:60px;height:60px;flex:0 0 60px;border-radius:12px;overflow:hidden;position:relative;border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--line2));background:color-mix(in srgb,var(--c) 14%,var(--bg));display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.08)}
@@ -191,7 +175,7 @@ input.search:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .pio-srow .soc-pill{padding:5px 11px;font-size:12px;gap:6px}
 .pio-srow .soc-ic{width:14px;height:14px}
 .pio-sec-h{font:600 19px/1.2 var(--serif);margin:18px 0 3px;display:flex;align-items:center;gap:9px}
-.pio-sec-h small{font:400 12px ui-sans-serif,system-ui,sans-serif;color:var(--ink3)}
+.pio-sec-h small{font:400 12px var(--font-ui);color:var(--ink3)}
 .pio-sec-d{color:var(--ink2);font-size:12.5px;margin:0 0 10px;max-width:920px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
 .stages{display:grid;grid-template-columns:repeat(var(--cols,6),minmax(0,1fr));gap:8px}
@@ -247,8 +231,8 @@ input.search:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .tierbox.deep{border-style:dashed;border-width:1px}
 
 /* tiles */
-.tile{position:relative;background:var(--panel);border:1px solid var(--line2);border-top:3px solid var(--c);border-radius:8px;padding:7px 9px;cursor:pointer;transition:opacity .15s, transform .15s, box-shadow .15s;min-height:64px;display:flex;flex-direction:column;gap:4px;text-align:left}
-.tile.core{border-width:1.5px;border-top-width:3px;border-color:color-mix(in srgb,var(--c) 55%,var(--line2));border-top-color:var(--c)}
+.tile{position:relative;background:var(--panel);border:1px solid var(--line2);border-top-width:1px;border-radius:8px;padding:7px 9px;cursor:pointer;transition:opacity .15s, transform .15s, box-shadow .15s;min-height:64px;display:flex;flex-direction:column;gap:4px;text-align:left}
+.tile.core{border-width:1.5px;border-color:color-mix(in srgb,var(--c) 55%,var(--line2))}
 .tile.deep{border-style:dashed;border-top-style:solid}
 .tile:hover,.tile.sel{box-shadow:0 0 0 2px var(--c),var(--shadow);transform:translateY(-1px)}
 .tile .tn{font-weight:650;font-size:13px;line-height:1.25;padding-right:26px}
@@ -290,10 +274,10 @@ svg#edges path.u{stroke-dasharray:5 4}
 /* catalogues: courses, guides */
 .sec{margin:0 0 24px}
 .sec>h3{font:600 19px/1.2 var(--serif);margin:0 0 2px;display:flex;align-items:baseline;gap:10px}
-.sec>h3 small{font:400 12px ui-sans-serif,system-ui,sans-serif;color:var(--ink3)}
+.sec>h3 small{font:400 12px var(--font-ui);color:var(--ink3)}
 .sec>.sd{color:var(--ink2);font-size:12.5px;margin:0 0 9px;max-width:900px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
-.card{background:var(--panel);border:1px solid var(--line2);border-left:4px solid var(--c);border-radius:9px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:4px;text-align:left;transition:transform .12s, box-shadow .12s}
+.card{background:var(--panel);border:1px solid var(--line2);border-left-width:1px;border-radius:9px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:4px;text-align:left;transition:transform .12s, box-shadow .12s}
 .card:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--ink3),var(--shadow)}
 .card .cc{font:700 11px var(--mono);color:var(--ink2);letter-spacing:.02em;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
 .card .ct{font-weight:650;font-size:14px;line-height:1.25}
@@ -329,10 +313,10 @@ table.ug{border-collapse:separate;border-spacing:3px;font-size:12px}
 /* library */
 .shelf{margin:0 0 26px}
 .shelf>h3{font:600 19px/1.2 var(--serif);margin:0;display:flex;align-items:baseline;gap:10px}
-.shelf>h3 small{font:400 12px ui-sans-serif,system-ui,sans-serif;color:var(--ink3)}
+.shelf>h3 small{font:400 12px var(--font-ui);color:var(--ink3)}
 .shelf>.sd{color:var(--ink2);font-size:12.5px;margin:2px 0 0;max-width:900px}
-.books{display:flex;flex-wrap:wrap;gap:16px 13px;padding:16px 12px 0;border-bottom:7px solid var(--line2);border-radius:0 0 5px 5px;background:linear-gradient(to top,color-mix(in srgb,var(--ink) 5%,transparent),transparent 46px)}
-.book{width:146px;height:206px;position:relative;border-radius:3px 7px 7px 3px;background:color-mix(in srgb,var(--c) 14%,var(--raise));border:1px solid color-mix(in srgb,var(--c) 45%,var(--line2));border-left:9px solid var(--c);padding:21px 9px 8px 10px;display:flex;flex-direction:column;cursor:pointer;box-shadow:2px 0 0 color-mix(in srgb,var(--ink) 7%,transparent);transition:transform .15s, box-shadow .15s;text-align:left}
+.books{display:flex;flex-wrap:wrap;gap:16px 13px;padding:16px 12px 0;border-bottom-width:1px;border-radius:0 0 5px 5px;background:linear-gradient(to top,color-mix(in srgb,var(--ink) 5%,transparent),transparent 46px)}
+.book{width:146px;height:206px;position:relative;border-radius:3px 7px 7px 3px;background:color-mix(in srgb,var(--c) 14%,var(--raise));border:1px solid color-mix(in srgb,var(--c) 45%,var(--line2));border-left-width:1px;padding:21px 9px 8px 10px;display:flex;flex-direction:column;cursor:pointer;box-shadow:2px 0 0 color-mix(in srgb,var(--ink) 7%,transparent);transition:transform .15s, box-shadow .15s;text-align:left}
 .book:hover,.book:focus-visible{transform:translateY(-7px);box-shadow:3px 9px 16px rgba(0,0,0,.2);z-index:2}
 .book .bfmt{font:700 8.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);margin-bottom:3px;line-height:1.1}
 .book .bfmt.alt{color:var(--ink2)}
@@ -343,7 +327,7 @@ table.ug{border-collapse:separate;border-spacing:3px;font-size:12px}
 .book .bm .strip i{width:6px;height:6px;border-radius:1px}
 .book .free{position:absolute;top:-1px;right:8px;background:var(--ink);color:var(--bg);font:700 8.5px var(--mono);letter-spacing:.07em;padding:3px 4px 4px;border-radius:0 0 3px 3px;z-index:3;box-shadow:0 2px 6px rgba(0,0,0,.28)}
 .book .pk{position:absolute;top:3px;left:10px;font-size:12px;color:var(--ink);z-index:3}
-.book.has-cover{padding:0;border-left:4px solid var(--c);overflow:hidden;background:var(--raise)}
+.book.has-cover{padding:0;border-left-width:1px;overflow:hidden;background:var(--raise)}
 .book.has-cover:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(90deg,rgba(0,0,0,.22) 0,rgba(255,255,255,.16) 6px,rgba(0,0,0,.06) 11px,transparent 22px)}
 .book .bcov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1}
 .book.has-cover .bfmt,.book.has-cover .bt,.book.has-cover .ba{display:none}
@@ -376,10 +360,10 @@ table.ug{border-collapse:separate;border-spacing:3px;font-size:12px}
 #drawer h2{font:600 23px/1.2 var(--serif);margin:8px 0 6px}
 #drawer .qq{font-size:15px;color:var(--ink2);margin:0 0 10px}
 #drawer h4{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin:18px 0 6px;display:flex;align-items:center;gap:6px}
-.know{background:color-mix(in srgb,var(--c,var(--ink3)) 10%,transparent);border-left:3px solid var(--c,var(--ink3));padding:7px 10px;border-radius:0 6px 6px 0}
-.nowbox{background:color-mix(in srgb,var(--ink) 6%,transparent);border-left:3px solid var(--ink);padding:7px 10px;border-radius:0 6px 6px 0;margin-top:8px;font-size:13px}
+.know{background:color-mix(in srgb,var(--c,var(--ink3)) 10%,transparent);border-left-width:1px;padding:7px 10px;border-radius:0 6px 6px 0}
+.nowbox{background:color-mix(in srgb,var(--ink) 6%,transparent);border-left-width:1px;padding:7px 10px;border-radius:0 6px 6px 0;margin-top:8px;font-size:13px}
 .rel{display:flex;flex-wrap:wrap;gap:5px}
-.rel button{border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer;border-left:3px solid var(--c)}
+.rel button{border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer;border-left-width:1px}
 .rel button:hover{border-color:var(--ink3);border-left-color:var(--c)}
 .paper{margin:0 0 9px;padding-left:16px;position:relative}
 .paper:before{content:"";position:absolute;left:2px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--line2)}
@@ -396,7 +380,7 @@ table.ug{border-collapse:separate;border-spacing:3px;font-size:12px}
 .res .pt{font-weight:600}.res a.pt{text-decoration:underline;text-decoration-color:var(--line2)}
 .res .wy{color:var(--ink2);font-size:12.5px}
 .cwk a{display:inline-block;margin:0 6px 4px 0;font-size:12px;border:1px solid var(--line2);border-radius:5px;padding:2px 7px;text-decoration:none}
-.lin{border:1px solid var(--line);border-left:4px solid var(--lc);border-radius:6px;padding:6px 9px;margin-bottom:7px;font-size:12.5px}
+.lin{border:1px solid var(--line);border-left-width:1px;border-radius:6px;padding:6px 9px;margin-bottom:7px;font-size:12.5px}
 .lin b{display:block;margin-bottom:3px}
 .lin button{border:0;background:none;padding:0;text-decoration:underline;text-decoration-color:var(--line2);cursor:pointer}
 .lin .me{font-weight:700;background:color-mix(in srgb,var(--lc) 25%,transparent);border-radius:3px;padding:0 3px}
@@ -413,7 +397,7 @@ table.mx{border-collapse:separate;border-spacing:0;font-size:12px}
 .mx thead th{position:sticky;background:var(--panel);z-index:3}
 .mx thead tr:first-child th{top:0;height:22px}
 .mx thead tr:nth-child(2) th{top:22px}
-.mx .lg{font-size:10.5px;font-weight:700;color:var(--ink);text-align:center;border-left:2px solid var(--panel);white-space:nowrap;overflow:hidden;background:color-mix(in srgb,var(--c) 30%,var(--panel)) !important;border-top:3px solid var(--c)}
+.mx .lg{font-size:10.5px;font-weight:700;color:var(--ink);text-align:center;border-left-width:1px;white-space:nowrap;overflow:hidden;background:color-mix(in srgb,var(--c) 30%,var(--panel)) !important;border-top-width:1px}
 .mx .tn{height:190px;width:22px;vertical-align:bottom;cursor:pointer}
 .mx .tn div{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;padding:6px 0;font-weight:500;color:var(--ink2);margin:0 auto}
 .mx .tn:hover div{color:var(--ink)}
@@ -421,7 +405,7 @@ table.mx{border-collapse:separate;border-spacing:0;font-size:12px}
 .mx thead .sn{z-index:4}
 .mx td.c{width:22px;height:23px;text-align:center;cursor:pointer}
 .mx td.c i{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:middle;background:var(--c)}
-.mx td.c.first{border-left:2px solid var(--line2)}
+.mx td.c.first{border-left-width:1px}
 .mx tr:hover td,.mx tr:hover .sn{background:color-mix(in srgb,var(--ink) 5%,var(--panel))}
 .mx td.c.hl{background:color-mix(in srgb,var(--ink) 5%,var(--panel))}
 .mx .famrow th{text-align:left;padding:8px 10px 4px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);background:var(--bg);position:sticky;left:0}
@@ -430,7 +414,7 @@ table.mx{border-collapse:separate;border-spacing:0;font-size:12px}
 
 /* timeline + paper list */
 .tl-wrap{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:var(--shadow);overflow-x:auto}
-#tl text{font-family:ui-sans-serif,system-ui,sans-serif}
+#tl text{font-family:var(--font-ui)}
 #tl .dot{cursor:pointer}
 #tl .dot:hover{stroke:var(--ink);stroke-width:2}
 #tl .dot.off{opacity:.08}
@@ -454,7 +438,7 @@ table.pl{border-collapse:collapse;width:100%;font-size:13px;background:var(--pan
 .pl .ti:hover{text-decoration:underline}
 .pl .au{color:var(--ink3);font-size:12px}
 .pl .wh{color:var(--ink2);font-size:12.5px}
-.pl .tp{border:1px solid var(--line2);background:var(--bg);border-radius:6px;padding:1px 7px;font-size:11.5px;cursor:pointer;border-left:3px solid var(--c);white-space:nowrap}
+.pl .tp{border:1px solid var(--line2);background:var(--bg);border-radius:6px;padding:1px 7px;font-size:11.5px;cursor:pointer;border-left-width:1px;white-space:nowrap}
 /* route */
 .rt-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
 .rt-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow)}
@@ -495,7 +479,7 @@ table.pl{border-collapse:collapse;width:100%;font-size:13px;background:var(--pan
 .rr.done .rt-t,.rr.done .rt-s{opacity:.55}
 .rr input{margin:2px 0 0;width:15px;height:15px;accent-color:var(--ink);cursor:pointer}
 .rr .pr{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);padding-top:1px}
-.rt-t{border:1px solid var(--line2);background:var(--bg);border-left:4px solid var(--c);border-radius:6px;padding:3px 8px;font-size:12.5px;font-weight:600;text-align:left;cursor:pointer;line-height:1.25}
+.rt-t{border:1px solid var(--line2);background:var(--bg);border-left-width:1px;border-radius:6px;padding:3px 8px;font-size:12.5px;font-weight:600;text-align:left;cursor:pointer;line-height:1.25}
 .rt-t:hover{border-color:var(--ink3);border-left-color:var(--c)}
 .rr .h{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2);padding-top:2px}
 .rt-s{font-size:12.5px;line-height:1.4}
@@ -513,7 +497,7 @@ table.pl{border-collapse:collapse;width:100%;font-size:13px;background:var(--pan
 .uc-intro ul{margin:0;padding-left:18px;color:var(--ink2)}
 .uc-intro li{margin:3px 0}
 .uc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px}
-.uc{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:11px 13px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow)}
+.uc{background:var(--panel);border:1px solid var(--line);border-left-width:1px;border-radius:10px;padding:11px 13px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow)}
 .uc h3{margin:0;font:600 16px/1.25 var(--serif);display:flex;gap:8px;align-items:baseline;justify-content:space-between}
 .uc .rk{font:600 11px var(--mono);color:var(--ink3)}
 .uc .mt{font:600 10.5px/1 ui-sans-serif,system-ui;text-transform:uppercase;letter-spacing:.06em;border-radius:999px;padding:3px 7px;border:1px solid var(--c);color:var(--c);white-space:nowrap}
@@ -557,10 +541,10 @@ table.pl{border-collapse:collapse;width:100%;font-size:13px;background:var(--pan
   .rr .rt-s{grid-column:2/4}
   .rt-prog{margin-left:0;width:100%}
 }
-footer{margin-top:28px;color:var(--ink3);font-size:12px;max-width:1000px}
+.x-footer{margin-top:28px;color:var(--ink3);font-size:12px;max-width:1000px}
 
 @media (max-width:1100px){
-  header{grid-template-columns:1fr}
+  .x-header{grid-template-columns:1fr}
   .stats{justify-content:flex-start}
   .map{grid-template-columns:1fr}
   .xcol{position:static}
@@ -585,7 +569,7 @@ footer{margin-top:28px;color:var(--ink3);font-size:12px;max-width:1000px}
 .stab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .stab i{font-style:normal;font-weight:500;font-size:11px;opacity:.75}
 .sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
-.sk-card{background:var(--panel);border:1px solid var(--line2);border-left:4px solid var(--c);border-radius:10px;padding:10px 13px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow)}
+.sk-card{background:var(--panel);border:1px solid var(--line2);border-left-width:1px;border-radius:10px;padding:10px 13px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow)}
 .sk-card.done{opacity:.65}
 .sk-head{display:flex;align-items:flex-start;gap:8px}
 .sk-head input{margin:3px 0 0;width:15px;height:15px;accent-color:var(--ink);cursor:pointer;flex:0 0 auto}
@@ -596,9 +580,9 @@ footer{margin-top:28px;color:var(--ink3);font-size:12px;max-width:1000px}
 .lvl.practitioner{background:color-mix(in srgb,var(--llm) 16%,var(--panel));border-color:color-mix(in srgb,var(--llm) 55%,transparent);color:var(--ink)}
 .lvl.outpace{background:color-mix(in srgb,var(--front) 22%,var(--panel));border-color:color-mix(in srgb,var(--front) 65%,transparent);color:var(--ink)}
 .sk-what{font-size:12.5px;color:var(--ink2);line-height:1.45}
-.sk-proof{font-size:12px;color:var(--ink2);background:color-mix(in srgb,var(--c) 8%,var(--bg));border-left:3px solid var(--c);border-radius:0 6px 6px 0;padding:5px 8px}
+.sk-proof{font-size:12px;color:var(--ink2);background:color-mix(in srgb,var(--c) 8%,var(--bg));border-left-width:1px;border-radius:0 6px 6px 0;padding:5px 8px}
 .sk-proof b{color:var(--ink)}
-.sk-break{font-size:12px;color:var(--ink2);background:color-mix(in srgb,var(--ladder) 9%,var(--bg));border-left:3px solid var(--ladder);border-radius:0 6px 6px 0;padding:5px 8px}
+.sk-break{font-size:12px;color:var(--ink2);background:color-mix(in srgb,var(--ladder) 9%,var(--bg));border-left-width:1px;border-radius:0 6px 6px 0;padding:5px 8px}
 .sk-break b{color:var(--ink)}
 .tags{display:flex;flex-wrap:wrap;gap:4px}
 .tags span{font:11px var(--mono);color:var(--ink2);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
@@ -612,7 +596,7 @@ footer{margin-top:28px;color:var(--ink3);font-size:12px;max-width:1000px}
 .ind-col{border-radius:12px;padding:12px 14px;background:color-mix(in srgb,var(--c) 6%,var(--panel));border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);display:flex;flex-direction:column;gap:9px}
 .ind-col h3{margin:0;font:600 18px/1.2 var(--serif);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ind-col .subh{font-size:12.5px;color:var(--ink2);margin:-4px 0 2px}
-.sh-card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:8px;padding:9px 11px;display:flex;flex-direction:column;gap:5px}
+.sh-card{background:var(--panel);border:1px solid var(--line);border-left-width:1px;border-radius:8px;padding:9px 11px;display:flex;flex-direction:column;gap:5px}
 .sh-card b.stitle{font-size:13.5px;color:var(--ink)}
 .sh-card p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.42}
 .sh-card .why{font-size:12px;color:var(--ink);background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:5px;padding:4px 7px}
@@ -621,12 +605,12 @@ footer{margin-top:28px;color:var(--ink3);font-size:12px;max-width:1000px}
 .fade-card b{display:block;color:var(--ink);margin-bottom:2px}
 .role-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:12px}
 .prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:11px}
-.prod-card{background:var(--panel);border:1px solid var(--line2);border-top:3px solid var(--c);border-radius:10px;padding:11px 13px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow)}
+.prod-card{background:var(--panel);border:1px solid var(--line2);border-top-width:1px;border-radius:10px;padding:11px 13px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow)}
 .prod-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .prod-top .pt-btn{font:650 16px/1.2 var(--serif);background:none;border:0;padding:0;text-align:left;cursor:pointer;color:var(--ink)}
 .prod-top .pt-btn:hover{text-decoration:underline}
 .prod-mk{font-size:11.5px;color:var(--ink3);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.prod-tech{font-size:12.5px;color:var(--ink);background:color-mix(in srgb,var(--c) 11%,var(--bg));border-left:3px solid var(--c);border-radius:0 6px 6px 0;padding:6px 8px;line-height:1.4}
+.prod-tech{font-size:12.5px;color:var(--ink);background:color-mix(in srgb,var(--c) 11%,var(--bg));border-left-width:1px;border-radius:0 6px 6px 0;padding:6px 8px;line-height:1.4}
 .prod-tech b{font-size:11px;text-transform:uppercase;letter-spacing:.05em;display:block;color:var(--ink2);margin-bottom:2px}
 .prod-arch{font:11.5px/1.4 var(--mono);color:var(--ink2);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
 .diet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
@@ -650,7 +634,7 @@ footer{margin-top:28px;color:var(--ink3);font-size:12px;max-width:1000px}
 .pstats.is-open .pstats-body{display:block}
 .pstats-grid{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.55fr);gap:14px 20px;align-items:start}
 .pstats h4{margin:4px 0 8px;font:600 13px/1.2 var(--serif);color:var(--ink2);display:flex;align-items:center;justify-content:space-between;gap:8px}
-.pstats h4 small{font:400 11px ui-sans-serif,system-ui,sans-serif;color:var(--ink3)}
+.pstats h4 small{font:400 11px var(--font-ui);color:var(--ink3)}
 .pbar-list{display:flex;flex-direction:column;gap:5px}
 .pbar-row{display:grid;grid-template-columns:138px minmax(0,1fr) 44px;gap:8px;align-items:center;background:none;border:0;padding:3px 6px;border-radius:6px;cursor:pointer;text-align:left;transition:background .12s}
 .pbar-row:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
@@ -658,7 +642,7 @@ footer{margin-top:28px;color:var(--ink3);font-size:12px;max-width:1000px}
 .pbar-nm{font-size:12px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pbar-nm i{width:8px;height:8px;border-radius:2px;background:var(--c);flex:0 0 auto}
 .pbar-track{height:10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);overflow:hidden}
-.pbar-track span{display:block;height:100%;border-radius:999px;background:var(--c);transition:width .25s ease}
+.pbar-track span{display:block;height:100%;border-radius:999px;background:var(--c)}
 .pbar-val{font:600 11.5px var(--mono);color:var(--ink2);text-align:right;font-variant-numeric:tabular-nums}
 .ymat-scroll{overflow-x:auto}
 table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5px}
@@ -718,7 +702,7 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
 .bc-leg i.pre{background:#f59e0b}
 .bc-leg i.post{background:repeating-linear-gradient(90deg,var(--app) 0 4px,transparent 4px 7px)}
 .bc-leg i.def{background:var(--ink3);opacity:.55}
-.bc-focus{position:absolute;left:12px;bottom:12px;max-width:min(620px,calc(100% - 210px));display:none;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--raise) 95%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line2);border-left:4px solid var(--c,var(--llm));box-shadow:0 8px 24px rgba(0,0,0,.18);font-size:12.5px;z-index:4}
+.bc-focus{position:absolute;left:12px;bottom:12px;max-width:min(620px,calc(100% - 210px));display:none;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--raise) 95%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line2);border-left-width:1px;box-shadow:0 8px 24px rgba(0,0,0,.18);font-size:12.5px;z-index:4}
 .bc-focus.on{display:flex}
 .bc-focus b{font:650 14px/1.2 var(--serif);color:var(--ink)}
 .bc-focus .bfm{color:var(--ink3);font-size:11.5px}
@@ -727,7 +711,7 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
 .bc-focus button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .bdep-list{display:flex;flex-direction:column;gap:5px}
 .bdep-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.bdep-row button{border:1px solid var(--line2);border-left:3px solid var(--c);background:var(--bg);border-radius:7px;padding:3px 9px;font-size:12px;font-weight:600;cursor:pointer}
+.bdep-row button{border:1px solid var(--line2);border-left-width:1px;background:var(--bg);border-radius:7px;padding:3px 9px;font-size:12px;font-weight:600;cursor:pointer}
 .bdep-row button:hover{border-color:var(--ink)}
 .bdep-row span{font-size:12px;color:var(--ink2)}
 .tl-months{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:10px;margin-top:12px}
@@ -735,7 +719,7 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
 .mcard-h{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:5px}
 .mcard-h b{font:600 15px var(--serif)}
 .mcard-h span{font:600 11px var(--mono);color:var(--ink3)}
-.mcard-ev{font-size:11.5px;color:var(--ink);background:color-mix(in srgb,var(--hl) 16%,var(--bg));border-left:3px solid var(--hl);border-radius:0 5px 5px 0;padding:3px 7px}
+.mcard-ev{font-size:11.5px;color:var(--ink);background:color-mix(in srgb,var(--hl) 16%,var(--bg));border-left-width:1px;border-radius:0 5px 5px 0;padding:3px 7px}
 .mpaper{display:flex;gap:6px;align-items:flex-start;background:none;border:0;padding:3px 4px;border-radius:6px;text-align:left;cursor:pointer;font-size:12px;line-height:1.35;color:var(--ink2);transition:background .12s}
 .mpaper:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
 .mpaper i{width:7px;height:7px;border-radius:50%;background:var(--c);flex:0 0 auto;margin-top:5px}
@@ -755,7 +739,7 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
 .sk-trk-card .stn{font-weight:650;font-size:12.5px;color:var(--ink);display:flex;justify-content:space-between;gap:6px}
 .sk-trk-card .stn span{font:600 11px var(--mono);color:var(--ink3);white-space:nowrap}
 .sk-trk-card .stbar{height:5px;border-radius:999px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
-.sk-trk-card .stbar i{display:block;height:100%;background:var(--c);transition:width .25s ease}
+.sk-trk-card .stbar i{display:block;height:100%;background:var(--c)}
 
 /* products live radars strip */
 .radar-strip{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:10px;box-shadow:var(--shadow)}
@@ -785,13 +769,492 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
 #gchain .gl{color:var(--ink3);margin:5px 0 3px}
 #gchain .gcs{display:flex;flex-wrap:wrap;gap:4px 3px;align-items:center}
 #gchain .gcs span{color:var(--ink3)}
-#gchain button{border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:6px;padding:1px 7px;font-size:11.5px;cursor:pointer;border-left:3px solid var(--c);margin:0 2px 2px 0}
+#gchain button{border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:6px;padding:1px 7px;font-size:11.5px;cursor:pointer;border-left-width:1px;margin:0 2px 2px 0}
 #gchain button.u{border-left-style:dashed}
 #gchain button.gx{float:right;border:0;border-left:0;background:none;color:var(--ink3);font-size:13px;padding:0 2px;margin:-2px -4px 0 8px}
 #gchain button.gx:hover{color:var(--ink)}
 #gchain em{font-style:normal;font-weight:700;padding:1px 4px}
 @media (max-width:640px){.gwrap{height:72vh;min-height:420px}.glegend{display:none}}
 /*</graph:css>*/
+
+/* ===== shared atlas layer ===== */
+/* opus6 shared layer — every direction sets the tokens; this file maps the production
+   components onto them, replaces the side-stripe accents, and adds the cleaner Map controls.
+
+   Token contract (set in each theme.css):
+   --bg --panel --raise --ink --ink2 --ink3 --line --line2 --accent --accent-ink --hl
+   --font-ui --font-display --font-ar --serif --mono --canvas-font --fs-ui
+   --r-sm --r-md --r-lg --r-chip --shadow --shadow-pop
+   domain hues: --ml --dl --lm --llm --ladder --app --x --front                       */
+
+/* default domain hues (production reference palette, colour-blind checked) */
+:root{--ml:#6250d6;--dl:#d9558f;--lm:#008300;--llm:#2a78d6;--ladder:#e0612e;--app:#14a06f;--x:#5b6472;--front:#d49300;--hl:#f5b800}
+:root[data-theme="dark"]{--ml:#9085e9;--dl:#d55181;--lm:#22b022;--llm:#3987e5;--ladder:#d95926;--app:#199e70;--x:#94a3b8;--front:#c98500}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ml:#9085e9;--dl:#d55181;--lm:#22b022;--llm:#3987e5;--ladder:#d95926;--app:#199e70;--x:#94a3b8;--front:#c98500}}
+
+/* ---------- base ---------- */
+html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+html,body{font-family:var(--font-ui);font-size:var(--fs-ui,14.5px);line-height:1.5;background:var(--bg);color:var(--ink);font-kerning:normal}
+body{min-height:100vh}
+h1,h2,h3,h4{text-wrap:balance}
+p{text-wrap:pretty}
+button{font-family:inherit}
+img{max-width:100%}
+::selection{background:color-mix(in srgb,var(--accent) 32%,transparent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ic{width:15px;height:15px}
+
+/* ---------- header mechanics (visuals live in each theme) ---------- */
+.hdr{position:sticky;top:0;z-index:30}
+.hdr-in{display:flex;align-items:center;gap:14px 22px;margin:0 auto}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+.tabs{display:flex;gap:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{margin:0;white-space:nowrap}
+.tools{display:flex;align-items:center;gap:8px;margin-left:auto;flex:0 0 auto}
+.gs{position:relative;margin:0;padding:0;display:flex;align-items:center;gap:8px}
+.gs-field{position:relative;display:flex;align-items:center}
+.gs input{width:var(--gs-w,240px);max-width:100%;padding:8px 38px 8px 34px;font-size:14px;border-radius:var(--r-chip);background:var(--panel);border:1px solid var(--line2);color:var(--ink)}
+.gs input::placeholder{color:var(--ink3);opacity:1}
+.gs input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.gs .mag{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--ink3);pointer-events:none}
+.gs kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:11px var(--mono);color:var(--ink3);background:transparent;border:1px solid var(--line2);border-radius:5px;padding:0 5px;pointer-events:none}
+#gsres{right:0;left:auto;top:calc(100% + 8px);width:min(540px,calc(100vw - 24px));border:0;border-radius:var(--r-lg);background:var(--raise);box-shadow:var(--shadow-pop);padding:6px;z-index:45}
+#gsres h5{font-family:var(--font-ui);letter-spacing:.04em}
+#gsres button{padding:7px 9px;border-radius:var(--r-sm);font-size:14px;color:var(--ink)}
+#gsres button span{color:var(--ink2)}
+.icon-btn{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid var(--line2);background:transparent;border-radius:var(--r-chip);color:var(--ink);cursor:pointer;text-decoration:none;transition:background .18s,border-color .18s,transform .18s}
+.icon-btn:hover{border-color:var(--ink3);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.icon-btn:active{transform:scale(.96)}
+.icon-btn .gh-ic,.icon-btn .ic{width:17px;height:17px}
+.ver-badge{font:600 12px var(--mono);border-radius:var(--r-chip);text-decoration:none;color:var(--ink2);border:1px solid var(--line2);background:transparent;padding:4px 9px}
+.ver-badge:hover{color:var(--ink);border-color:var(--ink3);transform:none}
+
+/* ---------- views ---------- */
+.view{display:none}.view.on{display:block}
+.atlas{max-width:var(--atlas-max,1600px);margin:0 auto;padding:var(--atlas-pad,22px 24px 56px)}
+html[data-view="home"] .atlas{display:none}
+#viewhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:6px 0 18px}
+#viewhead .vh-t{margin:0;font:600 clamp(1.6rem,1.2rem + 1.2vw,2.15rem)/1.1 var(--font-display);letter-spacing:-.015em;color:var(--ink)}
+#viewhead .vh-d{margin:0;color:var(--ink2);max-width:72ch;font-size:15px}
+#viewhead .vh-back{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--ink2);background:none;border:0;cursor:pointer;padding:6px 0}
+#viewhead .vh-back:hover{color:var(--ink)}
+
+/* ---------- toolbars, chips, hints: quieter defaults ---------- */
+.bar{background:var(--bar-bg,var(--panel));border:1px solid var(--line);box-shadow:none;border-radius:var(--r-lg);padding:9px 12px;gap:8px 18px}
+.lab{font-size:11.5px;letter-spacing:.04em;color:var(--ink2);text-transform:none;font-weight:600}
+.chip{border-radius:var(--r-chip);font-size:12.5px;padding:4px 11px;color:var(--ink);border-color:var(--line2);transition:background .16s,border-color .16s,color .16s,transform .16s}
+.chip:active{transform:scale(.97)}
+.chip.on{background:var(--chip-on,var(--ink));color:var(--chip-on-ink,var(--bg));border-color:var(--chip-on,var(--ink))}
+.chip .n{color:var(--ink2)}
+.hint{color:var(--ink2);font-size:13px;max-width:72ch}
+.hint b{color:var(--ink)}
+input.search{border-radius:var(--r-chip);background:var(--panel);font-size:13.5px;padding:6px 11px}
+input.search::placeholder{color:var(--ink3);opacity:1}
+.count{color:var(--ink2)}
+.subtabs{gap:6px}
+.stab{border-radius:var(--r-chip);font-size:13.5px;padding:7px 14px;background:var(--panel)}
+.stab.on{background:var(--chip-on,var(--ink));color:var(--chip-on-ink,var(--bg));border-color:var(--chip-on,var(--ink))}
+.stab i{color:inherit;opacity:.7}
+
+/* shape follows the direction */
+.pstats,.tl-ctl,.tl-mini,.tl-wrap,.gwrap,.bc-wrap,.loop,.legend,#lenscard,.ugwrap,.pl-wrap,.mx-wrap,.dom,.xcol{border-radius:var(--r-lg)}
+.tile,.card,.pio-card,.grp-card,.stage,.rc,.lin,.know,.nowbox{border-radius:var(--r-md)}
+.pill,.soc-pill,.pio-pbtn,.tlb,.rel button,.srcb,.pio-chip,.pio-all,.app-filter .fbtn,.tag{border-radius:var(--r-chip)}
+.pio-avwrap{border-radius:var(--r-md)}
+.pstats,.tl-ctl,.tl-mini,.tl-wrap,.gwrap,.bc-wrap,#lenscard,.legend,.loop{box-shadow:none;border-color:var(--line)}
+
+/* ---------- side-stripe accents re-expressed (dots, rings, tints) ---------- */
+.know{border:1px solid color-mix(in srgb,var(--c,var(--ink3)) 32%,transparent);padding:10px 13px;background:color-mix(in srgb,var(--c,var(--ink3)) 8%,transparent)}
+.nowbox{border:1px solid var(--line2);padding:10px 13px;background:color-mix(in srgb,var(--ink) 4%,transparent);font-size:13.5px}
+.rel button,.pl .tp,.rt-t,.bdep-row button,#gchain button{display:inline-flex;align-items:center;gap:6px}
+.rel button::before,.pl .tp::before,.rt-t::before,.bdep-row button::before,#gchain button::before,.card .cc::before,.rc b::before,.sh-card::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);flex:0 0 auto}
+.rc b::before{margin-right:6px;vertical-align:1px}
+.rel button{padding:4px 10px;font-size:12.5px}
+.lin{background:color-mix(in srgb,var(--lc) 6%,transparent);border-color:color-mix(in srgb,var(--lc) 30%,var(--line))}
+.lin b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lc);margin-right:7px;vertical-align:0}
+.tile{border-color:color-mix(in srgb,var(--c) 26%,var(--line2));background:color-mix(in srgb,var(--c) 3%,var(--panel))}
+.tile.core{border-color:color-mix(in srgb,var(--c) 62%,var(--line2))}
+.tile.deep{border-style:dashed}
+.tile .tn{font-size:13.5px;color:var(--ink)}
+.tile .meta{color:var(--ink2)}
+.rc{border-color:color-mix(in srgb,var(--c) 38%,var(--line))}
+.card{border-color:color-mix(in srgb,var(--c) 22%,var(--line2))}
+.card .cc{font-family:var(--font-ui);letter-spacing:.01em}
+.card .cb,.card .cf{color:var(--ink2)}
+.pio-card{border-color:var(--line2)}
+.pio-card .pio-avwrap{border:0;box-shadow:0 0 0 2px var(--panel),0 0 0 3.5px var(--c)}
+.pio-hero .pio-avwrap{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--c)}
+#lenscard{border-color:var(--line2)}
+.ribbon-bar .rh-tag{padding-left:0;font-family:var(--font-ui)}
+.xcol{background:color-mix(in srgb,var(--x) 5%,var(--panel))}
+.uc,.sk-card,.sh-card,.prod-card{border-color:color-mix(in srgb,var(--c) 35%,var(--line2))}
+.sk-proof,.sk-break,.prod-tech,.mcard-ev{border:1px solid color-mix(in srgb,var(--c,var(--hl)) 30%,transparent);border-radius:var(--r-sm)}
+.bc-focus{border-color:color-mix(in srgb,var(--c,var(--llm)) 40%,var(--line2))}
+/* books: a real spine for cover-less volumes, a real shelf plank under each row */
+.book{border-left-width:1px}
+.book:not(.has-cover){background:linear-gradient(90deg,var(--c) 0 7px,color-mix(in srgb,var(--c) 13%,var(--raise)) 7px);padding-left:15px}
+.books{border-bottom:0;padding-bottom:9px;background:linear-gradient(to top,var(--shelf,var(--line2)) 0 7px,color-mix(in srgb,var(--ink) 4%,transparent) 7px,transparent 56px)}
+
+/* ---------- text faces inside production views ---------- */
+#tl text{font-family:var(--font-ui)}
+.dh .nm,.sec>h3,.shelf>h3,.pio-sec-h,#drawer h2,.ugwrap h3,.starts h3,.rt-card h3,.loop b{font-family:var(--font-display)}
+.dh .q,.dh .gv{color:var(--ink2)}
+.sec>.sd,.shelf>.sd,.pio-sec-d,.ugwrap p,.starts p{color:var(--ink2);max-width:72ch}
+.tag{font-family:var(--mono)}
+
+/* ---------- map controls: one calm row, two drawers ---------- */
+.mapctl{background:transparent;border:0;box-shadow:none;margin:0 0 8px;overflow:visible;border-radius:0}
+.mapctl-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.mapctl-depth{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mapctl-tools{display:flex;flex-wrap:wrap;gap:8px}
+.mapctl-tog,.ribbon-bar.mapctl-tog{display:inline-flex;align-items:center;gap:8px;width:auto;border:1px solid var(--line2);background:var(--panel);border-radius:var(--r-chip);padding:6px 13px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+.mapctl-tog:hover{border-color:var(--ink3);background:var(--panel)}
+.mapctl-tog[aria-expanded="true"]{background:var(--chip-on,var(--ink));color:var(--chip-on-ink,var(--bg));border-color:var(--chip-on,var(--ink))}
+.mapctl-tog::after{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s;margin-left:2px}
+.mapctl-tog[aria-expanded="true"]::after{transform:translateY(1px) rotate(225deg)}
+.mapctl-tog .caret{display:none}
+.ribbon-bar .rh-tag{font-size:13px;font-weight:600;color:inherit;gap:0}
+.ribbon-bar .rh-cnt{font:600 11.5px var(--font-ui);color:inherit;opacity:.8;background:color-mix(in srgb,currentColor 12%,transparent)}
+.ribbon-bar .rh-prev,.ribbon-bar .rh-btn{display:none}
+.ribbon-box.is-open .rh-prev{opacity:1}
+.mapctl .ribbon-body{padding:12px 0 2px}
+.mapctl-lens{display:none;margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel)}
+.mapctl-lens.is-open{display:block}
+#lensTypes{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#srcrow{border-top-color:var(--line2);max-height:180px}
+.maphint{margin:6px 0 14px}
+.maphint .ic{vertical-align:-3px}
+
+/* ---------- drawer, tooltip ---------- */
+#drawer{width:min(580px,100vw);background:var(--panel);border-left:0;box-shadow:var(--shadow-drawer,-30px 0 60px -30px rgba(0,0,0,.35));z-index:50;transition:transform .32s cubic-bezier(.22,1,.36,1)}
+#drawer .in{padding:18px 28px 56px}
+#drawer h2{font-weight:600;font-size:25px;letter-spacing:-.01em}
+#drawer .qq{color:var(--ink2)}
+#drawer h4{letter-spacing:.04em;color:var(--ink2);font-weight:700}
+.dtop{background:var(--panel)}
+.dtop button{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);font-weight:600}
+.paper .by,.paper .why,.res .wy,.facts dt{color:var(--ink2)}
+a.open,button.open{border-radius:var(--r-chip)}
+#tip{border-radius:var(--r-sm);font-family:var(--font-ui)}
+
+/* ---------- dedication + footer ---------- */
+.ded{color:var(--ink2);font-size:14px;line-height:1.6}
+.ded b{color:var(--ink);font-weight:600}
+.ded .ar{display:block;direction:rtl;font-family:var(--font-ar);font-size:17px;color:var(--ink);font-weight:500;line-height:1.9}
+.site-foot{border-top:1px solid var(--line)}
+.site-foot-in{max-width:var(--atlas-max,1600px);margin:0 auto;padding:28px 24px 40px;display:flex;flex-wrap:wrap;gap:18px 48px;justify-content:space-between;align-items:flex-start}
+html[data-view="home"] .site-foot .ded{display:none}
+#foot{margin:0;color:var(--ink2);font-size:13px;line-height:1.6;max-width:72ch}
+#foot a{color:var(--ink);text-underline-offset:3px}
+#foot code{font-family:var(--mono);font-size:12px}
+
+/* ---------- shared overview helpers ---------- */
+.ov-link{display:inline-flex;align-items:center;gap:7px;cursor:pointer;background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:none}
+.ov-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;border-radius:var(--r-chip);font:600 15px/1.2 var(--font-ui);cursor:pointer;text-decoration:none;border:1px solid transparent;transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s,border-color .2s,color .2s}
+.ov-btn:active{transform:scale(.98)}
+.ov-btn .ic{width:16px;height:16px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .gs{width:auto}
+  .gs input{width:var(--gs-w,240px)}
+}
+@media (max-width:820px){
+  .hdr{position:relative}
+  .hdr-in{flex-wrap:wrap}
+  .tabs{order:3;flex:1 0 100%;margin:0 -16px;padding:0 16px}
+  .tools{gap:6px}
+  .gs input{width:100%}
+  .gs{flex:1 1 auto}
+  .tools{flex:1 1 100%;order:2}
+  .gs-field{flex:1 1 auto}
+  .atlas{padding:16px 16px 48px}
+  #viewhead{margin:0 0 14px}
+  #drawer .in{padding:14px 18px 48px}
+  .mapctl-row{align-items:flex-start}
+  .ribbon-bar .rh-cnt{display:none}
+  .site-foot-in{padding:24px 16px 36px}
+  .ribbon{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0}
+  .ribbon{grid-template-columns:1fr}
+  #gsres{left:0;right:0;width:auto;max-height:65vh}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+
+/* ===== Chronicle Formal visual system ===== */
+/* V3 · Chronicle, formal edition — the museum timeline wall set as a research monograph.
+   Type: Source Serif 4 (optical sizes) for display, headings, years and paper titles; Source
+   Sans 3 for interface and body; tabular lining figures everywhere; Noto Naskh Arabic for the
+   dedication. Shape: one nested radius scale, no sharp corners anywhere —
+     16px outer panels and regions  ·  12px cards and topic tiles  ·  8px inner controls
+     6px small tags and covers  ·  999px capsules for navigation, chips and buttons. */
+:root{
+  color-scheme:light;
+  --bg:oklch(0.985 0.003 85); --panel:#fff; --raise:#fff;
+  --ink:oklch(0.2 0.006 260); --ink2:oklch(0.4 0.006 260); --ink3:oklch(0.5 0.006 260);
+  --line:oklch(0.91 0.004 85); --line2:oklch(0.845 0.005 85);
+  --accent:oklch(0.57 0.19 28); --accent-ink:#fff;
+  --wall:oklch(0.965 0.004 85);
+  --chip-on:var(--ink); --chip-on-ink:#fff;
+  --hdr-bg:oklch(0.985 0.003 85 / .86); --nav-bg:#fff; --nav-hover:oklch(0.2 0.006 260 / .06);
+  --tile-mix:3%; --tile-bg:var(--panel);
+  --font-ui:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Source Serif 4",Georgia,"Times New Roman",serif;
+  /* the production's small monospace labels (badges, eras, zoom steps) read as formal tabular sans */
+  --serif:var(--font-display); --mono:"Source Sans 3",system-ui,sans-serif;
+  --font-ar:"Noto Naskh Arabic","Amiri",serif; --canvas-font:"Source Sans 3",system-ui,sans-serif;
+  --fs-ui:16px;
+  --r-xs:6px; --r-sm:8px; --r-md:12px; --r-lg:16px; --r-chip:999px;
+  --shadow:none;
+  --shadow-pop:0 0 0 1px var(--line2),0 18px 40px -18px oklch(0.2 0.01 260 / .28);
+  --shadow-lift:0 1px 0 oklch(0.2 0.01 260 / .04),0 10px 24px -16px oklch(0.2 0.01 260 / .3);
+  --shelf:var(--line2);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:oklch(0.17 0.004 260); --panel:oklch(0.21 0.005 260); --raise:oklch(0.245 0.006 260);
+  --ink:oklch(0.955 0.003 85); --ink2:oklch(0.8 0.004 85); --ink3:oklch(0.71 0.005 85);
+  --line:oklch(0.29 0.005 260); --line2:oklch(0.375 0.006 260);
+  --accent:oklch(0.7 0.17 28); --accent-ink:oklch(0.16 0.004 260); --wall:oklch(0.195 0.005 260);
+  --chip-on:var(--ink); --chip-on-ink:oklch(0.17 0.004 260);
+  --hdr-bg:oklch(0.17 0.004 260 / .86); --nav-bg:oklch(0.215 0.005 260); --nav-hover:oklch(0.955 0.003 85 / .08);
+  --tile-mix:8%; --tile-bg:var(--raise);
+  --shadow-pop:0 0 0 1px var(--line2),0 20px 44px -18px #000c;
+  --shadow-lift:0 0 0 1px var(--line2),0 12px 26px -16px #000c;
+  --shelf:var(--line2);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:oklch(0.17 0.004 260); --panel:oklch(0.21 0.005 260); --raise:oklch(0.245 0.006 260);
+  --ink:oklch(0.955 0.003 85); --ink2:oklch(0.8 0.004 85); --ink3:oklch(0.71 0.005 85);
+  --line:oklch(0.29 0.005 260); --line2:oklch(0.375 0.006 260);
+  --accent:oklch(0.7 0.17 28); --accent-ink:oklch(0.16 0.004 260); --wall:oklch(0.195 0.005 260);
+  --chip-on:var(--ink); --chip-on-ink:oklch(0.17 0.004 260);
+  --hdr-bg:oklch(0.17 0.004 260 / .86); --nav-bg:oklch(0.215 0.005 260); --nav-hover:oklch(0.955 0.003 85 / .08);
+  --tile-mix:8%; --tile-bg:var(--raise);
+  --shadow-pop:0 0 0 1px var(--line2),0 20px 44px -18px #000c;
+  --shadow-lift:0 0 0 1px var(--line2),0 12px 26px -16px #000c;
+  --shelf:var(--line2);
+}}
+body{font-variant-numeric:lining-nums tabular-nums;font-optical-sizing:auto}
+h1,h2,h3,h4,.vh-t{font-optical-sizing:auto}
+
+/* ---------- header: a quiet band with a capsule navigation ---------- */
+.hdr{background:var(--hdr-bg);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);border-bottom:1px solid var(--line);color:var(--ink)}
+.hdr-in{max-width:1640px;padding:11px 28px;min-height:66px;gap:12px 20px}
+.brand{color:var(--ink)}
+.brand-mark{width:26px;height:26px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round}
+.brand-name{font:600 18px/1 var(--font-display);letter-spacing:-.005em}
+.tabs{margin:0 auto;padding:4px;gap:2px;background:var(--nav-bg);border:1px solid var(--line);border-radius:999px;box-shadow:0 1px 2px oklch(0.2 0.01 260 / .05)}
+.tools{margin-left:0}
+.tab{font:500 14.5px/1 var(--font-ui);color:var(--ink2);padding:9px 14px;border:0;margin:0;background:none;cursor:pointer;border-radius:999px;transition:background .2s var(--ease),color .2s var(--ease)}
+.tab .ic,.tab i{display:none}
+.tab:hover{color:var(--ink);background:var(--nav-hover)}
+.tab:active{transform:scale(.97)}
+.tab.on{color:var(--chip-on-ink);background:var(--ink);font-weight:600}
+.tab.on:hover{color:var(--chip-on-ink);background:var(--ink)}
+.tab:focus-visible{outline-offset:-2px}
+.gs{--gs-w:200px}
+.hdr .gs input{height:40px;border-radius:999px;background:var(--nav-bg);border-color:var(--line);font:400 14.5px var(--font-ui);padding-left:36px}
+.hdr .gs .mag{left:13px}
+.hdr .gs kbd{border-radius:var(--r-xs);right:12px}
+.hdr .icon-btn{width:40px;height:40px;flex-basis:40px;border-radius:999px;background:var(--nav-bg);border-color:var(--line)}
+.hdr .icon-btn:hover{border-color:var(--line2);background:var(--nav-hover)}
+.hdr .ver-badge{border-radius:999px;padding:6px 11px;background:var(--nav-bg);border-color:var(--line)}
+#gsres{color:var(--ink);border-radius:var(--r-lg);padding:8px}
+#gsres button{border-radius:var(--r-sm)}
+
+/* ---------- hero ---------- */
+.ch-hero{max-width:1640px;margin:0 auto;padding:34px 28px 8px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 48px}
+.ch-hero h1{font:600 clamp(2rem,1.25rem + 1.8vw,3rem)/1.06 var(--font-display);letter-spacing:-.012em;margin:0 0 12px;max-width:21ch}
+.ch-hero h1 span{color:var(--accent)}
+.ch-lede{margin:0;font-size:17.5px;line-height:1.55;color:var(--ink2);max-width:58ch}
+.ch-ded{max-width:480px;margin:0;font-size:14px;text-align:right}
+.ch-ded .ar{font-size:18px;line-height:2}
+
+/* ---------- strip: one rounded panel with interactive color legend & monthly recent zone ---------- */
+.ch-strip-wrap{box-sizing:border-box;width:calc(100% - 56px);max-width:1584px;margin:22px auto 0;padding:14px 22px 10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg)}
+.ch-leg{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:0 0 12px;margin:0 0 18px;border-bottom:1px solid var(--line)}
+.ch-leg-doms{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.ch-leg-btn{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink2);font:500 12.5px/1.2 var(--font-ui);cursor:pointer;transition:border-color .16s var(--ease),background .16s var(--ease),color .16s var(--ease),opacity .16s var(--ease)}
+.ch-leg-btn:hover{border-color:var(--line2);color:var(--ink);background:var(--nav-hover)}
+.ch-leg-btn.on{border-color:var(--c);background:color-mix(in oklab,var(--c) 14%,var(--panel));color:var(--ink);font-weight:600}
+.ch-leg-btn.dim{opacity:.5}
+.ch-leg-sw{width:10px;height:10px;border-radius:3px;background:var(--c);flex:0 0 10px;display:inline-block}
+.ch-leg-n{font:600 11.5px/1 var(--font-ui);color:var(--ink3);font-variant-numeric:tabular-nums}
+.ch-leg-btn.on .ch-leg-n{color:var(--ink)}
+.ch-leg-clear{border:0;background:none;padding:4px 8px;border-radius:999px;font:600 12px/1 var(--font-ui);color:var(--accent);cursor:pointer}
+.ch-leg-clear:hover{text-decoration:underline}
+.ch-leg-meta{display:inline-flex;align-items:center;gap:12px;font:500 12px/1.2 var(--font-ui);color:var(--ink3);white-space:nowrap}
+.ch-leg-ev{display:inline-flex;align-items:center;gap:5px}
+.ch-leg-ev i{width:6px;height:6px;border-radius:50%;background:var(--ink3);display:inline-block}
+.ch-leg-scale{padding:3px 9px;border-radius:999px;background:var(--wall);border:1px solid var(--line);color:var(--ink2);font-weight:600;font-size:11.5px}
+.ch-strip{position:relative;height:192px;border-bottom:1px solid var(--line2);cursor:ew-resize;touch-action:none;user-select:none;outline-offset:8px}
+.ch-strip:focus-visible{outline-offset:10px;border-radius:var(--r-md)}
+.ch-col{position:absolute;bottom:0;height:100%;border:0;padding:0 1px;background:none;cursor:pointer;display:flex;align-items:flex-end}
+.ch-bar{display:flex;flex-direction:column-reverse;width:100%;gap:1px;border-radius:4px 4px 0 0;overflow:hidden;transition:filter .18s,opacity .18s}
+.ch-bar i{display:block;min-height:1px;transition:opacity .16s}
+.ch-col.empty .ch-bar{display:none}
+.ch-col.ev::before{content:"";position:absolute;top:2px;left:50%;width:5px;height:5px;border-radius:50%;background:var(--ink3);transform:translateX(-50%)}
+.ch-col:hover .ch-bar{filter:brightness(1.08) saturate(1.15)}
+.ch-strip:hover .ch-col:not(:hover):not(.on) .ch-bar{opacity:.72}
+.ch-strip[data-hl] .ch-bar i{opacity:.14}
+.ch-strip[data-hl="ml"] .ch-bar i[data-d="ml"],
+.ch-strip[data-hl="dl"] .ch-bar i[data-d="dl"],
+.ch-strip[data-hl="lm"] .ch-bar i[data-d="lm"],
+.ch-strip[data-hl="llm"] .ch-bar i[data-d="llm"],
+.ch-strip[data-hl="ladder"] .ch-bar i[data-d="ladder"],
+.ch-strip[data-hl="app"] .ch-bar i[data-d="app"],
+.ch-strip[data-hl="x"] .ch-bar i[data-d="x"],
+.ch-strip[data-hl="front"] .ch-bar i[data-d="front"]{opacity:1}
+.ch-lens{position:absolute;top:-12px;bottom:-5px;border:2px solid var(--accent);border-radius:10px;background:color-mix(in oklab,var(--accent) 8%,transparent);pointer-events:none;transition:transform .32s var(--ease);min-width:6px;padding:0 2px;margin-left:-4px;box-sizing:content-box}
+.ch-fold{position:absolute;top:-4px;bottom:0;border-left:1px dashed var(--line2);pointer-events:none}
+.ch-fold-tag{position:absolute;top:-16px;left:6px;font:600 10.5px/1 var(--font-ui);letter-spacing:.03em;color:var(--ink2);background:var(--wall);border:1px solid var(--line);border-radius:999px;padding:2px 7px;white-space:nowrap}
+.ch-yrsep{position:absolute;top:14px;bottom:0;border-left:1px solid color-mix(in oklab,var(--line2) 70%,transparent);pointer-events:none}
+.ch-eras{position:relative;height:28px;margin-top:9px}
+.ch-eras span{position:absolute;top:0;height:24px;padding:4px 7px 0;font:600 12px/1.2 var(--font-ui);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid var(--line2)}
+.ch-ticks{position:relative;height:24px}
+.ch-ticks span{position:absolute;transform:translateX(-50%);font:600 12px var(--font-ui);color:var(--ink3);white-space:nowrap}
+.ch-ticks span.ch-tk-yr{color:var(--ink);font-weight:700}
+.ch-ticks span.ch-tk-mo{font-size:11px;font-weight:500;color:var(--ink3)}
+
+/* ---------- the period wall ---------- */
+.ch-year{max-width:1640px;margin:0 auto;padding:28px 28px 44px;display:grid;grid-template-columns:minmax(265px,315px) minmax(0,1.5fr) minmax(270px,1fr);gap:28px 42px;align-items:start}
+.ch-num-wrap{display:flex;flex-direction:column;gap:2px}
+.ch-mo-badge{font:600 18px/1.15 var(--font-display);color:var(--accent);letter-spacing:-.005em}
+.ch-num{font:600 clamp(3.6rem,2.8rem + 2.6vw,5.4rem)/.92 var(--font-display);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.ch-mbar{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0 4px}
+.ch-mpill{position:relative;border:1px solid var(--line);background:var(--panel);color:var(--ink2);border-radius:999px;padding:4px 9px;font:600 11.5px/1.2 var(--font-ui);cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.ch-mpill:hover{border-color:var(--line2);color:var(--ink);background:var(--nav-hover)}
+.ch-mpill.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ch-mpill.has-ev::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);margin-left:4px;vertical-align:1px}
+.ch-mpill.on.has-ev::after{background:var(--accent)}
+.ch-phead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line2);margin:0 0 10px;padding:0 0 10px}
+.ch-year .ch-phead h2{margin:0;padding:0;border:0}
+.ch-pfilter{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--font-ui);color:var(--ink);background:color-mix(in oklab,var(--c) 14%,var(--panel));border:1px solid color-mix(in oklab,var(--c) 45%,var(--line));border-radius:999px;padding:4px 10px;cursor:pointer}
+.ch-pfilter:hover{border-color:var(--c)}
+.ch-ev li.is-cur{background:color-mix(in oklab,var(--accent) 10%,var(--bg));margin:0 -8px;padding:7px 8px;border-radius:var(--r-sm)}
+.ch-era{margin:16px 0 10px}
+.ch-era b{display:block;font:600 19px/1.25 var(--font-display);color:var(--accent)}
+.ch-era span{display:block;font-size:15px;line-height:1.5;color:var(--ink2);margin-top:4px}
+.ch-sum{margin:0 0 18px;font-size:15.5px;line-height:1.5;color:var(--ink)}
+.ch-ctl{display:flex;align-items:center;gap:8px}
+.ch-play{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px 0 17px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:600 15px var(--font-ui);cursor:pointer;transition:background .2s var(--ease),transform .15s var(--ease)}
+.ch-play:hover,.ch-play[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.ch-play:active{transform:scale(.97)}
+.ch-ctl .icon-btn{width:42px;height:42px;flex-basis:42px;border-color:var(--line2);border-radius:999px;background:var(--panel)}
+.ch-ctl .icon-btn:hover{border-color:var(--ink3)}
+.ch-year h2{font:600 12.5px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line2)}
+.ch-papers ol{list-style:none;margin:0 -12px;padding:0;counter-reset:p}
+.ch-papers li+li{border-top:1px solid var(--line)}
+.ch-papers li button{display:grid;grid-template-columns:12px minmax(0,1fr);gap:1px 12px;width:100%;text-align:left;background:none;border:0;padding:11px 12px;margin:2px 0;cursor:pointer;color:var(--ink);border-radius:var(--r-md);transition:background .18s var(--ease)}
+.ch-papers li button:hover{background:color-mix(in oklab,var(--ink) 5%,transparent)}
+.ch-papers li button::before{content:"";grid-row:1/4;width:10px;height:10px;border-radius:50%;background:var(--c);margin-top:7px}
+.ch-papers b{font:600 17px/1.35 var(--font-display);letter-spacing:-.003em}
+.ch-papers li button:hover b{color:var(--accent)}
+.ch-papers span{font-size:14px;color:var(--ink2);line-height:1.45}
+.ch-papers .ch-tp{color:var(--ink)}
+.ch-none{color:var(--ink2);font-size:15.5px}
+.ch-more{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:9px 17px;font:600 14.5px var(--font-ui);color:var(--ink);cursor:pointer;transition:border-color .18s,color .18s,transform .15s var(--ease)}
+.ch-more:hover{color:var(--accent);border-color:color-mix(in oklab,var(--accent) 55%,var(--line2))}
+.ch-more:active{transform:scale(.98)}
+.ch-side{display:flex;flex-direction:column;gap:14px}
+.ch-side>div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px 18px}
+.ch-ev ul{list-style:none;margin:0;padding:0}
+.ch-ev li{display:flex;gap:12px;padding:7px 0;font-size:15px;line-height:1.45}
+.ch-ev li+li{border-top:1px solid var(--line)}
+.ch-ev li span{font-weight:600;color:var(--accent);width:32px;flex:0 0 32px}
+.ch-pios>div{display:flex;flex-direction:column;gap:2px;margin:0 -8px}
+.ch-pios button{display:flex;align-items:center;gap:12px;background:none;border:0;padding:6px 8px;cursor:pointer;text-align:left;color:var(--ink);border-radius:var(--r-md);transition:background .18s var(--ease)}
+.ch-pios button:hover{background:color-mix(in oklab,var(--ink) 5%,transparent)}
+.ch-pios img,.ch-pios .ov-init{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 22%;flex:0 0 44px;filter:grayscale(1);transition:filter .25s;display:grid;place-items:center;background:var(--line);font-weight:600}
+.ch-pios button:hover img{filter:none}
+.ch-pios span{font-size:13.5px;color:var(--ink2);line-height:1.4}
+.ch-pios b{display:block;font:600 15.5px/1.3 var(--font-display);color:var(--ink)}
+.ch-books>div{display:flex;flex-wrap:wrap;gap:12px}
+.ch-books button{border:0;padding:0;background:none;cursor:pointer;border-radius:var(--r-xs)}
+.ch-books img{width:62px;height:93px;object-fit:cover;display:block;border-radius:var(--r-xs);box-shadow:0 0 0 1px var(--line2);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.ch-books button:hover img{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line2),0 12px 20px -12px oklch(0.2 0.01 260 / .5)}
+
+.ch-collection{padding:0 28px 56px}
+.ch-collection p{box-sizing:border-box;max-width:1584px;margin:0 auto;padding:40px clamp(22px,4vw,56px) 44px;background:var(--wall);border:1px solid var(--line);border-radius:var(--r-lg);font:400 clamp(1.3rem,1rem + .9vw,1.8rem)/1.5 var(--font-display);letter-spacing:-.005em;color:var(--ink2)}
+.ch-collection button{font:inherit;color:var(--ink);font-weight:600;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px;border-radius:var(--r-xs);transition:color .2s}
+.ch-collection button:hover{color:var(--accent)}
+
+/* ---------- atlas views: the same radius scale everywhere ---------- */
+#viewhead{border-bottom:1px solid var(--line2);padding-bottom:14px}
+#viewhead .vh-t{font-weight:600;letter-spacing:-.012em}
+.bar,.mapctl-lens{border-color:var(--line)}
+.chip,.stab,.mapctl-tog{border-color:var(--line2)}
+.chip{padding:5px 12px}
+.stab{padding:8px 15px}
+.tile{border-radius:var(--r-md);background:color-mix(in oklab,var(--c) var(--tile-mix),var(--tile-bg));border-color:color-mix(in oklab,var(--c) 30%,var(--line2));transition:opacity .15s,transform .18s var(--ease),box-shadow .18s var(--ease),border-color .18s}
+.tile:hover{box-shadow:var(--shadow-lift);border-color:color-mix(in oklab,var(--c) 60%,var(--line2))}
+.tile.core{border-color:color-mix(in oklab,var(--c) 62%,var(--line2))}
+.tile .tn{font:600 14.5px/1.3 var(--font-ui)}
+.tile .meta{font-size:11.5px}
+.dom{border-width:1px;border-radius:var(--r-lg);background:color-mix(in oklab,var(--c) 4%,var(--bg));padding:10px}
+.dh .nm{font-weight:600;letter-spacing:-.005em}
+.card,.uc,.pio-card,.grp-card,.stage,.rc,.lin,.know,.nowbox,.sk-card,.sh-card,.prod-card,.rt-card{border-radius:var(--r-md)}
+.card:hover,.pio-card:hover,.uc:hover{box-shadow:var(--shadow-lift)}
+.tl-wrap,.gwrap,.bc-wrap,.pl-wrap,.mx-wrap,.ugwrap,.pstats,.tl-ctl,.tl-mini,.legend,.loop,#lenscard,.bar,.xcol{border-radius:var(--r-lg)}
+a.open,button.open{background:var(--ink);color:var(--bg);border-radius:999px}
+a.open.ghost,button.open.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.site-foot{background:var(--wall)}
+
+/* production corners that were 0–5px, lifted onto the scale */
+.gs kbd,.tag,.dom-base .bt,.app-band-h .btag,.tierbox,.nowb,.tile .lp,.steps em,.badge,.yr26,.cwk a,.lin .me,.dp,.lvl,.tags span,.tl-mwin{border-radius:var(--r-xs)}
+.pio-all,.srcb{border-radius:999px}
+.sh-card .why,.sk-proof,.sk-break,.prod-tech,.mcard-ev,#tip{border-radius:var(--r-sm)}
+.ug th,.ug td,.ymat th,.ymat td{border-radius:var(--r-xs)}
+.ymat tr.tfoot td{border-radius:var(--r-xs)}
+.chip.dc:before,.pill.dot:before,.stripkey i,.ug thead th i,.chip.lc:before,#linedesc i,.pbar-nm i,.ymat tbody th i,.bc-leg i,.tl-mh:after,.strip i,.lv i,.book .bm .strip i{border-radius:3px}
+.books{border-radius:0 0 var(--r-md) var(--r-md)}
+.book{border-radius:var(--r-xs) var(--r-sm) var(--r-sm) var(--r-xs);overflow:hidden}
+.book .free{border-radius:0 0 var(--r-xs) var(--r-xs)}
+.bcov,.src-hero-cov{border-radius:var(--r-xs)}
+.pio-avwrap{border-radius:var(--r-md)}
+img.pio-av{border-radius:inherit}
+.tl-zslider{border-radius:999px}
+.tl-mshade{border-radius:var(--r-xs)}
+#drawer{border-radius:var(--r-lg) 0 0 var(--r-lg)}
+.dtop button{border-radius:999px}
+
+@media (max-width:1180px){
+  .ch-year{grid-template-columns:minmax(220px,260px) minmax(0,1fr)}
+  .ch-side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}
+  .ch-side>div{flex:1 1 260px}
+}
+@media (max-width:1100px){
+  .gs{--gs-w:170px}
+}
+@media (max-width:820px){
+  .hdr-in{padding:10px 16px;gap:10px 12px}
+  .tabs{margin:0;padding:4px;flex:1 1 100%;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .tab{padding:8px 13px}
+  .hdr .gs input{width:100%}
+  .ch-hero{padding:22px 16px 6px}
+  .ch-ded{text-align:left}
+  .ch-strip-wrap{width:calc(100% - 32px);margin-top:18px;padding:12px 12px 8px;border-radius:var(--r-md)}
+  .ch-leg{gap:6px 10px;padding-bottom:10px;margin-bottom:14px}
+  .ch-leg-btn{padding:3px 8px 3px 6px;font-size:11.5px}
+  .ch-leg-meta{display:none}
+  .ch-fold-tag{display:none}
+  .ch-strip{height:132px}
+  .ch-eras span{font-size:11px;padding:4px 3px 0}
+  .ch-ticks span.ch-tk-mo,.ch-ticks span.ch-tk-sm-hide{display:none}
+  .ch-year{grid-template-columns:1fr;padding:22px 16px 32px}
+  .ch-collection{padding:0 16px 40px}
+  .ch-collection p{padding:28px 20px 32px;border-radius:var(--r-md)}
+}
+
 </style>
 </head>
 <body>
@@ -821,61 +1284,94 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
 <!--graph:icon-->
   <symbol id="i-graph" viewBox="0 0 16 16"><circle cx="3.5" cy="4.5" r="1.9"/><circle cx="12.5" cy="3.5" r="1.9"/><circle cx="8.5" cy="12.5" r="1.9"/><path d="M5.3 4.3l5.3-.6M4.6 6.1l2.9 4.7M11.7 5.2l-2.4 5.5"/></symbol>
 <!--/graph:icon-->
-</defs></svg>
+  <symbol id="i-home" viewBox="0 0 16 16"><path d="M2.2 7.4L8 2.5l5.8 4.9M3.8 6.5v7h3.2V9.8h2v3.7h3.2v-7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></symbol>
+  <symbol id="i-back" viewBox="0 0 16 16"><path d="M13.5 8H3M7 4L3 8l4 4"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2"/><path d="M10.6 5.4L9 9 5.4 10.6 7 7z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.2v9.6L12.6 8z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 16 16"><path d="M5.2 3.5v9M10.8 3.5v9"/></symbol>
+  <symbol id="i-close" viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 16 16"><path d="M3 8h10"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 16 16"><path d="M8 14.5s4.6-4.4 4.6-8A4.6 4.6 0 0 0 3.4 6.5c0 3.6 4.6 8 4.6 8z"/><circle cx="8" cy="6.4" r="1.7"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 16 16"><path d="M4.5 2.5v11M2 11l2.5 2.5L7 11M11.5 13.5v-11M9 5l2.5-2.5L14 5"/></symbol>
+  <symbol id="i-step" viewBox="0 0 16 16"><path d="M2 13.5h4v-4h4v-4h4"/></symbol>
+  <symbol id="i-people" viewBox="0 0 16 16"><circle cx="5.6" cy="5.4" r="2.2"/><circle cx="11.2" cy="6" r="1.8"/><path d="M1.6 13.2c.5-2.2 2-3.4 4-3.4s3.5 1.2 4 3.4M10 9.9c1.9-.2 3.4.9 4 3.1"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 16 16"><path d="M8 2l6 3.2-6 3.2-6-3.2z"/><path d="M2 8.2l6 3.2 6-3.2M2 11.2l6 3.2 6-3.2"/></symbol>  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.4l3.2 3.1L13 4.6"/></symbol>
 
-<div class="wrap">
-<div class="dedication" role="note" aria-label="Dedication">
-  <span class="en">Dedicated as beneficial knowledge (<b>ʿIlm Yuntafaʿu Bihi</b>) in memory of <b>Amal Abdelrazek</b> — please keep her in your prayers.</span>
-  <span class="ar" lang="ar">علم ينتفع به على روح أمل عبدالرازق — نسألكم الدعاء لها بالرحمة والمغفرة</span>
-</div>
-<header>
-  <div>
-    <div class="hrow">
-      <h1>The AI Engineering Field Map</h1>
-      <a class="ver-badge" id="verbadge" href="https://github.com/Fikri-20/ai-engineering-field-map/releases" target="_blank" rel="noopener" title="Version &amp; release history"></a>
-      <a class="gh-btn" href="https://github.com/Fikri-20/ai-engineering-field-map" target="_blank" rel="noopener" title="Open repository on GitHub"><svg class="gh-ic" aria-hidden="true"><use href="#i-github"/></svg>GitHub <span>Fikri-20/ai-engineering-field-map ↗</span></a>
+</defs></svg>
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="#home" data-home aria-label="The AI Engineering Field Map — Overview">
+      <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 21h22"/><path d="M6 21v-5M10 21v-3M14 21V9M18 21v-7M22 21V5"/></svg>
+      <span class="brand-name">AI Engineering Field Map</span>
+    </a>
+    <nav class="tabs" id="tabs" aria-label="Atlas views"></nav>
+    <div class="tools">
+      <div class="gs">
+        <div class="gs-field">
+          <svg class="ic mag" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="gs" placeholder="Search 78 years" autocomplete="off" aria-label="Search topics, pioneers, papers, courses, books and guides">
+          <kbd>/</kbd>
+        </div>
+        <div id="gsres" role="listbox" aria-label="Search results"></div>
+      </div>
+      <a class="ver-badge" id="verbadge" href="https://github.com/Fikri-20/ai-engineering-field-map/releases" target="_blank" rel="noopener" title="Version and release history"></a>
+      <a class="icon-btn" href="https://github.com/Fikri-20/ai-engineering-field-map" target="_blank" rel="noopener" title="Repository on GitHub" aria-label="Repository on GitHub"><svg class="gh-ic" aria-hidden="true"><use href="#i-github"/></svg></a>
+      <button type="button" class="icon-btn" id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg class="ic" aria-hidden="true"><use href="#i-theme"/></svg></button>
     </div>
-    <div class="sub">An interactive <b>atlas</b> of modern AI engineering — anchored in canonical textbooks and landmark papers across nested domains (ML ⊃ DL ⊃ language models ⊃ LLMs) and the LLM application stack, acknowledging the <b>pioneers</b> of each era and linking every topic to its <b>papers</b>, <b>courses</b>, <b>books</b>, and <b>guides</b>.</div>
   </div>
-  <div class="stats" id="stats"></div>
 </header>
 
-<div class="nav">
-  <div class="tabs" id="tabs"></div>
-  <div class="gs">
-    <svg class="ic mag"><use href="#i-search"/></svg>
-    <input id="gs" placeholder="Search topics, pioneers, papers, courses, books…" autocomplete="off" aria-label="Search everything">
-    <kbd>/</kbd>
-    <a class="theme" href="https://github.com/Fikri-20/ai-engineering-field-map" target="_blank" rel="noopener" title="View repository on GitHub" aria-label="View repository on GitHub"><svg class="gh-ic" aria-hidden="true"><use href="#i-github"/></svg></a>
-    <button class="theme" id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg class="ic"><use href="#i-theme"/></svg></button>
-    <div id="gsres"></div>
-  </div>
-</div>
+<main id="main">
+  <section class="view on" id="v-home" aria-label="Chronicle">
+    <div class="ch-hero">
+      <div class="ch-hero-t">
+        <h1>The AI Engineering Field Map, <span id="chspan"></span></h1>
+        <p class="ch-lede" id="chlede"></p>
+      </div>
+      <p class="ded ch-ded">Dedicated as beneficial knowledge (<b>ʿIlm Yuntafaʿu Bihi</b>) in memory of <b>Amal Abdelrazek</b> — please keep her in your prayers.<span class="ar" lang="ar">علم ينتفع به على روح أمل عبدالرازق — نسألكم الدعاء لها بالرحمة والمغفرة</span></p>
+    </div>
+    <div class="ch-strip-wrap">
+      <div class="ch-leg" id="chleg" aria-label="Domain color legend"></div>
+      <div class="ch-strip" id="chstrip" role="slider" tabindex="0" aria-label="Timeline period" aria-valuemin="0" aria-valuemax="110"></div>
+      <div class="ch-eras" id="cheras" aria-hidden="true"></div>
+      <div class="ch-ticks" id="chticks" aria-hidden="true"></div>
+    </div>
+    <div class="ch-year" id="chyear" aria-live="polite"></div>
+    <section class="ch-collection">
+      <p id="chcoll"></p>
+    </section>
+  </section>
 
+  <div class="atlas">
+    <div id="viewhead"></div>
 <!-- MAP -->
 <section class="view on" id="v-map">
-  <div class="ribbon-box" id="ribbonbox">
-    <button class="ribbon-bar" id="ribbontog" type="button" aria-expanded="false">
-      <span class="rh-tag">What changed in 2026</span>
-      <span class="rh-cnt" id="ribboncnt"></span>
-      <span class="rh-prev" id="ribbonprev"></span>
-      <span class="rh-btn" id="ribbonbtn">Show ▾</span>
-    </button>
-    <div class="ribbon-body"><div class="ribbon" id="ribbon"></div></div>
-  </div>
-  <div class="bar">
-    <div class="grp" id="lensTypes"><span class="lab">Source lens</span></div>
-    <div id="srcrow"></div>
-  </div>
-  <div class="bar" style="padding:7px 12px">
-    <div class="grp"><span class="lab">Depth</span>
-      <button class="chip on" data-tier="core">Core · every AI engineer</button>
-      <button class="chip on" data-tier="working">Working · practitioner</button>
-      <button class="chip on" data-tier="deep">Deep · specialist</button>
+  <div class="ribbon-box mapctl" id="ribbonbox">
+    <div class="mapctl-row">
+      <div class="grp mapctl-depth" role="group" aria-label="Depth"><span class="lab">Depth</span>
+        <button type="button" class="chip on" data-tier="core" title="Core · every AI engineer">Core</button>
+        <button type="button" class="chip on" data-tier="working" title="Working · practitioner">Working</button>
+        <button type="button" class="chip on" data-tier="deep" title="Deep · specialist">Deep</button>
+      </div>
+      <div class="mapctl-tools">
+        <button type="button" class="mapctl-tog" id="lenstog" type="button" aria-expanded="false" aria-controls="lensdrawer"><svg class="ic"><use href="#i-book"/></svg>Source lens<span class="caret" aria-hidden="true"></span></button>
+        <button type="button" class="ribbon-bar mapctl-tog" id="ribbontog" type="button" aria-expanded="false">
+          <span class="rh-tag">What changed in 2026</span>
+          <span class="rh-cnt" id="ribboncnt"></span>
+          <span class="rh-prev" id="ribbonprev"></span>
+          <span class="rh-btn" id="ribbonbtn">Show</span>
+        </button>
+      </div>
     </div>
-    <div class="grp" style="color:var(--ink3);font-size:12px">Each tile counts its <svg class="ic"><use href="#i-paper"/></svg> papers, <svg class="ic"><use href="#i-course"/></svg> courses, <svg class="ic"><use href="#i-book"/></svg> books and <svg class="ic"><use href="#i-essay"/></svg> other guides.</div>
+    <div class="ribbon-body"><div class="ribbon" id="ribbon"></div></div>
+    <div class="mapctl-lens" id="lensdrawer">
+      <div class="grp" id="lensTypes"><span class="lab">Show what one source covers</span></div>
+      <div id="srcrow"></div>
+    </div>
   </div>
-  <div class="hint">Hover over a topic to see what it <b>needs</b> (solid line) and what it <b>unlocks</b> (dashed line). Click any topic for its papers, courses, books and guides.</div>
+  <p class="hint maphint">Hover a topic to see what it <b>needs</b> (solid line) and what it <b>unlocks</b> (dashed). Click any topic for its papers, courses, books and guides. Tiles count <svg class="ic"><use href="#i-paper"/></svg> papers, <svg class="ic"><use href="#i-course"/></svg> courses, <svg class="ic"><use href="#i-book"/></svg> books and <svg class="ic"><use href="#i-essay"/></svg> other guides.</p>
   <div id="lenscard"></div>
   <div class="mapwrap" id="mapwrap">
     <svg id="edges"><defs>
@@ -890,22 +1386,22 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
 <section class="view" id="v-papers">
   <div class="bar" id="pbar-top">
     <div class="grp"><span class="lab">View</span>
-      <button class="chip on" data-pv="tl">Timeline</button>
-      <button class="chip" data-pv="list">Reading list</button>
-      <button class="chip" data-pv="flow">Learning flow</button>
+      <button type="button" class="chip on" data-pv="tl">Timeline</button>
+      <button type="button" class="chip" data-pv="list">Reading list</button>
+      <button type="button" class="chip" data-pv="flow">Learning flow</button>
     </div>
     <div class="grp" id="linchips"><span class="lab">Lineages</span></div>
   </div>
-  <div class="pstats is-open" id="pstats"></div>
+  <div class="pstats" id="pstats"></div>
   <div class="bar" id="pbar-filters" style="padding:7px 12px">
     <div class="grp" id="lanechips"><span class="lab">Lanes</span></div>
     <div class="grp" id="yrchips"><span class="lab">Era</span>
-      <button class="chip on" data-yr="all">All</button>
-      <button class="chip" data-yr="2026">⚡ 2026 frontier</button>
-      <button class="chip" data-yr="2526">2025–26</button>
-      <button class="chip" data-yr="pre25">≤2024 classics</button>
+      <button type="button" class="chip on" data-yr="all">All</button>
+      <button type="button" class="chip" data-yr="2026">⚡ 2026 frontier</button>
+      <button type="button" class="chip" data-yr="2526">2025–26</button>
+      <button type="button" class="chip" data-yr="pre25">≤2024 classics</button>
     </div>
-    <div class="grp"><button class="chip" id="coreonly">★ framing papers only</button></div>
+    <div class="grp"><button type="button" class="chip" id="coreonly">★ framing papers only</button></div>
     <div class="grp"><span class="lab">Find</span><input class="search" id="tq" placeholder="title, author or year…"></div>
   </div>
   <div id="linedesc"></div>
@@ -937,7 +1433,7 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
 <!-- GRAPH -->
 <section class="view" id="v-graph">
   <div class="bar">
-    <div class="grp"><span class="lab">Layout</span><button class="chip on" data-gl="cluster">Clusters by domain</button><button class="chip" data-gl="flow">Learning flow</button></div>
+    <div class="grp"><span class="lab">Layout</span><button type="button" class="chip on" data-gl="cluster">Clusters by domain</button><button type="button" class="chip" data-gl="flow">Learning flow</button></div>
     <div class="grp" id="gshow"></div>
   </div>
   <div class="bar" style="padding:7px 12px">
@@ -965,19 +1461,25 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
   <div class="hint">Rows are sources; columns are the map's topics, grouped by domain. A dot means the source teaches that topic: hover over it to see which part. Click a source name for its details, or a dot to open the topic. The bottom row counts how many of the listed sources teach each topic.</div>
   <div class="mx-wrap"><table class="mx" id="mx"></table></div>
 </section>
+  </div>
+</main>
 
-<footer id="foot"></footer>
-</div>
+<footer class="site-foot">
+  <div class="site-foot-in">
+    <p class="ded">Dedicated as beneficial knowledge (<b>ʿIlm Yuntafaʿu Bihi</b>) in memory of <b>Amal Abdelrazek</b> — please keep her in your prayers.<span class="ar" lang="ar">علم ينتفع به على روح أمل عبدالرازق — نسألكم الدعاء لها بالرحمة والمغفرة</span></p>
+    <p id="foot"></p>
+  </div>
+</footer>
 
 <aside id="drawer" aria-label="Details"><div class="in" id="din"></div></aside>
 <div id="tip"></div>
-
 <script>
 const D = /*__DATA__*/null;
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const el = (t, a = {}, h = "") => { const e = document.createElement(t); for (const k in a) e.setAttribute(k, a[k]); if (h) e.innerHTML = h; return e; };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const CF = (getComputedStyle(document.documentElement).getPropertyValue("--canvas-font") || "").trim() || "ui-sans-serif,system-ui,sans-serif";
 const ico = n => `<svg class="ic"><use href="#i-${n}"/></svg>`;
 const DOM = Object.fromEntries(D.domains.map(d => [d.id, d]));
 const T = Object.fromEntries(D.topics.map(t => [t.id, t]));
@@ -1018,20 +1520,21 @@ const stripKey = () => `<div class="stripkey"><b style="font-weight:600">Where i
 if ($("#verbadge")) $("#verbadge").textContent = D.version || "";
 const guideSources = D.sources.filter(s => !["course", "book"].includes(s.type));
 const VIEWS = [
-  ["map", "The map", "map", D.topics.length],
+  ["home", "Chronicle", "step", null],
+  ["map", "Map", "map", D.topics.length],
   ["graph", "Graph", "graph", D.topics.length],
   ["papers", "Papers", "paper", Object.keys(D.papers).length],
   ["pioneers", "Pioneers", "pioneer", PIO.length],
   ["courses", "Courses", "course", ofType("course").length],
-  ["books", "Books & Tutorials", "book", ofType("book").length],
-  ["guides", "Guides & feeds", "video", guideSources.length],
+  ["books", "Books", "book", ofType("book").length],
+  ["guides", "Guides", "video", guideSources.length],
   ["matrix", "Coverage", "grid", null],
 ];
 $("#tabs").innerHTML = VIEWS.map(([id, nm, ic, n], i) => `<button class="tab${i ? "" : " on"}" data-v="${id}">${ico(ic)}${esc(nm)}${n ? `<i>${n}</i>` : ""}</button>`).join("");
 const uniCourses = ofType("course").filter(s => s.kind !== "thirdparty");
 const unis = new Set(uniCourses.map(s => s.uni)), provCnt = (D.course_providers || []).length, freeBooks = ofType("book").filter(s => s.free).length;
 const bookCovers = ofType("book").filter(s => s.cover).length;
-$("#stats").innerHTML = [
+($("#stats") || {}).innerHTML = [
   ["map", D.topics.length, "map", "topics", "8 domains · canonical taxonomy"],
   ["papers", Object.keys(D.papers).length, "paper", "papers", `${D.lineages.length} lineages · 2026 frontier`],
   ["pioneers", PIO.length, "pioneer", "pioneers", "foundations to 2026 frontier"],
@@ -1041,17 +1544,19 @@ $("#stats").innerHTML = [
 ].map(([v, n, ic, s, sm]) => `<button class="stat" data-v="${v}"><b>${n}</b><span>${ico(ic)}${s}</span><small>${sm}</small></button>`).join("");
 const built = {};
 function showView(v, keepHash) {
-  if (!VIEWS.some(x => x[0] === v)) v = "map";
+  if (!VIEWS.some(x => x[0] === v)) v = "home";
   $$(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === v));
   $$(".view").forEach(x => x.classList.toggle("on", x.id === "v-" + v));
+  document.documentElement.dataset.view = v;
+  if (window.__onView) window.__onView(v);
   if (!built[v]) { built[v] = 1; ({pioneers: buildPioneers, courses: () => catalogue("course"), books: () => catalogue("book"), guides: () => catalogue("guide"), matrix: buildMatrix, graph: () => G.build()}[v] || (() => {}))(); }
   if (v === "papers") drawPapers();
   if (v === "map") requestAnimationFrame(redrawEdges);
   if (v === "graph") G.show();
   if (!keepHash) history.replaceState(null, "", "#" + v);
 }
-const curView = () => ($(".tab.on") || {dataset: {v: "map"}}).dataset.v;
-$$(".tab, .stat").forEach(b => b.onclick = () => { showView(b.dataset.v); if (b.classList.contains("stat")) $(".nav").scrollIntoView({behavior: "smooth", block: "start"}); });
+const curView = () => ($(".tab.on") || {dataset: {v: "home"}}).dataset.v;
+$$(".tab").forEach(b => b.onclick = () => { showView(b.dataset.v); window.scrollTo({top: 0}); });
 $("#theme").onclick = () => {
   const dark = getComputedStyle(document.documentElement).colorScheme.includes("dark") && !getComputedStyle(document.documentElement).colorScheme.includes("light");
   const next = dark ? "light" : "dark";
@@ -1070,7 +1575,7 @@ $$("#ribbon [data-go]").forEach(c => c.onclick = () => nav("topic", c.dataset.go
   const setRibbon = open => {
     rb.classList.toggle("is-open", open);
     rtog.setAttribute("aria-expanded", open ? "true" : "false");
-    rbtn.textContent = open ? "Hide ▴" : "Show ▾";
+    rbtn.textContent = open ? "Hide" : "Show";
     try { localStorage.setItem("fieldmap-ribbon-open", open ? "1" : "0"); } catch (e) {}
     if (curView() === "map") requestAnimationFrame(redrawEdges);
   };
@@ -1279,6 +1784,7 @@ function showLensType(ty) {
 }
 function setLens(id) {
   lens = id;
+  if (id && window.__openLens) window.__openLens(true);
   if (id && openType !== S[id].type) showLensType(S[id].type);
   srcRow.querySelectorAll("[data-src]").forEach(b => b.classList.toggle("on", b.dataset.src === id));
   map.classList.toggle("dim", !!id);
@@ -1290,7 +1796,6 @@ function setLens(id) {
   card.innerHTML = `<h3>${esc(s.full)} <button class="tlb" data-so="${id}">details</button> <a href="${esc(s.url)}" target="_blank" rel="noopener" style="font-size:12px;font-weight:400">open ↗</a> <button class="tlb" id="lensoff">✕ clear lens</button></h3>
     <p>${esc(s.what)}</p>${s.stop ? `<p><b>Where to stop:</b> ${esc(s.stop)}</p>` : ""}
     <div class="spread"><b style="font-size:12px">Covers ${hits.length} topics:</b>${DOMS.filter(d => COV[id][d]).map(d => `<span class="pill dot" style="--c:var(--${d});margin:0">${esc(DOM[d].name)} · ${COV[id][d]}</span>`).join("")}</div>`;
-  card.style.borderLeftColor = `var(--${s.dom})`;
   card.classList.add("on");
   card.querySelector("[data-so]").onclick = () => nav("source", id);
   $("#lensoff").onclick = () => setLens(null);
@@ -2245,7 +2750,7 @@ function initBookCanvas(container, books) {
         c.fillStyle = bg; c.strokeStyle = line2; c.lineWidth = 1;
         rrect(c, h.x - CW / 2, h.y - 16, CW, 28, 7);
         c.fill(); c.stroke();
-        c.fillStyle = ink2; c.font = "700 11px ui-sans-serif,system-ui,sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+        c.fillStyle = ink2; c.font = "700 11px " + CF; c.textAlign = "center"; c.textBaseline = "middle";
         c.fillText(`${h.label} (${h.n})`, h.x, h.y - 2);
       });
     } else {
@@ -2255,7 +2760,7 @@ function initBookCanvas(container, books) {
         rrect(c, b.x, b.y, b.w, b.h, 12); c.fill();
         c.globalAlpha = 1; c.strokeStyle = line2; c.lineWidth = 1.2; c.setLineDash([5, 4]); c.stroke(); c.setLineDash([]);
         c.fillStyle = dc; c.fillRect(b.x + 12, b.y + 13, 9, 9);
-        c.fillStyle = ink; c.font = "700 12.5px ui-sans-serif,system-ui,sans-serif"; c.textAlign = "left"; c.textBaseline = "middle";
+        c.fillStyle = ink; c.font = "700 12.5px " + CF; c.textAlign = "left"; c.textBaseline = "middle";
         c.fillText(`${b.name} · ${b.n}`, b.x + 28, b.y + 18);
       });
     }
@@ -2375,24 +2880,24 @@ function initBookCanvas(container, books) {
         c.fillStyle = ink; c.font = "700 8.5px ui-monospace,monospace"; c.textAlign = "center"; c.textBaseline = "middle";
         const ft = FMT_CANVAS[s.fmt || "book"] || "BOOK";
         c.fillText(ft, cx + cw / 2, cy + ch / 2 - 4);
-        c.fillStyle = ink3; c.font = "600 7.5px ui-sans-serif,system-ui,sans-serif";
+        c.fillStyle = ink3; c.font = "600 7.5px " + CF;
         c.fillText(s.year || "", cx + cw / 2, cy + ch / 2 + 9);
       }
 
       // Text column (title, author, micro-badges)
       const tx = cx + cw + 7, tw = CW - (tx - x) - 7;
-      c.fillStyle = ink; c.font = "650 10.5px ui-sans-serif,system-ui,sans-serif"; c.textAlign = "left"; c.textBaseline = "top";
+      c.fillStyle = ink; c.font = "650 10.5px " + CF; c.textAlign = "left"; c.textBaseline = "top";
       const lines = wrapText(c, s.title || s.full, tw, 2);
       lines.forEach((ln, li) => c.fillText(ln, tx, y + 8 + li * 13));
 
-      c.fillStyle = ink3; c.font = "500 9px ui-sans-serif,system-ui,sans-serif";
+      c.fillStyle = ink3; c.font = "500 9px " + CF;
       const sub = (s.by || grpName(s)).split(",")[0];
       c.fillText(wrapText(c, sub, tw, 1)[0] || "", tx, y + 36);
 
       // Micro-badges row
       let bx = tx, by = y + 51;
       if (s.pick) {
-        c.fillStyle = preC; c.font = "700 9.5px ui-sans-serif,system-ui,sans-serif";
+        c.fillStyle = preC; c.font = "700 9.5px " + CF;
         c.fillText("★", bx, by - 1); bx += 12;
       }
       if (s.free) {
@@ -2558,7 +3063,7 @@ const TL_MIN_SPAN = 1 / 24;
 const laneOn = new Set(LANES.map(l => l[0]));
 const linOn = new Set();
 let coreOnly = false, yr = "all", tq = "", pv = "tl", paperFlowBuilt = false;
-let tlYear = null, tlZoom = 1, tlV0 = 0, tlV1 = 1, pstatsOpen = true;
+let tlYear = null, tlZoom = 1, tlV0 = 0, tlV1 = 1, pstatsOpen = false;
 let tlScaleCache = null, tlGeom = null, tlWired = false, tlJustDragged = false, tlSliderDragging = false;
 const yrOk = it => yr === "all" || (yr === "2026" ? it.p.y >= 2026 : yr === "2526" ? it.p.y >= 2025 : yr === "pre25" ? it.p.y <= 2024 : yr === "pre20" ? it.p.y <= 2019 : String(it.p.y) === yr);
 $("#lanechips").innerHTML += LANES.map(([id, nm, , c]) => `<button class="chip dc on" data-lane="${id}" style="--c:var(--${c})">${esc(nm.replace("LLM · ", "LLM: "))}</button>`).join("");
@@ -3405,7 +3910,7 @@ function buildMatrix() {
   const cols = [], groupsH = [];
   blocks.forEach(([c, nm, f]) => { const ts = D.topics.filter(f).sort((a, b) => (a.rung || 0) - (b.rung || 0)); if (!ts.length) return; groupsH.push([c, nm, ts.length]); ts.forEach((t, i) => cols.push({t, first: i === 0})); });
   let h = `<thead><tr><th class="sn"></th>` + groupsH.map(([c, nm, n]) => `<th class="lg" colspan="${n}" style="--c:var(--${c});max-width:${n * 22}px" title="${esc(nm)}">${esc(nm.length * 6.4 > n * 22 ? nm.slice(0, Math.max(2, Math.floor(n * 22 / 6.4) - 1)) + "…" : nm)}</th>`).join("") + `<th></th></tr>`;
-  h += `<tr><th class="sn" style="vertical-align:bottom;padding-bottom:8px">Source ↓ · Topic →</th>` + cols.map(({t, first}, i) => `<th class="tn" data-id="${t.id}" data-col="${i}" style="${first && i ? "border-left:2px solid var(--line2)" : ""}"><div>${esc(t.name)}</div></th>`).join("") + `<th class="cnt" style="vertical-align:bottom;padding-bottom:8px">#</th></tr></thead><tbody>`;
+  h += `<tr><th class="sn" style="vertical-align:bottom;padding-bottom:8px">Source ↓ · Topic →</th>` + cols.map(({t, first}, i) => `<th class="tn" data-id="${t.id}" data-col="${i}" style="${first && i ? "border-left:1px solid var(--line2)" : ""}"><div>${esc(t.name)}</div></th>`).join("") + `<th class="cnt" style="vertical-align:bottom;padding-bottom:8px">#</th></tr></thead><tbody>`;
   const counts = cols.map(() => 0);
   TYPE[mxType].groups.forEach(g => {
     const ss = ofType(mxType).filter(s => s.grp === g.id);
@@ -3722,7 +4227,7 @@ const G = (() => {
       const big = p <= 1, topic = n.kind === "topic", right = !!flow && topic, h = big ? 17 : 15;
       const x = right ? sx(n.x) + (n.r + 7) * st.k : sx(n.x), y = right ? sy(n.y) - h / 2 + 1 : sy(n.y) + (n.r + (topic ? 6 : 4)) * st.k + 2;
       if (x < -300 || x > st.W + 200 || y < -40 || y > st.H + 20) continue;
-      c.font = `${topic ? 650 : 500} ${big ? 13 : topic ? 11.5 : 10.5}px ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif`;
+      c.font = `${topic ? 650 : 500} ${big ? 13 : topic ? 11.5 : 10.5}px ${CF}`;
       let txt = n.label;
       const max = big ? 70 : right ? Math.max(6, Math.floor((flow.colW - 36) * st.k / 6.6)) : topic ? 30 : 26;
       if (txt.length > max) txt = txt.slice(0, max - 1) + "…";
@@ -3736,7 +4241,7 @@ const G = (() => {
     }
     c.globalAlpha = 1;
     // region and band titles
-    c.font = `700 12px ui-sans-serif,system-ui,sans-serif`;
+    c.font = `700 12px ${CF}`;
     if (flow) {
       c.textAlign = "left"; c.textBaseline = "middle";
       flow.bands.forEach(b => {
@@ -3900,10 +4405,502 @@ const G = (() => {
 }
 
 /*</graph:js>*/
+/* ---- opus6 shared layer ---- */
+// Shared helpers for every direction: counts, view headers, Map control drawers, and small
+// data utilities the Overviews use. Runs inside the production engine's scope (D, T, S, PIO,
+// DOM, nav, showView, esc, ico, ofType … are all available).
+const OV = (() => {
+  const books = ofType("book"), courses = ofType("course");
+  const years = Object.values(D.papers).map(p => p.y);
+  const N = {
+    topics: D.topics.length, domains: D.domains.length, papers: Object.keys(D.papers).length,
+    lineages: D.lineages.length, pioneers: PIO.length, books: books.length,
+    covers: books.filter(s => s.cover).length, courses: courses.length, unis: unis.size,
+    platforms: provCnt, guides: guideSources.length, edges: (D.book_deps || []).length,
+    highlights: D.ribbon.length, y0: Math.min(...years), y1: Math.max(...years),
+    portraits: PIO.filter(p => p.photo).length,
+  };
+  N.total = N.topics + N.papers + N.pioneers + D.sources.length;
+  const fmt = n => Number(n).toLocaleString("en");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // the eight Atlas views, in one place, for every Overview to present its own way
+  const VIEWS8 = [
+    ["map", "The Field Map", N.topics, "topics", `${N.topics} topics across ${N.domains} nested domains, with prerequisite arrows, depth filters and a source lens.`],
+    ["graph", "Prerequisite graph", N.topics, "nodes", "The same topics as a living network: clusters by domain, or a left-to-right learning flow."],
+    ["papers", "Papers & lineages", N.papers, "papers", `${N.papers} papers in ${N.lineages} lineages, ${N.y0}–${N.y1}, on a timeline you can zoom 24×.`],
+    ["pioneers", "Pioneers", N.pioneers, "people", `${N.pioneers} researchers and engineers, with portraits, verified links and their papers.`],
+    ["books", "Books & tutorials", N.books, "volumes", `${N.books} books, playbooks and from-scratch repos, ${N.covers} covers, ${N.edges} reading dependencies.`],
+    ["courses", "Courses", N.courses, "courses", `${N.courses} courses from ${N.unis} universities and ${N.platforms} platforms, with where to stop.`],
+    ["guides", "Guides & feeds", N.guides, "sources", `${N.guides} videos, open courses, essays, repos and trackers.`],
+    ["matrix", "Coverage matrix", null, "", "Every course, book and guide checked against every topic on the map."],
+  ];
+  const VIEW_BY = Object.fromEntries(VIEWS8.map(v => [v[0], v]));
+
+  // view header above each Atlas view
+  const head = $("#viewhead");
+  const renderHead = v => {
+    if (!head || v === "home") return;
+    const x = VIEW_BY[v];
+    if (!x) return;
+    head.innerHTML = `<h1 class="vh-t">${esc(x[1])}</h1><p class="vh-d">${esc(x[4])}</p>`;
+  };
+
+  // Map controls: the source-lens drawer
+  const lensDrawer = $("#lensdrawer"), lensTog = $("#lenstog");
+  window.__openLens = open => {
+    if (!lensDrawer) return;
+    lensDrawer.classList.toggle("is-open", open);
+    lensTog.setAttribute("aria-expanded", open ? "true" : "false");
+    if (curView() === "map") requestAnimationFrame(redrawEdges);
+  };
+  if (lensTog) lensTog.onclick = () => window.__openLens(!lensDrawer.classList.contains("is-open"));
+
+  const hooks = [];
+  window.__onView = v => { renderHead(v); hooks.forEach(f => f(v)); };
+
+  // brand / home buttons
+  $$("[data-home]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); showView("home"); window.scrollTo({top: 0}); }));
+
+  // data utilities
+  const pioStart = p => {
+    const m = String(p.era).match(/(\d{4})/);
+    return m ? +m[1] : 2000;
+  };
+  const ancestors = (id, preOf) => {
+    const seen = new Set(), out = [];
+    const walk = x => { (preOf(x) || []).forEach(y => { if (!seen.has(y)) { seen.add(y); walk(y); out.push(y); } }); };
+    walk(id);
+    return out; // prerequisites first (post-order)
+  };
+  const topicChain = id => ancestors(id, x => T[x].pre);
+  const bookChain = id => ancestors(id, x => (BPRE[x] || []).map(e => e[0]));
+  const byYear = {};
+  Object.entries(D.papers).forEach(([k, p]) => (byYear[p.y] = byYear[p.y] || []).push(k));
+  const coverImg = (s, cls = "") => s.cover ? `<img class="${cls}" src="${esc(s.cover)}" alt="${esc((s.title || s.full) + (s.by ? " by " + s.by : ""))}" loading="lazy" decoding="async">` : "";
+  const portrait = (p, cls = "") => p.photo ? `<img class="${cls}" src="${esc(p.photo)}" alt="Portrait of ${esc(p.name)}" loading="lazy" decoding="async">` : `<span class="${cls} ov-init">${esc(pioInitials(p.name))}</span>`;
+  const go = v => { showView(v); window.scrollTo({top: 0}); };
+  const openSearch = q => { const g = $("#gs"); g.value = q || ""; g.focus(); runSearch(); };
+
+  return {N, fmt, reduced, VIEWS8, VIEW_BY, onView: f => hooks.push(f), pioStart, topicChain, bookChain, byYear, coverImg, portrait, go, openSearch};
+})();
+
+/* ---- v3-chronicle-formal overview ---- */
+// Chronicle · Formal: multi-resolution timeline wall (1948–2026) with an interactive domain
+// color legend and monthly segmentation for the explosive 2024–2026 years.
+//   Zone 1 (1948–2011): quiet decades compressed into 17% width (by year)
+//   Zone 2 (2012–2023): modern deep learning & LLM rise in 28% width (by year)
+//   Zone 3 (2024–2026): individual monthly bars across 55% width (Jan 2024 – latest 2026 month)
+(() => {
+  const strip = $("#chstrip"), panel = $("#chyear"), leg = $("#chleg"), tip = $("#tip");
+  const Y0 = OV.N.y0, Y1 = OV.N.y1;
+  const SPLIT1 = 2012, SPLIT2 = 2024;
+  const F1 = 0.17, F2 = 0.45;
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const MONTHS_FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const DOM_LABEL = {
+    ml: "Machine Learning",
+    dl: "Deep Learning",
+    lm: "Language Models",
+    llm: "LLMs",
+    ladder: "Ladder",
+    app: "Applications",
+    x: "Cross-cuts",
+    front: "Frontier",
+  };
+
+  const domOfPaper = k => T[D.home[k][0]].dom;
+
+  // Determine the latest month present in Y1 (e.g., Nov 2026 -> 11)
+  const y1Months = (OV.byYear[Y1] || []).map(k => Math.floor(D.papers[k].m || 0)).filter(Boolean);
+  const LAST_M = Math.max(1, Math.min(12, y1Months.length ? Math.max(...y1Months) : 12));
+  const T_END = Y1 + LAST_M / 12;
+
+  // Piecewise continuous time coordinate t (fractional year) <-> u in [0, 1]
+  const xOf = t => {
+    if (t <= SPLIT1) return ((t - Y0) / (SPLIT1 - Y0)) * F1;
+    if (t <= SPLIT2) return F1 + ((t - SPLIT1) / (SPLIT2 - SPLIT1)) * (F2 - F1);
+    return F2 + ((t - SPLIT2) / (T_END - SPLIT2)) * (1 - F2);
+  };
+  const pct = u => (u * 100).toFixed(3) + "%";
+
+  // Events keyed by year and by year-month
+  const EV_Y = {}, EV_M = {};
+  D.events.forEach(([y, m, name]) => {
+    const mm = Math.max(1, Math.min(12, Math.floor(m || 1)));
+    (EV_Y[y] = EV_Y[y] || []).push([mm, name]);
+    const mk = `${y}-${mm}`;
+    (EV_M[mk] = EV_M[mk] || []).push([mm, name]);
+  });
+
+  // Build unified slots: yearly 1948..2023, monthly Jan 2024..LAST_M Y1
+  const SLOTS = [];
+  for (let y = Y0; y < SPLIT2; y++) {
+    const ks = (OV.byYear[y] || []).slice();
+    SLOTS.push({
+      idx: SLOTS.length,
+      kind: "y",
+      y,
+      m: 0,
+      t0: y,
+      t1: y + 1,
+      ks,
+      evs: EV_Y[y] || [],
+      label: String(y),
+      fullLabel: String(y),
+    });
+  }
+  for (let y = SPLIT2; y <= Y1; y++) {
+    const maxM = y === Y1 ? LAST_M : 12;
+    const allY = OV.byYear[y] || [];
+    for (let m = 1; m <= maxM; m++) {
+      const ks = allY.filter(k => {
+        const pm = D.papers[k].m;
+        return pm && Math.max(1, Math.min(12, Math.floor(pm))) === m;
+      });
+      SLOTS.push({
+        idx: SLOTS.length,
+        kind: "m",
+        y,
+        m,
+        t0: y + (m - 1) / 12,
+        t1: y + m / 12,
+        ks,
+        evs: EV_M[`${y}-${m}`] || [],
+        label: `${MONTHS[m - 1]} ${y}`,
+        fullLabel: `${MONTHS_FULL[m - 1]} ${y}`,
+      });
+    }
+  }
+
+  const maxY = Math.max(1, ...SLOTS.filter(s => s.kind === "y").map(s => s.ks.length));
+  const maxM = Math.max(1, ...SLOTS.filter(s => s.kind === "m").map(s => s.ks.length));
+
+  $("#chspan").textContent = `${Y0}–${Y1}`;
+  $("#chlede").textContent = `${OV.fmt(OV.N.papers)} papers, ${OV.N.pioneers} pioneers and ${OV.N.books} books, placed in time—by year through 2023 and month by month from 2024 on. Drag across the strip, filter by domain color, or press play.`;
+
+  // ---------- strip DOM ----------
+  strip.setAttribute("aria-valuemin", "0");
+  strip.setAttribute("aria-valuemax", String(SLOTS.length - 1));
+
+  const yearSeps = [];
+  for (let y = SPLIT2 + 1; y <= Y1; y++) {
+    yearSeps.push(`<span class="ch-yrsep" style="left:${pct(xOf(y))}" aria-hidden="true"></span>`);
+  }
+
+  strip.innerHTML = SLOTS.map(s => {
+    const n = s.ks.length;
+    const denom = s.kind === "m" ? maxM : maxY;
+    const h = n ? Math.max(6, Math.sqrt(n / denom) * 94) : 0;
+    const by = DOMS.map(d => [d, s.ks.filter(k => domOfPaper(k) === d).length]).filter(x => x[1]);
+    return `<button type="button" class="ch-col${n ? "" : " empty"}${s.evs.length ? " ev" : ""}" data-si="${s.idx}" tabindex="-1" style="left:${pct(xOf(s.t0))};width:${pct(xOf(s.t1) - xOf(s.t0))}" aria-label="${s.fullLabel}: ${n} papers">
+      <span class="ch-bar" style="height:${h.toFixed(1)}%">${by.map(([d, c]) => `<i data-d="${d}" style="flex:${c};background:var(--${d})"></i>`).join("")}</span></button>`;
+  }).join("")
+    + yearSeps.join("")
+    + `<span class="ch-lens" id="chlens" aria-hidden="true"></span>`
+    + `<span class="ch-fold" style="left:${pct(F1)}" aria-hidden="true"></span>`
+    + `<span class="ch-fold" style="left:${pct(F2)}" aria-hidden="true"><span class="ch-fold-tag">By month · ${SPLIT2}–${String(Y1).slice(-2)}</span></span>`;
+
+  $("#cheras").innerHTML = D.eras.map(([a, b, name]) => {
+    const u0 = xOf(Math.max(Y0, a)), u1 = xOf(Math.min(T_END, b));
+    return `<span style="left:${pct(u0)};width:${pct(u1 - u0)}" title="${esc(name)}">${esc(name)}</span>`;
+  }).join("");
+
+  // Axis ticks: yearly landmarks through 2023 + clear year & quarterly month ticks for 2024–2026
+  const mobileHide = new Set([1970, 1990, 2000, 2016, 2022]);
+  const tickItems = [
+    ...([1950, 1970, 1990, 2000, 2012, 2016, 2020, 2022].map(y => ({t: y + 0.5, lbl: String(y), cls: mobileHide.has(y) ? "ch-tk-sm-hide" : ""}))),
+    ...([2024, 2025, 2026].flatMap(y => {
+      const maxMo = y === Y1 ? LAST_M : 12;
+      const out = [{t: y + 0.5 / 12, lbl: String(y), cls: "ch-tk-yr"}];
+      [4, 7, 10].forEach(m => { if (m <= maxMo) out.push({t: y + (m - 0.5) / 12, lbl: MONTHS[m - 1], cls: "ch-tk-mo"}); });
+      return out;
+    })),
+  ];
+  $("#chticks").innerHTML = tickItems.map(tk => `<span class="${tk.cls}" style="left:${pct(xOf(tk.t))}">${tk.lbl}</span>`).join("");
+
+  // ---------- state ----------
+  // Default to March 2026 (18 papers, FlashAttention-4 · A2A 1.0, vibrant monthly breakdown)
+  const defaultIdx = Math.max(0, SLOTS.findIndex(s => s.y === 2026 && s.m === 3));
+  let curIdx = defaultIdx >= 0 ? defaultIdx : SLOTS.length - 1;
+  let wholeYear = null; // when set to 2024/2025/2026, inspect the entire year (incl. undated papers)
+  let domFilter = null; // optional domain highlight/filter from the color legend
+  let hoverDom = null;
+  let playing = 0;
+
+  const syncHighlight = () => {
+    const d = hoverDom || domFilter;
+    if (d) strip.setAttribute("data-hl", d);
+    else strip.removeAttribute("data-hl");
+  };
+
+  const eraOf = y => D.eras.find(([a, b]) => y >= a && y < b) || D.eras[D.eras.length - 1];
+  const arrived = y => {
+    for (const w of [0, 1, 2, 3]) {
+      const xs = PIO.filter(p => Math.abs(OV.pioStart(p) - y) <= w);
+      if (xs.length) return [xs.slice(0, 6), w];
+    }
+    return [[], 0];
+  };
+
+  const activeData = () => {
+    const s = SLOTS[curIdx];
+    const y = wholeYear || s.y;
+    const isMonth = !wholeYear && s.kind === "m";
+    const ksAll = isMonth ? s.ks.slice() : (OV.byYear[y] || []).slice();
+    return {s, y, m: isMonth ? s.m : 0, isMonth, ksAll};
+  };
+
+  // ---------- interactive domain color legend ----------
+  const renderLegend = ksAll => {
+    const counts = Object.fromEntries(DOMS.map(d => [d, ksAll.filter(k => domOfPaper(k) === d).length]));
+    leg.innerHTML = `<div class="ch-leg-doms" role="group" aria-label="Filter by domain color">
+        ${DOMS.map(d => {
+          const c = counts[d];
+          const on = domFilter === d;
+          const dim = domFilter && !on;
+          return `<button type="button" class="ch-leg-btn${on ? " on" : ""}${dim ? " dim" : ""}" data-ld="${d}" style="--c:var(--${d})" aria-pressed="${on ? "true" : "false"}" title="Click to filter by ${esc(DOM[d].name)} · hover to trace across 1948–${Y1}">
+            <i class="ch-leg-sw" aria-hidden="true"></i><span>${esc(DOM_LABEL[d])}</span>${c ? `<span class="ch-leg-n">${c}</span>` : ""}
+          </button>`;
+        }).join("")}
+        ${domFilter ? `<button type="button" class="ch-leg-clear" id="chlegclr">Clear</button>` : ""}
+      </div>
+      <div class="ch-leg-meta">
+        <span class="ch-leg-ev"><i aria-hidden="true"></i>Milestone event</span>
+        <span class="ch-leg-scale">Yearly 1948–2023 · Monthly ${SPLIT2}–${Y1}</span>
+      </div>`;
+
+    leg.querySelectorAll("[data-ld]").forEach(btn => {
+      const d = btn.dataset.ld;
+      btn.onmouseenter = () => { hoverDom = d; syncHighlight(); };
+      btn.onmouseleave = () => { hoverDom = null; syncHighlight(); };
+      btn.onclick = () => { domFilter = domFilter === d ? null : d; syncHighlight(); render(); };
+    });
+    const clr = $("#chlegclr");
+    if (clr) clr.onclick = () => { domFilter = null; hoverDom = null; syncHighlight(); render(); };
+  };
+
+  // ---------- period wall ----------
+  const render = () => {
+    const {s, y, m, isMonth, ksAll} = activeData();
+    renderLegend(ksAll);
+    syncHighlight();
+
+    const sortPapers = arr => arr.slice().sort((a, b) => (D.home[b][1] ? 1 : 0) - (D.home[a][1] ? 1 : 0) || (D.papers[a].m || 0) - (D.papers[b].m || 0));
+    const ksFiltered = sortPapers(domFilter ? ksAll.filter(k => domOfPaper(k) === domFilter) : ksAll);
+    const frame = ksFiltered.filter(k => D.home[k][1]).length;
+    const doms = new Set(ksAll.map(domOfPaper));
+    const [eA, eB, eName, eDesc] = eraOf(y);
+    const [pios, w] = arrived(y);
+
+    // Books from this year (or books teaching this period's topics)
+    let books = ofType("book").filter(b => +b.year === y && b.cover).slice(0, 4);
+    const booksFrom = books.length > 0;
+    if (!booksFrom) {
+      const seen = new Set();
+      ksAll.forEach(k => T[D.home[k][0]].res.forEach(r => { const b = S[r[0]]; if (b && b.type === "book" && b.cover && seen.size < 4) seen.add(b.id); }));
+      books = [...seen].map(id => S[id]);
+    }
+
+    const show = ksFiltered.slice(0, 8);
+    const allEvs = (EV_Y[y] || []).slice().sort((a, b) => a[0] - b[0]);
+    const monthEvs = isMonth ? allEvs.filter(([em]) => em === m) : allEvs;
+    const evList = monthEvs.length ? monthEvs : allEvs;
+    const evTitle = isMonth && monthEvs.length ? `Events in ${MONTHS[m - 1]} ${y}` : `Also in ${y}`;
+
+    // Month quick-switcher for recent monthly-segmented years (2024–2026)
+    let monthBarHTML = "";
+    if (y >= SPLIT2) {
+      const ySlots = SLOTS.filter(sl => sl.kind === "m" && sl.y === y);
+      const undatedCnt = (OV.byYear[y] || []).filter(k => !D.papers[k].m).length;
+      monthBarHTML = `<div class="ch-mbar" role="group" aria-label="Months of ${y}">
+        <button type="button" class="ch-mpill${wholeYear === y ? " on" : ""}" data-wy="${y}" title="${undatedCnt ? `Includes ${undatedCnt} undated ${y} papers` : `All ${y} papers`}">All ${y}</button>
+        ${ySlots.map(sl => `<button type="button" class="ch-mpill${!wholeYear && curIdx === sl.idx ? " on" : ""}${sl.evs.length ? " has-ev" : ""}" data-mi="${sl.idx}" title="${sl.fullLabel}: ${sl.ks.length} papers${sl.evs.length ? " · " + sl.evs.map(e => e[1]).join(", ") : ""}">${MONTHS[sl.m - 1]}</button>`).join("")}
+      </div>`;
+    }
+
+    const headingPeriod = isMonth ? `${MONTHS_FULL[m - 1]} ${y}` : String(y);
+    const sumLine = ksAll.length
+      ? (domFilter
+          ? `${ksFiltered.length} ${DOM_LABEL[domFilter]} paper${ksFiltered.length === 1 ? "" : "s"} (of ${ksAll.length} total) in ${headingPeriod}.`
+          : `${ksAll.length} paper${ksAll.length === 1 ? "" : "s"} across ${doms.size} domain${doms.size === 1 ? "" : "s"}${frame ? `, ${frame} of them framing a topic` : ""}.`)
+      : `No papers on the map for ${headingPeriod}.`;
+
+    const tlLabel = isMonth
+      ? (ksFiltered.length > show.length ? `All ${ksFiltered.length} from ${MONTHS[m - 1]} ${y} on the 24× timeline` : `Open ${MONTHS[m - 1]} ${y} on the 24× timeline`)
+      : (ksFiltered.length > show.length ? `All ${ksFiltered.length} from ${y} on the 24× timeline` : `Open ${y} on the 24× timeline`);
+
+    panel.innerHTML = `<div class="ch-y-head">
+        <div class="ch-num-wrap">
+          ${isMonth ? `<span class="ch-mo-badge">${MONTHS_FULL[m - 1]}</span>` : ""}
+          <div class="ch-num">${y}</div>
+        </div>
+        ${monthBarHTML}
+        <div class="ch-era"><b>${esc(eName)}</b><span>${esc(eDesc)}</span></div>
+        <p class="ch-sum">${esc(sumLine)}</p>
+        <div class="ch-ctl">
+          <button type="button" class="icon-btn" data-step="-1" aria-label="Previous period with papers"><svg class="ic"><use href="#i-back"/></svg></button>
+          <button type="button" class="ch-play" data-play aria-pressed="${playing ? "true" : "false"}"><svg class="ic"><use href="#i-${playing ? "pause" : "play"}"/></svg>${playing ? "Pause" : "Play timeline"}</button>
+          <button type="button" class="icon-btn" data-step="1" aria-label="Next period with papers"><svg class="ic"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="ch-papers">
+        <div class="ch-phead">
+          <h2>Papers · ${esc(headingPeriod)}</h2>
+          ${domFilter ? `<button type="button" class="ch-pfilter" id="chpclr" style="--c:var(--${domFilter})"><i class="ch-leg-sw" style="--c:var(--${domFilter})"></i>${esc(DOM_LABEL[domFilter])} ✕</button>` : ""}
+        </div>
+        ${show.length ? `<ol>${show.map(k => { const p = D.papers[k], t = T[D.home[k][0]]; return `<li style="--c:var(--${t.dom})"><button type="button" data-paper="${k}"><b>${esc(p.t)}</b><span>${esc(p.a)}${p.m ? " · " + MONTHS[Math.max(0, Math.floor(p.m) - 1)] + " " + p.y : ""}</span><span class="ch-tp">${esc(DOM_LABEL[t.dom])} · ${esc(t.name)}${D.home[k][1] ? " · framing" : ""}</span></button></li>`; }).join("")}</ol>` : `<p class="ch-none">${domFilter ? `No ${DOM_LABEL[domFilter]} papers in ${headingPeriod}.` : "A quiet period on the map. Try one nearby."}</p>`}
+        ${ksAll.length ? `<button type="button" class="ch-more" data-tl>${esc(tlLabel)}<svg class="ic"><use href="#i-arrow"/></svg></button>` : ""}
+      </div>
+      <div class="ch-side">
+        ${evList.length ? `<div class="ch-ev"><h2>${esc(evTitle)}</h2><ul>${evList.map(([em, n]) => `<li class="${isMonth && em === m ? "is-cur" : ""}"><span>${MONTHS[Math.max(0, em - 1)]}</span>${esc(n)}</li>`).join("")}</ul></div>` : ""}
+        ${pios.length ? `<div class="ch-pios"><h2>${w ? `Arrived around ${y}` : `Arrived in ${y}`}</h2><div>${pios.map(p => `<button type="button" data-pio="${p.id}">${OV.portrait(p)}<span><b>${esc(p.name)}</b>${esc(p.era)}</span></button>`).join("")}</div></div>` : ""}
+        ${books.length ? `<div class="ch-books"><h2>${booksFrom ? `Books from ${y}` : `Read about ${y}'s work`}</h2><div>${books.map(b => `<button type="button" data-so="${b.id}" title="${esc(b.full)}">${OV.coverImg(b)}</button>`).join("")}</div></div>` : ""}
+      </div>`;
+
+    panel.querySelectorAll("[data-paper]").forEach(b => b.onclick = () => nav("paper", b.dataset.paper));
+    panel.querySelectorAll("[data-pio]").forEach(b => b.onclick = () => nav("pioneer", b.dataset.pio));
+    panel.querySelectorAll("[data-so]").forEach(b => b.onclick = () => nav("source", b.dataset.so));
+    panel.querySelectorAll("[data-step]").forEach(b => b.onclick = () => { stop(); step(+b.dataset.step); });
+    panel.querySelector("[data-play]").onclick = () => playing ? stop() : play();
+    panel.querySelectorAll("[data-mi]").forEach(b => b.onclick = () => { stop(); wholeYear = null; setSlot(+b.dataset.mi); });
+    panel.querySelectorAll("[data-wy]").forEach(b => b.onclick = () => { stop(); wholeYear = +b.dataset.wy; render(); });
+    const pclr = $("#chpclr");
+    if (pclr) pclr.onclick = () => { domFilter = null; syncHighlight(); render(); };
+
+    const tl = panel.querySelector("[data-tl]");
+    if (tl) {
+      tl.onclick = () => {
+        stop();
+        showView("papers");
+        setPV("tl");
+        requestAnimationFrame(() => {
+          if (isMonth) zoomTLToYears(y + (m - 1) / 12, y + m / 12);
+          else zoomTLToYears(y, y + 1);
+          drawTimeline();
+          window.scrollTo({top: 0});
+        });
+      };
+    }
+
+    $$("#chstrip .ch-col").forEach(c => {
+      const si = +c.dataset.si, sl = SLOTS[si];
+      const on = wholeYear ? sl.y === wholeYear : si === curIdx;
+      c.classList.toggle("on", on);
+    });
+    placeLens();
+    strip.setAttribute("aria-valuenow", String(curIdx));
+    strip.setAttribute("aria-valuetext", `${headingPeriod}, ${ksAll.length} papers`);
+  };
+
+  // Smooth transform-only FLIP lens positioning (single bar or full-year span)
+  const placeLens = () => {
+    const lens = $("#chlens"), before = lens.getBoundingClientRect();
+    let u0, u1;
+    if (wholeYear) {
+      const ySlots = SLOTS.filter(sl => sl.y === wholeYear);
+      u0 = xOf(ySlots[0].t0);
+      u1 = xOf(ySlots[ySlots.length - 1].t1);
+    } else {
+      const s = SLOTS[curIdx];
+      u0 = xOf(s.t0);
+      u1 = xOf(s.t1);
+    }
+    lens.style.left = pct(u0);
+    lens.style.width = pct(u1 - u0);
+    const after = lens.getBoundingClientRect(), dx = before.left - after.left;
+    if (OV.reduced || !before.width || !after.width || Math.abs(dx) < 0.5) return;
+    lens.style.transition = "none";
+    lens.style.transform = `translateX(${dx.toFixed(1)}px)`;
+    lens.getBoundingClientRect();
+    lens.style.transition = "";
+    lens.style.transform = "";
+  };
+
+  const setSlot = idx => {
+    idx = Math.max(0, Math.min(SLOTS.length - 1, idx));
+    if (idx !== curIdx || wholeYear) {
+      curIdx = idx;
+      wholeYear = null;
+      render();
+    }
+  };
+  const withPapers = SLOTS.filter(s => s.ks.length > 0).map(s => s.idx);
+  const step = d => {
+    wholeYear = null;
+    const i = withPapers.indexOf(curIdx);
+    const j = i < 0 ? withPapers.findIndex(si => si > curIdx) : i + d;
+    setSlot(withPapers[Math.max(0, Math.min(withPapers.length - 1, j))]);
+  };
+  const stop = () => { clearInterval(playing); playing = 0; render(); };
+  const play = () => {
+    wholeYear = null;
+    if (curIdx >= withPapers[withPapers.length - 1]) curIdx = withPapers[0];
+    playing = setInterval(() => {
+      if (curIdx >= withPapers[withPapers.length - 1]) { stop(); return; }
+      step(1);
+    }, OV.reduced ? 1500 : 950);
+    render();
+  };
+
+  // Drag / click / hover tooltip / keyboard navigation on the strip
+  const slotAtClientX = clientX => {
+    const r = strip.getBoundingClientRect();
+    const u = Math.max(0, Math.min(0.9999, (clientX - r.left) / r.width));
+    let best = 0;
+    for (let i = 0; i < SLOTS.length; i++) {
+      if (u >= xOf(SLOTS[i].t0) && u <= xOf(SLOTS[i].t1) + 0.0001) { best = i; break; }
+      if (u > xOf(SLOTS[i].t1)) best = i;
+    }
+    return best;
+  };
+
+  const showStripTip = (e, s) => {
+    if (!tip) return;
+    const by = DOMS.map(d => [d, s.ks.filter(k => domOfPaper(k) === d).length]).filter(x => x[1]);
+    const parts = by.map(([d, c]) => `${DOM_LABEL[d]} ${c}`).join(" · ");
+    const evTxt = s.evs.length ? `<br>${s.evs.map(ev => esc(ev[1])).join(" · ")}` : "";
+    tip.innerHTML = `<b>${esc(s.fullLabel)}</b> · ${s.ks.length} paper${s.ks.length === 1 ? "" : "s"}${parts ? `<br>${esc(parts)}` : ""}${evTxt}`;
+    tip.style.display = "block";
+    const x = Math.min(window.innerWidth - 360, e.clientX + 14);
+    const y = Math.max(12, e.clientY - 48);
+    tip.style.left = Math.max(12, x) + "px";
+    tip.style.top = y + "px";
+  };
+
+  let dragging = false;
+  strip.addEventListener("pointerdown", e => {
+    dragging = true;
+    strip.setPointerCapture(e.pointerId);
+    if (playing) { clearInterval(playing); playing = 0; }
+    setSlot(slotAtClientX(e.clientX));
+  });
+  strip.addEventListener("pointermove", e => {
+    const si = slotAtClientX(e.clientX);
+    if (dragging) setSlot(si);
+    showStripTip(e, SLOTS[si]);
+  });
+  strip.addEventListener("pointerup", () => { dragging = false; });
+  strip.addEventListener("pointerleave", () => { if (tip) tip.style.display = "none"; });
+  strip.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); stop(); step(e.key === "ArrowRight" ? 1 : -1); }
+    if (e.key === "Home") { e.preventDefault(); setSlot(withPapers[0]); }
+    if (e.key === "End") { e.preventDefault(); setSlot(withPapers[withPapers.length - 1]); }
+  });
+  OV.onView(v => { if (v !== "home" && playing) stop(); });
+
+  // ---------- the collection, as one sentence ----------
+  const L = (v, txt) => `<button type="button" data-go="${v}">${txt}</button>`;
+  $("#chcoll").innerHTML = `The whole collection is here: ${L("papers", `${OV.fmt(OV.N.papers)} papers in ${OV.N.lineages} lineages`)} on a timeline you can zoom 24×, ${L("map", `${OV.N.topics} topics on the map`)} with their ${L("graph", "prerequisite graph")}, ${L("pioneers", `${OV.N.pioneers} pioneers`)}, ${L("books", `${OV.N.books} books and tutorials`)}, ${L("courses", `${OV.N.courses} courses from ${OV.N.unis} universities`)} and ${L("guides", `${OV.N.guides} guides and feeds`)}, every one checked against every topic in the ${L("matrix", "coverage matrix")}.`;
+  $$("#chcoll [data-go]").forEach(b => b.onclick = () => OV.go(b.dataset.go));
+
+  render();
+})();
+
 // start + hashchange: honour #view, #view/kind/id
 function applyHash() {
   const [v, kind, ...rest] = decodeURIComponent(location.hash.slice(1)).split("/"), id = rest.join("/");
-  showView(v || "map", true);
+  showView(v || "home", true);
   if (kind === "topic" && T[id]) nav("topic", id);
   if (kind === "paper" && D.papers[id]) nav("paper", id);
   if (kind === "source" && S[id]) nav("source", id);
