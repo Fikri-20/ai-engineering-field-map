@@ -287,9 +287,12 @@ def short(k):
 # Eight hues the palette validator passes in both themes; a ninth line onward reuses them dashed.
 LINE_COLORS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"]
 
-# ---- pioneers validation -----------------------------------------------------
+# ---- pioneers validation + verified local portraits --------------------------
+_pphotos_file = HERE / "pioneer_photos.json"
+_pioneer_photos = json.loads(_pphotos_file.read_text()) if _pphotos_file.exists() else {}
 _pio_bad = []
 _pio_ids = set()
+pioneers = []
 for _p in lib_pioneers.PIONEERS:
     if _p["id"] in _pio_ids:
         _pio_bad.append(f"duplicate pioneer id: {_p['id']}")
@@ -299,6 +302,8 @@ for _p in lib_pioneers.PIONEERS:
     _pio_bad += [f"pioneer {_p['id']}: unknown topic {t}" for t in _p["topics"] if t not in by_id]
     _pio_bad += [f"pioneer {_p['id']}: unknown paper {k}" for k in _p["papers"] if k not in papers]
     _pio_bad += [f"pioneer {_p['id']}: unknown source {s}" for s in _p["sources"] if s not in src_by_id]
+    _photo_rel = _pioneer_photos.get(_p["id"])
+    pioneers.append(dict(_p, **({"photo": _photo_rel} if _photo_rel and (ROOT / _photo_rel).exists() else {})))
 if _pio_bad:
     sys.exit("\n".join(_pio_bad))
 
@@ -322,7 +327,7 @@ data = dict(
     ribbon=m.RIBBON,
     loops=[dict(name=a, steps=b, q=c) for a, b, c in m.LOOPS],
     pioneer_cats=[list(x) for x in lib_pioneers.PIONEER_CATS],
-    pioneers=lib_pioneers.PIONEERS,
+    pioneers=pioneers,
     weekdirs={int(d.name[1:3]): d.name for d in (ROOT / "curriculum").glob("w[0-9][0-9]-*") if d.is_dir()} if (ROOT / "curriculum").is_dir() else {},
     chdirs={d.name[:2]: d.name for d in (ROOT / "archive" / "challenges").glob("[0-9][0-9]-*") if d.is_dir()} if (ROOT / "archive" / "challenges").is_dir() else {},
     course_providers=[list(x) for x in lib_courses.PROVIDERS],
@@ -518,24 +523,31 @@ for a, b, nm, desc in m.ERAS:
 w("")
 w("Events on the timeline: " + " · ".join(f"{nm} ({y}-{int(mo):02d})" for y, mo, nm, _ in m.EVENTS) + ".")
 w("")
+_SOC_LABEL = [("x", "X"), ("github", "GitHub"), ("scholar", "Scholar"), ("linkedin", "LinkedIn"), ("web", "Web"), ("wiki", "Wiki")]
 w("## Pioneers of the field")
 w("")
-w(f"{len(lib_pioneers.PIONEERS)} pioneering researchers, authors, and engineers acknowledged across every category of the Atlas.")
+w(f"{len(pioneers)} pioneering researchers, authors, and engineers acknowledged across every category of the Atlas.")
 w("")
 for cid, cname, cdesc in lib_pioneers.PIONEER_CATS:
-    rows = [p for p in lib_pioneers.PIONEERS if p["dom"] == cid]
+    rows = [p for p in pioneers if p["dom"] == cid]
     if not rows:
         continue
     w(f"### {cname}")
     w("")
     w(cdesc)
     w("")
-    w("| Pioneer | Era · Affiliation | Signature breakthroughs | Honours |")
-    w("| --- | --- | --- | --- |")
+    w("| Pioneer | Era · Affiliation | Signature breakthroughs | Landmark papers | Links |")
+    w("| --- | --- | --- | --- | --- |")
     for p in rows:
-        nm = f"[{p['name']}]({p['url']})" if p["url"] else f"**{p['name']}**"
-        aw = " · ".join(p["awards"]) if p["awards"] else "—"
-        w(f"| {nm} | {p['era']} · {p['role']} | {p['known_for']} | {aw} |")
+        nm = f"**{p['name']}**" + (" 🏆" if p["awards"] else "")
+        ps = " · ".join(f"[{short(k)}]({papers[k]['u']}) ({papers[k]['y']})" for k in p["papers"][:4])
+        if len(p["papers"]) > 4:
+            ps += f" (+{len(p['papers']) - 4})"
+        if not ps:
+            ps = " · ".join(f"[{src_by_id[sid]['name']}]({src_by_id[sid]['url']})" for sid in p["sources"][:3]) or "—"
+        soc = p.get("socials") or {}
+        lnks = " · ".join(f"[{lab}]({soc[k]})" for k, lab in _SOC_LABEL if soc.get(k)) or (f"[Profile]({p['url']})" if p["url"] else "—")
+        w(f"| {nm} | {p['era']} · {p['role']} | {p['known_for']} | {ps} | {lnks} |")
     w("")
 
 LEVELS = {1: "intro", 2: "intermediate", 3: "advanced"}
@@ -615,7 +627,8 @@ for ty in types:
         w("")
 
 n_covers = sum(1 for s in of_type("book") if s.get("cover"))
+n_pphotos = sum(1 for p in pioneers if p.get("photo"))
 (ROOT / "RESOURCE-MAP.md").write_text("\n".join(out) + "\n")
 print(f"v{VERSION} — index.html and RESOURCE-MAP.md written: {len(topics)} topics, {len(papers)} papers, "
-      f"{len(lib_pioneers.PIONEERS)} pioneers, {len(of_type('course'))} courses, "
+      f"{len(pioneers)} pioneers ({n_pphotos} with photos), {len(of_type('course'))} courses, "
       f"{len(of_type('book'))} books & tutorials ({n_covers} with covers), {n_other} guides and feeds, {len(LINEAGES)} lineages")

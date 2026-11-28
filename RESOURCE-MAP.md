@@ -2,7 +2,7 @@
 
 **A map, not a plan.** Large language models sit inside language models, inside deep learning, inside machine learning. LLM applications are built on top: the five-rung engineering ladder (prompt → context → harness → loop → graph) and thirteen segmented application pools across four horizons — the core stack (model call, RAG, agents, voice, vision/audio/3D/avatars, product/UX), autonomous agent apps (coding/app builders/SRE, computer/browser/personal OS, research & multi-agent simulations), real-world verticals (enterprise ops, healthcare/legal/education/cybersecurity, data science/bio/formal verification), and emerging 2027+ applications (robotics & XR, playable neural worlds, agentic economies, continual/ephemeral software). Evaluation, safety, governance/privacy and operations cut across everything. Each topic lists its load-bearing papers, its state in November 2026, and the exact lecture, chapter or post that teaches it. The visual version — nested map, source lens, paper timeline with lineages, course catalogue by university, the library by shelf, coverage matrix — is [index.html](index.html).
 
-> Version v3.0.0 · Checked 26 November 2026: 128 topics, 711 papers, 110 courses across 28 universities & leading AI platforms, 132 books, playbooks, guides, repo & paper tutorials (82 free to read online) and 149 videos, open courses, essays and feeds. Every arXiv id was verified against its title, and every link was fetched (a few publisher pages refuse automated checks). Regenerate with `python3 src/build_map.py`.
+> Version v3.1.0 · Checked 26 November 2026: 128 topics, 717 papers, 110 courses across 28 universities & leading AI platforms, 132 books, playbooks, guides, repo & paper tutorials (82 free to read online) and 149 videos, open courses, essays and feeds. Every arXiv id was verified against its title, and every link was fetched (a few publisher pages refuse automated checks). Regenerate with `python3 src/build_map.py`.
 
 ## How to read it
 
@@ -144,6 +144,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 **Papers.**
 
 - ★ [A Mathematical Theory of Communication](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf) — Shannon (1948). Entropy, cross-entropy, bits; the units of every loss you will write.
+- [Computing Machinery and Intelligence](https://doi.org/10.1093/mind/LIX.236.433) — Alan M. Turing (1950). Proposed the imitation game (Turing test) and learning machines — founding the intellectual agenda of artificial intelligence.
 
 **Where it is taught.**
 
@@ -260,6 +261,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 
 - ★ [Regression Shrinkage and Selection via the Lasso](https://doi.org/10.1111/j.2517-6161.1996.tb02080.x) — Robert Tibshirani (1996). L1 regularization for simultaneous shrinkage and sparse feature selection in linear models.
 - [Generalized Linear Models](https://doi.org/10.2307/2344614) — Nelder & Wedderburn (1972). Unified linear, logistic, and Poisson regression via exponential-family distributions and link functions.
+- [The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain](https://doi.org/10.1037/h0042519) — Frank Rosenblatt (1958). Introduced the Perceptron learning algorithm — the first trainable neural network classifier.
 
 **Where it is taught.**
 
@@ -414,6 +416,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 - ★ [The No-U-Turn Sampler: Adaptively Setting Path Lengths in Hamiltonian Monte Carlo](https://arxiv.org/abs/1111.4246) — Hoffman & Gelman (2014). Made gradient-based HMC practical without manual step-length tuning (powers Stan and PyMC).
 - [Probabilistic Reasoning in Intelligent Systems](https://dl.acm.org/doi/book/10.5555/534975) — Judea Pearl (1988). Introduced Bayesian networks and belief propagation, uniting probability with structured AI reasoning.
 - [Latent Dirichlet Allocation](https://jmlr.org/papers/v3/blei03a.html) — Blei, Ng & Jordan (2003). Canonical hierarchical Bayesian topic model and landmark showcase for variational inference.
+- [Mixture Density Networks](https://publications.aston.ac.uk/id/eprint/373/) — Christopher M. Bishop (1994). Combined neural networks with Gaussian mixture outputs to model multimodal conditional probability distributions.
 
 **Where it is taught.**
 
@@ -738,6 +741,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 - [End-to-End Object Detection with Transformers (DETR)](https://arxiv.org/abs/2005.12872) — Carion et al. (2020). Replaced hand-designed anchor boxes and NMS with set-prediction bipartite matching and Transformers.
 - [NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis](https://arxiv.org/abs/2003.08934) — Mildenhall et al. (2020). Implicit neural volumetric rendering that sparked the modern 3D vision revolution.
 - [3D Gaussian Splatting for Real-Time Radiance Field Rendering](https://arxiv.org/abs/2308.04079) — Kerbl, Kopanas, Leimkühler & Drettakis (2023). Explicit anisotropic 3D Gaussians achieving photorealistic real-time (>100 fps) novel-view synthesis.
+- [ImageNet: A Large-Scale Hierarchical Image Database](https://doi.org/10.1109/CVPR.2009.5206848) — Deng, Dong, Socher, Li, Li & Fei-Fei (2009). 14M+ labeled images across 20k categories that catalyzed AlexNet and the modern deep learning revolution.
 
 **Where it is taught.**
 
@@ -4193,6 +4197,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 - ★ [TOFU: A Task of Fictitious Unlearning for LLMs](https://arxiv.org/abs/2401.06121) — Pratyush Maini et al. (2024). Controlled benchmark showing how hard it is to erase specific facts from LLM weights without collateral damage.
 - [Who's Harry Potter? Approximate Unlearning in LLMs](https://arxiv.org/abs/2310.02238) — Ronen Eldan & Mark Russinovich (2023). Practical approximate unlearning recipe — and the starting point for debates over whether weights truly forget.
 - [A Survey on Privacy Risks and Protection in Large Language Models](https://arxiv.org/abs/2505.01976) — Kang Chen et al. (2025). Updated 2025 survey covering RAG leakage, agent context privacy, federated training and TEE-based serving.
+- [Extracting Training Data from Large Language Models](https://arxiv.org/abs/2012.07805) — Carlini et al. (2020). Demonstrated verbatim extraction of memorized PII and copyrighted passages from pretrained LLMs, launching LLM privacy auditing.
 
 **Where it is taught.**
 
@@ -4308,6 +4313,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 - [Emerging Properties in Unified Multimodal Pretraining](https://arxiv.org/abs/2505.14683) — Deng et al. (ByteDance Seed) (2025). Open 7B-active Mixture-of-Transformer-Experts unifying multimodal understanding, editing and generation with emergent world-manipulation.
 - [Janus-Pro: Unified Multimodal Understanding and Generation with Data and Model Scaling](https://arxiv.org/abs/2501.17811) — Chen et al. (DeepSeek) (2025). Decouples visual encoding paths for understanding vs generation inside one shared autoregressive Transformer.
 - [Beyond Language Modeling: An Exploration of Multimodal Pretraining](https://arxiv.org/abs/2603.03276) — Tong et al. (2026). Controlled scaling laws for unified autoregressive + diffusion (Transfusion) multimodal pretraining with Representation Autoencoders and MoE.
+- [Deep Visual-Semantic Alignments for Generating Image Descriptions](https://arxiv.org/abs/1412.2306) — Karpathy & Fei-Fei (2014). Early multimodal alignment of CNN image regions with bidirectional RNN language models for automatic image captioning.
 
 **Where it is taught.**
 
@@ -4515,118 +4521,118 @@ Events on the timeline: ChatGPT (2022-11) · GPT-4 (2023-03) · o1 · reasoning 
 
 The mathematicians, statisticians, and RL founders who built statistical learning, causality, ensembles, and reinforcement learning.
 
-| Pioneer | Era · Affiliation | Signature breakthroughs | Honours |
-| --- | --- | --- | --- |
-| [Alan Turing](https://en.wikipedia.org/wiki/Alan_Turing) | 1930s–1954 · University of Cambridge · Manchester | Computability, the Turing machine & 'Computing Machinery and Intelligence' (1950) | Namesake of the ACM Turing Award |
-| [Claude Shannon](https://en.wikipedia.org/wiki/Claude_Shannon) | 1940s–1960s · Bell Labs · MIT | Information theory, entropy, cross-entropy & bit-level communication | National Medal of Science |
-| [Vladimir Vapnik](https://en.wikipedia.org/wiki/Vladimir_Vapnik) | 1960s–2000s · AT&T Bell Labs · Columbia | VC dimension, statistical learning theory & Support Vector Machines | IEEE John von Neumann Medal |
-| [Leslie Valiant](https://amturing.acm.org/award_winners/valiant_2612174.cfm) | 1980s–2000s · Harvard University | PAC learning & computational learning theory | Turing Award 2010 |
-| [Judea Pearl](https://amturing.acm.org/award_winners/pearl_2658896.cfm) | 1980s–present · UCLA | Bayesian networks, belief propagation & causal do-calculus | Turing Award 2011 |
-| [Leo Breiman](https://en.wikipedia.org/wiki/Leo_Breiman) | 1980s–2005 · UC Berkeley | CART decision trees, bagging & Random Forests | Founding Father of Ensemble Learning |
-| [Jerome Friedman](https://en.wikipedia.org/wiki/Jerome_H._Friedman) | 1980s–2010s · Stanford University | Gradient Boosting Machines, CART & Elements of Statistical Learning | — |
-| [Trevor Hastie & Robert Tibshirani](https://en.wikipedia.org/wiki/Robert_Tibshirani) | 1990s–present · Stanford University | GAMs, Lasso (L1 regularization), ESL & ISLR | COPSS Presidents' Award |
-| [Michael I. Jordan](https://en.wikipedia.org/wiki/Michael_I._Jordan) | 1990s–present · UC Berkeley | Graphical models, variational inference, LDA & statistical ML | World Laureates Prize 2022 |
-| [Bernhard Schölkopf](https://en.wikipedia.org/wiki/Bernhard_Sch%C3%B6lkopf) | 1990s–present · Max Planck Institute (Tübingen) | Kernel PCA, kernel methods & causal representation learning | Leibniz Prize · Milner Award |
-| [Christopher M. Bishop](https://www.microsoft.com/en-us/research/people/cmbishop/) | 1990s–present · Microsoft Research AI4Science | Pattern Recognition and Machine Learning (PRML) & probabilistic ML | Royal Academy of Engineering |
-| [Kevin P. Murphy](https://probml.github.io/pml-book/) | 2000s–present · Google DeepMind | Probabilistic Machine Learning (PML 1 & 2) & graphical models | — |
-| [David Blei](https://en.wikipedia.org/wiki/David_Blei) | 2000s–present · Columbia University | Latent Dirichlet Allocation & scalable variational inference | ACM Prize in Computing 2013 |
-| [Tianqi Chen](https://tqchen.com/) | 2014–present · CMU · OctoAI / NVIDIA | XGBoost, TVM & MLC-LLM | — |
-| [Richard Sutton & Andrew Barto](https://amturing.acm.org/award_winners/sutton_4409986.cfm) | 1980s–present · University of Alberta · UMass Amherst | Temporal-difference learning, policy gradients & Reinforcement Learning textbook | Turing Award 2024 |
+| Pioneer | Era · Affiliation | Signature breakthroughs | Landmark papers | Links |
+| --- | --- | --- | --- | --- |
+| **Alan Turing** 🏆 | 1930s–1954 · University of Cambridge · Manchester | Computability, the Turing machine & 'Computing Machinery and Intelligence' (1950) | [Turing Test](https://doi.org/10.1093/mind/LIX.236.433) (1950) | [Scholar](https://scholar.google.com/citations?user=VWCHlwkAAAAJ) · [Web](http://www.turingarchive.org/) · [Wiki](https://en.wikipedia.org/wiki/Alan_Turing) |
+| **Claude Shannon** 🏆 | 1940s–1960s · Bell Labs · MIT | Information theory, entropy, cross-entropy & bit-level communication | [Information theory](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf) (1948) | [Wiki](https://en.wikipedia.org/wiki/Claude_Shannon) |
+| **Vladimir Vapnik** 🏆 | 1960s–2000s · AT&T Bell Labs · Columbia | VC dimension, statistical learning theory & Support Vector Machines | [VC dimension](https://doi.org/10.1137/1116025) (1971) · [SVM](https://doi.org/10.1007/BF00994018) (1995) | [Scholar](https://scholar.google.com/citations?user=vtegaJgAAAAJ) · [Wiki](https://en.wikipedia.org/wiki/Vladimir_Vapnik) |
+| **Leslie Valiant** 🏆 | 1980s–2000s · Harvard University | PAC learning & computational learning theory | [PAC learning](https://doi.org/10.1145/1968.1972) (1984) | [Scholar](https://scholar.google.com/citations?user=H509xdsAAAAJ) · [Web](https://people.seas.harvard.edu/~valiant/) · [Wiki](https://en.wikipedia.org/wiki/Leslie_Valiant) |
+| **Judea Pearl** 🏆 | 1980s–present · UCLA | Bayesian networks, belief propagation & causal do-calculus | [Bayesian networks](https://dl.acm.org/doi/book/10.5555/534975) (1988) · [do-calculus](https://doi.org/10.1093/biomet/82.4.669) (1995) | [X](https://x.com/yudapearl) · [Scholar](https://scholar.google.com/citations?user=bAipNH8AAAAJ) · [Web](http://bayes.cs.ucla.edu/jp_home.html) · [Wiki](https://en.wikipedia.org/wiki/Judea_Pearl) |
+| **Leo Breiman** 🏆 | 1980s–2005 · UC Berkeley | CART decision trees, bagging & Random Forests | [Random Forests](https://doi.org/10.1023/A:1010933404324) (2001) · [Statistical Modeling](https://doi.org/10.1214/ss/1009213726) (2001) | [Scholar](https://scholar.google.com/citations?user=mXSv_1UAAAAJ) · [Wiki](https://en.wikipedia.org/wiki/Leo_Breiman) |
+| **Jerome Friedman** | 1980s–2010s · Stanford University | Gradient Boosting Machines, CART & Elements of Statistical Learning | [Gradient boosting](https://doi.org/10.1214/aos/1013203451) (2001) | [Scholar](https://scholar.google.com/citations?user=3HwRbiQAAAAJ) · [Web](https://profiles.stanford.edu/jerry-friedman) · [Wiki](https://en.wikipedia.org/wiki/Jerome_H._Friedman) |
+| **Trevor Hastie & Robert Tibshirani** 🏆 | 1990s–present · Stanford University | GAMs, Lasso (L1 regularization), ESL & ISLR | [Lasso (L1)](https://doi.org/10.1111/j.2517-6161.1996.tb02080.x) (1996) | [Scholar](https://scholar.google.com/citations?user=ZpG_cJwAAAAJ) · [Web](https://profiles.stanford.edu/robert-tibshirani) · [Wiki](https://en.wikipedia.org/wiki/Robert_Tibshirani) |
+| **Michael I. Jordan** 🏆 | 1990s–present · UC Berkeley | Graphical models, variational inference, LDA & statistical ML | [LDA](https://jmlr.org/papers/v3/blei03a.html) (2003) · [TRPO](https://arxiv.org/abs/1502.05477) (2015) | [Scholar](https://scholar.google.com/citations?user=yxUduqMAAAAJ) · [Web](https://people.eecs.berkeley.edu/~jordan/) · [Wiki](https://en.wikipedia.org/wiki/Michael_I._Jordan) |
+| **Bernhard Schölkopf** 🏆 | 1990s–present · Max Planck Institute (Tübingen) | Kernel PCA, kernel methods & causal representation learning | [Kernel PCA](https://doi.org/10.1162/089976698300017467) (1998) | [X](https://x.com/bschoelkopf) · [Scholar](https://scholar.google.com/citations?user=DZ-fHPgAAAAJ) · [Web](https://is.mpg.de/~bs) · [Wiki](https://en.wikipedia.org/wiki/Bernhard_Sch%C3%B6lkopf) |
+| **Christopher M. Bishop** 🏆 | 1990s–present · Microsoft Research AI4Science | Pattern Recognition and Machine Learning (PRML) & probabilistic ML | [Mixture Density Nets](https://publications.aston.ac.uk/id/eprint/373/) (1994) | [X](https://x.com/ChrisBishopMSFT) · [Scholar](https://scholar.google.com/citations?user=gsr-K3ADUvAC) · [Web](https://www.microsoft.com/en-us/research/people/cmbishop/) · [Wiki](https://en.wikipedia.org/wiki/Christopher_Bishop) |
+| **Kevin P. Murphy** | 2000s–present · Google DeepMind | Probabilistic Machine Learning (PML 1 & 2) & graphical models | [Murphy · PML 1](https://probml.github.io/pml-book/book1.html) · [Murphy · PML 2](https://probml.github.io/pml-book/book2.html) | [X](https://x.com/sirbayes) · [GitHub](https://github.com/probml) · [Web](https://probml.github.io/pml-book/) · [Wiki](https://en.wikipedia.org/wiki/Kevin_P._Murphy) |
+| **David Blei** 🏆 | 2000s–present · Columbia University | Latent Dirichlet Allocation & scalable variational inference | [LDA](https://jmlr.org/papers/v3/blei03a.html) (2003) · [Variational inference](https://arxiv.org/abs/1601.00670) (2017) | [Scholar](https://scholar.google.com/citations?user=8OYE6iEAAAAJ) · [Web](http://www.cs.columbia.edu/~blei/) · [Wiki](https://en.wikipedia.org/wiki/David_Blei) |
+| **Tianqi Chen** | 2014–present · CMU · OctoAI / NVIDIA | XGBoost, TVM & MLC-LLM | [XGBoost](https://arxiv.org/abs/1603.02754) (2016) | [X](https://x.com/tqchenml) · [GitHub](https://github.com/tqchen) · [Scholar](https://scholar.google.com/citations?user=7nlvOMQAAAAJ) · [Web](https://tqchen.com/) |
+| **Richard Sutton & Andrew Barto** 🏆 | 1980s–present · University of Alberta · UMass Amherst | Temporal-difference learning, policy gradients & Reinforcement Learning textbook | [TD(λ)](https://doi.org/10.1007/BF00115009) (1988) · [The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) (2019) | [Scholar](https://scholar.google.com/citations?user=6m4wv6gAAAAJ) · [Web](http://incompleteideas.net/) · [Wiki](https://en.wikipedia.org/wiki/Richard_S._Sutton) |
 
 ### Deep Learning, Vision & Generative
 
 The pioneers of backpropagation, neural architectures, computer vision, geometric deep learning, and generative modeling.
 
-| Pioneer | Era · Affiliation | Signature breakthroughs | Honours |
-| --- | --- | --- | --- |
-| [Frank Rosenblatt](https://en.wikipedia.org/wiki/Frank_Rosenblatt) | 1957–1971 · Cornell Aeronautical Laboratory | The Perceptron & hardware neural learning | — |
-| [Geoffrey Hinton](https://en.wikipedia.org/wiki/Geoffrey_Hinton) | 1980s–present · University of Toronto | Backpropagation, Boltzmann machines, AlexNet, Dropout, t-SNE & distillation | Turing Award 2018 · Nobel Prize in Physics 2024 |
-| [Yann LeCun](https://en.wikipedia.org/wiki/Yann_LeCun) | 1980s–present · NYU · Meta FAIR | Convolutional neural networks (LeNet), energy-based models & JEPA | Turing Award 2018 |
-| [Yoshua Bengio](https://en.wikipedia.org/wiki/Yoshua_Bengio) | 1990s–present · Mila · Université de Montréal | Neural language models, attention (Bahdanau), GANs & Deep Learning book | Turing Award 2018 |
-| [Sepp Hochreiter & Jürgen Schmidhuber](https://en.wikipedia.org/wiki/Long_short-term_memory) | 1990s–present · JKU Linz · IDSIA / KAUST | Long Short-Term Memory (LSTM) & vanishing-gradient analysis | — |
-| [Fei-Fei Li](https://en.wikipedia.org/wiki/Fei-Fei_Li) | 2009–present · Stanford University · World Labs | ImageNet, spatial intelligence & Stanford CS231n | Queen Elizabeth Prize 2025 |
-| [Kaiming He](https://people.csail.mit.edu/kaiming/) | 2015–present · MIT (formerly Meta FAIR / MSRA) | ResNet, Mask R-CNN, MoCo & Masked Autoencoders (MAE) | CVPR Best Paper (×3) |
-| [Ian Goodfellow](https://en.wikipedia.org/wiki/Ian_Goodfellow) | 2014–present · DeepMind (formerly OpenAI / Google) | Generative Adversarial Networks (GANs), adversarial examples & Deep Learning book | — |
-| [Diederik P. Kingma](https://dpkingma.com/) | 2013–present · Anthropic (formerly OpenAI / Google) | Variational Autoencoders (VAE) & the Adam optimizer | — |
-| [Michael Bronstein](https://en.wikipedia.org/wiki/Michael_Bronstein) | 2016–present · University of Oxford · AITHYRA | Geometric Deep Learning & graph neural networks | — |
-| [Jonathan Ho & Yang Song](https://yang-song.net/) | 2020–present · Google DeepMind · OpenAI | DDPM, score-based SDEs & modern diffusion models | — |
-| [David Silver](https://en.wikipedia.org/wiki/David_Silver_(computer_scientist)) | 2013–present · Google DeepMind · UCL | DQN, AlphaGo, AlphaZero & model-based search | ACM Prize in Computing 2019 |
-| [John Schulman](https://en.wikipedia.org/wiki/John_Schulman) | 2015–present · Thinking Machines (formerly OpenAI / Anthropic) | TRPO, PPO & RLHF for ChatGPT | — |
+| Pioneer | Era · Affiliation | Signature breakthroughs | Landmark papers | Links |
+| --- | --- | --- | --- | --- |
+| **Frank Rosenblatt** | 1957–1971 · Cornell Aeronautical Laboratory | The Perceptron & hardware neural learning | [Perceptron](https://doi.org/10.1037/h0042519) (1958) | [Wiki](https://en.wikipedia.org/wiki/Frank_Rosenblatt) |
+| **Geoffrey Hinton** 🏆 | 1980s–present · University of Toronto | Backpropagation, Boltzmann machines, AlexNet, Dropout, t-SNE & distillation | [Backprop](https://doi.org/10.1038/323533a0) (1986) · [t-SNE](https://jmlr.org/papers/v9/vandermaaten08a.html) (2008) · [AlexNet](https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) (2012) · [Dropout](https://jmlr.org/papers/v15/srivastava14a.html) (2014) (+3) | [X](https://x.com/geoffreyhinton) · [Scholar](https://scholar.google.com/citations?user=JicYPdAAAAAJ) · [Web](https://www.cs.toronto.edu/~hinton/) · [Wiki](https://en.wikipedia.org/wiki/Geoffrey_Hinton) |
+| **Yann LeCun** 🏆 | 1980s–present · NYU · Meta FAIR | Convolutional neural networks (LeNet), energy-based models & JEPA | [LeNet](https://doi.org/10.1109/5.726791) (1998) · [JEPA](https://openreview.net/forum?id=BZ5a1r-kVsf) (2022) · [V-JEPA 2](https://arxiv.org/abs/2506.09985) (2025) | [X](https://x.com/ylecun) · [Scholar](https://scholar.google.com/citations?user=WLN3QrAAAAAJ) · [LinkedIn](https://www.linkedin.com/in/yann-lecun/) · [Web](http://yann.lecun.com/) · [Wiki](https://en.wikipedia.org/wiki/Yann_LeCun) |
+| **Yoshua Bengio** 🏆 | 1990s–present · Mila · Université de Montréal | Neural language models, attention (Bahdanau), GANs & Deep Learning book | [LeNet](https://doi.org/10.1109/5.726791) (1998) · [Neural LM](https://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf) (2003) · [Xavier init](https://proceedings.mlr.press/v9/glorot10a.html) (2010) · [GAN](https://arxiv.org/abs/1406.2661) (2014) (+1) | [X](https://x.com/Yoshua_Bengio) · [Scholar](https://scholar.google.com/citations?user=kukA0LcAAAAJ) · [LinkedIn](https://www.linkedin.com/in/yoshuabengio/) · [Web](https://yoshuabengio.org/) · [Wiki](https://en.wikipedia.org/wiki/Yoshua_Bengio) |
+| **Sepp Hochreiter & Jürgen Schmidhuber** | 1990s–present · JKU Linz · IDSIA / KAUST | Long Short-Term Memory (LSTM) & vanishing-gradient analysis | [Long Short-Term Memory](https://doi.org/10.1162/neco.1997.9.8.1735) (1997) | [X](https://x.com/SchmidhuberAI) · [Scholar](https://scholar.google.com/citations?user=gLnCTgIAAAAJ) · [Wiki](https://en.wikipedia.org/wiki/Long_short-term_memory) |
+| **Fei-Fei Li** 🏆 | 2009–present · Stanford University · World Labs | ImageNet, spatial intelligence & Stanford CS231n | [ImageNet](https://doi.org/10.1109/CVPR.2009.5206848) (2009) · [Visual-Semantic Align](https://arxiv.org/abs/1412.2306) (2014) | [X](https://x.com/drfeifei) · [Scholar](https://scholar.google.com/citations?user=rDfyQnIAAAAJ) · [LinkedIn](https://www.linkedin.com/in/fei-fei-li-4541247/) · [Web](https://profiles.stanford.edu/fei-fei-li) · [Wiki](https://en.wikipedia.org/wiki/Fei-Fei_Li) |
+| **Kaiming He** 🏆 | 2015–present · MIT (formerly Meta FAIR / MSRA) | ResNet, Mask R-CNN, MoCo & Masked Autoencoders (MAE) | [He init](https://arxiv.org/abs/1502.01852) (2015) · [ResNet](https://arxiv.org/abs/1512.03385) (2015) · [Mask R-CNN](https://arxiv.org/abs/1703.06870) (2017) · [MAE](https://arxiv.org/abs/2111.06377) (2021) | [GitHub](https://github.com/KaimingHe) · [Scholar](https://scholar.google.com/citations?user=DhtAFkwAAAAJ) · [Web](https://people.csail.mit.edu/kaiming/) · [Wiki](https://en.wikipedia.org/wiki/Kaiming_He) |
+| **Ian Goodfellow** | 2014–present · DeepMind (formerly OpenAI / Google) | Generative Adversarial Networks (GANs), adversarial examples & Deep Learning book | [GAN](https://arxiv.org/abs/1406.2661) (2014) | [X](https://x.com/goodfellow_ian) · [GitHub](https://github.com/goodfeli) · [Scholar](https://scholar.google.com/citations?user=iYN86KEAAAAJ) · [Web](http://www.iangoodfellow.com/) · [Wiki](https://en.wikipedia.org/wiki/Ian_Goodfellow) |
+| **Diederik P. Kingma** | 2013–present · Anthropic (formerly OpenAI / Google) | Variational Autoencoders (VAE) & the Adam optimizer | [VAE](https://arxiv.org/abs/1312.6114) (2013) · [Adam](https://arxiv.org/abs/1412.6980) (2014) | [X](https://x.com/dpkingma) · [GitHub](https://github.com/dpkingma) · [Scholar](https://scholar.google.com/citations?user=yyIoQu4AAAAJ) · [LinkedIn](https://www.linkedin.com/in/durk-kingma-58b3564/) · [Web](https://dpkingma.com/) |
+| **Michael Bronstein** | 2016–present · University of Oxford · AITHYRA | Geometric Deep Learning & graph neural networks | [Geometric DL](https://arxiv.org/abs/2104.13478) (2021) | [Scholar](https://scholar.google.com/citations?user=UU3N6-UAAAAJ) · [Web](https://www.cs.ox.ac.uk/people/michael.bronstein/) · [Wiki](https://en.wikipedia.org/wiki/Michael_Bronstein) |
+| **Jonathan Ho & Yang Song** | 2020–present · Google DeepMind · OpenAI | DDPM, score-based SDEs & modern diffusion models | [DDPM](https://arxiv.org/abs/2006.11239) (2020) · [Score SDEs](https://arxiv.org/abs/2011.13456) (2020) | [X](https://x.com/DrYangSong) · [GitHub](https://github.com/yang-song) · [Scholar](https://scholar.google.com/citations?user=o_J2CroAAAAJ) · [Web](https://yang-song.net/) |
+| **David Silver** 🏆 | 2013–present · Google DeepMind · UCL | DQN, AlphaGo, AlphaZero & model-based search | [DQN](https://arxiv.org/abs/1312.5602) (2013) · [AlphaGo](https://www.nature.com/articles/nature16961) (2016) · [AlphaZero](https://arxiv.org/abs/1712.01815) (2017) | [Scholar](https://scholar.google.com/citations?user=-8DNE4UAAAAJ) · [Web](https://www.davidsilver.uk/) · [Wiki](https://en.wikipedia.org/wiki/David_Silver_(computer_scientist)) |
+| **John Schulman** | 2015–present · Thinking Machines (formerly OpenAI / Anthropic) | TRPO, PPO & RLHF for ChatGPT | [TRPO](https://arxiv.org/abs/1502.05477) (2015) · [PPO](https://arxiv.org/abs/1707.06347) (2017) · [InstructGPT](https://arxiv.org/abs/2203.02155) (2022) | [GitHub](https://github.com/joschu) · [Web](http://joschu.net/) · [Wiki](https://en.wikipedia.org/wiki/John_Schulman) |
 
 ### NLP & Language Models
 
 The linguists and researchers behind information retrieval, neural language models, attention, and the Transformer.
 
-| Pioneer | Era · Affiliation | Signature breakthroughs | Honours |
-| --- | --- | --- | --- |
-| [Karen Spärck Jones](https://en.wikipedia.org/wiki/Karen_Sp%C3%A4rck_Jones) | 1970s–2000s · University of Cambridge | Inverse Document Frequency (IDF) & probabilistic information retrieval | ACL Lifetime Achievement Award |
-| [Dan Jurafsky & Christopher Manning](https://web.stanford.edu/~jurafsky/) | 1990s–present · Stanford University | Speech & Language Processing (SLP3), GloVe & Stanford CS224N | MacArthur Fellowship (Jurafsky) · ACL Fellow |
-| [Tomas Mikolov](https://en.wikipedia.org/wiki/Tom%C3%A1%C5%A1_Mikolov) | 2010–present · Google · Meta · CIIRC | RNN language models & word2vec | — |
-| [Dzmitry Bahdanau](https://en.wikipedia.org/wiki/Dzmitry_Bahdanau) | 2014–present · ServiceNow (formerly Mila) | Neural attention mechanism for sequence-to-sequence models | — |
-| [Ashish Vaswani, Noam Shazeer & Transformer Co-Authors](https://arxiv.org/abs/1706.03762) | 2017–present · Google Brain / Google Research | The Transformer ('Attention Is All You Need'), Sparse MoE, MQA & SwiGLU | NeurIPS Test of Time |
-| [Jacob Devlin](https://arxiv.org/abs/1810.04805) | 2018–present · Google | BERT & masked language modeling | NAACL Best Paper |
+| Pioneer | Era · Affiliation | Signature breakthroughs | Landmark papers | Links |
+| --- | --- | --- | --- | --- |
+| **Karen Spärck Jones** 🏆 | 1970s–2000s · University of Cambridge | Inverse Document Frequency (IDF) & probabilistic information retrieval | [IDF / TF-IDF](https://doi.org/10.1108/eb026526) (1972) | [Web](https://www.cl.cam.ac.uk/archive/ksj21/) · [Wiki](https://en.wikipedia.org/wiki/Karen_Sp%C3%A4rck_Jones) |
+| **Dan Jurafsky & Christopher Manning** 🏆 | 1990s–present · Stanford University | Speech & Language Processing (SLP3), GloVe & Stanford CS224N | [GloVe](https://aclanthology.org/D14-1162/) (2014) · [DPO](https://arxiv.org/abs/2305.18290) (2023) | [X](https://x.com/chrmanning) · [Scholar](https://scholar.google.com/citations?user=1zmDOdwAAAAJ) · [Web](https://web.stanford.edu/~jurafsky/) · [Wiki](https://en.wikipedia.org/wiki/Christopher_D._Manning) |
+| **Tomas Mikolov** | 2010–present · Google · Meta · CIIRC | RNN language models & word2vec | [word2vec](https://arxiv.org/abs/1301.3781) (2013) · [word2vec (neg. sampling)](https://arxiv.org/abs/1310.4546) (2013) | [GitHub](https://github.com/tmikolov) · [Scholar](https://scholar.google.com/citations?user=oBu8kMMAAAAJ) · [Wiki](https://en.wikipedia.org/wiki/Tom%C3%A1%C5%A1_Mikolov) |
+| **Dzmitry Bahdanau** | 2014–present · ServiceNow (formerly Mila) | Neural attention mechanism for sequence-to-sequence models | [Attention (Bahdanau)](https://arxiv.org/abs/1409.0473) (2015) | [GitHub](https://github.com/rizar) · [Web](https://rizar.github.io/) |
+| **Ashish Vaswani, Noam Shazeer & Transformer Co-Authors** 🏆 | 2017–present · Google Brain / Google Research | The Transformer ('Attention Is All You Need'), Sparse MoE, MQA & SwiGLU | [Transformer](https://arxiv.org/abs/1706.03762) (2017) · [Sparse MoE](https://arxiv.org/abs/1701.06538) (2017) · [Multi-query attention](https://arxiv.org/abs/1911.02150) (2019) · [SwiGLU](https://arxiv.org/abs/2002.05202) (2020) (+1) | [X](https://x.com/NoamShazeer) · [Scholar](https://scholar.google.com/citations?user=wsGvgA8AAAAJ) · [Wiki](https://en.wikipedia.org/wiki/Noam_Shazeer) |
+| **Jacob Devlin** 🏆 | 2018–present · Google | BERT & masked language modeling | [BERT](https://arxiv.org/abs/1810.04805) (2018) | [GitHub](https://github.com/google-research/bert) |
 
 ### Large Language Models & Systems
 
 The architects of scaling laws, GPT/open-weight LLMs, high-efficiency GPU kernels, serving engines, and modern post-training.
 
-| Pioneer | Era · Affiliation | Signature breakthroughs | Honours |
-| --- | --- | --- | --- |
-| [Ilya Sutskever](https://en.wikipedia.org/wiki/Ilya_Sutskever) | 2012–present · SSI (formerly OpenAI / Google Brain) | AlexNet, seq2seq, scaling laws & GPT series | — |
-| [Alec Radford](https://en.wikipedia.org/wiki/Alec_Radford) | 2015–present · Independent (formerly OpenAI) | GPT-1, GPT-2, GPT-3, CLIP & Whisper | — |
-| [Jared Kaplan & Jordan Hoffmann](https://arxiv.org/abs/2203.15556) | 2020–present · Anthropic · Google DeepMind | Neural Scaling Laws & Chinchilla compute-optimal scaling | — |
-| [Andrej Karpathy](https://karpathy.ai/) | 2015–present · Eureka Labs (formerly OpenAI / Tesla / Stanford) | CS231n, Zero to Hero, llm.c, nanochat & 'vibe coding' / autoresearch | — |
-| [Tri Dao](https://tridao.me/) | 2022–present · Princeton · Together AI | FlashAttention 1–4 & Mamba-2 | — |
-| [Albert Gu](https://goombalab.github.io/) | 2021–present · CMU · Cartesia | S4 & Mamba selective state-space models | — |
-| [Woosuk Kwon & Ion Stoica (vLLM)](https://docs.vllm.ai) | 2023–present · UC Berkeley · vLLM | PagedAttention & high-throughput LLM serving (vLLM) | — |
-| [Wenfeng Liang & DeepSeek Research Team](https://github.com/deepseek-ai) | 2024–present · DeepSeek AI | MLA, DeepSeekMoE, GRPO, DeepSeek-R1 & Engram conditional memory | — |
-| [Edward J. Hu](https://arxiv.org/abs/2106.09685) | 2021–present · Microsoft Research · Mila | LoRA (Low-Rank Adaptation) | — |
+| Pioneer | Era · Affiliation | Signature breakthroughs | Landmark papers | Links |
+| --- | --- | --- | --- | --- |
+| **Ilya Sutskever** | 2012–present · SSI (formerly OpenAI / Google Brain) | AlexNet, seq2seq, scaling laws & GPT series | [AlexNet](https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) (2012) · [word2vec (neg. sampling)](https://arxiv.org/abs/1310.4546) (2013) · [Dropout](https://jmlr.org/papers/v15/srivastava14a.html) (2014) · [seq2seq](https://arxiv.org/abs/1409.3215) (2014) (+3) | [X](https://x.com/ilyasut) · [Scholar](https://scholar.google.com/citations?user=x04W_mMAAAAJ) · [LinkedIn](https://www.linkedin.com/in/ilya-sutskever/) · [Wiki](https://en.wikipedia.org/wiki/Ilya_Sutskever) |
+| **Alec Radford** | 2015–present · Independent (formerly OpenAI) | GPT-1, GPT-2, GPT-3, CLIP & Whisper | [PPO](https://arxiv.org/abs/1707.06347) (2017) · [GPT-1](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf) (2018) · [GPT-2](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) (2019) · [GPT-3](https://arxiv.org/abs/2005.14165) (2020) (+2) | [X](https://x.com/AlecRad) · [GitHub](https://github.com/Newmu) · [Scholar](https://scholar.google.com/citations?user=dOad5HoAAAAJ) · [Web](https://newmu.github.io/) · [Wiki](https://en.wikipedia.org/wiki/Alec_Radford) |
+| **Jared Kaplan & Jordan Hoffmann** | 2020–present · Anthropic · Google DeepMind | Neural Scaling Laws & Chinchilla compute-optimal scaling | [Scaling laws](https://arxiv.org/abs/2001.08361) (2020) · [Chinchilla](https://arxiv.org/abs/2203.15556) (2022) | [Wiki](https://en.wikipedia.org/wiki/Neural_scaling_law) |
+| **Andrej Karpathy** | 2015–present · Eureka Labs (formerly OpenAI / Tesla / Stanford) | CS231n, Zero to Hero, llm.c, nanochat & 'vibe coding' / autoresearch | [Visual-Semantic Align](https://arxiv.org/abs/1412.2306) (2014) | [X](https://x.com/karpathy) · [GitHub](https://github.com/karpathy) · [Scholar](https://scholar.google.com/citations?user=l8WuQJgAAAAJ) · [Web](https://karpathy.ai/) · [Wiki](https://en.wikipedia.org/wiki/Andrej_Karpathy) |
+| **Tri Dao** | 2022–present · Princeton · Together AI | FlashAttention 1–4 & Mamba-2 | [FlashAttention](https://arxiv.org/abs/2205.14135) (2022) · [FlashAttention-2](https://arxiv.org/abs/2307.08691) (2023) · [Mamba](https://arxiv.org/abs/2312.00752) (2023) · [FlashAttention-3](https://arxiv.org/abs/2407.08608) (2024) (+3) | [X](https://x.com/tri_dao) · [GitHub](https://github.com/tridao) · [Scholar](https://scholar.google.com/citations?user=NQRw0bQAAAAJ) · [Web](https://tridao.me/) |
+| **Albert Gu** | 2021–present · CMU · Cartesia | S4 & Mamba selective state-space models | [S4](https://arxiv.org/abs/2111.00396) (2021) · [Mamba](https://arxiv.org/abs/2312.00752) (2023) · [Mamba-2](https://arxiv.org/abs/2405.21060) (2024) | [X](https://x.com/_albertgu) · [GitHub](https://github.com/albertfgu) · [Scholar](https://scholar.google.com/citations?user=DVCHv1kAAAAJ) · [Web](https://goombalab.github.io/) |
+| **Woosuk Kwon & Ion Stoica (vLLM)** | 2023–present · UC Berkeley · vLLM | PagedAttention & high-throughput LLM serving (vLLM) | [PagedAttention (vLLM)](https://arxiv.org/abs/2309.06180) (2023) | [X](https://x.com/woosuk_k) · [GitHub](https://github.com/WoosukKwon) · [Scholar](https://scholar.google.com/citations?user=_AT3eUcAAAAJ) · [LinkedIn](https://www.linkedin.com/in/woosuk-kwon-986551262/) · [Web](https://woosuk.me) |
+| **Wenfeng Liang & DeepSeek Research Team** | 2024–present · DeepSeek AI | MLA, DeepSeekMoE, GRPO, DeepSeek-R1 & Engram conditional memory | [DeepSeekMoE](https://arxiv.org/abs/2401.06066) (2024) · [GRPO (DeepSeekMath)](https://arxiv.org/abs/2402.03300) (2024) · [DeepSeek-V3](https://arxiv.org/abs/2412.19437) (2024) · [DeepSeek-R1](https://arxiv.org/abs/2501.12948) (2025) (+3) | [X](https://x.com/deepseek_ai) · [GitHub](https://github.com/deepseek-ai) · [Web](https://www.deepseek.com/) |
+| **Edward J. Hu** | 2021–present · Microsoft Research · Mila | LoRA (Low-Rank Adaptation) & μTransfer (μP) | [LoRA](https://arxiv.org/abs/2106.09685) (2021) · [μP scaling](https://arxiv.org/abs/2203.03466) (2022) | [X](https://x.com/edwardjhu) · [GitHub](https://github.com/edwardjhu) · [Scholar](https://scholar.google.com/citations?user=2eADy_8AAAAJ) · [LinkedIn](https://www.linkedin.com/in/edwardjhu/) · [Web](https://edwardjhu.com/) |
 
 ### The Engineering Ladder
 
 The engineers and researchers who named and formalized prompting, context, harness, loop, and graph engineering.
 
-| Pioneer | Era · Affiliation | Signature breakthroughs | Honours |
-| --- | --- | --- | --- |
-| [Jason Wei](https://www.jasonwei.net/) | 2021–present · OpenAI (formerly Google Brain) | Chain-of-Thought prompting, FLAN instruction tuning & emergent abilities | — |
-| [Anthropic Engineering & Agents Team](https://www.anthropic.com/engineering) | 2024–present · Anthropic | Model Context Protocol (MCP), Building Effective Agents & Context Engineering | — |
-| [Boris Cherny](https://www.anthropic.com/engineering) | 2025–present · Anthropic (Claude Code) | Claude Code, agentic coding harnesses & loop engineering | — |
-| [Harrison Chase & LangChain Team](https://www.langchain.com/) | 2022–present · LangChain | LangChain, LangGraph & graph engineering for stateful agents | — |
+| Pioneer | Era · Affiliation | Signature breakthroughs | Landmark papers | Links |
+| --- | --- | --- | --- | --- |
+| **Jason Wei** | 2021–present · Meta · OpenAI (formerly Google Brain) | Chain-of-Thought prompting, FLAN instruction tuning & emergent abilities | [FLAN](https://arxiv.org/abs/2109.01652) (2021) · [Chain of thought](https://arxiv.org/abs/2201.11903) (2022) · [Emergent abilities](https://arxiv.org/abs/2206.07682) (2022) · [BrowseComp](https://arxiv.org/abs/2504.12516) (2025) | [X](https://x.com/_jasonwei) · [Scholar](https://scholar.google.com/citations?user=wA5TK_0AAAAJ) · [Web](https://www.jasonwei.net/) |
+| **Anthropic Engineering & Agents Team** | 2024–present · Anthropic | Model Context Protocol (MCP), Building Effective Agents & Context Engineering | [Contextual retrieval](https://www.anthropic.com/news/contextual-retrieval) (2024) · [Alignment faking](https://arxiv.org/abs/2412.14093) (2024) · [Constitutional classifiers](https://arxiv.org/abs/2501.18837) (2025) | [X](https://x.com/AnthropicAI) · [GitHub](https://github.com/anthropics) · [LinkedIn](https://www.linkedin.com/company/anthropicresearch/) · [Web](https://www.anthropic.com/engineering) |
+| **Boris Cherny** | 2025–present · Anthropic (Claude Code) | Claude Code, agentic coding harnesses & loop engineering | [Harness-engineering shelf](https://martinfowler.com/articles/harness-engineering.html) · [Loop-engineering shelf](https://addyosmani.com/blog/loop-engineering/) | [X](https://x.com/bcherny) · [GitHub](https://github.com/bcherny) · [Web](https://borischerny.com) |
+| **Harrison Chase & LangChain Team** | 2022–present · LangChain | LangChain, LangGraph & graph engineering for stateful agents | [Graph-engineering shelf](https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph) | [X](https://x.com/hwchase17) · [GitHub](https://github.com/hwchase17) · [LinkedIn](https://www.linkedin.com/company/langchain/) · [Web](https://www.langchain.com/) |
 
 ### LLM Applications & AI Engineering
 
 The creators and educators behind RAG, tool-using agents, practical AI engineering, and production systems.
 
-| Pioneer | Era · Affiliation | Signature breakthroughs | Honours |
-| --- | --- | --- | --- |
-| [Patrick Lewis](https://arxiv.org/abs/2005.11401) | 2020–present · Cohere (formerly Meta AI) | Retrieval-Augmented Generation (RAG) | — |
-| [Shunyu Yao](https://ysymyth.github.io/) | 2022–present · OpenAI (formerly Princeton) | ReAct, Tree of Thoughts, SWE-bench & τ-bench | — |
-| [Chip Huyen](https://huyenchip.com/) | 2020–present · Stanford · Claypot AI · Voltron Data | AI Engineering (O'Reilly 2025) & Designing Machine Learning Systems | — |
-| [Sebastian Raschka](https://sebastianraschka.com/) | 2015–present · Ahead of AI · Lightning AI | Build a Large Language Model (From Scratch) & Build a Reasoning Model | — |
-| [Simon Willison](https://simonwillison.net/) | 2022–present · Datasette · simonwillison.net | Prompt injection taxonomy, 'lethal trifecta' & open LLM tooling | — |
-| [Omar Khattab](https://omarkhattab.com/) | 2020–present · MIT (formerly Stanford) | ColBERT late-interaction retrieval & DSPy programmatic prompting | — |
+| Pioneer | Era · Affiliation | Signature breakthroughs | Landmark papers | Links |
+| --- | --- | --- | --- | --- |
+| **Patrick Lewis** | 2020–present · Cohere (formerly Meta AI) | Retrieval-Augmented Generation (RAG) & Dense Passage Retrieval | [RAG](https://arxiv.org/abs/2005.11401) (2020) · [DPR](https://arxiv.org/abs/2004.04906) (2020) | [X](https://x.com/PSH_Lewis) · [GitHub](https://github.com/patrick-s-h-lewis) |
+| **Shunyu Yao** | 2022–present · OpenAI (formerly Princeton) | ReAct, Tree of Thoughts, SWE-bench & τ-bench | [WebShop](https://arxiv.org/abs/2207.01206) (2022) · [ReAct](https://arxiv.org/abs/2210.03629) (2022) · [Tree of Thoughts](https://arxiv.org/abs/2305.10601) (2023) · [SWE-bench](https://arxiv.org/abs/2310.06770) (2023) (+1) | [X](https://x.com/ShunyuYao12) · [GitHub](https://github.com/ysymyth) · [Scholar](https://scholar.google.com/citations?user=qJBXk9cAAAAJ) · [Web](https://ysymyth.github.io/) |
+| **Chip Huyen** | 2020–present · Stanford · Claypot AI · Voltron Data | AI Engineering (O'Reilly 2025) & Designing Machine Learning Systems | [Huyen · AI Engineering](https://github.com/chiphuyen/aie-book) · [Huyen · Designing ML Systems](https://github.com/chiphuyen/dmls-book) | [X](https://x.com/chipro) · [GitHub](https://github.com/chiphuyen) · [LinkedIn](https://www.linkedin.com/in/chiphuyen/) · [Web](https://huyenchip.com/) |
+| **Sebastian Raschka** | 2015–present · Ahead of AI · Lightning AI | Build a Large Language Model (From Scratch) & Build a Reasoning Model | [Raschka · Build an LLM](https://github.com/rasbt/LLMs-from-scratch) · [Raschka · Build a Reasoning Model](https://github.com/rasbt/reasoning-from-scratch) · [Ahead of AI](https://magazine.sebastianraschka.com/) | [X](https://x.com/rasbt) · [GitHub](https://github.com/rasbt) · [Scholar](https://scholar.google.com/citations?user=X4RCC0IAAAAJ) · [LinkedIn](https://www.linkedin.com/in/sebastianraschka/) · [Web](https://sebastianraschka.com/) |
+| **Simon Willison** | 2022–present · Datasette · simonwillison.net | Prompt injection taxonomy, 'lethal trifecta' & open LLM tooling | [Security shelf](https://genai.owasp.org/llm-top-10/) | [X](https://x.com/simonw) · [GitHub](https://github.com/simonw) · [LinkedIn](https://www.linkedin.com/in/simonwillison/) · [Web](https://simonwillison.net/) · [Wiki](https://en.wikipedia.org/wiki/Simon_Willison) |
+| **Omar Khattab** | 2020–present · MIT (formerly Stanford) | ColBERT late-interaction retrieval, DSPy & Recursive Language Models | [ColBERT](https://arxiv.org/abs/2004.12832) (2020) · [DSPy](https://arxiv.org/abs/2310.03714) (2023) · [Recursive LMs](https://arxiv.org/abs/2512.24601) (2025) | [X](https://x.com/lateinteraction) · [GitHub](https://github.com/okhat) · [Scholar](https://scholar.google.com/citations?user=Lwr5ozgAAAAJ) · [Web](https://omarkhattab.com/) |
 
 ### Evaluation, Safety & Interpretability
 
 The pioneers of mechanistic interpretability, RLHF alignment, red-teaming, security, and rigorous evaluation.
 
-| Pioneer | Era · Affiliation | Signature breakthroughs | Honours |
-| --- | --- | --- | --- |
-| [Paul Christiano](https://en.wikipedia.org/wiki/Paul_Christiano) | 2017–present · U.S. AISI (formerly OpenAI / ARC) | Deep RL from Human Preferences (RLHF) & scalable oversight | — |
-| [Chris Olah](https://colah.github.io/) | 2015–present · Anthropic (formerly OpenAI / Google Brain) | Distill journal, Transformer Circuits, superposition & sparse autoencoders | — |
-| [Percy Liang](https://cs.stanford.edu/~pliang/) | 2016–present · Stanford University (CRFM) | SQuAD, HELM holistic evaluation, Foundation Models & Stanford CS336 | — |
-| [Hamel Husain & Shreya Shankar](https://hamel.dev/) | 2024–present · Parlance Labs · UC Berkeley | Error analysis, calibrated LLM-as-judge & practical AI evaluations | — |
-| [Nicholas Carlini](https://nicholas.carlini.com/) | 2017–present · Anthropic (formerly Google DeepMind) | Adversarial ML, training-data extraction & LLM attack evaluation | — |
+| Pioneer | Era · Affiliation | Signature breakthroughs | Landmark papers | Links |
+| --- | --- | --- | --- | --- |
+| **Paul Christiano** | 2017–present · U.S. AISI (formerly OpenAI / ARC) | Deep RL from Human Preferences (RLHF) & scalable oversight | [Deep RL from prefs](https://arxiv.org/abs/1706.03741) (2017) | [X](https://x.com/paulfchristiano) · [GitHub](https://github.com/paulfchristiano) · [Scholar](https://scholar.google.com/citations?user=B7oP0bIAAAAJ) · [Web](https://paulfchristiano.com/) · [Wiki](https://en.wikipedia.org/wiki/Paul_Christiano) |
+| **Chris Olah** | 2015–present · Anthropic (formerly OpenAI / Google Brain) | Distill journal, Transformer Circuits, superposition & sparse autoencoders | [Circuits](https://transformer-circuits.pub/2021/framework/index.html) (2021) · [Induction heads](https://arxiv.org/abs/2209.11895) (2022) · [Superposition](https://arxiv.org/abs/2209.10652) (2022) · [Towards Monosemanticity](https://transformer-circuits.pub/2023/monosemantic-features/index.html) (2023) (+3) | [X](https://x.com/ch402) · [GitHub](https://github.com/colah) · [Scholar](https://scholar.google.com/citations?user=6dskOSUAAAAJ) · [Web](https://colah.github.io/) · [Wiki](https://en.wikipedia.org/wiki/Chris_Olah) |
+| **Percy Liang** | 2016–present · Stanford University (CRFM) | SQuAD, HELM holistic evaluation, Foundation Models & Stanford CS336 | [SQuAD](https://arxiv.org/abs/1606.05250) (2016) · [HELM](https://arxiv.org/abs/2211.09110) (2022) | [X](https://x.com/percyliang) · [GitHub](https://github.com/percyliang) · [Scholar](https://scholar.google.com/citations?user=pouyVyUAAAAJ) · [Web](https://cs.stanford.edu/~pliang/) · [Wiki](https://en.wikipedia.org/wiki/Percy_Liang) |
+| **Hamel Husain & Shreya Shankar** | 2024–present · Parlance Labs · UC Berkeley | Error analysis, calibrated LLM-as-judge & practical AI evaluations | [Who validates?](https://arxiv.org/abs/2404.12272) (2024) | [X](https://x.com/HamelHusain) · [GitHub](https://github.com/hamelsmu) · [Scholar](https://scholar.google.com/citations?user=0WD1nZcAAAAJ) · [LinkedIn](https://www.linkedin.com/in/hamelhusain/) · [Web](https://hamel.dev/) |
+| **Nicholas Carlini** | 2017–present · Anthropic (formerly Google DeepMind) | Adversarial ML, training-data extraction & LLM attack evaluation | [LLM Data Extraction](https://arxiv.org/abs/2012.07805) (2020) | [GitHub](https://github.com/carlini) · [Scholar](https://scholar.google.com/citations?user=q4qDvAoAAAAJ) · [Web](https://nicholas.carlini.com/) |
 
 ### Multimodal, World Models & Frontier
 
 The researchers pushing beyond static text-only models toward omni-modal systems, diffusion LMs, world models, and automated discovery.
 
-| Pioneer | Era · Affiliation | Signature breakthroughs | Honours |
-| --- | --- | --- | --- |
-| [Alexey Dosovitskiy](https://arxiv.org/abs/2010.11929) | 2020–present · Inceptive (formerly Google Brain) | Vision Transformer (ViT) | — |
-| [Sergey Levine](https://people.eecs.berkeley.edu/~svlevine/) | 2016–present · UC Berkeley · Physical Intelligence | Deep RL (CS285), SAC, RT-2 & generalist robot foundation models (π0) | — |
-| [Lilian Weng](https://lilianweng.github.io/) | 2018–present · Thinking Machines (formerly OpenAI) | Lil'Log surveys on agents, diffusion, inference & safety | — |
+| Pioneer | Era · Affiliation | Signature breakthroughs | Landmark papers | Links |
+| --- | --- | --- | --- | --- |
+| **Alexey Dosovitskiy** | 2020–present · Inceptive (formerly Google Brain) | Vision Transformer (ViT) | [ViT](https://arxiv.org/abs/2010.11929) (2020) | [GitHub](https://github.com/dosovits) |
+| **Sergey Levine** | 2016–present · UC Berkeley · Physical Intelligence | Deep RL (CS285), SAC, RT-2 & generalist robot foundation models (π0) | [TRPO](https://arxiv.org/abs/1502.05477) (2015) · [SAC](https://arxiv.org/abs/1801.01290) (2018) · [RT-2](https://arxiv.org/abs/2307.15818) (2023) · [π0](https://arxiv.org/abs/2410.24164) (2024) | [X](https://x.com/svlevine) · [Scholar](https://scholar.google.com/citations?user=8R35rCwAAAAJ) · [Web](https://people.eecs.berkeley.edu/~svlevine/) · [Wiki](https://en.wikipedia.org/wiki/Sergey_Levine) |
+| **Lilian Weng** | 2018–present · Thinking Machines (formerly OpenAI) | Lil'Log surveys on agents, diffusion, inference & safety | [Lil'Log](https://lilianweng.github.io/) | [X](https://x.com/lilianweng) · [GitHub](https://github.com/lilianweng) · [Scholar](https://scholar.google.com/citations?user=dCa-pW8AAAAJ) · [Web](https://lilianweng.github.io/) |
 
 ## Courses
 

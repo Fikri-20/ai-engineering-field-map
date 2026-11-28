@@ -7,6 +7,16 @@ This project uses [Semantic Versioning](https://semver.org/):
 - **MINOR** (`x.Y.0`) — new topics, eras, lineages, or substantial batches of papers/resources
 - **PATCH** (`x.y.Z`) — link fixes, metadata updates, UI/CSS fixes, and wording improvements
 
+## [3.1.0] - 2026-11-28
+
+### Added
+- **Pioneer Portraits (`assets/pioneers/` & `src/pioneer_photos.json`):** Fetched, cropped, and visually verified **61 / 61 portraits** for every pioneering figure in the Atlas — rendered on Pioneers tab cards, in the Pioneer detail drawer hero, and as miniature avatars in per-domain Pioneer strips on The Map (with automatic monogram initials fallback if offline).
+- **Verified Social Media & Academic Profiles (`src/lib_pioneers.py`):** Added curated, verified links (`X`, `GitHub`, `Google Scholar`, `LinkedIn`, `Website`, `Wikipedia`) across all 61 pioneers, rendered as clickable icon pills directly on each Pioneer card and expanded in the Pioneer drawer.
+- **Direct Research Papers on Pioneer Cards (`src/lib_foundations.py` & `src/lib_pioneers.py`):**
+  - Added 6 iconic landmark papers (`turing-1950`, `rosenblatt-1958`, `bishop-mdn-1994`, `imagenet-2009`, `karpathy-show-2015`, `carlini-extract-2021`), bringing the Atlas to **717 papers**.
+  - Cross-linked every pioneer with their matching Atlas papers (54/61 pioneers now link directly to their papers on the Atlas; the remaining 7 textbook/playbook authors link directly to their Atlas books & guides).
+  - Rendered clickable research paper chips directly on each Pioneer card (clicking opens the Paper drawer & lineage) plus a `With Atlas papers` filter and paper-title search in the Pioneers tab.
+
 ## [3.0.0] - 2026-11-28
 
 ### Added

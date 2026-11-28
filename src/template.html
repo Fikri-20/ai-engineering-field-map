@@ -144,23 +144,52 @@ input.search:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .dom-base .add{color:var(--ink3)}
 .pio-strip{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:5px 8px;border-radius:8px;background:color-mix(in srgb,var(--ink) 3.5%,var(--panel));border:1px solid var(--line);font-size:11.5px}
 .pio-strip .plab{font:700 9.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-right:2px;display:inline-flex;align-items:center;gap:4px}
-.pio-chip{border:1px solid var(--line2);background:var(--raise);color:var(--ink);border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:border-color .15s,background .15s,transform .1s}
+.pio-chip{border:1px solid var(--line2);background:var(--raise);color:var(--ink);border-radius:999px;padding:2px 9px 2px 3px;font-size:11.5px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:border-color .15s,background .15s,transform .1s}
+.pio-chip.no-av{padding-left:9px}
 .pio-chip:hover{border-color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,var(--ink)) 12%,var(--raise));transform:translateY(-1px)}
+.pio-chip-av{width:18px;height:18px;border-radius:50%;object-fit:cover;object-position:center 20%;flex:0 0 auto;border:1px solid color-mix(in srgb,var(--c,var(--ink)) 40%,var(--line2));background:var(--bg)}
 .pio-chip .aw{font-size:10.5px}
 .pio-all{margin-left:auto;border:0;background:none;color:var(--ink3);font:600 11px ui-sans-serif,system-ui,sans-serif;cursor:pointer;padding:2px 5px;border-radius:5px}
 .pio-all:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent)}
-.pio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px;margin-bottom:20px}
-.pio-card{background:var(--panel);border:1px solid var(--line2);border-left:4px solid var(--c);border-radius:10px;padding:11px 13px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow);text-align:left;cursor:pointer;transition:border-color .15s,transform .14s,box-shadow .15s}
-.pio-card:hover{border-color:var(--ink3);border-left-color:var(--c);transform:translateY(-1px)}
-.pio-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(345px,1fr));gap:12px;margin-bottom:22px}
+.pio-card{background:var(--panel);border:1px solid var(--line2);border-left:4px solid var(--c);border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);text-align:left;cursor:pointer;transition:border-color .15s,transform .14s,box-shadow .15s}
+.pio-card:hover,.pio-card:focus-visible{border-color:var(--ink3);border-left-color:var(--c);transform:translateY(-1px);outline:none}
+.pio-top{display:flex;gap:11px;align-items:flex-start}
+.pio-avwrap{width:60px;height:60px;flex:0 0 60px;border-radius:12px;overflow:hidden;position:relative;border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--line2));background:color-mix(in srgb,var(--c) 14%,var(--bg));display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.pio-av{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.pio-init{font:700 18px/1 var(--serif);color:var(--ink);letter-spacing:-.02em}
+.pio-id{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pio-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .pio-head b{font:650 15.5px/1.2 var(--serif);color:var(--ink)}
-.pio-head .era{font:600 11px var(--mono);color:var(--ink3);white-space:nowrap}
-.pio-aff{font-size:11.5px;color:var(--ink3);margin-top:-2px}
+.pio-head .era{font:600 10.5px var(--mono);color:var(--ink3);white-space:nowrap}
+.pio-aff{font-size:11.5px;color:var(--ink3);line-height:1.3}
 .pio-kf{font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.35}
 .pio-bio{font-size:12px;color:var(--ink2);line-height:1.42}
-.pio-aws{display:flex;flex-wrap:wrap;gap:4px}
-.pio-aw{font:600 10.5px/1.2 var(--mono);color:var(--ink);background:color-mix(in srgb,var(--front) 22%,var(--panel));border:1px solid color-mix(in srgb,var(--front) 55%,transparent);border-radius:999px;padding:2px 8px}
-.pio-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:auto;padding-top:5px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--ink3)}
+.pio-aws{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.pio-aw{font:600 10px/1.2 var(--mono);color:var(--ink);background:color-mix(in srgb,var(--front) 22%,var(--panel));border:1px solid color-mix(in srgb,var(--front) 55%,transparent);border-radius:999px;padding:1.5px 7px}
+.pio-works{display:flex;flex-direction:column;gap:4px;padding-top:4px;border-top:1px dashed var(--line)}
+.pio-wlab{font:700 9.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);display:flex;align-items:center;gap:4px}
+.pio-wlist{display:flex;flex-wrap:wrap;gap:4px}
+.pio-pbtn{border:1px solid color-mix(in srgb,var(--c) 38%,var(--line2));background:color-mix(in srgb,var(--c) 7%,var(--raise));color:var(--ink);border-radius:6px;padding:2.5px 7px;font-size:11px;line-height:1.25;cursor:pointer;display:inline-flex;align-items:center;gap:4px;max-width:100%;transition:border-color .14s,background .14s}
+.pio-pbtn:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,var(--raise))}
+.pio-pbtn .py{font:600 10px var(--mono);color:var(--ink3)}
+.pio-pbtn.more{background:transparent;border-style:dashed;color:var(--ink3)}
+.pio-pbtn.more:hover{color:var(--ink);border-color:var(--ink3)}
+.pio-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:7px;border-top:1px solid var(--line);font-size:11px;color:var(--ink3)}
+.pio-socs{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.soc-pill{display:inline-flex;align-items:center;gap:4px;padding:2.5px 7.5px;border-radius:999px;border:1px solid var(--line2);background:var(--raise);color:var(--ink2);text-decoration:none;font-size:11px;font-weight:600;line-height:1.2;transition:border-color .14s,color .14s,background .14s,transform .1s}
+.soc-pill:hover{border-color:var(--ink);color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,var(--raise));transform:translateY(-1px)}
+.soc-ic{width:12px;height:12px;flex:0 0 auto;display:block}
+.pio-meta{font-size:11px;color:var(--ink3);white-space:nowrap;margin-left:auto}
+.pio-hero{display:flex;gap:14px;align-items:flex-start;margin:4px 0 10px}
+.pio-hero .pio-avwrap{width:84px;height:84px;flex:0 0 84px;border-radius:14px}
+.pio-hero .pio-init{font-size:26px}
+.pio-hero-info{flex:1;min-width:0}
+.pio-hero-info h2{margin:2px 0 3px}
+.pio-hero-info .qq{margin:0 0 6px}
+.pio-srow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.pio-srow .soc-pill{padding:5px 11px;font-size:12px;gap:6px}
+.pio-srow .soc-ic{width:14px;height:14px}
 .pio-sec-h{font:600 19px/1.2 var(--serif);margin:18px 0 3px;display:flex;align-items:center;gap:9px}
 .pio-sec-h small{font:400 12px ui-sans-serif,system-ui,sans-serif;color:var(--ink3)}
 .pio-sec-d{color:var(--ink2);font-size:12.5px;margin:0 0 10px;max-width:920px}
@@ -733,7 +762,12 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
   <symbol id="i-industry" viewBox="0 0 16 16"><path d="M2 12.5l4-4 3 2.5 5-6.5M10.5 4.5H14V8"/></symbol>
   <symbol id="i-product" viewBox="0 0 16 16"><path d="M8 1.8L14 5v6l-6 3.2L2 11V5z"/><path d="M2 5l6 3.2L14 5M8 8.2v6"/></symbol>
   <symbol id="i-pioneer" viewBox="0 0 16 16"><circle cx="8" cy="5.2" r="2.7"/><path d="M2.8 13.8c.7-2.6 2.7-4 5.2-4s4.5 1.4 5.2 4"/></symbol>
-  <symbol id="i-github" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path fill="currentColor" d="M12.6 1.2h2.3l-5 5.7 5.9 7.9h-4.6L7.6 10l-4.2 4.8H1.1l5.4-6.1L.8 1.2h4.7l3.3 4.4 3.8-4.4zm-.8 12.2h1.3L4.9 2.5H3.5l8.3 10.9z"/></symbol>
+  <symbol id="i-scholar" viewBox="0 0 16 16"><path fill="currentColor" d="M8 1.4L.8 5.9 8 10.4l5.9-3.7v4.4h1.3V5.9L8 1.4zM3.6 9.3v2.9c0 1.3 2 2.4 4.4 2.4s4.4-1.1 4.4-2.4V9.3L8 12 3.6 9.3z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 16 16"><path fill="currentColor" d="M13.6 1H2.4C1.6 1 1 1.6 1 2.4v11.2c0 .8.6 1.4 1.4 1.4h11.2c.8 0 1.4-.6 1.4-1.4V2.4c0-.8-.6-1.4-1.4-1.4zM5.2 12.8H3.1V6.3h2.1v6.5zM4.1 5.4c-.7 0-1.2-.5-1.2-1.2S3.4 3 4.1 3s1.2.5 1.2 1.2-.5 1.2-1.2 1.2zm8.7 7.4h-2.1V9.5c0-.8 0-1.8-1.1-1.8s-1.3.9-1.3 1.8v3.3H6.2V6.3h2v.9h.1c.3-.5 1-1.1 2-1.1 2.1 0 2.5 1.4 2.5 3.2v3.5z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.35"/><ellipse cx="8" cy="8" rx="3" ry="6.2" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M2 8h12M2.8 4.8h10.4M2.8 11.2h10.4" fill="none" stroke="currentColor" stroke-width="1.15"/></symbol>
+  <symbol id="i-wiki" viewBox="0 0 16 16"><path fill="currentColor" d="M1.1 3.2h2.2l1.8 6.4 1.8-5.1L6.4 3.2h2l1.8 6.4 2-6.4h2.1l-3.3 9.8H9.4L7.7 7.4 5.9 13H4.3L1.1 3.2z"/></symbol>
 <!--graph:icon-->
   <symbol id="i-graph" viewBox="0 0 16 16"><circle cx="3.5" cy="4.5" r="1.9"/><circle cx="12.5" cy="3.5" r="1.9"/><circle cx="8.5" cy="12.5" r="1.9"/><path d="M5.3 4.3l5.3-.6M4.6 6.1l2.9 4.7M11.7 5.2l-2.4 5.5"/></symbol>
 <!--/graph:icon-->
@@ -1021,7 +1055,7 @@ function domPioEl(id) {
   if (!list.length) return null;
   const bar = el("div", {class: "pio-strip", style: `--c:var(--${id})`},
     `<span class="plab">${ico("pioneer")}Pioneers (${list.length})</span>`
-    + list.map(p => `<button class="pio-chip" type="button" data-pio="${p.id}" title="${esc(p.known_for)}">${esc(p.name)}${p.awards.some(a => /Turing|Nobel/i.test(a)) ? '<span class="aw" title="' + esc(p.awards.join(" · ")) + '">🏆</span>' : ""}</button>`).join("")
+    + list.map(p => `<button class="pio-chip${p.photo ? "" : " no-av"}" type="button" data-pio="${p.id}" title="${esc(p.known_for)}">${p.photo ? `<img class="pio-chip-av" src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove();this.parentElement.classList.add('no-av')">` : ""}${esc(p.name)}${p.awards.some(a => /Turing|Nobel/i.test(a)) ? '<span class="aw" title="' + esc(p.awards.join(" · ")) + '">🏆</span>' : ""}</button>`).join("")
     + `<button class="pio-all" type="button" data-piocat="${id}" title="View all pioneers in this category">all →</button>`);
   bar.querySelectorAll("[data-pio]").forEach(b => b.onclick = () => nav("pioneer", b.dataset.pio));
   bar.querySelector("[data-piocat]").onclick = () => { showView("pioneers"); if (window._focusPioneerCat) window._focusPioneerCat(id); };
@@ -1343,9 +1377,65 @@ function renderFlow(root, cfg) {
 }
 
 // ---------- PIONEERS TAB ----------
+const SOC_SPEC = [
+  ["x", "X", "i-x"],
+  ["github", "GitHub", "i-github"],
+  ["scholar", "Scholar", "i-scholar"],
+  ["linkedin", "LinkedIn", "i-linkedin"],
+  ["web", "Web", "i-globe"],
+  ["wiki", "Wiki", "i-wiki"],
+];
+const pioInitials = name => {
+  const parts = name.replace(/\(.*?\)/g, "").split(/[\s&]+/).filter(w => w && !/^(and|of|the|team|co-authors|research|engineering|agents)$/i.test(w));
+  return parts.length >= 2 ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase() : name.slice(0, 2).toUpperCase();
+};
+const pioAvatarHTML = p => `<div class="pio-avwrap">${p.photo
+  ? `<img class="pio-av" src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" onerror="this.outerHTML='<span class=pio-init>${esc(pioInitials(p.name))}</span>'">`
+  : `<span class="pio-init">${esc(pioInitials(p.name))}</span>`}</div>`;
+const pioSocialLabel = (k, url, verbose) => {
+  if (!verbose) return SOC_SPEC.find(x => x[0] === k)[1];
+  if (k === "x") { const m = url.match(/x\.com\/([^/?#]+)/i); return m ? `@${m[1]}` : "X"; }
+  if (k === "github") { const m = url.match(/github\.com\/([^/?#]+)/i); return m ? `GitHub · ${m[1]}` : "GitHub"; }
+  if (k === "scholar") return "Google Scholar";
+  if (k === "linkedin") return "LinkedIn";
+  if (k === "web") return "Website";
+  if (k === "wiki") return "Wikipedia";
+  return k;
+};
+const pioSocialsHTML = (p, verbose = false) => {
+  const soc = p.socials || {};
+  const items = SOC_SPEC.filter(([k]) => soc[k]).map(([k, lab, sym]) =>
+    `<a class="soc-pill" href="${esc(soc[k])}" target="_blank" rel="noopener" title="${esc(pioSocialLabel(k, soc[k], true))} — opens in new tab"><svg class="soc-ic" aria-hidden="true"><use href="#${sym}"/></svg>${esc(pioSocialLabel(k, soc[k], verbose))}</a>`
+  );
+  if (!items.length && p.url) {
+    items.push(`<a class="soc-pill" href="${esc(p.url)}" target="_blank" rel="noopener"><svg class="soc-ic" aria-hidden="true"><use href="#i-globe"/></svg>${verbose ? "Profile &amp; biography" : "Profile"}</a>`);
+  }
+  return items.join("");
+};
+const pioWorksHTML = p => {
+  if (p.papers && p.papers.length) {
+    const top = p.papers.slice(0, 4);
+    const extra = p.papers.length - top.length;
+    return `<div class="pio-works"><div class="pio-wlab">${ico("paper")}Research papers (${p.papers.length})</div><div class="pio-wlist">${
+      top.map(k => {
+        const pp = D.papers[k];
+        return `<button class="pio-pbtn" type="button" data-paper="${k}" title="${esc(pp.t + " — " + pp.a + " (" + pp.y + ")")}">${esc(D.short[k])} <span class="py">${pp.y}</span></button>`;
+      }).join("")
+      + (extra > 0 ? `<button class="pio-pbtn more" type="button" data-pio-open="${p.id}" title="View all ${p.papers.length} papers">+${extra} more</button>` : "")
+    }</div></div>`;
+  }
+  if (p.sources && p.sources.length) {
+    return `<div class="pio-works"><div class="pio-wlab">${ico("book")}Books, courses &amp; guides (${p.sources.length})</div><div class="pio-wlist">${
+      p.sources.slice(0, 3).map(sid => `<button class="pio-pbtn" type="button" data-so="${sid}" title="${esc(S[sid].full)}">${esc(S[sid].name)}</button>`).join("")
+    }</div></div>`;
+  }
+  return "";
+};
+
 function buildPioneers() {
   const v = $("#v-pioneers");
-  let catF = "all", awOnly = false, q = "";
+  let catF = "all", awOnly = false, papOnly = false, q = "";
+  const withPapers = PIO.filter(p => p.papers && p.papers.length > 0).length;
   v.innerHTML = `<div class="bar">
       <div class="grp"><span class="lab">Category</span>
         <button class="chip on" data-pcat="all">All <span class="n">${PIO.length}</span></button>
@@ -1353,40 +1443,70 @@ function buildPioneers() {
       </div>
     </div>
     <div class="bar" style="padding:7px 12px">
-      <div class="grp"><span class="lab">Find</span><input class="search" id="pioq" placeholder="name, breakthrough, affiliation…"></div>
-      <div class="grp"><button class="chip" id="pioaw">🏆 Turing / Nobel / major awards</button></div>
+      <div class="grp"><span class="lab">Find</span><input class="search" id="pioq" placeholder="name, paper, breakthrough, affiliation…"></div>
+      <div class="grp"><button class="chip" id="pioaw">🏆 Turing / Nobel / awards</button><button class="chip" id="piopap">📄 With Atlas papers <span class="n">${withPapers}</span></button></div>
       <span class="count" id="piocnt"></span>
     </div>
-    <div class="hint">Acknowledging the researchers, authors, and engineers whose ideas built each layer of the Atlas — from Alan Turing and Claude Shannon through modern Transformers, serving systems, and agent harnesses. Click any card for their topics, landmark papers, and courses/books.</div>
+    <div class="hint">Acknowledging the researchers, authors, and engineers whose ideas built each layer of the Atlas — with portraits, verified social &amp; academic links (X, GitHub, Google Scholar, web), and clickable landmark research papers. Click any paper chip to inspect it, or click a card for full details.</div>
     <div id="piobody"></div>`;
   const draw = () => {
     const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const ok = p => (catF === "all" || p.dom === catF)
       && (!awOnly || (p.awards && p.awards.length > 0))
-      && (!words.length || words.every(w => (p.name + " " + p.role + " " + p.known_for + " " + p.bio + " " + p.awards.join(" ") + " " + p.topics.map(t => T[t] ? T[t].name : "").join(" ")).toLowerCase().includes(w)));
+      && (!papOnly || (p.papers && p.papers.length > 0))
+      && (!words.length || words.every(w => (
+        p.name + " " + p.role + " " + p.known_for + " " + p.bio + " "
+        + p.awards.join(" ") + " "
+        + p.topics.map(t => T[t] ? T[t].name : "").join(" ") + " "
+        + (p.papers || []).map(k => (D.short[k] || "") + " " + (D.papers[k] ? D.papers[k].t : "")).join(" ")
+      ).toLowerCase().includes(w)));
     const shown = PIO.filter(ok);
     $("#piocnt").textContent = `${shown.length} of ${PIO.length} pioneers`;
     v.querySelectorAll("[data-pcat]").forEach(b => b.classList.toggle("on", b.dataset.pcat === catF));
     $("#pioaw").classList.toggle("on", awOnly);
+    $("#piopap").classList.toggle("on", papOnly);
     const html = PIO_CATS.map(([cid, cnm, cdesc]) => {
       const list = shown.filter(p => p.dom === cid);
       if (!list.length) return "";
       return `<h3 class="pio-sec-h"><span class="tag" style="--c:var(--${cid})">${esc(DOM[cid].short)}</span>${esc(cnm)} <small>${list.length}</small></h3>
         <p class="pio-sec-d">${esc(cdesc)}</p>
-        <div class="pio-grid">${list.map(p => `<button class="pio-card" type="button" data-pio="${p.id}" style="--c:var(--${p.dom})">
-          <div class="pio-head"><b>${esc(p.name)}</b><span class="era">${esc(p.era)}</span></div>
-          <div class="pio-aff">${esc(p.role)}</div>
-          ${p.awards.length ? `<div class="pio-aws">${p.awards.map(a => `<span class="pio-aw">🏆 ${esc(a)}</span>`).join("")}</div>` : ""}
+        <div class="pio-grid">${list.map(p => `<div class="pio-card" role="button" tabindex="0" data-pio="${p.id}" style="--c:var(--${p.dom})">
+          <div class="pio-top">
+            ${pioAvatarHTML(p)}
+            <div class="pio-id">
+              <div class="pio-head"><b>${esc(p.name)}</b><span class="era">${esc(p.era)}</span></div>
+              <div class="pio-aff">${esc(p.role)}</div>
+              ${p.awards.length ? `<div class="pio-aws">${p.awards.map(a => `<span class="pio-aw">🏆 ${esc(a)}</span>`).join("")}</div>` : ""}
+            </div>
+          </div>
           <div class="pio-kf">${esc(p.known_for)}</div>
           <div class="pio-bio">${esc(p.bio)}</div>
-          <div class="pio-foot"><span>${p.topics.length} topic${p.topics.length === 1 ? "" : "s"}</span>${p.papers.length ? `<span>· ${p.papers.length} paper${p.papers.length === 1 ? "" : "s"}</span>` : ""}${p.sources.length ? `<span>· ${p.sources.length} source${p.sources.length === 1 ? "" : "s"}</span>` : ""}</div>
-        </button>`).join("")}</div>`;
+          ${pioWorksHTML(p)}
+          <div class="pio-foot">
+            <div class="pio-socs">${pioSocialsHTML(p, false)}</div>
+            <span class="pio-meta">${p.topics.length} topic${p.topics.length === 1 ? "" : "s"} →</span>
+          </div>
+        </div>`).join("")}</div>`;
     }).join("") || `<div class="hint">No pioneers match that filter.</div>`;
-    $("#piobody").innerHTML = html;
-    $("#piobody").querySelectorAll("[data-pio]").forEach(b => b.onclick = () => nav("pioneer", b.dataset.pio));
+    const body = $("#piobody");
+    body.innerHTML = html;
+    body.querySelectorAll(".pio-card").forEach(card => {
+      card.onclick = e => {
+        if (e.target.closest("a.soc-pill")) return;
+        const pbtn = e.target.closest("[data-paper]");
+        if (pbtn) { e.stopPropagation(); nav("paper", pbtn.dataset.paper); return; }
+        const sbtn = e.target.closest("[data-so]");
+        if (sbtn) { e.stopPropagation(); nav("source", sbtn.dataset.so); return; }
+        nav("pioneer", card.dataset.pio);
+      };
+      card.onkeydown = e => {
+        if ((e.key === "Enter" || e.key === " ") && e.target === card) { e.preventDefault(); nav("pioneer", card.dataset.pio); }
+      };
+    });
   };
   v.querySelectorAll("[data-pcat]").forEach(b => b.onclick = () => { catF = b.dataset.pcat; draw(); });
   $("#pioaw").onclick = () => { awOnly = !awOnly; draw(); };
+  $("#piopap").onclick = () => { papOnly = !papOnly; draw(); };
   $("#pioq").oninput = e => { q = e.target.value; draw(); };
   window._focusPioneerCat = cid => { catF = cid || "all"; draw(); };
   draw();
@@ -1445,12 +1565,18 @@ function renderTopic(id) {
 function renderPioneer(id) {
   const p = PIO_BY_ID[id];
   $("#din").innerHTML = `<span class="pill dot" style="--c:var(--${p.dom})">${ico("pioneer")}${esc(DOM[p.dom].name)}</span><span class="pill">${esc(p.era)}</span>${p.awards.map(a => `<span class="pill" style="--c:var(--front)">🏆 ${esc(a)}</span>`).join("")}
-    <h2>${esc(p.name)}</h2><p class="qq">${esc(p.role)}</p>
+    <div class="pio-hero" style="--c:var(--${p.dom})">
+      ${pioAvatarHTML(p)}
+      <div class="pio-hero-info">
+        <h2>${esc(p.name)}</h2>
+        <p class="qq">${esc(p.role)}</p>
+      </div>
+    </div>
+    <div class="pio-srow">${pioSocialsHTML(p, true)}</div>
     <div class="know" style="--c:var(--${p.dom})"><b>Signature breakthroughs:</b> ${esc(p.known_for)}</div>
     <div class="nowbox">${esc(p.bio)}</div>
-    ${p.url ? `<a class="open" href="${esc(p.url)}" target="_blank" rel="noopener">${ico("pioneer")}Profile &amp; biography ↗</a>` : ""}
     <h4>Topics shaped on the Atlas</h4>${relBtns(p.topics)}
-    ${p.papers.length ? `<h4>${ico("paper")}Landmark papers on the Atlas · ${p.papers.length}</h4>${p.papers.map(k => `<div class="paper core">${paperHTML(k)}</div>`).join("")}` : ""}
+    ${p.papers.length ? `<h4>${ico("paper")}Research papers on the Atlas · ${p.papers.length}</h4>${p.papers.map(k => `<div class="paper core">${paperHTML(k)}</div>`).join("")}` : ""}
     ${p.sources.length ? `<h4>${ico("book")}Books, courses &amp; guides in the Atlas</h4><div class="rel">${p.sources.map(sid => `<button style="--c:var(--${S[sid].dom})" data-so="${sid}">${esc(S[sid].full)}</button>`).join("")}</div>` : ""}`;
 }
 function renderPaper(k) {
