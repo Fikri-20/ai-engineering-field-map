@@ -2,7 +2,7 @@
 
 **A map, not a plan.** Large language models sit inside language models, inside deep learning, inside machine learning. LLM applications are built on top: the five-rung engineering ladder (prompt → context → harness → loop → graph) and thirteen segmented application pools across four horizons — the core stack (model call, RAG, agents, voice, vision/audio/3D/avatars, product/UX), autonomous agent apps (coding/app builders/SRE, computer/browser/personal OS, research & multi-agent simulations), real-world verticals (enterprise ops, healthcare/legal/education/cybersecurity, data science/bio/formal verification), and emerging 2027+ applications (robotics & XR, playable neural worlds, agentic economies, continual/ephemeral software). Evaluation, safety, governance/privacy and operations cut across everything. Each topic lists its load-bearing papers, its state in November 2026, and the exact lecture, chapter or post that teaches it. The visual version — nested map, source lens, paper timeline with lineages, course catalogue by university, the library by shelf, coverage matrix — is [index.html](index.html).
 
-> Version v3.3.0 · Checked 26 November 2026: 128 topics, 717 papers, 110 courses across 28 universities & leading AI platforms, 132 books, playbooks, guides, repo & paper tutorials (82 free to read online) and 149 videos, open courses, essays and feeds. Every arXiv id was verified against its title, and every link was fetched (a few publisher pages refuse automated checks). Regenerate with `python3 src/build_map.py`.
+> Version v3.3.1 · Checked 26 November 2026: 128 topics, 717 papers, 110 courses across 28 universities & leading AI platforms, 132 books, playbooks, guides, repo & paper tutorials (82 free to read online) and 149 videos, open courses, essays and feeds. Every arXiv id was verified against its title, and every link was fetched (a few publisher pages refuse automated checks). Regenerate with `python3 src/build_map.py`.
 
 ## How to read it
 
@@ -570,7 +570,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[fast.ai · Practical Deep Learning for Coders (Parts 1 & 2)](https://course.fast.ai/)** · Part 2 · Deep Learning Foundations to Stable Diffusion — Implement backprop and training loops from scratch
 - *Books*
   - **[Understanding DL](https://udlbook.github.io/udlbook/)** · Gradients & initialisation chapter — The maths
-  - **[Dive into DL](https://d2l.ai/)** · Automatic differentiation section — Runnable
+  - **[Dive into DL 2e](https://d2l.ai/)** · Automatic differentiation section — Runnable
   - **[Alice in a Differentiable Wonderland](https://www.sscardapane.it/alice-book/)** · Automatic differentiation chapter — Forward and reverse mode, cleanly
   - **[Raschka · ML with PyTorch](https://github.com/rasbt/machine-learning-book)** · Ch. 11–13 · a multilayer network from scratch; PyTorch mechanics — Backprop by hand, then autograd
   - **[Goodfellow · Deep Learning](https://www.deeplearningbook.org/)** · Ch. 6 · deep feedforward networks (6.5 back-propagation) — Backprop as an algorithm on a computational graph
@@ -635,7 +635,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[Patterns, Predictions, and Actions](https://mlstory.org/)** · Optimisation chapter — SGD as the working tool of prediction
   - **[Goodfellow · Deep Learning](https://www.deeplearningbook.org/)** · Ch. 7–8 · regularisation; optimisation for training deep models — Still the fullest treatment of why training is hard
   - **[Bishop & Bishop](https://www.bishopbook.com/)** · Ch. 7 · gradient descent — Optimisers and normalisation
-  - **[Dive into DL](https://d2l.ai/)** · Ch. 12 · optimisation algorithms — Each optimiser implemented and plotted
+  - **[Dive into DL 2e](https://d2l.ai/)** · Optimization (SGD through Muon) — Modern optimizers implemented and plotted
   - **[Chollet · DL with Python](https://deeplearningwithpython.io/)** · Fundamentals of machine learning chapter — Overfitting, evaluation and the universal workflow
   - **[fastai book](https://github.com/fastai/fastbook)** · Ch. 16 · the training process — Optimisers built step by step
   - **[Nielsen · NN & DL](http://neuralnetworksanddeeplearning.com/)** · Ch. 3, 5 · improving how networks learn; why deep networks are hard to train — Cross-entropy, initialisation and vanishing gradients
@@ -710,7 +710,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[Udemy · Zero To Mastery · PyTorch for Deep Learning Bootcamp](https://www.udemy.com/course/pytorch-for-deep-learning/)** · CNNs, transfer learning & ViT paper replication — Replicating a real architecture paper in PyTorch
   - **[fast.ai · Practical Deep Learning for Coders (Parts 1 & 2)](https://course.fast.ai/)** · Part 1 · top-down computer vision, tabular & NLP models — Ship real models before the theory
 - *Books*
-  - **[Dive into DL](https://d2l.ai/)** · CNN and RNN chapters — Every architecture, runnable
+  - **[Dive into DL 2e](https://d2l.ai/)** · CNN and RNN chapters — Every architecture, runnable
   - **[Alice in a Differentiable Wonderland](https://www.sscardapane.it/alice-book/)** · Convolutional and recurrent chapters — Each block as a design choice
   - **[Murphy · PML 1](https://probml.github.io/pml-book/book1.html)** · Ch. 13–15 · MLPs, CNNs, sequence models — Deep learning inside the same framework
   - **[Géron · Hands-On ML](https://github.com/ageron/handson-mlp)** · Part II · neural networks, CNNs and sequence models with PyTorch — The architectures as working code
@@ -840,6 +840,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[Bishop & Bishop](https://www.bishopbook.com/)** · Generative-model chapters — Probability-first
   - **[Murphy · PML 2](https://probml.github.io/pml-book/book2.html)** · Part IV · VAEs, autoregressive models, flows, energy-based models, diffusion, GANs — Every family in one notation
   - **[Understanding DL](https://udlbook.github.io/udlbook/)** · Ch. 14–18 · GANs, normalising flows, VAEs, diffusion — Each generative family in one chapter
+  - **[Dive into DL 2e](https://d2l.ai/)** · Diffusion Models & Flow Matching — Gaussian paths, latent diffusion & discrete diffusion with code
   - **[Principles of Diffusion Models](https://the-principles-of-diffusion-models.github.io/)** · Parts A–B · variational, score-based and flow-based views — One derivation that connects DDPM, score SDEs and flow matching
   - **[Flow Matching & Diffusion notes](https://arxiv.org/abs/2506.02070)** · The whole notes · ODEs/SDEs, flow matching, score matching, guidance — The shortest rigorous path to how current generators train
   - **[Foundations of Computer Vision](https://visionbook.mit.edu/)** · Generative-model chapters — Generation as the inverse of perception
@@ -1046,7 +1047,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[Raschka · ML with PyTorch](https://github.com/rasbt/machine-learning-book)** · Ch. 16 · Transformers — Attention, BERT and GPT in one chapter
   - **[Understanding DL](https://udlbook.github.io/udlbook/)** · Ch. 12 · Transformers — Self-attention with the clearest figures in print
   - **[Bishop & Bishop](https://www.bishopbook.com/)** · Ch. 12 · Transformers — From attention to large language models in one chapter
-  - **[Dive into DL](https://d2l.ai/)** · Ch. 11 · attention mechanisms and Transformers — Built up from attention pooling, with code
+  - **[Dive into DL 2e](https://d2l.ai/)** · Attention & Transformers (windowed, linear & circuits) — Built up from attention scoring to GPT, ViT & circuits with runnable code
   - **[Little Book of DL](https://fleuret.org/public/lbdl.pdf)** · Ch. 4.8, 5.3 · attention layers; attention models — The Transformer in four pages
   - **[Chollet · DL with Python](https://deeplearningwithpython.io/)** · Language-model and Transformer chapters — Build and sample from a small GPT in Keras
   - **[SLP3](https://web.stanford.edu/~jurafsky/slp3/)** · Transformers chapter — The academic treatment, kept current each year
@@ -1104,7 +1105,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[Hugging Face Learn · The LLM Course (Transformers, Fine-Tuning & Alignment)](https://huggingface.co/learn/llm-course/)** · Chapters 1–4 · Transformers & transfer learning — The practical Hugging Face ecosystem
 - *Books*
   - **[100-Page LM Book](https://www.thelmbook.com/)** · The whole book — The LM story compressed into one read
-  - **[Dive into DL](https://d2l.ai/)** · Ch. 15–16 · NLP pretraining and applications — word2vec to BERT, then fine-tuning
+  - **[Dive into DL 2e](https://d2l.ai/)** · Language Models · Pretrained LMs & Data — Working with pretrained LMs, scoring, and LM data curation
   - **[fastai book](https://github.com/fastai/fastbook)** · Ch. 10 · NLP deep dive — ULMFiT by its inventor
   - **[SLP3](https://web.stanford.edu/~jurafsky/slp3/)** · Masked language models chapter — BERT and fine-tuning
   - **[NLP with Transformers](https://github.com/nlp-with-transformers/notebooks)** · Ch. 1–4 · Transformer anatomy, text classification, NER — Fine-tuning an encoder end to end
@@ -1236,6 +1237,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[Stanford CME295](https://cme295.stanford.edu/syllabus/)** · L2 · LLMs (MHA/MQA/GQA, RoPE) — Model-card vocabulary
   - **[Stanford CS336](https://cs336.stanford.edu/)** · L3 · Architectures — Each variant with its ablation
 - *Books*
+  - **[Dive into DL 2e](https://d2l.ai/)** · Language Models · Latent & Sparse Attention — MLA, cross-layer KV sharing, softmax refinements & learned sparse attention
   - **[Super Study Guide](https://superstudy.guide/transformers-large-language-models/)** · Transformer variants and tricks — Position encodings, norms and attention variants on one spread each
   - **[Build a DeepSeek Model](https://www.manning.com/books/build-a-deepseek-model-from-scratch)** · Multi-Head Latent Attention (MLA) chapter — KV compression coded line by line
   - **[Smol Training Playbook](https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook)** · Architecture chapters — Ablations for each modern block choice
@@ -1375,6 +1377,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[Stanford CS336](https://cs336.stanford.edu/)** · L9 & L11 · Scaling laws; A3 — Fit your own
 - *Books*
   - **[Scaling Book](https://jax-ml.github.io/scaling-book/)** · Transformer maths chapter — With real numbers
+  - **[Dive into DL 2e](https://d2l.ai/)** · Transformers · Scaling Laws — Compute-optimal scaling laws and Transformer optimization
 - *Essays & practitioner shelves*
   - **[Brrrr · Kipply · EleutherAI](https://horace.io/brrr_intro.html)** · EleutherAI · Transformer math 101 — FLOPs, params, tokens
 - *Blogs, podcasts & trackers*
@@ -1562,6 +1565,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[DeepLearning.AI × Predibase · Reinforcement Fine-Tuning LLMs with GRPO](https://www.deeplearning.ai/courses/reinforcement-fine-tuning-llms-grpo)** · Whole course · GRPO & programmable verifiable rewards — Compact hands-on implementation of DeepSeek-R1-style RL
 - *Books*
   - **[Raschka · Build a Reasoning Model](https://github.com/rasbt/reasoning-from-scratch)** · RL chapters · training a reasoning model — RLVR written
+  - **[Dive into DL 2e](https://d2l.ai/)** · Language Models · Distillation & Reasoning — Training reasoning models and distillation in runnable notebooks
   - **[Foundations of LLMs](https://arxiv.org/abs/2501.09223)** · Reasoning chapter (added 2026) — Test-time compute and reasoning training
   - **[RLHF book](https://rlhfbook.com)** · RL with verifiable rewards and reasoning chapters — The post-R1 recipe from someone running it
   - **[Build a DeepSeek Model](https://www.manning.com/books/build-a-deepseek-model-from-scratch)** · GRPO and reasoning post-training chapters — Verifiable-reward RL wired onto your own model
@@ -1761,6 +1765,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[CMU 11-868](https://llmsystem.github.io/llmsystem2026fall/)** · GPU programming lectures — A second view
   - **[NVIDIA DLI · Deep Learning Institute (CUDA, TensorRT-LLM & Accelerated AI)](https://www.nvidia.com/en-us/training/self-paced-courses/)** · Custom GPU kernel optimization courses — Coalescing, shared memory and occupancy
 - *Books*
+  - **[Dive into DL 2e](https://d2l.ai/)** · Language Models · Decode Attention Kernels — Hardware-aware decode attention kernels
   - **[AI Systems Performance Eng.](https://github.com/cfregly/ai-performance-engineering)** · CUDA and compiler chapters — From PyTorch down to the kernel
   - **[CUDA for LLMs](https://www.manning.com/books/cuda-for-llms)** · Tiled GEMM, online softmax, FlashAttention & CUTLASS chapters — Modern LLM kernels built from first principles
   - **[GPU Programming with Triton](https://www.manning.com/books/gpu-programming-with-triton)** · Block-level Triton, FlashAttention and sparse-attention chapters — Write custom fused GPU kernels without raw CUDA C++
@@ -4865,7 +4870,7 @@ Backprop, optimisation and the architectures, from first principles to the Trans
 | ★ [Understanding Deep Learning](https://udlbook.github.io/udlbook/) · **free** | Book | Simon J. D. Prince · MIT Press, 2023 (free PDF updated 2026) | intermediate | Probability, information & loss · Statistical learning theory & double descent · Model selection, calibration & evaluation · Reinforcement learning fundamentals · Backprop & autograd · Optimisation & training stability · Deep learning theory: NTK, μP & feature learning · Core architectures: MLP, CNN, RNN, residual · Graph neural networks & geometric deep learning · Deep generative models: VAE, GAN, flows & diffusion · The Transformer | The chapter that matches the gap. |
 | [Deep Learning](https://www.deeplearningbook.org/) · **free** | Book | Goodfellow, Bengio & Courville · MIT Press, 2016 | advanced | Linear algebra, calculus & optimization · Probability, information & loss · Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual | Part I and ch. 6–8. Skip Part III. |
 | [Deep Learning: Foundations and Concepts](https://www.bishopbook.com/) · **free** | Book | Bishop & Bishop · Springer, 2024 | advanced | Probability, information & loss · Backprop & autograd · Optimisation & training stability · Graph neural networks & geometric deep learning · Deep generative models: VAE, GAN, flows & diffusion · The Transformer | Reference, not cover-to-cover. |
-| [Dive into Deep Learning](https://d2l.ai/) · **free** | Book | Zhang, Lipton, Li & Smola · Cambridge University Press, 2023 | intermediate | Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · The Transformer · Pretrain-then-finetune: BERT, GPT, T5 | The chapter you are implementing. |
+| 🆕 [Dive into Deep Learning (2nd ed.)](https://d2l.ai/) · **free** | Book | Smola (2nd ed.; 1st ed. Zhang, Lipton, Li & Smola) · 2nd ed., 2026 (free online) | intermediate | Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · Deep generative models: VAE, GAN, flows & diffusion · The Transformer · Pretrain-then-finetune: BERT, GPT, T5 · Modern block: RMSNorm, SwiGLU, GQA, MLA · Scaling laws & compute budgets · RL with verifiable rewards & reasoning · Kernels & FlashAttention | Read the Basics/Advanced chapters you are implementing, then jump into the 2nd edition's Language Models part. |
 | [The Little Book of Deep Learning](https://fleuret.org/public/lbdl.pdf) · **free** | Book | François Fleuret · self-published, 2023 | intro | Backprop & autograd · Core architectures: MLP, CNN, RNN, residual · The Transformer | Read it whole in two evenings. |
 | 🆕 [Deep Learning with Python](https://deeplearningwithpython.io/) · **free** | Book | Chollet & Watson · Manning, 3rd ed., 2025 | intro | Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · The Transformer | The chapters on the workflow and on getting more out of your models. |
 | [Deep Learning for Coders with fastai and PyTorch](https://github.com/fastai/fastbook) · **free** | Book | Howard & Gugger · O'Reilly, 2020 | intro | Backprop & autograd · Optimisation & training stability · Core architectures: MLP, CNN, RNN, residual · Pretrain-then-finetune: BERT, GPT, T5 | Ch. 4 and ch. 13–17 for the from-scratch half. |

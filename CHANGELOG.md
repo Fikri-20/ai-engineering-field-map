@@ -7,6 +7,11 @@ This project uses [Semantic Versioning](https://semver.org/):
 - **MINOR** (`x.Y.0`) — new topics, eras, lineages, or substantial batches of papers/resources
 - **PATCH** (`x.y.Z`) — link fixes, metadata updates, UI/CSS fixes, and wording improvements
 
+## [3.3.1] - 2026-11-28
+
+### Updated
+- **Dive into Deep Learning (2nd Edition, 2026):** Updated `d2l` in `src/lib_books.py` and `assets/covers/d2l.jpg` to the 2026 Second Edition (`https://d2l.ai/` by Alexander J. Smola; 1st ed. Zhang, Lipton, Li & Smola) — adding its new 2nd edition cover photo, `New 2025–26` flag, and topic coverage for Muon optimization, diffusion/flow matching, scaling laws, reasoning models, MLA/sparse attention, and decode kernels.
+
 ## [3.3.0] - 2026-11-28
 
 ### Added
