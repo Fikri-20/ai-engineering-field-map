@@ -703,6 +703,33 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
 .tl-brush span{position:absolute;top:6px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font:600 10.5px var(--mono);padding:2px 7px;border-radius:999px;white-space:nowrap}
 #tl .yr-hit,#tl .era-hit{cursor:pointer}
 #tl .yr-hit:hover,#tl .era-hit:hover{fill:var(--ink);text-decoration:underline}
+
+/* books dependency canvas */
+.bc-wrap{position:relative;height:calc(100vh - 255px);min-height:540px;background:var(--panel);border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow);overflow:hidden}
+.bc-wrap canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.bc-wrap canvas.drag{cursor:grabbing}
+.bc-wrap canvas.over{cursor:pointer}
+.bc-z{position:absolute;right:12px;bottom:12px;display:flex;gap:4px;z-index:4}
+.bc-z button{min-width:32px;height:30px;padding:0 9px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer;font-weight:600;font-size:12px;box-shadow:var(--shadow)}
+.bc-z button:hover{border-color:var(--ink)}
+.bc-leg{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:6px 11px;border-radius:9px;background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(6px);border:1px solid var(--line);font-size:11.5px;color:var(--ink2);pointer-events:none;z-index:3}
+.bc-leg span{display:inline-flex;align-items:center;gap:5px}
+.bc-leg i{display:inline-block;width:16px;height:2.5px;border-radius:2px}
+.bc-leg i.pre{background:#f59e0b}
+.bc-leg i.post{background:repeating-linear-gradient(90deg,var(--app) 0 4px,transparent 4px 7px)}
+.bc-leg i.def{background:var(--ink3);opacity:.55}
+.bc-focus{position:absolute;left:12px;bottom:12px;max-width:min(620px,calc(100% - 210px));display:none;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--raise) 95%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line2);border-left:4px solid var(--c,var(--llm));box-shadow:0 8px 24px rgba(0,0,0,.18);font-size:12.5px;z-index:4}
+.bc-focus.on{display:flex}
+.bc-focus b{font:650 14px/1.2 var(--serif);color:var(--ink)}
+.bc-focus .bfm{color:var(--ink3);font-size:11.5px}
+.bc-focus button{border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:7px;padding:4px 9px;font-size:11.5px;font-weight:600;cursor:pointer}
+.bc-focus button:hover{border-color:var(--ink)}
+.bc-focus button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bdep-list{display:flex;flex-direction:column;gap:5px}
+.bdep-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bdep-row button{border:1px solid var(--line2);border-left:3px solid var(--c);background:var(--bg);border-radius:7px;padding:3px 9px;font-size:12px;font-weight:600;cursor:pointer}
+.bdep-row button:hover{border-color:var(--ink)}
+.bdep-row span{font-size:12px;color:var(--ink2)}
 .tl-months{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:10px;margin-top:12px}
 .mcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
 .mcard-h{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:5px}
@@ -1551,6 +1578,7 @@ function nav(kind, id, replace) {
   din.querySelectorAll("[data-paper]").forEach(b => b.onclick = () => nav("paper", b.dataset.paper));
   din.querySelectorAll("[data-tl]").forEach(b => b.onclick = () => showOnTimeline(b.dataset.tl));
   din.querySelectorAll("[data-so]").forEach(b => b.onclick = () => nav("source", b.dataset.so));
+  din.querySelectorAll("[data-bcanvas]").forEach(b => b.onclick = () => showOnBookCanvas(b.dataset.bcanvas));
   din.querySelectorAll("[data-lens]").forEach(b => b.onclick = () => { showView("map"); setLens(b.dataset.lens); closeDrawer(); window.scrollTo({top: $("#lensTypes").getBoundingClientRect().top + scrollY - 10, behavior: "smooth"}); });
   $("#drawer").classList.add("on");
   $("#drawer").scrollTop = 0;
@@ -1619,6 +1647,12 @@ function renderPaper(k) {
     <h4>Lineage · what it builds on and what built on it</h4>${lins || `<span style="color:var(--ink3)">Not in a named lineage.</span>`}
     <h4>Topics that cite it</h4>${relBtns(inTopics)}`;
 }
+const BDEPS = D.book_deps || [];
+const BPRE = {}, BPOST = {};
+BDEPS.forEach(([a, b, w]) => {
+  (BPRE[b] = BPRE[b] || []).push([a, w]);
+  (BPOST[a] = BPOST[a] || []).push([b, w]);
+});
 function renderSource(id) {
   const s = S[id], ty = TYPE[s.type], cov = SRC_TOPICS[id];
   const facts = [];
@@ -1633,11 +1667,16 @@ function renderSource(id) {
   const headHTML = s.cover
     ? `<div class="src-hero"><img class="src-hero-cov" src="${esc(s.cover)}" alt="${esc(s.full)}" onerror="this.remove()"><div class="src-hero-meta">${pills}<h2>${esc(s.full)}</h2></div></div>`
     : `${pills}<h2>${esc(s.full)}</h2>`;
+  const preB = s.type === "book" ? (BPRE[id] || []) : [];
+  const postB = s.type === "book" ? (BPOST[id] || []) : [];
+  const depRows = list => `<div class="bdep-list">${list.map(([bid, why]) => `<div class="bdep-row"><button style="--c:var(--${S[bid].dom})" data-so="${bid}">${esc(S[bid].title || S[bid].name)}</button><span>${esc(why)}</span></div>`).join("")}</div>`;
   $("#din").innerHTML = `${headHTML}
     <div class="know" style="--c:var(--${s.dom})">${esc(s.what)}</div>
     ${s.stop ? `<div class="nowbox"><b>${stopHead}</b> ${esc(s.stop)}</div>` : ""}
     <dl class="facts">${facts.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
-    <a class="open" href="${esc(s.url)}" target="_blank" rel="noopener">${ico(ty.icon)}Open ↗</a>${cov.length ? `<button class="open ghost" data-lens="${id}">${ico("map")}Show on the map</button>` : ""}
+    <a class="open" href="${esc(s.url)}" target="_blank" rel="noopener">${ico(ty.icon)}Open ↗</a>${s.type === "book" ? `<button class="open ghost" data-bcanvas="${id}">${ico("graph")}Show on Books Canvas</button>` : ""}${cov.length ? `<button class="open ghost" data-lens="${id}">${ico("map")}Show on the map</button>` : ""}
+    ${preB.length ? `<h4>Read / build before this · ${preB.length}</h4>${depRows(preB)}` : ""}
+    ${postB.length ? `<h4>Unlocks next · ${postB.length}</h4>${depRows(postB)}` : ""}
     <h4>Where it sits on the map · ${cov.length} topic${cov.length === 1 ? "" : "s"} ${strip(id)}</h4>
     ${byDom.map(([d, xs]) => `<div style="margin:10px 0 5px"><span class="pill dot" style="--c:var(--${d})">${esc(DOM[d].name)}</span></div><div class="cov">${xs.map(({t, r}) => `<div class="rel"><button style="--c:var(--${d})" data-go="${t.id}">${esc(t.name)}</button></div><div>${r[3] ? `<a class="pt" href="${esc(r[3])}" target="_blank" rel="noopener" style="font-weight:600">${esc(r[1])} ↗</a>` : `<b style="font-weight:600">${esc(r[1])}</b>`} <span class="wy" style="color:var(--ink2);font-size:12.5px">— ${esc(r[2])}</span></div>`).join("")}</div>`).join("") || `<span style="color:var(--ink3)">A general reference: not tied to a single topic.</span>`}`;
 }
@@ -1799,10 +1838,15 @@ function catalogue(kind) {
       ${isCourse
         ? `<button class="stab on" data-cmode="browse">${ico("course")}Catalogue &amp; Uni Grid <i>${all.length}</i></button>
            <button class="stab" data-cmode="flow">${ico("route")}Learning flow <i>${all.length}</i></button>`
-        : `<button class="stab on" data-cmode="browse">${ico(isBook ? "book" : "grid")}${isBook ? "Shelves &amp; Paths" : "Catalogue"} <i>${all.length}</i></button>
+        : isBook
+        ? `<button class="stab on" data-cmode="browse">${ico("book")}Shelves &amp; Paths <i>${all.length}</i></button>
+           <button class="stab" data-cmode="canvas">${ico("graph")}Dependency Canvas <i>${all.length}</i></button>
+           <button class="stab" data-cmode="flow">${ico("route")}Learning flow <i>${all.length}</i></button>`
+        : `<button class="stab on" data-cmode="browse">${ico("grid")}Catalogue <i>${all.length}</i></button>
            <button class="stab" data-cmode="flow">${ico("route")}Learning flow <i>${all.length}</i></button>`}
     </div>
     <div data-cflow style="display:none"></div>
+    ${isBook ? `<div data-ccanvas style="display:none"></div>` : ""}
     <div data-cbrowse>
       ${isCourse ? `<div class="bar" style="padding:7px 12px">
         <div class="grp"><span class="lab">Category</span>
@@ -1827,16 +1871,29 @@ function catalogue(kind) {
       <div class="hint">${stripKey()}</div>
       <div data-top></div><div data-body></div>
     </div>`;
-  const flowEl = root.querySelector("[data-cflow]"), browseEl = root.querySelector("[data-cbrowse]");
+  const flowEl = root.querySelector("[data-cflow]"), browseEl = root.querySelector("[data-cbrowse]"), canvasEl = root.querySelector("[data-ccanvas]");
   const body = root.querySelector("[data-body]"), top = root.querySelector("[data-top]");
   renderFlow(flowEl, buildCatalogueFlow(kind, all));
-  root.querySelectorAll("[data-cmode]").forEach(b => b.onclick = () => {
-    mode = b.dataset.cmode;
+  let bookCanvas = null;
+  const setMode = m => {
+    mode = m;
     root.querySelectorAll("[data-cmode]").forEach(x => x.classList.toggle("on", x.dataset.cmode === mode));
     flowEl.style.display = mode === "flow" ? "" : "none";
     browseEl.style.display = mode === "browse" ? "" : "none";
+    if (canvasEl) canvasEl.style.display = mode === "canvas" ? "" : "none";
     if (mode === "browse") draw();
-  });
+    if (mode === "canvas" && isBook) {
+      if (!bookCanvas) bookCanvas = initBookCanvas(canvasEl, all);
+      bookCanvas.show();
+    }
+  };
+  root.querySelectorAll("[data-cmode]").forEach(b => b.onclick = () => setMode(b.dataset.cmode));
+  if (isBook) {
+    window._openBookCanvas = bid => {
+      setMode("canvas");
+      if (bookCanvas && bid) bookCanvas.focus(bid);
+    };
+  }
   const hay = s => (s.full + " " + s.name + " " + (s.by || "") + " " + (s.uni || "") + " " + (s.code || "") + " " + (s.fmt ? (FMT[s.fmt] || "") : "") + " " + s.what + " " + grpName(s)).toLowerCase();
   const okProv = s => !isCourse || f.prov === "all" || (f.prov === "uni" ? s.kind !== "thirdparty" : s.prov === f.prov);
   const ok = (s, skip) => okProv(s) && (!f.level.size || f.level.has(s.level)) && (!f.free || s.free) && (!f.paid || !s.free) && (!f.video || s.video) && (!f.isnew || s.isnew) && (!f.pick || s.pick)
@@ -1897,6 +1954,589 @@ function catalogue(kind) {
   });
   root.querySelector('[data-f="q"]').oninput = e => { f.q = e.target.value.trim().toLowerCase(); draw(); };
   if (mode === "browse") draw();
+}
+
+// ---------- BOOKS DEPENDENCY CANVAS ----------
+function showOnBookCanvas(bid) {
+  closeDrawer();
+  showView("books");
+  if (window._openBookCanvas) window._openBookCanvas(bid);
+}
+function initBookCanvas(container, books) {
+  const CW = 160, CH = 68, CR = 9;
+  const SHELF_ORDER = TYPE.book.groups.map(g => g.id);
+  const SHELF_NAMES = Object.fromEntries(TYPE.book.groups.map(g => [g.id, g.name]));
+  const canonIds = new Set([
+    ...D.startpath.map(x => x[1]),
+    ...(D.buildpath || []).map(x => x[1]),
+    ...books.filter(b => b.pick).map(b => b.id),
+  ]);
+  // Pull immediate prerequisites of canon picks so the canon view stays connected
+  const canonSet = new Set(canonIds);
+  BDEPS.forEach(([a, b]) => { if (canonIds.has(b) && (S[a].pick || S[a].level <= 2)) canonSet.add(a); });
+
+  const nBooksOnly = books.filter(b => (b.fmt || "book") === "book").length;
+  const nReposTuts = books.length - nBooksOnly;
+  const nFree = books.filter(b => b.free).length;
+
+  container.innerHTML = `<div class="bar">
+      <div class="grp"><span class="lab">Layout</span>
+        <button class="chip on" data-bcl="flow">Reading flow (DAG)</button>
+        <button class="chip" data-bcl="shelf">Shelf clusters</button>
+      </div>
+      <div class="grp"><span class="lab">Show</span>
+        <button class="chip on" data-bcf="all">All <span class="n">${books.length}</span></button>
+        <button class="chip" data-bcf="canon">★ Essential canon <span class="n">${canonSet.size}</span></button>
+        <button class="chip" data-bcf="books">Books only <span class="n">${nBooksOnly}</span></button>
+        <button class="chip" data-bcf="hands">Repos &amp; tutorials <span class="n">${nReposTuts}</span></button>
+        <button class="chip" data-bcf="free">Free online <span class="n">${nFree}</span></button>
+      </div>
+      <div class="grp"><span class="lab">Find</span><input class="search" id="bcq" placeholder="title, author, shelf…"></div>
+      <span class="count" id="bccnt"></span>
+    </div>
+    <div class="hint">Interactive <b>Book Dependency Canvas</b> — books render with their real covers and flow left-to-right from prerequisites to advanced builds. <b>Click a book</b> to trace its full upstream &amp; downstream dependency chain, <b>double-click</b> for its full drawer, <b>scroll</b> to zoom, <b>drag empty space</b> to pan, or <b>drag any card</b> to rearrange.</div>
+    <div class="bc-wrap" id="bcwrap">
+      <canvas id="bcv"></canvas>
+      <div class="bc-leg">
+        <span><i class="pre"></i>Read before (prerequisites)</span>
+        <span><i class="post"></i>Unlocks next</span>
+        <span><i class="def"></i>Dependency edge</span>
+      </div>
+      <div class="bc-focus" id="bcfocus"></div>
+      <div class="bc-z">
+        <button data-bcz="in" title="Zoom in">+</button>
+        <button data-bcz="out" title="Zoom out">−</button>
+        <button data-bcz="fit" title="Fit to view">Fit</button>
+        <button data-bcz="reset" title="Reset card positions">Reset</button>
+      </div>
+    </div>`;
+
+  const cv = $("#bcv"), ctx = cv.getContext("2d"), wrap = $("#bcwrap"), focusEl = $("#bcfocus");
+  const st = {W: 1100, H: 620, dpr: 1, k: 0.7, tx: 40, ty: 40, layout: "flow", filt: "all", q: "", sel: null, hov: null, hovEdge: null, dragNode: null, pan: null, dirty: false};
+  const nodes = books.map(b => ({id: b.id, s: b, x: 0, y: 0, fx: null, fy: null, col: 0, on: true}));
+  const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+  const edges = BDEPS.map(([a, b, w]) => ({a: byId[a], b: byId[b], why: w})).filter(e => e.a && e.b);
+  let visNodes = [], visEdges = [], colHeaders = [], shelfBoxes = [];
+  let ancSet = new Set(), descSet = new Set(), dirPre = new Set(), dirPost = new Set();
+
+  // Preload real book cover images asynchronously and repaint cleanly as each loads
+  const imgCache = {};
+  books.forEach(b => {
+    if (!b.cover) return;
+    const im = new Image();
+    im.onload = () => { imgCache[b.id] = im; schedule(); };
+    im.src = b.cover;
+  });
+
+  // Topological depth on full DAG (longest path from root) so reading stages stay intuitive
+  const depthOf = {};
+  const memoDepth = id => {
+    if (depthOf[id] !== undefined) return depthOf[id];
+    const pres = BPRE[id] || [];
+    depthOf[id] = pres.length ? Math.max(...pres.map(([p]) => memoDepth(p) + 1)) : 0;
+    return depthOf[id];
+  };
+  nodes.forEach(n => { n.col = memoDepth(n.id); });
+
+  const FMT_CANVAS = {book: "BOOK", playbook: "PLAY", guide: "GUIDE", repo: "REPO", paper: "PAPER", tutorial: "TUT"};
+  const domShortCol = list => {
+    const cnt = {};
+    list.forEach(n => { cnt[n.s.dom] = (cnt[n.s.dom] || 0) + 1; });
+    return Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([d]) => DOM[d].short).join(" / ");
+  };
+
+  const matchFilt = b => st.filt === "all" ? true
+    : st.filt === "canon" ? canonSet.has(b.id)
+    : st.filt === "books" ? (b.fmt || "book") === "book"
+    : st.filt === "hands" ? (b.fmt || "book") !== "book"
+    : !!b.free;
+
+  function computeLayout(preservePinned) {
+    visNodes = nodes.filter(n => { n.on = matchFilt(n.s); return n.on; });
+    const visSet = new Set(visNodes.map(n => n.id));
+    visEdges = edges.filter(e => visSet.has(e.a.id) && visSet.has(e.b.id));
+    colHeaders = [];
+    shelfBoxes = [];
+
+    if (st.layout === "flow") {
+      // Compact column indices over currently visible nodes
+      const rawCols = [...new Set(visNodes.map(n => n.col))].sort((a, b) => a - b);
+      const colMap = Object.fromEntries(rawCols.map((c, i) => [c, i]));
+      const byCol = rawCols.map(() => []);
+      visNodes.forEach(n => byCol[colMap[n.col]].push(n));
+      const colW = 248, rowH = 84;
+      byCol.forEach((list, ci) => {
+        list.sort((a, b) => {
+          const sa = SHELF_ORDER.indexOf(a.s.grp), sb = SHELF_ORDER.indexOf(b.s.grp);
+          return sa - sb || (b.s.pick - a.s.pick) || (a.s.level - b.s.level) || a.s.name.localeCompare(b.s.name);
+        });
+        const cx = ci * colW;
+        const startY = -((list.length - 1) * rowH) / 2;
+        list.forEach((n, ri) => {
+          if (!preservePinned || n.fx === null) { n.x = cx; n.y = startY + ri * rowH; }
+        });
+        colHeaders.push({x: cx, y: startY - 62, label: `Step ${ci + 1} · ${domShortCol(list)}`, n: list.length});
+      });
+    } else {
+      // Shelf clusters grid (4 columns of tidy shelf frames)
+      const groups = SHELF_ORDER.map(gid => [gid, visNodes.filter(n => n.s.grp === gid)]).filter(([, list]) => list.length);
+      const nCols = 4, padX = 24, padY = 44, innerGapX = 176, innerGapY = 80, boxGapX = 48, boxGapY = 44;
+      const colBottom = new Array(nCols).fill(0);
+      const colX0 = [];
+      const boxW = padX * 2 + innerGapX + CW;
+      for (let c = 0; c < nCols; c++) colX0.push(c * (boxW + boxGapX));
+      groups.forEach(([gid, list]) => {
+        list.sort((a, b) => a.col - b.col || (b.s.pick - a.s.pick) || a.s.name.localeCompare(b.s.name));
+        // Place in shortest column
+        let ci = 0;
+        for (let c = 1; c < nCols; c++) if (colBottom[c] < colBottom[ci]) ci = c;
+        const bx = colX0[ci], by = colBottom[ci];
+        const rows = Math.ceil(list.length / 2);
+        const bh = padY + rows * innerGapY + 12;
+        const domC = list[0].s.dom;
+        shelfBoxes.push({gid, name: SHELF_NAMES[gid] || gid, dom: domC, x: bx, y: by, w: boxW, h: bh, n: list.length});
+        list.forEach((n, idx) => {
+          const r = Math.floor(idx / 2), cc = idx % 2;
+          if (!preservePinned || n.fx === null) {
+            n.x = bx + padX + CW / 2 + cc * innerGapX;
+            n.y = by + padY + CH / 2 + r * innerGapY;
+          }
+        });
+        colBottom[ci] = by + bh + boxGapY;
+      });
+    }
+    if (st.sel && !visSet.has(st.sel.id)) selectNode(null);
+    $("#bccnt").textContent = `${visNodes.length} books · ${visEdges.length} dependencies`;
+    updateChain();
+  }
+
+  function updateChain() {
+    ancSet = new Set(); descSet = new Set(); dirPre = new Set(); dirPost = new Set();
+    if (!st.sel) { focusEl.classList.remove("on"); return; }
+    const id = st.sel.id, visSet = new Set(visNodes.map(n => n.id));
+    // Direct neighbors
+    (BPRE[id] || []).forEach(([p]) => { if (visSet.has(p)) dirPre.add(p); });
+    (BPOST[id] || []).forEach(([nx]) => { if (visSet.has(nx)) dirPost.add(nx); });
+    // Full upstream BFS
+    const q1 = [...dirPre];
+    while (q1.length) {
+      const u = q1.pop();
+      if (ancSet.has(u)) continue;
+      ancSet.add(u);
+      (BPRE[u] || []).forEach(([p]) => { if (visSet.has(p) && !ancSet.has(p)) q1.push(p); });
+    }
+    // Full downstream BFS
+    const q2 = [...dirPost];
+    while (q2.length) {
+      const u = q2.pop();
+      if (descSet.has(u)) continue;
+      descSet.add(u);
+      (BPOST[u] || []).forEach(([nx]) => { if (visSet.has(nx) && !descSet.has(nx)) q2.push(nx); });
+    }
+    const s = st.sel.s;
+    focusEl.style.setProperty("--c", `var(--${s.dom})`);
+    focusEl.classList.add("on");
+    focusEl.innerHTML = `<div style="min-width:0"><b>${esc(s.title || s.full)}</b>
+      <div class="bfm">${esc(s.by || grpName(s))} · <b>${ancSet.size}</b> prereq${ancSet.size === 1 ? "" : "s"} in chain (${dirPre.size} direct) · unlocks <b>${descSet.size}</b> (${dirPost.size} direct)</div></div>
+      <button class="pri" id="bcopen">Open book details →</button>
+      <button id="bcclear" title="Clear selection">✕</button>`;
+    $("#bcopen").onclick = () => nav("source", s.id);
+    $("#bcclear").onclick = () => selectNode(null);
+  }
+  function selectNode(n) { st.sel = n; updateChain(); schedule(); }
+
+  const sx = x => x * st.k + st.tx, sy = y => y * st.k + st.ty;
+  const wx = px => (px - st.tx) / st.k, wy = py => (py - st.ty) / st.k;
+  function fit() {
+    if (!visNodes.length) return;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    visNodes.forEach(n => {
+      x0 = Math.min(x0, n.x - CW / 2); x1 = Math.max(x1, n.x + CW / 2);
+      y0 = Math.min(y0, n.y - CH / 2 - 40); y1 = Math.max(y1, n.y + CH / 2);
+    });
+    shelfBoxes.forEach(b => { x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.w); y1 = Math.max(y1, b.y + b.h); });
+    const pad = 54;
+    const kw = (st.W - pad * 2) / Math.max(1, x1 - x0);
+    const kh = (st.H - pad * 2) / Math.max(1, y1 - y0);
+    st.k = Math.max(0.22, Math.min(1.25, Math.min(kw, kh)));
+    st.tx = st.W / 2 - (x0 + x1) / 2 * st.k;
+    st.ty = st.H / 2 - (y0 + y1) / 2 * st.k;
+    schedule();
+  }
+  function centerOn(n, minK = 0.92) {
+    if (!n || !n.on) return;
+    st.k = Math.max(st.k, minK);
+    st.tx = st.W / 2 - n.x * st.k;
+    st.ty = st.H / 2 - n.y * st.k;
+    schedule();
+  }
+  function zoomAt(px, py, k2) {
+    k2 = Math.max(0.18, Math.min(2.6, k2));
+    st.tx = px - (px - st.tx) * k2 / st.k;
+    st.ty = py - (py - st.ty) * k2 / st.k;
+    st.k = k2;
+    schedule();
+  }
+  function resize() {
+    const r = wrap.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    st.dpr = Math.min(2, window.devicePixelRatio || 1);
+    st.W = r.width; st.H = r.height;
+    cv.width = Math.round(st.W * st.dpr); cv.height = Math.round(st.H * st.dpr);
+    schedule();
+  }
+  function schedule() {
+    if (st.dirty) return;
+    st.dirty = true;
+    requestAnimationFrame(() => { st.dirty = false; draw(); });
+  }
+
+  function rrect(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+  }
+  function wrapText(c, txt, maxW, maxLines) {
+    const words = txt.split(/\s+/), lines = [];
+    let cur = "";
+    for (const w of words) {
+      const test = cur ? cur + " " + w : w;
+      if (c.measureText(test).width <= maxW) cur = test;
+      else {
+        if (cur) lines.push(cur);
+        cur = w;
+        if (lines.length === maxLines - 1) break;
+      }
+    }
+    if (cur && lines.length < maxLines) lines.push(cur);
+    const last = lines.length - 1;
+    if (last >= 0 && lines.join(" ").length < txt.length) {
+      while (lines[last].length > 3 && c.measureText(lines[last] + "…").width > maxW) lines[last] = lines[last].slice(0, -1);
+      lines[last] = lines[last].replace(/[,\-:\s]+$/, "") + "…";
+    }
+    return lines;
+  }
+
+  function draw() {
+    const c = ctx;
+    c.setTransform(st.dpr, 0, 0, st.dpr, 0, 0);
+    const bg = color("bg"), panel = color("panel"), raise = color("raise"), ink = color("ink"), ink2 = color("ink2"), ink3 = color("ink3"), line = color("line"), line2 = color("line2"), appC = color("app"), llmC = color("llm");
+    const preC = "#f59e0b";
+    c.fillStyle = panel;
+    c.fillRect(0, 0, st.W, st.H);
+
+    // Subtle whiteboard dot grid
+    const gStep = 36 * st.k;
+    if (gStep >= 14) {
+      c.fillStyle = line2;
+      c.globalAlpha = 0.45;
+      const ox = ((st.tx % gStep) + gStep) % gStep, oy = ((st.ty % gStep) + gStep) % gStep;
+      for (let gx = ox; gx < st.W; gx += gStep) for (let gy = oy; gy < st.H; gy += gStep) c.fillRect(gx, gy, 1.2, 1.2);
+      c.globalAlpha = 1;
+    }
+
+    c.save();
+    c.translate(st.tx, st.ty);
+    c.scale(st.k, st.k);
+
+    // 1. Stage column headers (Reading flow) or Shelf frames (Shelf clusters)
+    if (st.layout === "flow") {
+      colHeaders.forEach(h => {
+        c.fillStyle = bg; c.strokeStyle = line2; c.lineWidth = 1;
+        rrect(c, h.x - CW / 2, h.y - 16, CW, 28, 7);
+        c.fill(); c.stroke();
+        c.fillStyle = ink2; c.font = "700 11px ui-sans-serif,system-ui,sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+        c.fillText(`${h.label} (${h.n})`, h.x, h.y - 2);
+      });
+    } else {
+      shelfBoxes.forEach(b => {
+        const dc = color(b.dom);
+        c.fillStyle = bg; c.globalAlpha = 0.72;
+        rrect(c, b.x, b.y, b.w, b.h, 12); c.fill();
+        c.globalAlpha = 1; c.strokeStyle = line2; c.lineWidth = 1.2; c.setLineDash([5, 4]); c.stroke(); c.setLineDash([]);
+        c.fillStyle = dc; c.fillRect(b.x + 12, b.y + 13, 9, 9);
+        c.fillStyle = ink; c.font = "700 12.5px ui-sans-serif,system-ui,sans-serif"; c.textAlign = "left"; c.textBaseline = "middle";
+        c.fillText(`${b.name} · ${b.n}`, b.x + 28, b.y + 18);
+      });
+    }
+
+    const q = st.q;
+    const isMatch = n => q.length > 1 && (n.s.full + " " + (n.s.by || "") + " " + grpName(n.s) + " " + n.s.what).toLowerCase().includes(q);
+    const hasSel = !!st.sel;
+
+    // 2. Edges (background first, highlighted chain edges on top!)
+    const drawEdge = (e, mode) => {
+      const ax = e.a.x, ay = e.a.y, bx = e.b.x, by = e.b.y;
+      const forward = bx >= ax + 40;
+      const x1 = forward ? ax + CW / 2 : (bx < ax - 40 ? ax - CW / 2 : ax);
+      const y1 = forward || bx < ax - 40 ? ay : (by > ay ? ay + CH / 2 : ay - CH / 2);
+      const x2 = forward ? bx - CW / 2 : (bx < ax - 40 ? bx + CW / 2 : bx);
+      const y2 = forward || bx < ax - 40 ? by : (by > ay ? by - CH / 2 : by + CH / 2);
+      const dx = Math.abs(x2 - x1), ctrl = Math.max(36, dx * 0.45);
+      const c1x = forward ? x1 + ctrl : (bx < ax - 40 ? x1 - ctrl : x1 + 40);
+      const c1y = y1;
+      const c2x = forward ? x2 - ctrl : (bx < ax - 40 ? x2 + ctrl : x2 + 40);
+      const c2y = y2;
+
+      c.beginPath();
+      c.moveTo(x1, y1);
+      c.bezierCurveTo(c1x, c1y, c2x, c2y, x2, y2);
+      if (mode === "dim") { c.strokeStyle = line2; c.lineWidth = 0.9; c.globalAlpha = 0.22; c.setLineDash([]); }
+      else if (mode === "def") { c.strokeStyle = ink3; c.lineWidth = 1.15; c.globalAlpha = 0.34; c.setLineDash([]); }
+      else if (mode === "pre") { c.strokeStyle = preC; c.lineWidth = 2.4; c.globalAlpha = 0.95; c.setLineDash([]); }
+      else if (mode === "pre2") { c.strokeStyle = preC; c.lineWidth = 1.65; c.globalAlpha = 0.62; c.setLineDash([]); }
+      else if (mode === "post") { c.strokeStyle = appC; c.lineWidth = 2.4; c.globalAlpha = 0.95; c.setLineDash([6, 4]); }
+      else if (mode === "post2") { c.strokeStyle = appC; c.lineWidth = 1.65; c.globalAlpha = 0.62; c.setLineDash([5, 4]); }
+      c.stroke();
+      c.setLineDash([]);
+
+      // Arrowhead at target
+      if (mode !== "dim") {
+        const ang = Math.atan2(y2 - c2y, x2 - c2x), al = mode === "def" ? 6 : 8;
+        c.fillStyle = c.strokeStyle;
+        c.beginPath();
+        c.moveTo(x2, y2);
+        c.lineTo(x2 - al * Math.cos(ang - 0.38), y2 - al * Math.sin(ang - 0.38));
+        c.lineTo(x2 - al * Math.cos(ang + 0.38), y2 - al * Math.sin(ang + 0.38));
+        c.closePath();
+        c.fill();
+      }
+      c.globalAlpha = 1;
+    };
+
+    const hiEdges = [];
+    visEdges.forEach(e => {
+      if (!hasSel) {
+        if (st.hov && (e.a === st.hov || e.b === st.hov)) hiEdges.push([e, e.b === st.hov ? "pre" : "post"]);
+        else drawEdge(e, "def");
+      } else {
+        const sid = st.sel.id;
+        if (e.b.id === sid && dirPre.has(e.a.id)) hiEdges.push([e, "pre"]);
+        else if (e.a.id === sid && dirPost.has(e.b.id)) hiEdges.push([e, "post"]);
+        else if ((ancSet.has(e.a.id) && (ancSet.has(e.b.id) || e.b.id === sid))) hiEdges.push([e, "pre2"]);
+        else if (((descSet.has(e.a.id) || e.a.id === sid) && descSet.has(e.b.id))) hiEdges.push([e, "post2"]);
+        else drawEdge(e, "dim");
+      }
+    });
+    hiEdges.forEach(([e, m]) => drawEdge(e, m));
+
+    // 3. Book cards with real cover photos!
+    visNodes.forEach(n => {
+      const s = n.s, dc = color(s.dom);
+      const isSel = st.sel === n, isHov = st.hov === n;
+      const inChain = !hasSel || isSel || ancSet.has(n.id) || descSet.has(n.id);
+      const matched = isMatch(n);
+      const x = n.x - CW / 2, y = n.y - CH / 2;
+
+      c.globalAlpha = (hasSel && !inChain && !isHov) ? 0.16 : (q.length > 1 && !matched && !isSel ? 0.22 : 1);
+
+      // Card container
+      c.save();
+      if (isSel || isHov || matched) {
+        c.shadowColor = isSel ? dc : "rgba(0,0,0,.22)";
+        c.shadowBlur = isSel ? 16 : 8;
+        c.shadowOffsetY = 2;
+      }
+      c.fillStyle = raise;
+      rrect(c, x, y, CW, CH, CR);
+      c.fill();
+      c.restore();
+
+      // Left domain accent stripe + crisp border
+      c.save();
+      rrect(c, x, y, CW, CH, CR);
+      c.clip();
+      c.fillStyle = dc;
+      c.fillRect(x, y, 4.5, CH);
+      c.restore();
+
+      c.strokeStyle = isSel ? dc : (matched ? preC : (isHov ? ink : (ancSet.has(n.id) ? preC : (descSet.has(n.id) ? appC : line2))));
+      c.lineWidth = isSel || matched ? 2.2 : (isHov || (hasSel && inChain) ? 1.6 : 1);
+      rrect(c, x, y, CW, CH, CR);
+      c.stroke();
+
+      // Left cover thumbnail (40x54) or styled mini-format spine
+      const cx = x + 9, cy = y + 7, cw = 39, ch = 54;
+      const im = imgCache[n.id];
+      if (im) {
+        c.save();
+        rrect(c, cx, cy, cw, ch, 4);
+        c.clip();
+        c.drawImage(im, cx, cy, cw, ch);
+        c.restore();
+        c.strokeStyle = line2; c.lineWidth = 0.7;
+        rrect(c, cx, cy, cw, ch, 4); c.stroke();
+      } else {
+        c.fillStyle = dc; c.globalAlpha *= 0.16;
+        rrect(c, cx, cy, cw, ch, 4); c.fill();
+        c.globalAlpha = (hasSel && !inChain && !isHov) ? 0.16 : (q.length > 1 && !matched && !isSel ? 0.22 : 1);
+        c.strokeStyle = dc; c.lineWidth = 1;
+        rrect(c, cx, cy, cw, ch, 4); c.stroke();
+        c.fillStyle = ink; c.font = "700 8.5px ui-monospace,monospace"; c.textAlign = "center"; c.textBaseline = "middle";
+        const ft = FMT_CANVAS[s.fmt || "book"] || "BOOK";
+        c.fillText(ft, cx + cw / 2, cy + ch / 2 - 4);
+        c.fillStyle = ink3; c.font = "600 7.5px ui-sans-serif,system-ui,sans-serif";
+        c.fillText(s.year || "", cx + cw / 2, cy + ch / 2 + 9);
+      }
+
+      // Text column (title, author, micro-badges)
+      const tx = cx + cw + 7, tw = CW - (tx - x) - 7;
+      c.fillStyle = ink; c.font = "650 10.5px ui-sans-serif,system-ui,sans-serif"; c.textAlign = "left"; c.textBaseline = "top";
+      const lines = wrapText(c, s.title || s.full, tw, 2);
+      lines.forEach((ln, li) => c.fillText(ln, tx, y + 8 + li * 13));
+
+      c.fillStyle = ink3; c.font = "500 9px ui-sans-serif,system-ui,sans-serif";
+      const sub = (s.by || grpName(s)).split(",")[0];
+      c.fillText(wrapText(c, sub, tw, 1)[0] || "", tx, y + 36);
+
+      // Micro-badges row
+      let bx = tx, by = y + 51;
+      if (s.pick) {
+        c.fillStyle = preC; c.font = "700 9.5px ui-sans-serif,system-ui,sans-serif";
+        c.fillText("★", bx, by - 1); bx += 12;
+      }
+      if (s.free) {
+        c.fillStyle = appC; c.font = "700 8px ui-monospace,monospace";
+        c.fillText("FREE", bx, by); bx += 26;
+      }
+      // Level dots
+      for (let d = 1; d <= 3; d++) {
+        c.beginPath(); c.arc(bx + (d - 1) * 7 + 2, by + 4, 2.2, 0, Math.PI * 2);
+        c.fillStyle = d <= (s.level || 2) ? ink2 : line2;
+        c.fill();
+      }
+      c.globalAlpha = 1;
+    });
+
+    c.restore();
+  }
+
+  function hitNode(px, py) {
+    const x = wx(px), y = wy(py);
+    for (let i = visNodes.length - 1; i >= 0; i--) {
+      const n = visNodes[i];
+      if (x >= n.x - CW / 2 && x <= n.x + CW / 2 && y >= n.y - CH / 2 && y <= n.y + CH / 2) return n;
+    }
+    return null;
+  }
+
+  const posOf = e => { const r = cv.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; };
+  let downAt = null, moved = false;
+
+  cv.addEventListener("pointerdown", e => {
+    if (e.button !== 0) return;
+    cv.setPointerCapture(e.pointerId);
+    const p = posOf(e), hit = hitNode(p.x, p.y);
+    downAt = p; moved = false;
+    if (hit) st.dragNode = {n: hit, dx: wx(p.x) - hit.x, dy: wy(p.y) - hit.y};
+    else { st.pan = {sx: p.x, sy: p.y, tx: st.tx, ty: st.ty}; cv.classList.add("drag"); }
+  });
+  cv.addEventListener("pointermove", e => {
+    const p = posOf(e);
+    if (st.dragNode) {
+      if (Math.hypot(p.x - downAt.x, p.y - downAt.y) > 4) moved = true;
+      if (moved) {
+        st.dragNode.n.x = st.dragNode.n.fx = wx(p.x) - st.dragNode.dx;
+        st.dragNode.n.y = st.dragNode.n.fy = wy(p.y) - st.dragNode.dy;
+        hideTip();
+        schedule();
+      }
+      return;
+    }
+    if (st.pan) {
+      if (Math.hypot(p.x - downAt.x, p.y - downAt.y) > 4) moved = true;
+      st.tx = st.pan.tx + (p.x - st.pan.sx);
+      st.ty = st.pan.ty + (p.y - st.pan.sy);
+      hideTip();
+      schedule();
+      return;
+    }
+    const hit = hitNode(p.x, p.y);
+    cv.classList.toggle("over", !!hit);
+    if (hit !== st.hov) { st.hov = hit; schedule(); }
+    if (hit) {
+      const s = hit.s;
+      const preN = (BPRE[s.id] || []).length, postN = (BPOST[s.id] || []).length;
+      let whyLine = "";
+      if (st.sel && st.sel !== hit) {
+        const dp = (BPRE[st.sel.id] || []).find(([a]) => a === s.id);
+        const dn = (BPOST[st.sel.id] || []).find(([b]) => b === s.id);
+        if (dp) whyLine = `<br><span style="color:#f5b800">→ Leads to selected: ${esc(dp[1])}</span>`;
+        else if (dn) whyLine = `<br><span style="color:#5eead4">→ Unlocked by selected: ${esc(dn[1])}</span>`;
+      }
+      showTip(e, `<b>${esc(s.title || s.full)}</b><br>${esc(s.by || "")} · ${esc(grpName(s))}${s.free ? " · FREE" : ""}<br><i>${preN} prereq${preN === 1 ? "" : "s"} · unlocks ${postN} · click to trace · double-click to open</i>${whyLine}`);
+    } else hideTip();
+  });
+  const endDrag = e => {
+    const p = posOf(e);
+    if (!moved && downAt) {
+      const hit = hitNode(p.x, p.y);
+      selectNode(hit === st.sel ? null : hit);
+    }
+    st.dragNode = null; st.pan = null; downAt = null;
+    cv.classList.remove("drag");
+  };
+  cv.addEventListener("pointerup", endDrag);
+  cv.addEventListener("pointercancel", () => { st.dragNode = null; st.pan = null; cv.classList.remove("drag"); });
+  cv.addEventListener("mouseleave", () => { if (st.hov) { st.hov = null; schedule(); } hideTip(); });
+  cv.addEventListener("dblclick", e => {
+    const p = posOf(e), hit = hitNode(p.x, p.y);
+    if (hit) nav("source", hit.id);
+    else fit();
+  });
+  cv.addEventListener("wheel", e => {
+    e.preventDefault();
+    const p = posOf(e);
+    zoomAt(p.x, p.y, st.k * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018)));
+  }, {passive: false});
+
+  // Wire controls
+  container.querySelectorAll("[data-bcl]").forEach(b => b.onclick = () => {
+    st.layout = b.dataset.bcl;
+    container.querySelectorAll("[data-bcl]").forEach(x => x.classList.toggle("on", x.dataset.bcl === st.layout));
+    nodes.forEach(n => { n.fx = n.fy = null; });
+    computeLayout(false);
+    fit();
+  });
+  container.querySelectorAll("[data-bcf]").forEach(b => b.onclick = () => {
+    st.filt = b.dataset.bcf;
+    container.querySelectorAll("[data-bcf]").forEach(x => x.classList.toggle("on", x.dataset.bcf === st.filt));
+    computeLayout(false);
+    fit();
+  });
+  container.querySelectorAll("[data-bcz]").forEach(b => b.onclick = () => {
+    const z = b.dataset.bcz;
+    if (z === "fit") fit();
+    else if (z === "reset") { nodes.forEach(n => { n.fx = n.fy = null; }); computeLayout(false); fit(); }
+    else zoomAt(st.W / 2, st.H / 2, st.k * (z === "in" ? 1.35 : 1 / 1.35));
+  });
+  const qEl = $("#bcq");
+  qEl.oninput = e => { st.q = e.target.value.trim().toLowerCase(); schedule(); };
+  qEl.onkeydown = e => {
+    if (e.key === "Enter" && st.q.length > 1) {
+      const m = visNodes.find(n => (n.s.full + " " + (n.s.by || "") + " " + grpName(n.s)).toLowerCase().includes(st.q));
+      if (m) { selectNode(m); centerOn(m, 1.0); }
+    }
+  };
+  window.addEventListener("resize", () => { if (container.style.display !== "none" && $("#v-books").classList.contains("on")) resize(); });
+  new MutationObserver(() => { if (container.style.display !== "none") schedule(); }).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+
+  computeLayout(false);
+  return {
+    show() { requestAnimationFrame(() => { resize(); fit(); }); },
+    focus(bid) {
+      if (st.filt !== "all" && !byId[bid]?.on) {
+        st.filt = "all";
+        container.querySelectorAll("[data-bcf]").forEach(x => x.classList.toggle("on", x.dataset.bcf === "all"));
+        computeLayout(false);
+      }
+      requestAnimationFrame(() => {
+        resize();
+        const n = byId[bid];
+        if (n) { selectNode(n); centerOn(n, 1.05); }
+      });
+    },
+  };
 }
 
 // ---------- PAPERS: analytics + learning flow + zoomable/monthly timeline + list ----------

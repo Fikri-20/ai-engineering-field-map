@@ -40,6 +40,7 @@ import lib_apps  # noqa: E402
 import lib_apps_v7  # noqa: E402
 import lib_foundations  # noqa: E402
 import lib_pioneers  # noqa: E402
+import lib_book_deps  # noqa: E402
 
 # ---- v3 Atlas: authoritative domain bases + expanded ML/DL/LM foundations -----
 for _d in m.DOMAINS:
@@ -311,6 +312,47 @@ for _p in lib_pioneers.PIONEERS:
 if _pio_bad:
     sys.exit("\n".join(_pio_bad))
 
+# ---- book dependency DAG validation ------------------------------------------
+_book_ids = {s["id"] for s in sources if s["type"] == "book"}
+_bdep_bad = []
+_bdep_seen = set()
+_adj = {bid: [] for bid in _book_ids}
+_indeg = {bid: 0 for bid in _book_ids}
+for _a, _b, _why in lib_book_deps.BOOK_DEPS:
+    if _a not in _book_ids:
+        _bdep_bad.append(f"book_deps: unknown prereq book {_a}")
+        continue
+    if _b not in _book_ids:
+        _bdep_bad.append(f"book_deps: unknown target book {_b}")
+        continue
+    if _a == _b:
+        _bdep_bad.append(f"book_deps: self-loop on {_a}")
+        continue
+    if (_a, _b) in _bdep_seen:
+        _bdep_bad.append(f"book_deps: duplicate edge {_a} -> {_b}")
+        continue
+    _bdep_seen.add((_a, _b))
+    _adj[_a].append(_b)
+    _indeg[_b] += 1
+# Cycle check (Kahn's topological sort)
+_q = [bid for bid, d in _indeg.items() if d == 0]
+_vis = 0
+while _q:
+    _u = _q.pop()
+    _vis += 1
+    for _v in _adj[_u]:
+        _indeg[_v] -= 1
+        if _indeg[_v] == 0:
+            _q.append(_v)
+if _vis != len(_book_ids):
+    _cyc = sorted(bid for bid, d in _indeg.items() if d > 0)
+    _bdep_bad.append(f"book_deps: cycle detected involving {_cyc}")
+_orphan_books = sorted(bid for bid in _book_ids if not _adj[bid] and not any(_b == bid for _, _b, _ in lib_book_deps.BOOK_DEPS))
+if _orphan_books:
+    _bdep_bad.append(f"book_deps: disconnected books {_orphan_books}")
+if _bdep_bad:
+    sys.exit("\n".join(_bdep_bad))
+
 data = dict(
     version=f"v{VERSION}",
     updated=m.UPDATED,
@@ -320,6 +362,7 @@ data = dict(
     startpath=[list(x) for x in lib_books.START_PATH],
     buildpath=[list(x) for x in lib_books.BUILD_PATH],
     book_formats=[list(x) for x in lib_books.FORMATS],
+    book_deps=[list(x) for x in lib_book_deps.BOOK_DEPS],
     topics=topics,
     papers=papers,
     home={k: [v[0], v[1]] for k, v in home.items()},

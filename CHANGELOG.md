@@ -7,6 +7,16 @@ This project uses [Semantic Versioning](https://semver.org/):
 - **MINOR** (`x.Y.0`) — new topics, eras, lineages, or substantial batches of papers/resources
 - **PATCH** (`x.y.Z`) — link fixes, metadata updates, UI/CSS fixes, and wording improvements
 
+## [3.3.0] - 2026-11-28
+
+### Added
+- **Books Dependency Canvas (`src/lib_book_deps.py` & `src/template.html`):**
+  - Added an interactive pan-and-zoom **Dependency Canvas** tab inside **Books & Tutorials**, rendering all **132 books, playbooks, repos & tutorials** with their **real book cover thumbnails** connected by **191 curated, acyclic prerequisite/progression dependencies**.
+  - **Two Canvas Layouts:** **Reading flow (DAG)** (topological prerequisite stages left-to-right) and **Shelf clusters** (14 labeled shelf frames showing cross-shelf bridges).
+  - **Dependency Chain Tracing:** Click any book card to light up its complete upstream **Read before** prerequisite chain (solid amber) and downstream **Unlocks next** progression chain (dashed emerald), with curated reasons on hover and a floating focus bar. Double-click any card to open its full book drawer, drag cards to rearrange, or filter by `★ Essential canon`, `Books only`, `Repos & tutorials`, `Free online`, or search.
+- **Book Drawer Dependencies & Canvas Jump:** Every Book drawer now lists **Read / build before this** and **Unlocks next** clickable books plus a **Show on Books Canvas** button.
+- **Build-Time DAG Validation (`src/build_map.py`):** Validates every book dependency edge for existence, no self-loops, no duplicates, strict acyclicity (Kahn's topological sort), and full 132-book coverage.
+
 ## [3.2.0] - 2026-11-28
 
 ### Added
