@@ -101,7 +101,7 @@ EXISTING_UPDATES = {
 STAGE_TOPIC_ORDER = {
     "ml": [
         "linalg", "mlmath", "slt", "generalise",
-        "linmodels", "kernels", "mlmodels", "features",
+        "linmodels", "kernelmethods", "mlmodels", "features",
         "clustering", "dimred", "bayesml",
         "rlbasics", "bandits", "causal", "timeseries",
     ],
@@ -150,7 +150,7 @@ NEW_TOPICS = [
         ],
     ),
     topic(
-        id="kernels", dom="ml", stage="sup", name="Kernel methods, SVMs & Gaussian processes", tier="working",
+        id="kernelmethods", dom="ml", stage="sup", name="Kernel methods, SVMs & Gaussian processes", tier="working",
         q="How do you learn nonlinear decision boundaries and calibrated uncertainty in infinite-dimensional feature spaces?",
         know="You can explain the kernel trick, max-margin SVMs, RKHS, and Gaussian process posterior mean and variance.",
         pre=["linmodels", "slt"],
@@ -220,7 +220,7 @@ NEW_TOPICS = [
         id="bandits", dom="ml", stage="seq", name="Bandits, exploration & Bayesian optimization", tier="working",
         q="How do you balance exploring unknown options with exploiting the best one found so far?",
         know="You can implement ε-greedy, UCB, Thompson sampling, and contextual bandits, and use Gaussian-process Bayesian optimization for expensive black-box tuning.",
-        pre=["mlmath", "kernels"],
+        pre=["mlmath", "kernelmethods"],
         core=["ucb-2002", "linucb-2010"],
         more=["bayesopt-2012"],
         res=[
@@ -375,10 +375,10 @@ FOUNDATION_PAPERS = [
      "Nelder & Wedderburn", 1972, None, "https://doi.org/10.2307/2344614",
      "Unified linear, logistic, and Poisson regression via exponential-family distributions and link functions."),
     # Kernels & GPs
-    ("gpml-2006", "kernels", "core", "Gaussian Processes for Machine Learning",
+    ("gpml-2006", "kernelmethods", "core", "Gaussian Processes for Machine Learning",
      "Rasmussen & Williams", 2006, None, "https://gaussianprocess.org/gpml/",
      "The canonical reference for nonparametric Bayesian regression and kernel-based uncertainty estimation."),
-    ("kernel-pca-1998", "kernels", "more", "Nonlinear Component Analysis as a Kernel Eigenvalue Problem",
+    ("kernel-pca-1998", "kernelmethods", "more", "Nonlinear Component Analysis as a Kernel Eigenvalue Problem",
      "Schölkopf, Smola & Müller", 1998, 7, "https://doi.org/10.1162/089976698300017467",
      "Extended PCA into nonlinear reproducing kernel Hilbert spaces via the kernel trick."),
     # Trees & Tabular ML (extra classic + 2025 frontier on existing mlmodels)

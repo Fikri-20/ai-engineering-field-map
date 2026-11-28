@@ -7,6 +7,17 @@ This project uses [Semantic Versioning](https://semver.org/):
 - **MINOR** (`x.Y.0`) — new topics, eras, lineages, or substantial batches of papers/resources
 - **PATCH** (`x.y.Z`) — link fixes, metadata updates, UI/CSS fixes, and wording improvements
 
+## [3.2.0] - 2026-11-28
+
+### Added
+- **Interactive Viewport-Zoom Timeline (`src/template.html`):**
+  - True horizontal viewport window zoom up to **24×** with **pinned left lane labels** (lane headers stay permanently visible while zoomed and panning).
+  - **Six ways to zoom & inspect crowded regions:** drag-to-zoom selection box right on the timeline (brush zoom at `1×` or `Shift+drag` anytime), drag-to-pan when zoomed in, interactive **Overview Minimap Scrubber** with draggable viewport & resize handles, **Ctrl/⌘+scroll & trackpad pinch** zoom centered on the cursor, **double-click** to zoom 2.2× at the cursor, clickable **Era headers** (`Statistical ML`, `Deep learning`, `Transformers`, etc.), quick range jumps (`1948–2016`, `2017–21`, `2022–24`), zoom slider + presets (`Fit · 2× · 4× · 8× · 16×`), and **⌖ Fit lineage** button.
+  - **Dynamic Axis & Label Uncrowding:** Expanded pre-2010 baseline width (`14%` → `15.5%`), dynamic decade/year/month sub-ticks as you zoom in, and collision-free lineage labels with dashed leader lines when stacked.
+
+### Fixed
+- **Duplicate `kernels` Topic ID (`src/lib_foundations.py`, `src/lib_pioneers.py`, `src/build_map.py`):** Renamed ML *Kernel methods, SVMs & Gaussian processes* to `kernelmethods` (distinct from LLM *Kernels & FlashAttention* `kernels`) and added a build-time duplicate topic ID guard — fixing `SVM`, `Gaussian Processes`, and `Kernel PCA` so they sit properly in the **Machine learning** lane on the timeline instead of spiking down into **LLM · inference & internals**.
+
 ## [3.1.0] - 2026-11-28
 
 ### Added

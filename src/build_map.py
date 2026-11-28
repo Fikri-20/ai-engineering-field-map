@@ -87,10 +87,14 @@ lib_books.BOOKS += lib_apps.BOOKS
 lib_courses.COURSES += lib_apps.COURSES
 
 topics = m.TOPICS
-by_id = {t["id"]: t for t in topics}
+by_id = {}
+errors = []
+for _t in topics:
+    if _t["id"] in by_id:
+        errors.append(f"duplicate topic id: {_t['id']}")
+    by_id[_t["id"]] = _t
 dom_by_id = {d["id"]: d for d in m.DOMAINS}
 DOM_ORDER = ["ml", "dl", "lm", "llm", "ladder", "app", "x", "front"]
-errors = []
 
 # ---- papers: carried over + v3 + v4 ------------------------------------------
 papers = json.loads((HERE / "papers.json").read_text())

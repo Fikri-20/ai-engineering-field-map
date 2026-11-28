@@ -2,7 +2,7 @@
 
 **A map, not a plan.** Large language models sit inside language models, inside deep learning, inside machine learning. LLM applications are built on top: the five-rung engineering ladder (prompt → context → harness → loop → graph) and thirteen segmented application pools across four horizons — the core stack (model call, RAG, agents, voice, vision/audio/3D/avatars, product/UX), autonomous agent apps (coding/app builders/SRE, computer/browser/personal OS, research & multi-agent simulations), real-world verticals (enterprise ops, healthcare/legal/education/cybersecurity, data science/bio/formal verification), and emerging 2027+ applications (robotics & XR, playable neural worlds, agentic economies, continual/ephemeral software). Evaluation, safety, governance/privacy and operations cut across everything. Each topic lists its load-bearing papers, its state in November 2026, and the exact lecture, chapter or post that teaches it. The visual version — nested map, source lens, paper timeline with lineages, course catalogue by university, the library by shelf, coverage matrix — is [index.html](index.html).
 
-> Version v3.1.0 · Checked 26 November 2026: 128 topics, 717 papers, 110 courses across 28 universities & leading AI platforms, 132 books, playbooks, guides, repo & paper tutorials (82 free to read online) and 149 videos, open courses, essays and feeds. Every arXiv id was verified against its title, and every link was fetched (a few publisher pages refuse automated checks). Regenerate with `python3 src/build_map.py`.
+> Version v3.2.0 · Checked 26 November 2026: 128 topics, 717 papers, 110 courses across 28 universities & leading AI platforms, 132 books, playbooks, guides, repo & paper tutorials (82 free to read online) and 149 videos, open courses, essays and feeds. Every arXiv id was verified against its title, and every link was fetched (a few publisher pages refuse automated checks). Regenerate with `python3 src/build_map.py`.
 
 ## How to read it
 
@@ -181,7 +181,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 **You have it when** you can explain ERM, bias–variance, VC dimension / Rademacher complexity, L1/L2 regularization, and why overparameterized models exhibit double descent.  
 **Now (Nov 2026).** Classical bias–variance governs small tabular models; implicit regularization, benign overfitting, and double descent explain why huge neural nets generalize.  
 **Needs.** Probability, information & loss · Linear algebra, calculus & optimization  
-**Unlocks.** Kernels & FlashAttention · Deep learning theory: NTK, μP & feature learning  
+**Unlocks.** Kernel methods, SVMs & Gaussian processes · Deep learning theory: NTK, μP & feature learning  
 
 **Papers.**
 
@@ -255,7 +255,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 **Question.** How far do linear hypotheses, link functions, and shrinkage penalties take you?  
 **You have it when** you can derive OLS, Ridge, Lasso, logistic regression, and softmax GLMs — and diagnose collinearity and feature scaling.  
 **Needs.** Linear algebra, calculus & optimization · Probability, information & loss  
-**Unlocks.** Kernels & FlashAttention · Causal inference, DAGs & counterfactuals · Time series, state spaces & forecasting  
+**Unlocks.** Kernel methods, SVMs & Gaussian processes · Causal inference, DAGs & counterfactuals · Time series, state spaces & forecasting  
 
 **Papers.**
 
@@ -475,7 +475,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 
 **Question.** How do you balance exploring unknown options with exploiting the best one found so far?  
 **You have it when** you can implement ε-greedy, UCB, Thompson sampling, and contextual bandits, and use Gaussian-process Bayesian optimization for expensive black-box tuning.  
-**Needs.** Probability, information & loss · Kernels & FlashAttention  
+**Needs.** Probability, information & loss · Kernel methods, SVMs & Gaussian processes  
 
 **Papers.**
 
@@ -1744,18 +1744,15 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 **You have it when** you can explain tiling and the online softmax, and write a fused kernel in Triton.  
 **Now (Nov 2026).** FlashAttention-4 (Mar 2026) co-designs asymmetric pipelines and software-emulated exponentials for Blackwell tensor memory, while TileLang and CuTe DSLs are replacing hand-written CUDA.  
 **Needs.** GPU performance & the roofline  
-**Unlocks.** Bandits, exploration & Bayesian optimization  
 
 **Papers.**
 
 - ★ [FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/abs/2205.14135) — Dao, Fu, Ermon, Rudra & Ré (2022). Attention as an IO problem; tiling and SRAM.
 - ★ [FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling](https://arxiv.org/abs/2603.05451) — Zadouri, Hoehnerbach, Shah et al. (2026). Co-designs attention for Blackwell B200/GB200 asymmetric tensor-core vs exponential throughput in CuTe-DSL, reaching >1.6 PFLOP/s.
-- ★ [Gaussian Processes for Machine Learning](https://gaussianprocess.org/gpml/) — Rasmussen & Williams (2006). The canonical reference for nonparametric Bayesian regression and kernel-based uncertainty estimation.
 - [FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning](https://arxiv.org/abs/2307.08691) — Dao (2023). The second iteration; the kernel you actually write in CS336 A2.
 - [FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision](https://arxiv.org/abs/2407.08608) — Shah et al. (2024). FlashAttention on Hopper: asynchrony and FP8.
 - [Triton: An Intermediate Language and Compiler for Tiled Neural Network Computations](https://dl.acm.org/doi/10.1145/3315508.3329973) — Tillet, Kung & Cox (2019). The language most custom GPU kernels are now written in.
 - [Block Sparse Flash Attention](https://arxiv.org/abs/2512.07011) — Ohayon et al. (2025). Hardware-friendly block-sparse FlashAttention kernels that turn dynamic long-context sparsity into real wall-clock speedups.
-- [Nonlinear Component Analysis as a Kernel Eigenvalue Problem](https://doi.org/10.1162/089976698300017467) — Schölkopf, Smola & Müller (1998). Extended PCA into nonlinear reproducing kernel Hilbert spaces via the kernel trick.
 
 **Where it is taught.**
 
