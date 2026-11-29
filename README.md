@@ -4,11 +4,11 @@
 >
 > *This work is dedicated as beneficial knowledge (**ʿIlm Yuntafaʿu Bihi**) in memory of **Amal Abdelrazek (أمل عبدالرازق)**. If you find it helpful, please keep her in your prayers.*
 
-[![Version](https://img.shields.io/badge/version-v4.0.0-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
+[![Version](https://img.shields.io/badge/version-v4.1.0-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
 [![Live Atlas](https://img.shields.io/badge/live_atlas-GitHub_Pages-1baf7a)](https://fikri-20.github.io/ai-engineering-field-map/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-5b6472)](LICENSE)
 
-An interactive, self-contained **atlas** of modern AI engineering — mapping **128 topics** anchored in canonical textbooks and landmark papers, **717 papers** across **16 lineages**, **61 pioneers** (with portraits, verified social links & clickable research papers), and **391 curated resources** (with **74 real book covers**) in one searchable, offline-ready page.
+An interactive, self-contained **atlas** of modern AI engineering — mapping **128 topics** anchored in canonical textbooks and landmark papers, **717 papers** across **16 lineages**, **61 pioneers** (with portraits, verified social links & clickable research papers), and **394 curated resources** (with **74 real book covers**) in one searchable, offline-ready page.
 
 **[Open the Live Interactive Atlas](https://fikri-20.github.io/ai-engineering-field-map/)** · **[Read as Markdown (`RESOURCE-MAP.md`)](RESOURCE-MAP.md)** · **[Releases & Changelog](CHANGELOG.md)**
 
@@ -33,13 +33,13 @@ Cross-cutting: Evaluation · Safety & Security · Governance & Privacy · Operat
 
 | Tab | What You Get |
 | --- | --- |
-| **Chronicle** | Interactive **1948–2026** editorial timeline — yearly through 2023 and segmented **month by month across 2024–2026** — with an interactive **8-domain color legend** (hover to trace, click to filter), per-month milestone markers, period scrubber/playback, and 1-click month zoom into the Papers Timeline. |
+| **History** | Interactive **1948–2026** AI history timeline — yearly through 2023 and segmented **month by month across 2024–2026** — with an interactive **8-domain color legend** (hover to trace, click to filter), per-month milestone markers, period scrubber/playback, and 1-click month zoom into the Papers Timeline. |
 | **The Map** | All **128 topics** arranged in nested domains with authoritative textbook/paper taxonomy bases, sub-stages across ML, DL, LM & LLMs, prerequisite/unlock dependency arrows, per-category **Pioneers** strips, a "What changed in 2026" snapshot, and a **source lens**. |
 | **Graph** | Interactive pan-and-zoom prerequisite dependency graph across all 128 topics. |
-| **Papers** | **717 papers** on a zoomable interactive timeline with **16 paper lineages** (Statistical ML, Vision & SSL, Transformers, Reasoning, Context, Agents, Efficiency, Diffusion, Interpretability, World Models, and more), plus category breakdowns and a sortable reading list. |
+| **Papers** | **717 papers** on a zoomable interactive timeline with **16 paper lineages** (Statistical ML, Vision & SSL, Transformers, Reasoning, Context, Agents, Efficiency, Diffusion, Interpretability, World Models, and more), **Top AI Labs & Top Universities** source filters (Google / DeepMind, OpenAI, Anthropic, Meta, Stanford, UC Berkeley, MIT, CMU, Princeton, etc.), category breakdowns, and a sortable reading list. |
 | **Pioneers** | **61 pioneering researchers, authors, and engineers** across every domain of the Atlas — with verified portraits, social & academic links (X, GitHub, Google Scholar, LinkedIn, website, Wikipedia), Turing/Nobel honours, and clickable landmark research papers right on every card. |
 | **Courses** | **110 courses** across **28 universities** and leading AI platforms, with a university coverage heatmap, video indicators, and "where to stop" guidance. |
-| **Books & Tutorials** | **132 books, playbooks, guides, repo tutorials, and paper walkthroughs** (**82 free online**, **74 real book cover photos**) across 11 bookshelves, plus an interactive **Dependency Canvas** mapping **191 book-to-book prerequisites**. |
+| **Books & Tutorials** | **135 books, playbooks, guides, repo tutorials, and paper walkthroughs** (**82 free online**, **74 real book cover photos**) across 4 views: **Shelves & Paths**, **Philosophy & Lenses** (7-stage **Intuition · Rigor · Applications** triad), an upgraded **Dependency Canvas** (200 prerequisites, live minimap, floating dock & lens presets), and **Learning flow**. |
 | **Guides & Feeds** | **149 videos, visual explainers, open courses, essays, blogs, and trackers**. |
 | **Coverage** | Source × topic coverage matrix to compare resources side by side. |
 
@@ -109,8 +109,8 @@ All content is authored in Python modules under `src/` and compiled into `index.
 
 ## Versioning & Releases
 
-This project follows [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`):
-- Current version lives in [`VERSION`](VERSION) (`v4.0.0`) and is embedded automatically into `index.html` and `RESOURCE-MAP.md` on build.
+This project stays on the `v4.x` [Semantic Versioning](https://semver.org/) line (`v4.1.0`, `v4.2.0`, `v4.3.0` for feature releases; `v4.1.1`, `v4.1.2` for bug fixes):
+- Current version lives in [`VERSION`](VERSION) (`v4.1.0`) and is embedded automatically into `index.html` and `RESOURCE-MAP.md` on build.
 - Full version history is tracked in [`CHANGELOG.md`](CHANGELOG.md) and published on [GitHub Releases](https://github.com/Fikri-20/ai-engineering-field-map/releases).
 - Looking for the earlier `v1.0.0` edition that included the opinionated Skills, Industry, Products, and Route tabs? It remains archived under the [`v1.0.0` release tag](https://github.com/Fikri-20/ai-engineering-field-map/releases/tag/v1.0.0).
 
@@ -140,9 +140,11 @@ ai-engineering-field-map/
     ├── book_covers.json    # Manifest mapping book IDs to assets/covers/
     ├── papers.json         # Base papers dataset
     ├── lib_papers.py       # Extended papers catalogue
+    ├── lib_paper_orgs.py   # Verified Top AI Labs & Top Universities affiliations (473 papers)
     ├── lib_courses.py      # University & platform courses
     ├── lib_books.py        # Books, playbooks, guides & tutorials
-    ├── lib_book_deps.py    # Curated 191-edge book prerequisite DAG for Dependency Canvas
+    ├── lib_book_deps.py    # Curated 200-edge book prerequisite DAG for Dependency Canvas
+    ├── lib_book_philosophy.py # 7-stage Philosophy & Lenses (Intuition · Rigor · Applications) triad
     ├── lib_guides.py       # Videos, essays, blogs & feeds
     ├── lib_apps.py         # LLM application stack topics & resources
     └── lib_apps_v7.py      # Whole-field & 2026–2027 frontier extensions

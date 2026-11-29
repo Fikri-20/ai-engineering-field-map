@@ -5,6 +5,14 @@ Each edge is (prereq_id, next_id, why) meaning reading/building `prereq_id` prep
 """
 
 BOOK_DEPS = [
+    # ── Philosophy & science of AI ─────────────────────────────────────────
+    ("mitchell-ai", "ananthaswamy", "Conceptual tour of AI capabilities & limits before the mathematical story of ML"),
+    ("mitchell-ai", "snakeoil", "Understanding AI's barrier of meaning before auditing real-world AI claims"),
+    ("mitchell-ai", "russell-hc", "What modern AI understands and where it fails before the control problem"),
+    ("pearl-why", "ppa", "Ladder of Causation intuition before formal ML causality & feedback theory"),
+    ("pearl-why", "pml2", "Causal diagrams & counterfactuals before Murphy Vol. 2's formal causality chapter"),
+    ("pearl-why", "prml", "Causal & Bayesian network intuition before formal graphical models in PRML"),
+
     # ── Mathematical foundations ───────────────────────────────────────────
     ("ananthaswamy", "mml", "Conceptual story of ML math before formal derivations"),
     ("strang", "axler", "Computational matrices before proof-based linear algebra"),
@@ -212,6 +220,9 @@ BOOK_DEPS = [
     ("ctx-handbook", "osmani", "Context & repo hygiene → production AI coding workflows"),
 
     # ── Safety & alignment ─────────────────────────────────────────────────
+    ("russell-hc", "christian", "Objective misspecification & preference uncertainty before the broader alignment story"),
+    ("russell-hc", "hendrycks", "Foundational control arguments before systematic AI safety & societal risk"),
+    ("russell-hc", "rlhfbook", "Preference uncertainty & human deference before practical RLHF alignment"),
     ("snakeoil", "hendrycks", "Critical evaluation of AI claims → systematic AI safety & risk"),
     ("christian", "hendrycks", "Alignment story → comprehensive AI safety textbook"),
     ("hendrycks", "atlas", "Safety foundations → interactive AI Safety Atlas"),

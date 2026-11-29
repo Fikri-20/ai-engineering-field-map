@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The AI Engineering Field Map · Chronicle (formal)</title>
-<meta name="description" content="The AI Engineering Field Map as a chronicle: 717 papers from 1948 to 2026 with their pioneers and books, plus the full map, graph, courses, guides and coverage matrix.">
+<title>The AI Engineering Field Map · History (1948–2026)</title>
+<meta name="description" content="The AI Engineering Field Map: 717 papers from 1948 to 2026 with their pioneers and books, plus the full map, graph, courses, guides and coverage matrix.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23c8362c' stroke-width='3'/%3E%3Ccircle cx='17' cy='16.5' r='5' fill='%23c8362c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -664,6 +664,18 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
 .tl-ctl .zbtn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tl-ctl .zbtn.accent{border-color:color-mix(in srgb,var(--llm) 55%,transparent);color:var(--ink);background:color-mix(in srgb,var(--llm) 12%,var(--bg))}
 .tl-ctl .zbtn.accent:hover{border-color:var(--llm);background:color-mix(in srgb,var(--llm) 22%,var(--bg))}
+.porg-list{display:inline-flex;flex-wrap:wrap;gap:4px;vertical-align:middle;margin-left:6px}
+.porg{display:inline-flex;align-items:center;gap:4px;padding:1.5px 7px;border-radius:999px;font:600 10.5px/1.35 var(--font-ui);border:1px solid var(--line2);background:var(--bg);color:var(--ink2);cursor:pointer;transition:border-color .13s,color .13s,background .13s}
+.porg.co{border-color:color-mix(in srgb,var(--llm) 38%,var(--line2));color:color-mix(in srgb,var(--llm) 82%,var(--ink))}
+.porg.uni{border-color:color-mix(in srgb,var(--app) 40%,var(--line2));color:color-mix(in srgb,var(--app) 82%,var(--ink))}
+.porg:hover{border-color:var(--ink);color:var(--ink);background:var(--panel)}
+#pbar-orgs{gap:6px 10px}
+#pbar-orgs .org-sep{width:1px;height:18px;background:var(--line2);margin:0 2px;flex:0 0 auto}
+#pbar-orgs .chip.co:before{content:"";width:7px;height:7px;border-radius:2px;background:var(--llm);flex:0 0 auto}
+#pbar-orgs .chip.uni:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--app);flex:0 0 auto}
+#pbar-orgs .chip.on.co:before,#pbar-orgs .chip.on.uni:before{background:currentColor}
+.porg-clear{margin-left:auto;border:1px solid var(--line2);background:var(--bg);color:var(--ink2);border-radius:999px;padding:3px 10px;font:600 11.5px/1.2 var(--font-ui);cursor:pointer}
+.porg-clear:hover{border-color:var(--ink);color:var(--ink)}
 .tl-zslider{width:108px;accent-color:var(--llm);cursor:pointer;vertical-align:middle}
 .tl-zbadge{font:600 11px var(--mono);color:var(--ink2);background:color-mix(in srgb,var(--ink) 7%,var(--bg));border:1px solid var(--line2);border-radius:999px;padding:2px 8px;white-space:nowrap}
 .tl-mini{display:none;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:4px 10px;margin-bottom:8px;box-shadow:var(--shadow);user-select:none;touch-action:none}
@@ -689,24 +701,23 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
 #tl .yr-hit:hover,#tl .era-hit:hover{fill:var(--ink);text-decoration:underline}
 
 /* books dependency canvas */
-.bc-wrap{position:relative;height:calc(100vh - 255px);min-height:540px;background:var(--panel);border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow);overflow:hidden}
-.bc-wrap canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
-.bc-wrap canvas.drag{cursor:grabbing}
-.bc-wrap canvas.over{cursor:pointer}
-.bc-z{position:absolute;right:12px;bottom:12px;display:flex;gap:4px;z-index:4}
-.bc-z button{min-width:32px;height:30px;padding:0 9px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer;font-weight:600;font-size:12px;box-shadow:var(--shadow)}
-.bc-z button:hover{border-color:var(--ink)}
-.bc-leg{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:6px 11px;border-radius:9px;background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(6px);border:1px solid var(--line);font-size:11.5px;color:var(--ink2);pointer-events:none;z-index:3}
+.bc-wrap{position:relative;height:calc(100vh - 220px);min-height:540px;background:var(--panel);border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow);overflow:hidden}
+.bc-wrap canvas#bcv{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.bc-wrap canvas#bcv.drag{cursor:grabbing}
+.bc-wrap canvas#bcv.over{cursor:pointer}
+.bc-wrap canvas#bcv.hand{cursor:grab}
+.bc-wrap canvas#bcv.hand.drag{cursor:grabbing}
+.bc-leg{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:6px 11px;border-radius:9px;background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);font-size:11.5px;color:var(--ink2);pointer-events:none;z-index:3}
 .bc-leg span{display:inline-flex;align-items:center;gap:5px}
 .bc-leg i{display:inline-block;width:16px;height:2.5px;border-radius:2px}
 .bc-leg i.pre{background:#f59e0b}
 .bc-leg i.post{background:repeating-linear-gradient(90deg,var(--app) 0 4px,transparent 4px 7px)}
 .bc-leg i.def{background:var(--ink3);opacity:.55}
-.bc-focus{position:absolute;left:12px;bottom:12px;max-width:min(620px,calc(100% - 210px));display:none;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--raise) 95%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line2);border-left-width:1px;box-shadow:0 8px 24px rgba(0,0,0,.18);font-size:12.5px;z-index:4}
+.bc-focus{position:absolute;left:14px;bottom:68px;max-width:min(460px,calc(100% - 28px));display:none;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 13px;border-radius:var(--r-md,10px);background:color-mix(in srgb,var(--raise) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line2);border-left:3px solid var(--c,var(--ink));box-shadow:var(--shadow-pop,0 8px 24px rgba(0,0,0,.18));font-size:12.5px;z-index:5}
 .bc-focus.on{display:flex}
 .bc-focus b{font:650 14px/1.2 var(--serif);color:var(--ink)}
 .bc-focus .bfm{color:var(--ink3);font-size:11.5px}
-.bc-focus button{border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:7px;padding:4px 9px;font-size:11.5px;font-weight:600;cursor:pointer}
+.bc-focus button{border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
 .bc-focus button:hover{border-color:var(--ink)}
 .bc-focus button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .bdep-list{display:flex;flex-direction:column;gap:5px}
@@ -754,16 +765,14 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
 .gwrap{position:relative;height:calc(100vh - 210px);min-height:540px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;touch-action:none}
 #gcv{display:block;width:100%;height:100%;cursor:grab}
 #gcv.grabbing{cursor:grabbing}
-.gctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:5px;z-index:2}
-.gctl button{min-width:32px;height:32px;border:1px solid var(--line2);background:var(--raise);color:var(--ink2);border-radius:8px;cursor:pointer;font-size:15px;line-height:1;padding:0 8px}
-.gctl button:hover{color:var(--ink);border-color:var(--ink3)}
-.gctl button.wide{font-size:12px;font-weight:600}
-.glegend{position:absolute;left:10px;bottom:10px;background:color-mix(in srgb,var(--raise) 93%,transparent);border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:11.5px;color:var(--ink2);display:flex;flex-direction:column;gap:4px;max-width:calc(100% - 70px);pointer-events:none;z-index:2}
+#gcv.hand{cursor:grab}
+#gcv.hand.grabbing{cursor:grabbing}
+.glegend{position:absolute;left:12px;bottom:68px;background:color-mix(in srgb,var(--raise) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:11.5px;color:var(--ink2);display:flex;flex-direction:column;gap:4px;max-width:calc(100% - 210px);pointer-events:none;z-index:2}
 .glegend .row{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center}
 .glegend span{display:inline-flex;align-items:center;gap:5px}
 .glegend svg{width:22px;height:12px;overflow:visible}
-#gcount{position:absolute;right:12px;bottom:10px;font-size:11px;color:var(--ink3);pointer-events:none;z-index:2}
-#gchain{display:none;position:absolute;left:10px;top:10px;max-width:min(560px,calc(100% - 70px));max-height:45%;overflow:auto;background:color-mix(in srgb,var(--raise) 95%,transparent);border:1px solid var(--line2);border-radius:10px;padding:8px 11px;font-size:12px;box-shadow:var(--shadow);z-index:2}
+#gcount{position:absolute;right:12px;top:12px;font-size:11.5px;color:var(--ink2);background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:4px 10px;pointer-events:none;z-index:2;font-variant-numeric:tabular-nums}
+#gchain{display:none;position:absolute;left:12px;top:12px;max-width:min(540px,calc(100% - 240px));max-height:45%;overflow:auto;background:color-mix(in srgb,var(--raise) 95%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line2);border-radius:10px;padding:8px 11px;font-size:12px;box-shadow:var(--shadow-pop,var(--shadow));z-index:4}
 #gchain.on{display:block}
 #gchain>b{font:600 14px var(--serif)}
 #gchain .gl{color:var(--ink3);margin:5px 0 3px}
@@ -774,7 +783,7 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
 #gchain button.gx{float:right;border:0;border-left:0;background:none;color:var(--ink3);font-size:13px;padding:0 2px;margin:-2px -4px 0 8px}
 #gchain button.gx:hover{color:var(--ink)}
 #gchain em{font-style:normal;font-weight:700;padding:1px 4px}
-@media (max-width:640px){.gwrap{height:72vh;min-height:420px}.glegend{display:none}}
+@media (max-width:640px){.gwrap{height:72vh;min-height:420px}.glegend{display:none}#gchain{max-width:calc(100% - 24px)}}
 /*</graph:css>*/
 
 /* ===== shared atlas layer ===== */
@@ -1255,6 +1264,176 @@ img.pio-av{border-radius:inherit}
   .ch-collection p{padding:28px 20px 32px;border-radius:var(--r-md)}
 }
 
+/* ===== Books: Philosophy & Lenses (Triad Curriculum) ===== */
+.bp-wrap{display:flex;flex-direction:column;gap:18px;padding-bottom:24px}
+.bp-empty{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;text-align:center;color:var(--ink2)}
+.bp-hero{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px 26px 22px;overflow:hidden}
+.bp-hero::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,#f59e0b 0%,#2a78d6 50%,#1baf7a 100%)}
+.bp-hero-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-bottom:10px}
+.bp-kicker{display:inline-flex;align-items:center;gap:6px;font:700 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,var(--bg));border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);border-radius:999px;padding:4px 10px}
+.bp-meta-pills{display:flex;flex-wrap:wrap;gap:6px}
+.bp-mpill{font:600 11.5px/1 var(--mono);color:var(--ink2);background:var(--wall);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.bp-hero h2{font:600 clamp(1.45rem,1.1rem + 1vw,2rem)/1.14 var(--serif);letter-spacing:-.012em;margin:0 0 8px;color:var(--ink)}
+.bp-hero .bp-sub{margin:0 0 14px;font-size:15px;line-height:1.55;color:var(--ink2);max-width:74ch}
+.bp-quote{margin:0;padding:10px 14px;border-left:3px solid var(--line2);background:color-mix(in srgb,var(--ink) 3%,var(--bg));border-radius:0 var(--r-sm) var(--r-sm) 0;font:italic 14.5px/1.55 var(--serif);color:var(--ink2);max-width:72ch}
+
+.bp-triad-bar{display:flex;flex-direction:column;gap:12px}
+.bp-modes{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:8px 12px}
+.bp-modes .lab{margin-right:4px}
+.bp-mode-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--bg);color:var(--ink2);border-radius:999px;padding:5px 12px;font:600 12.5px/1.2 var(--font-ui);cursor:pointer;transition:background .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease)}
+.bp-mode-btn:hover{border-color:var(--ink3);color:var(--ink)}
+.bp-mode-btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bp-mode-btn .bp-dot{width:8px;height:8px;border-radius:50%;background:var(--pc);flex:0 0 auto}
+.bp-mode-btn.on .bp-dot{box-shadow:0 0 0 1.5px var(--bg)}
+.bp-mode-hint{margin-left:auto;font-size:12px;color:var(--ink3)}
+
+.bp-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bp-pillar{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--pc);border-radius:var(--r-md);padding:14px 16px 13px;transition:border-color .16s var(--ease),box-shadow .16s var(--ease),opacity .16s var(--ease),transform .16s var(--ease)}
+.bp-pillar:hover{box-shadow:var(--shadow-lift);border-color:color-mix(in srgb,var(--pc) 55%,var(--line2))}
+.bp-pillar.active{background:color-mix(in srgb,var(--pc) 8%,var(--panel));border-color:var(--pc);box-shadow:var(--shadow-lift)}
+.bp-pillar.dim{opacity:.52}
+.bp-pillar.dim:hover{opacity:.9}
+.bp-p-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bp-p-title{display:inline-flex;align-items:center;gap:7px;font:650 15.5px/1.2 var(--serif);color:var(--ink);cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.bp-p-title:hover{color:var(--pc)}
+.bp-p-title i{width:9px;height:9px;border-radius:3px;background:var(--pc);flex:0 0 auto}
+.bp-p-cnt{font:600 11px/1 var(--mono);color:var(--ink2);background:color-mix(in srgb,var(--pc) 14%,var(--bg));border:1px solid color-mix(in srgb,var(--pc) 35%,transparent);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.bp-p-short{font:600 12px/1.25 var(--font-ui);color:var(--pc);letter-spacing:.01em}
+.bp-p-desc{font-size:13px;line-height:1.45;color:var(--ink2);margin:0;flex:1}
+.bp-p-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px solid var(--line)}
+.bp-focus-btn{border:0;background:none;padding:3px 0;font:600 12px/1 var(--font-ui);color:var(--ink2);cursor:pointer;transition:color .14s}
+.bp-focus-btn:hover{color:var(--ink);text-decoration:underline}
+.bp-trace{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 10px;font:600 11.5px/1.2 var(--font-ui);cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s,color .15s}
+.bp-trace:hover{border-color:var(--pc,var(--c,var(--ink)));background:color-mix(in srgb,var(--pc,var(--c,var(--ink))) 12%,var(--panel));color:var(--ink)}
+
+/* Connected 7-stage vertical progression rail */
+.bp-stages{display:flex;flex-direction:column;gap:0}
+.bp-stage{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 16px;position:relative}
+.bp-rail{display:flex;flex-direction:column;align-items:center;position:relative}
+.bp-num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 13.5px/1 var(--mono);color:var(--ink);background:color-mix(in srgb,var(--c) 18%,var(--panel));border:2px solid var(--c);box-shadow:0 0 0 4px var(--bg);z-index:2;flex:0 0 auto;margin-top:18px;font-variant-numeric:tabular-nums}
+.bp-stage.is-first .bp-num{background:var(--c);color:#fff;box-shadow:0 0 0 4px var(--bg),0 4px 14px -4px color-mix(in srgb,var(--c) 65%,transparent)}
+.bp-rail-line{width:2px;flex:1;background:linear-gradient(180deg,var(--c),var(--line2));margin-top:4px;opacity:.55;border-radius:2px}
+.bp-stage.is-last .bp-rail-line{display:none}
+.bp-st-wrap{display:flex;flex-direction:column;gap:0;min-width:0}
+.bp-st-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px 20px;transition:border-color .18s var(--ease)}
+.bp-stage.is-first .bp-st-card{border-color:color-mix(in srgb,var(--c) 45%,var(--line2))}
+.bp-st-head{display:flex;flex-direction:column;gap:6px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.bp-st-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}
+.bp-st-pills{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.bp-badge{display:inline-flex;align-items:center;gap:5px;font:700 11px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 13%,var(--bg));color:var(--ink);border:1px solid color-mix(in srgb,var(--c) 38%,transparent)}
+.bp-badge.start{background:linear-gradient(135deg,#f59e0b,#e0612e);color:#fff;border-color:transparent;box-shadow:0 4px 12px -4px rgba(224,97,46,.55)}
+.bp-dom-pill{display:inline-flex;align-items:center;gap:5px;font:600 11px/1 var(--font-ui);color:var(--ink2);background:var(--wall);border:1px solid var(--line);border-radius:999px;padding:3.5px 9px}
+.bp-dom-pill i{width:7px;height:7px;border-radius:2px;background:var(--c)}
+.bp-st-card h3{font:600 20px/1.2 var(--serif);margin:2px 0 0;color:var(--ink);letter-spacing:-.01em}
+.bp-st-q{font:italic 15px/1.45 var(--serif);color:var(--ink);margin:0;opacity:.92}
+.bp-st-thesis{font-size:13.5px;line-height:1.55;color:var(--ink2);margin:0;max-width:86ch}
+
+.bp-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.bp-cols.single{grid-template-columns:1fr}
+.bp-col{display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb,var(--pc) 4%,var(--bg));border:1px solid color-mix(in srgb,var(--pc) 22%,var(--line));border-radius:var(--r-md);padding:10px}
+.bp-col-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 6px;border-bottom:1px solid color-mix(in srgb,var(--pc) 20%,var(--line))}
+.bp-col-name{display:inline-flex;align-items:center;gap:6px;font:700 12px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.05em;color:var(--ink)}
+.bp-col-name i{width:8px;height:8px;border-radius:50%;background:var(--pc)}
+.bp-col-sub{font:500 11.5px/1.2 var(--font-ui);color:var(--ink3);text-transform:none;letter-spacing:0;margin-left:4px}
+.bp-col-cnt{font:600 11px/1 var(--mono);color:var(--ink3)}
+.bp-col-list{display:flex;flex-direction:column;gap:8px}
+.bp-cols.single .bp-col-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+
+.bp-card{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 10px;cursor:pointer;transition:border-color .16s var(--ease),box-shadow .16s var(--ease),transform .14s var(--ease)}
+.bp-card:hover{border-color:color-mix(in srgb,var(--pc) 65%,var(--ink3));box-shadow:var(--shadow-lift);transform:translateY(-1px)}
+.bp-card.lg{padding:12px 14px;gap:14px}
+.bp-cov-wrap{flex:0 0 42px;width:42px;height:58px;border-radius:var(--r-xs);overflow:hidden;position:relative;border:1px solid var(--line2);background:var(--bg)}
+.bp-card.lg .bp-cov-wrap{flex-basis:52px;width:52px;height:72px}
+.bp-cov{width:100%;height:100%;object-fit:cover;display:block}
+.bp-spine{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 3px;text-align:center;background:color-mix(in srgb,var(--bc,var(--c)) 14%,var(--panel));border-left:3.5px solid var(--bc,var(--c))}
+.bp-spine b{font:700 8.5px/1.1 var(--mono);letter-spacing:.03em;text-transform:uppercase;color:var(--ink)}
+.bp-spine span{font:600 8px/1 var(--mono);color:var(--ink3)}
+.bp-card-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.bp-card-title{font:650 13.5px/1.28 var(--serif);color:var(--ink)}
+.bp-card.lg .bp-card-title{font-size:15px}
+.bp-card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;font-size:11.5px;color:var(--ink3)}
+.bp-card-by{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bp-tag-pk{color:#f59e0b;font-weight:700}
+.bp-tag-free{font:700 9.5px/1 var(--mono);color:var(--app);background:color-mix(in srgb,var(--app) 14%,var(--panel));border:1px solid color-mix(in srgb,var(--app) 35%,transparent);border-radius:4px;padding:1.5px 4.5px}
+.bp-note{font-size:12.5px;line-height:1.45;color:var(--ink2);margin:3px 0 0}
+.bp-card.lg .bp-note{font-size:13.5px;line-height:1.5}
+.bp-col-empty{font-size:12px;color:var(--ink3);padding:8px 4px;font-style:italic}
+
+.bp-bridge{display:flex;align-items:center;gap:10px;padding:11px 14px;margin:10px 0 12px;border-radius:var(--r-md);background:color-mix(in srgb,var(--ink) 3%,var(--bg));border:1px dashed var(--line2);color:var(--ink2);font-size:13px;line-height:1.45}
+.bp-bridge-arr{flex:0 0 24px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line2);color:var(--ink);font:700 12px/1 var(--mono)}
+.bp-bridge b{color:var(--ink);font-weight:600}
+
+@media (max-width:900px){
+  .bp-pillars,.bp-cols{grid-template-columns:1fr}
+  .bp-stage{grid-template-columns:34px minmax(0,1fr);gap:0 10px}
+  .bp-num{width:30px;height:30px;font-size:11.5px;margin-top:16px}
+  .bp-st-card{padding:14px 14px 16px}
+  .bp-mode-hint{display:none}
+}
+@media (max-width:640px){
+  .bp-hero{padding:18px 16px}
+  .bp-cols.single .bp-col-list{grid-template-columns:1fr}
+}
+
+/* ===== Mobbin-Inspired Spatial Canvas UI (Book Canvas + Topic Graph) ===== */
+.c-hint-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-2px 0 8px;padding:5px 11px;border-radius:var(--r-sm);background:color-mix(in srgb,var(--ink) 3%,var(--panel));border:1px solid var(--line);font-size:12px;color:var(--ink2)}
+.c-hint-bar .c-hint-short{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.c-hint-bar.is-open .c-hint-short{white-space:normal}
+.c-hint-btn{flex:0 0 auto;border:1px solid var(--line2);background:var(--bg);color:var(--ink2);border-radius:999px;padding:2px 9px;font:600 11px/1.3 var(--font-ui);cursor:pointer;white-space:nowrap}
+.c-hint-btn:hover{border-color:var(--ink3);color:var(--ink)}
+
+.c-search-wrap{position:relative;display:inline-flex;align-items:center;gap:4px}
+.c-search-wrap input.search{padding-right:58px}
+.c-search-cnt{position:absolute;right:8px;top:50%;transform:translateY(-50%);font:600 11px/1 var(--mono);color:var(--ink2);background:var(--wall);border:1px solid var(--line);border-radius:999px;padding:2px 6px;pointer-events:none;font-variant-numeric:tabular-nums;display:none}
+.c-search-cnt.on{display:inline-block}
+.c-search-cnt.zero{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+
+.c-lens-pill{position:absolute;right:12px;top:12px;display:none;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-radius:999px;background:color-mix(in srgb,var(--raise) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--lc,var(--accent)) 50%,var(--line2));box-shadow:var(--shadow-pop,0 10px 26px rgba(0,0,0,.18));font-size:12.5px;color:var(--ink);z-index:6;max-width:min(480px,calc(100% - 24px));white-space:nowrap}
+@media (max-width:760px){.c-lens-pill{left:12px;right:auto;top:48px}}
+.c-lens-pill.on{display:inline-flex}
+.c-lens-dot{width:9px;height:9px;border-radius:50%;background:var(--lc,var(--accent));flex:0 0 auto}
+.c-lens-txt{overflow:hidden;text-overflow:ellipsis}
+.c-lens-txt b{font-weight:650}
+.c-lens-clr{border:1px solid var(--line2);background:var(--bg);color:var(--ink2);border-radius:999px;padding:2px 9px;font:600 11.5px/1.25 var(--font-ui);cursor:pointer;transition:border-color .14s,color .14s,background .14s}
+.c-lens-clr:hover{border-color:var(--ink);color:var(--ink);background:var(--panel)}
+
+/* Live Interactive Minimap */
+.c-mini{position:absolute;right:14px;bottom:14px;width:168px;height:108px;border-radius:var(--r-md,10px);border:1px solid var(--line2);background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:var(--shadow-pop,0 8px 24px rgba(0,0,0,.16));z-index:5;cursor:crosshair;touch-action:none;transition:opacity .18s var(--ease),transform .18s var(--ease)}
+.c-mini.is-off{display:none}
+
+/* Floating Bottom-Center Canvas Dock */
+.c-dock-wrap{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.c-dock{pointer-events:auto;display:inline-flex;align-items:center;gap:3px;padding:4px 5px;border-radius:999px;background:color-mix(in srgb,var(--raise) 92%,transparent);backdrop-filter:blur(12px) saturate(1.15);-webkit-backdrop-filter:blur(12px) saturate(1.15);border:1px solid var(--line2);box-shadow:var(--shadow-pop,0 10px 28px rgba(0,0,0,.18))}
+.c-dock-seg{display:inline-flex;align-items:center;gap:2px;background:color-mix(in srgb,var(--ink) 5%,var(--bg));border-radius:999px;padding:2px}
+.c-dock-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:30px;height:30px;padding:0 8px;border:0;background:transparent;color:var(--ink2);border-radius:999px;cursor:pointer;font:600 12px/1 var(--font-ui);transition:background .14s var(--ease),color .14s var(--ease)}
+.c-dock-btn:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.c-dock-btn.on{background:var(--ink);color:var(--bg)}
+.c-dock-btn.on:hover{background:var(--ink);color:var(--bg)}
+.c-dock-pct{min-width:46px;font:600 11.5px/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.c-dock-sep{width:1px;height:18px;background:var(--line2);margin:0 3px;flex:0 0 auto}
+
+/* Railway-style Options Popover */
+.c-pop{pointer-events:auto;display:none;flex-direction:column;gap:4px;min-width:248px;padding:10px 12px;border-radius:var(--r-md,12px);background:color-mix(in srgb,var(--raise) 96%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line2);box-shadow:var(--shadow-pop,0 16px 36px rgba(0,0,0,.24));color:var(--ink)}
+.c-pop.on{display:flex}
+.c-pop-h{font:700 10.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);padding:2px 2px 6px;border-bottom:1px solid var(--line);margin-bottom:2px}
+.c-pop-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 4px;border-radius:var(--r-xs);font-size:12.5px;color:var(--ink);cursor:pointer;user-select:none;transition:background .12s}
+.c-pop-row:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.c-pop-row small{display:block;font-size:11px;color:var(--ink3);line-height:1.25}
+.c-switch{position:relative;flex:0 0 32px;width:32px;height:18px;border-radius:999px;background:var(--line2);border:0;padding:0;cursor:pointer;transition:background .16s var(--ease)}
+.c-switch::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.22);transition:transform .16s var(--ease)}
+.c-switch[aria-checked="true"]{background:var(--ink)}
+.c-switch[aria-checked="true"]::after{transform:translateX(14px);background:var(--bg)}
+.c-pop-div{height:1px;background:var(--line);margin:4px 0}
+.c-pop-act{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:7px 10px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:var(--r-sm);font:600 12px/1 var(--font-ui);cursor:pointer;transition:border-color .14s,background .14s}
+.c-pop-act:hover{border-color:var(--ink);background:var(--panel)}
+
+@media (max-width:760px){
+  .c-dock{gap:1px;padding:3px 4px}
+  .c-dock-btn{padding:0 6px;height:28px;min-width:28px}
+  .c-dock-btn span.c-fit-lbl{display:none}
+  .c-mini{width:136px;height:88px;bottom:56px;right:10px}
+}
+
 </style>
 </head>
 <body>
@@ -1297,7 +1476,14 @@ img.pio-av{border-radius:inherit}
   <symbol id="i-swap" viewBox="0 0 16 16"><path d="M4.5 2.5v11M2 11l2.5 2.5L7 11M11.5 13.5v-11M9 5l2.5-2.5L14 5"/></symbol>
   <symbol id="i-step" viewBox="0 0 16 16"><path d="M2 13.5h4v-4h4v-4h4"/></symbol>
   <symbol id="i-people" viewBox="0 0 16 16"><circle cx="5.6" cy="5.4" r="2.2"/><circle cx="11.2" cy="6" r="1.8"/><path d="M1.6 13.2c.5-2.2 2-3.4 4-3.4s3.5 1.2 4 3.4M10 9.9c1.9-.2 3.4.9 4 3.1"/></symbol>
-  <symbol id="i-layers" viewBox="0 0 16 16"><path d="M8 2l6 3.2-6 3.2-6-3.2z"/><path d="M2 8.2l6 3.2 6-3.2M2 11.2l6 3.2 6-3.2"/></symbol>  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.4l3.2 3.1L13 4.6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 16 16"><path d="M8 2l6 3.2-6 3.2-6-3.2z"/><path d="M2 8.2l6 3.2 6-3.2M2 11.2l6 3.2 6-3.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.4l3.2 3.1L13 4.6"/></symbol>
+  <symbol id="i-pointer" viewBox="0 0 16 16"><path d="M3.2 2.2l3.8 11.4 1.9-4.1 4.1-1.9z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 16 16"><path d="M5.5 8.5V4a.9.9 0 0 1 1.8 0v3.5M7.3 7.5V3.1a.9.9 0 0 1 1.8 0v4.4M9.1 7.5V3.9a.9.9 0 0 1 1.8 0v4.1M10.9 7.8V5.6a.9.9 0 0 1 1.8 0v4.6a4.3 4.3 0 0 1-4.3 4.3h-.6a4.1 4.1 0 0 1-3.6-2.2L2.6 9.1a.9.9 0 0 1 1.5-.9l1.4 1.6"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 16 16"><path d="M2.5 4.2h2.2M7.5 4.2h6M2.5 8h6.5M11.8 8h1.7M2.5 11.8h1.4M6.7 11.8h6.8"/><circle cx="6.1" cy="4.2" r="1.4"/><circle cx="10.4" cy="8" r="1.4"/><circle cx="5.3" cy="11.8" r="1.4"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 16 16"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 16 16"><path d="M3.2 8a4.8 4.8 0 1 0 1.4-3.4L2.5 6.5"/><path d="M2.5 3.3v3.2h3.2"/></symbol>
+  <symbol id="i-map-mini" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.6"/><rect x="7.5" y="6.8" width="4.8" height="4.2" rx=".8"/></symbol>
 
 </defs></svg>
 <header class="hdr">
@@ -1324,7 +1510,7 @@ img.pio-av{border-radius:inherit}
 </header>
 
 <main id="main">
-  <section class="view on" id="v-home" aria-label="Chronicle">
+  <section class="view on" id="v-home" aria-label="History">
     <div class="ch-hero">
       <div class="ch-hero-t">
         <h1>The AI Engineering Field Map, <span id="chspan"></span></h1>
@@ -1402,8 +1588,9 @@ img.pio-av{border-radius:inherit}
       <button type="button" class="chip" data-yr="pre25">≤2024 classics</button>
     </div>
     <div class="grp"><button type="button" class="chip" id="coreonly">★ framing papers only</button></div>
-    <div class="grp"><span class="lab">Find</span><input class="search" id="tq" placeholder="title, author or year…"></div>
+    <div class="grp"><span class="lab">Find</span><input class="search" id="tq" placeholder="title, author, lab, university or year…"></div>
   </div>
+  <div class="bar" id="pbar-orgs" style="padding:7px 12px"></div>
   <div id="linedesc"></div>
   <div id="pv-flow" style="display:none"></div>
   <div id="pv-tl">
@@ -1445,12 +1632,40 @@ img.pio-av{border-radius:inherit}
   <div class="gwrap" id="gwrap">
     <canvas id="gcv" aria-label="Graph of topics and their prerequisites"></canvas>
     <div id="gchain"></div>
-    <div class="gctl"><button data-gz="in" title="Zoom in">+</button><button data-gz="out" title="Zoom out">−</button><button data-gz="fit" class="wide" title="Fit everything (or double-click empty space)">Fit</button></div>
+    <div id="gcount"></div>
     <div class="glegend">
       <div class="row"><span><svg viewBox="0 0 22 12"><circle cx="11" cy="6" r="5" fill="var(--ink2)"/><circle cx="11" cy="6" r="7.5" fill="none" stroke="var(--ink2)" stroke-width="1.3"/></svg>core topic</span><span><svg viewBox="0 0 22 12"><circle cx="11" cy="6" r="4.5" fill="var(--ink2)"/></svg>working</span><span><svg viewBox="0 0 22 12"><circle cx="11" cy="6" r="3.5" fill="var(--ink2)"/><circle cx="11" cy="6" r="6" fill="none" stroke="var(--ink2)" stroke-dasharray="2 2"/></svg>deep</span><span><svg viewBox="0 0 22 12"><path d="M11 1l5 5-5 5-5-5z" fill="var(--ink2)"/></svg>paper / milestone</span><span><svg viewBox="0 0 22 12"><rect x="6" y="1" width="10" height="10" rx="2" fill="none" stroke="var(--ink2)" stroke-width="2"/></svg>course, book, guide</span></div>
       <div class="row"><span><svg viewBox="0 0 22 12"><path d="M1 6h16" stroke="var(--ink)" stroke-width="2"/><path d="M21 6l-5-3v6z" fill="var(--ink)"/></svg>needs → (the chain)</span><span><svg viewBox="0 0 22 12"><path d="M1 6h16" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/><path d="M21 6l-5-3v6z" fill="var(--ink)"/></svg>unlocks</span><span>colour = domain</span></div>
     </div>
-    <div id="gcount"></div>
+    <div class="c-dock-wrap" id="gdockwrap">
+      <div class="c-pop" id="gpop" role="menu" aria-label="Graph display options">
+        <div class="c-pop-h">Graph options</div>
+        <div class="c-pop-row" data-gopt-row="hideBgEdges">
+          <div>Hide background edges<small>Show edges only for hovered or selected nodes</small></div>
+          <button type="button" class="c-switch" role="switch" aria-checked="false" data-gopt="hideBgEdges" aria-label="Hide background edges"></button>
+        </div>
+        <div class="c-pop-row" data-gopt-row="minimap">
+          <div>Show minimap<small>Interactive overview in bottom-right</small></div>
+          <button type="button" class="c-switch" role="switch" aria-checked="true" data-gopt="minimap" aria-label="Show minimap"></button>
+        </div>
+        <div class="c-pop-div"></div>
+        <button type="button" class="c-pop-act" id="grerun"><svg class="ic"><use href="#i-reset"/></svg>Re-run layout</button>
+      </div>
+      <div class="c-dock" role="toolbar" aria-label="Graph viewport controls">
+        <div class="c-dock-seg" role="group" aria-label="Canvas interaction mode">
+          <button type="button" class="c-dock-btn on" data-gtool="select" title="Select &amp; drag nodes (V)"><svg class="ic"><use href="#i-pointer"/></svg></button>
+          <button type="button" class="c-dock-btn" data-gtool="hand" title="Pan canvas (H or hold Space)"><svg class="ic"><use href="#i-hand"/></svg></button>
+        </div>
+        <span class="c-dock-sep" aria-hidden="true"></span>
+        <button type="button" class="c-dock-btn" data-gz="out" title="Zoom out"><svg class="ic"><use href="#i-minus"/></svg></button>
+        <button type="button" class="c-dock-btn c-dock-pct" id="gzpct" data-gz="100" title="Reset zoom to 100%">100%</button>
+        <button type="button" class="c-dock-btn" data-gz="in" title="Zoom in"><svg class="ic"><use href="#i-plus"/></svg></button>
+        <button type="button" class="c-dock-btn" data-gz="fit" title="Fit everything (or double-click empty space)"><svg class="ic"><use href="#i-fit"/></svg><span class="c-fit-lbl">Fit</span></button>
+        <span class="c-dock-sep" aria-hidden="true"></span>
+        <button type="button" class="c-dock-btn" id="goptbtn" aria-expanded="false" aria-controls="gpop" title="Canvas options"><svg class="ic"><use href="#i-sliders"/></svg></button>
+      </div>
+    </div>
+    <canvas class="c-mini" id="gmini" width="168" height="108" aria-label="Graph minimap"></canvas>
   </div>
 </section>
 
@@ -1486,6 +1701,12 @@ const T = Object.fromEntries(D.topics.map(t => [t.id, t]));
 const S = Object.fromEntries(D.sources.map(s => [s.id, s]));
 const TYPE = Object.fromEntries(D.types.map(t => [t.id, t]));
 const FMT = Object.fromEntries((D.book_formats || []).map(x => [x[0], x[1]]));
+const PAPER_ORGS = D.paper_orgs || [];
+const ORG_BY_ID = Object.fromEntries(PAPER_ORGS.map(o => [o.id, o]));
+const orgNames = p => (p && p.o ? p.o.map(id => ORG_BY_ID[id]?.name || id) : []);
+const orgPillsHTML = (p, short = true) => (p && p.o && p.o.length)
+  ? `<span class="porg-list">${p.o.map(id => { const o = ORG_BY_ID[id]; if (!o) return ""; return `<button type="button" class="porg ${o.kind === "company" ? "co" : "uni"}" data-org-jump="${esc(id)}" title="Filter Papers by ${esc(o.name)}">${esc(short ? o.short : o.name)}</button>`; }).join("")}</span>`
+  : "";
 const FMT_SHORT = {book: "Book", playbook: "Playbook", guide: "Guide", repo: "Repo tut", paper: "Paper tut", tutorial: "Tutorial"};
 const GRP = {}; D.types.forEach(t => t.groups.forEach(g => GRP[t.id + ":" + g.id] = g));
 const grpName = s => (GRP[s.type + ":" + s.grp] || {}).name || s.grp;
@@ -1520,7 +1741,7 @@ const stripKey = () => `<div class="stripkey"><b style="font-weight:600">Where i
 if ($("#verbadge")) $("#verbadge").textContent = D.version || "";
 const guideSources = D.sources.filter(s => !["course", "book"].includes(s.type));
 const VIEWS = [
-  ["home", "Chronicle", "step", null],
+  ["home", "History", "step", null],
   ["map", "Map", "map", D.topics.length],
   ["graph", "Graph", "graph", D.topics.length],
   ["papers", "Papers", "paper", Object.keys(D.papers).length],
@@ -2084,6 +2305,7 @@ function nav(kind, id, replace) {
   din.querySelectorAll("[data-tl]").forEach(b => b.onclick = () => showOnTimeline(b.dataset.tl));
   din.querySelectorAll("[data-so]").forEach(b => b.onclick = () => nav("source", b.dataset.so));
   din.querySelectorAll("[data-bcanvas]").forEach(b => b.onclick = () => showOnBookCanvas(b.dataset.bcanvas));
+  din.querySelectorAll("[data-org-jump]").forEach(b => b.onclick = () => { if (window._filterPapersByOrg) window._filterPapersByOrg(b.dataset.orgJump); closeDrawer(); });
   din.querySelectorAll("[data-lens]").forEach(b => b.onclick = () => { showView("map"); setLens(b.dataset.lens); closeDrawer(); window.scrollTo({top: $("#lensTypes").getBoundingClientRect().top + scrollY - 10, behavior: "smooth"}); });
   $("#drawer").classList.add("on");
   $("#drawer").scrollTop = 0;
@@ -2146,7 +2368,7 @@ function renderPaper(k) {
       <div style="margin-top:4px;color:var(--ink3)">Builds on: ${i ? nm(i - 1) : "—"} · Built upon by: ${i < l.papers.length - 1 ? nm(i + 1) : "—"}</div></div>`;
   }).join("");
   $("#din").innerHTML = `<span class="pill dot" style="--c:var(--${ht.dom})">${esc(where(ht))}</span><span class="pill">${p.y}${p.m ? "-" + String(p.m).padStart(2, "0") : ""}</span>${p.y >= 2026 ? `<span class="pill">⚡ 2026 frontier</span>` : ""}${core ? `<span class="pill">★ framing</span>` : ""}
-    <h2>${esc(p.t)}</h2><p class="qq">${esc(p.a)}</p>
+    <h2>${esc(p.t)}</h2><p class="qq">${esc(p.a)}${orgPillsHTML(p, false)}</p>
     <div class="know" style="--c:var(--${ht.dom})">${esc(p.w)}</div>
     <a class="open" href="${esc(p.u)}" target="_blank" rel="noopener">${ico("paper")}Read the paper ↗</a><button class="open ghost" data-tl="${k}">◷ Show on the timeline</button>
     <h4>Lineage · what it builds on and what built on it</h4>${lins || `<span style="color:var(--ink3)">Not in a named lineage.</span>`}
@@ -2188,6 +2410,7 @@ function renderSource(id) {
 function showOnTimeline(k) {
   showView("papers");
   if (!yrOk({p: D.papers[k]})) { yr = "all"; $$("[data-yr]").forEach(b => b.classList.toggle("on", b.dataset.yr === "all")); }
+  if (!orgOk({p: D.papers[k]})) { orgKind = "all"; orgSel.clear(); renderOrgBar(); }
   setPV("tl");
   lineOf(k).forEach(l => linOn.add(l.id));
   drawTimeline(k);
@@ -2202,7 +2425,7 @@ const INDEX = [
   ...D.topics.map(t => ({kind: "topic", id: t.id, name: t.name, sub: where(t), hay: (t.name + " " + t.q + " " + t.now).toLowerCase(), ic: "map"})),
   ...PIO.map(p => ({kind: "pioneer", id: p.id, name: p.name, sub: DOM[p.dom].short + " · " + p.known_for, hay: (p.name + " " + p.role + " " + p.known_for + " " + p.bio + " " + p.awards.join(" ")).toLowerCase(), ic: "pioneer"})),
   ...D.sources.map(s => ({kind: "source", id: s.id, name: s.full, sub: (s.type === "book" ? (FMT[s.fmt] || "Book") : TYPE[s.type].one) + (srcMeta(s) ? " · " + srcMeta(s) : ""), hay: (s.full + " " + s.name + " " + (s.by || "") + " " + (s.uni || "") + " " + (s.fmt ? (FMT[s.fmt] || "") : "") + " " + s.what).toLowerCase(), ic: TYPE[s.type].icon, ty: s.type})),
-  ...Object.entries(D.papers).map(([k, p]) => ({kind: "paper", id: k, name: p.t, sub: p.a + " · " + p.y, hay: (p.t + " " + p.a + " " + p.y + " " + D.short[k]).toLowerCase(), ic: "paper"})),
+  ...Object.entries(D.papers).map(([k, p]) => ({kind: "paper", id: k, name: p.t, sub: p.a + (p.o && p.o.length ? " · " + p.o.map(id => ORG_BY_ID[id]?.short || id).join(", ") : "") + " · " + p.y, hay: (p.t + " " + p.a + " " + orgNames(p).join(" ") + " " + p.y + " " + D.short[k]).toLowerCase(), ic: "paper"})),
 ];
 INDEX.forEach(x => x.low = x.name.toLowerCase());
 let gsCur = 0, gsHits = [];
@@ -2345,13 +2568,14 @@ function catalogue(kind) {
            <button class="stab" data-cmode="flow">${ico("route")}Learning flow <i>${all.length}</i></button>`
         : isBook
         ? `<button class="stab on" data-cmode="browse">${ico("book")}Shelves &amp; Paths <i>${all.length}</i></button>
+           <button class="stab" data-cmode="philosophy">${ico("compass")}Philosophy &amp; Lenses <i>${(D.book_philosophy?.stages || []).length} stages</i></button>
            <button class="stab" data-cmode="canvas">${ico("graph")}Dependency Canvas <i>${all.length}</i></button>
            <button class="stab" data-cmode="flow">${ico("route")}Learning flow <i>${all.length}</i></button>`
         : `<button class="stab on" data-cmode="browse">${ico("grid")}Catalogue <i>${all.length}</i></button>
            <button class="stab" data-cmode="flow">${ico("route")}Learning flow <i>${all.length}</i></button>`}
     </div>
     <div data-cflow style="display:none"></div>
-    ${isBook ? `<div data-ccanvas style="display:none"></div>` : ""}
+    ${isBook ? `<div data-cphil style="display:none"></div><div data-ccanvas style="display:none"></div>` : ""}
     <div data-cbrowse>
       ${isCourse ? `<div class="bar" style="padding:7px 12px">
         <div class="grp"><span class="lab">Category</span>
@@ -2376,17 +2600,22 @@ function catalogue(kind) {
       <div class="hint">${stripKey()}</div>
       <div data-top></div><div data-body></div>
     </div>`;
-  const flowEl = root.querySelector("[data-cflow]"), browseEl = root.querySelector("[data-cbrowse]"), canvasEl = root.querySelector("[data-ccanvas]");
+  const flowEl = root.querySelector("[data-cflow]"), browseEl = root.querySelector("[data-cbrowse]"), canvasEl = root.querySelector("[data-ccanvas]"), philEl = root.querySelector("[data-cphil]");
   const body = root.querySelector("[data-body]"), top = root.querySelector("[data-top]");
   renderFlow(flowEl, buildCatalogueFlow(kind, all));
-  let bookCanvas = null;
+  let bookCanvas = null, bookPhilBuilt = false;
   const setMode = m => {
     mode = m;
     root.querySelectorAll("[data-cmode]").forEach(x => x.classList.toggle("on", x.dataset.cmode === mode));
     flowEl.style.display = mode === "flow" ? "" : "none";
     browseEl.style.display = mode === "browse" ? "" : "none";
+    if (philEl) philEl.style.display = mode === "philosophy" ? "" : "none";
     if (canvasEl) canvasEl.style.display = mode === "canvas" ? "" : "none";
     if (mode === "browse") draw();
+    if (mode === "philosophy" && isBook && !bookPhilBuilt) {
+      renderBookPhilosophy(philEl);
+      bookPhilBuilt = true;
+    }
     if (mode === "canvas" && isBook) {
       if (!bookCanvas) bookCanvas = initBookCanvas(canvasEl, all);
       bookCanvas.show();
@@ -2397,6 +2626,11 @@ function catalogue(kind) {
     window._openBookCanvas = bid => {
       setMode("canvas");
       if (bookCanvas && bid) bookCanvas.focus(bid);
+    };
+    window._openBookCanvasLens = opts => {
+      if (curView() !== "books") showView("books");
+      setMode("canvas");
+      if (bookCanvas && opts) bookCanvas.applyLens(opts);
     };
   }
   const hay = s => (s.full + " " + s.name + " " + (s.by || "") + " " + (s.uni || "") + " " + (s.code || "") + " " + (s.fmt ? (FMT[s.fmt] || "") : "") + " " + s.what + " " + grpName(s)).toLowerCase();
@@ -2461,6 +2695,203 @@ function catalogue(kind) {
   if (mode === "browse") draw();
 }
 
+// ---------- BOOKS PHILOSOPHY & LENSES (TRIAD CURRICULUM) ----------
+function renderBookPhilosophy(container) {
+  const phil = D.book_philosophy;
+  if (!phil || !Array.isArray(phil.stages) || !phil.stages.length) {
+    container.innerHTML = `<div class="bp-empty">Philosophy &amp; Lenses data is not available in this build yet.</div>`;
+    return;
+  }
+  const intro = phil.intro || {};
+  const pillars = (phil.pillars && phil.pillars.length) ? phil.pillars : [
+    {id: "intuition", name: "Intuition", short: "Why & mental models", desc: "", color: "#f59e0b"},
+    {id: "rigor", name: "Rigor", short: "Math, proofs & theory", desc: "", color: "#2a78d6"},
+    {id: "applications", name: "Applications", short: "Code, repos & systems", desc: "", color: "#1baf7a"},
+  ];
+  const stages = phil.stages;
+
+  // Collect unique valid book IDs per pillar and overall
+  const pillarIds = {};
+  const allUniqueIds = new Set();
+  pillars.forEach(p => {
+    const set = new Set();
+    stages.forEach(sg => {
+      const list = (sg.triad && sg.triad[p.id]) || [];
+      list.forEach(item => { if (item && S[item.id]) { set.add(item.id); allUniqueIds.add(item.id); } });
+    });
+    pillarIds[p.id] = [...set];
+  });
+
+  const stageIdsOf = sg => {
+    const set = new Set();
+    pillars.forEach(p => {
+      ((sg.triad && sg.triad[p.id]) || []).forEach(item => { if (item && S[item.id]) set.add(item.id); });
+    });
+    return [...set];
+  };
+
+  let activeLens = "all"; // "all" | pillar.id
+
+  const renderCard = (item, isSingle) => {
+    const s = S[item.id];
+    if (!s) return "";
+    const fm = s.fmt || "book";
+    const title = s.title || s.full;
+    return `<button type="button" class="bp-card${isSingle ? " lg" : ""}" data-so="${s.id}" style="--bc:var(--${s.dom})">
+      <div class="bp-cov-wrap" style="--bc:var(--${s.dom})">${s.cover
+        ? `<img class="bp-cov" src="${esc(s.cover)}" alt="${esc(title)}" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+        : ""}<div class="bp-spine" style="${s.cover ? "display:none" : ""}"><b>${esc(FMT_SHORT[fm] || "Book")}</b><span>${esc(s.year || "")}</span></div></div>
+      <div class="bp-card-body">
+        <div class="bp-card-title">${esc(title)}</div>
+        <div class="bp-card-meta">
+          ${s.by ? `<span class="bp-card-by">${esc(s.by)}</span>` : ""}
+          ${s.pick ? `<span class="bp-tag-pk" title="Start here">★</span>` : ""}
+          ${s.free ? `<span class="bp-tag-free" title="Free online">FREE</span>` : ""}
+          ${lv(s.level)}
+        </div>
+        ${item.note ? `<p class="bp-note">${esc(item.note)}</p>` : ""}
+      </div>
+    </button>`;
+  };
+
+  function draw() {
+    const isSingle = activeLens !== "all";
+    const shownPillars = isSingle ? pillars.filter(p => p.id === activeLens) : pillars;
+
+    container.innerHTML = `<div class="bp-wrap">
+      <section class="bp-hero">
+        <div class="bp-hero-top">
+          <span class="bp-kicker">${ico("compass")}Philosophy &amp; Three-Lens Curriculum</span>
+          <div class="bp-meta-pills">
+            <span class="bp-mpill">${stages.length} connected stages</span>
+            <span class="bp-mpill">${pillars.length} lenses</span>
+            <span class="bp-mpill">${allUniqueIds.size} curated books</span>
+          </div>
+        </div>
+        <h2>${esc(intro.title || "Philosophy & Lenses")}</h2>
+        ${intro.subtitle ? `<p class="bp-sub">${esc(intro.subtitle)}</p>` : ""}
+        ${intro.quote ? `<blockquote class="bp-quote">${esc(intro.quote)}</blockquote>` : ""}
+      </section>
+
+      <div class="bp-triad-bar">
+        <div class="bp-modes" role="tablist" aria-label="Curriculum lens mode">
+          <span class="lab">Lens</span>
+          <button type="button" class="bp-mode-btn${activeLens === "all" ? " on" : ""}" data-bplens="all" role="tab" aria-selected="${activeLens === "all"}">All 3 Lenses (Triad)</button>
+          ${pillars.map(p => `<button type="button" class="bp-mode-btn${activeLens === p.id ? " on" : ""}" data-bplens="${p.id}" style="--pc:${p.color}" role="tab" aria-selected="${activeLens === p.id}"><span class="bp-dot"></span>${esc(p.name)} <span style="opacity:.7;font-size:11px">${pillarIds[p.id].length}</span></button>`).join("")}
+          <span class="bp-mode-hint">${isSingle ? "Focused single-lens vertical slice across all stages" : "Side-by-side Triad: Intuition · Rigor · Applications"}</span>
+        </div>
+
+        <div class="bp-pillars">
+          ${pillars.map(p => {
+            const cnt = pillarIds[p.id].length;
+            const isAct = activeLens === p.id;
+            const isDim = isSingle && !isAct;
+            return `<div class="bp-pillar${isAct ? " active" : ""}${isDim ? " dim" : ""}" style="--pc:${p.color}">
+              <div class="bp-p-head">
+                <button type="button" class="bp-p-title" data-bplens-tog="${p.id}"><i></i>${esc(p.name)}</button>
+                <span class="bp-p-cnt">${cnt} ${cnt === 1 ? "book" : "books"}</span>
+              </div>
+              <div class="bp-p-short">${esc(p.short || "")}</div>
+              ${p.desc ? `<p class="bp-p-desc">${esc(p.desc)}</p>` : ""}
+              <div class="bp-p-foot">
+                <button type="button" class="bp-focus-btn" data-bplens-tog="${p.id}">${isAct ? "← Show all 3 lenses" : "Focus this lens ↓"}</button>
+                <button type="button" class="bp-trace" data-bptrace-pillar="${p.id}">Trace on Canvas →</button>
+              </div>
+            </div>`;
+          }).join("")}
+        </div>
+      </div>
+
+      <div class="bp-stages">
+        ${stages.map((sg, idx) => {
+          const domKey = DOM[sg.dom] ? sg.dom : "x";
+          const numStr = String(sg.num != null ? sg.num : idx + 1).padStart(2, "0");
+          const isFirst = idx === 0;
+          const isLast = idx === stages.length - 1;
+          const stageIds = stageIdsOf(sg);
+          return `<article class="bp-stage${isFirst ? " is-first" : ""}${isLast ? " is-last" : ""}" style="--c:var(--${domKey})">
+            <div class="bp-rail" aria-hidden="true">
+              <div class="bp-num">${numStr}</div>
+              <div class="bp-rail-line"></div>
+            </div>
+            <div class="bp-st-wrap">
+              <div class="bp-st-card">
+                <div class="bp-st-head">
+                  <div class="bp-st-top">
+                    <div class="bp-st-pills">
+                      ${isFirst
+                        ? `<span class="bp-badge start">★ ${esc((sg.badge || "Start Here").toUpperCase())}</span>`
+                        : (sg.badge ? `<span class="bp-badge">${esc(sg.badge)}</span>` : "")}
+                      ${DOM[domKey] ? `<span class="bp-dom-pill"><i></i>${esc(DOM[domKey].short)}</span>` : ""}
+                      <span class="bp-dom-pill">${stageIds.length} ${stageIds.length === 1 ? "volume" : "volumes"}</span>
+                    </div>
+                    ${stageIds.length ? `<button type="button" class="bp-trace" data-bptrace-stage="${idx}">Trace stage on Canvas →</button>` : ""}
+                  </div>
+                  <h3>${esc(sg.title)}</h3>
+                  ${sg.question ? `<p class="bp-st-q">“${esc(sg.question)}”</p>` : ""}
+                  ${sg.thesis ? `<p class="bp-st-thesis">${esc(sg.thesis)}</p>` : ""}
+                </div>
+
+                <div class="bp-cols${isSingle ? " single" : ""}">
+                  ${shownPillars.map(p => {
+                    const items = ((sg.triad && sg.triad[p.id]) || []).filter(it => it && S[it.id]);
+                    return `<div class="bp-col" style="--pc:${p.color}">
+                      <div class="bp-col-h">
+                        <span class="bp-col-name"><i></i>${esc(p.name)}${isSingle && p.short ? `<span class="bp-col-sub">· ${esc(p.short)}</span>` : ""}</span>
+                        <span class="bp-col-cnt">${items.length}</span>
+                      </div>
+                      <div class="bp-col-list">
+                        ${items.length ? items.map(it => renderCard(it, isSingle)).join("") : `<div class="bp-col-empty">No volumes assigned in this lens for this stage.</div>`}
+                      </div>
+                    </div>`;
+                  }).join("")}
+                </div>
+              </div>
+              ${!isLast && sg.next_bridge ? `<div class="bp-bridge"><span class="bp-bridge-arr" aria-hidden="true">↓</span><div><b>Next step:</b> ${esc(sg.next_bridge)}</div></div>` : ""}
+            </div>
+          </article>`;
+        }).join("")}
+      </div>
+    </div>`;
+
+    // Wire lens switches
+    container.querySelectorAll("[data-bplens]").forEach(b => b.onclick = () => {
+      activeLens = b.dataset.bplens;
+      draw();
+    });
+    container.querySelectorAll("[data-bplens-tog]").forEach(b => b.onclick = () => {
+      const pid = b.dataset.bplensTog;
+      activeLens = activeLens === pid ? "all" : pid;
+      draw();
+    });
+
+    // Wire Trace on Canvas buttons
+    container.querySelectorAll("[data-bptrace-pillar]").forEach(b => b.onclick = () => {
+      const p = pillars.find(x => x.id === b.dataset.bptracePillar);
+      if (p && window._openBookCanvasLens) {
+        window._openBookCanvasLens({title: p.name + " Track", ids: pillarIds[p.id], color: p.color, lensId: p.id});
+      }
+    });
+    container.querySelectorAll("[data-bptrace-stage]").forEach(b => b.onclick = () => {
+      const sg = stages[+b.dataset.bptraceStage];
+      if (!sg || !window._openBookCanvasLens) return;
+      const domKey = DOM[sg.dom] ? sg.dom : "x";
+      const domCol = color(domKey) || "#2a78d6";
+      window._openBookCanvasLens({
+        title: `Stage ${sg.num != null ? sg.num : (+b.dataset.bptraceStage + 1)}: ${sg.title}`,
+        ids: stageIdsOf(sg),
+        color: domCol,
+        lensId: "stage:" + sg.id,
+      });
+    });
+
+    // Wire book card drawer navigation
+    container.querySelectorAll("[data-so]").forEach(b => b.onclick = () => nav("source", b.dataset.so));
+  }
+
+  draw();
+}
+
 // ---------- BOOKS DEPENDENCY CANVAS ----------
 function showOnBookCanvas(bid) {
   closeDrawer();
@@ -2484,45 +2915,119 @@ function initBookCanvas(container, books) {
   const nReposTuts = books.length - nBooksOnly;
   const nFree = books.filter(b => b.free).length;
 
-  container.innerHTML = `<div class="bar">
-      <div class="grp"><span class="lab">Layout</span>
-        <button class="chip on" data-bcl="flow">Reading flow (DAG)</button>
-        <button class="chip" data-bcl="shelf">Shelf clusters</button>
-      </div>
-      <div class="grp"><span class="lab">Show</span>
-        <button class="chip on" data-bcf="all">All <span class="n">${books.length}</span></button>
-        <button class="chip" data-bcf="canon">★ Essential canon <span class="n">${canonSet.size}</span></button>
-        <button class="chip" data-bcf="books">Books only <span class="n">${nBooksOnly}</span></button>
-        <button class="chip" data-bcf="hands">Repos &amp; tutorials <span class="n">${nReposTuts}</span></button>
-        <button class="chip" data-bcf="free">Free online <span class="n">${nFree}</span></button>
-      </div>
-      <div class="grp"><span class="lab">Find</span><input class="search" id="bcq" placeholder="title, author, shelf…"></div>
-      <span class="count" id="bccnt"></span>
-    </div>
-    <div class="hint">Interactive <b>Book Dependency Canvas</b> — books render with their real covers and flow left-to-right from prerequisites to advanced builds. <b>Click a book</b> to trace its full upstream &amp; downstream dependency chain, <b>double-click</b> for its full drawer, <b>scroll</b> to zoom, <b>drag empty space</b> to pan, or <b>drag any card</b> to rearrange.</div>
-    <div class="bc-wrap" id="bcwrap">
-      <canvas id="bcv"></canvas>
-      <div class="bc-leg">
-        <span><i class="pre"></i>Read before (prerequisites)</span>
-        <span><i class="post"></i>Unlocks next</span>
-        <span><i class="def"></i>Dependency edge</span>
-      </div>
-      <div class="bc-focus" id="bcfocus"></div>
-      <div class="bc-z">
-        <button data-bcz="in" title="Zoom in">+</button>
-        <button data-bcz="out" title="Zoom out">−</button>
-        <button data-bcz="fit" title="Fit to view">Fit</button>
-        <button data-bcz="reset" title="Reset card positions">Reset</button>
-      </div>
-    </div>`;
-
-  const cv = $("#bcv"), ctx = cv.getContext("2d"), wrap = $("#bcwrap"), focusEl = $("#bcfocus");
-  const st = {W: 1100, H: 620, dpr: 1, k: 0.7, tx: 40, ty: 40, layout: "flow", filt: "all", q: "", sel: null, hov: null, hovEdge: null, dragNode: null, pan: null, dirty: false};
   const nodes = books.map(b => ({id: b.id, s: b, x: 0, y: 0, fx: null, fy: null, col: 0, on: true}));
   const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
   const edges = BDEPS.map(([a, b, w]) => ({a: byId[a], b: byId[b], why: w})).filter(e => e.a && e.b);
+
+  // Dynamically derive Triad Lens presets from D.book_philosophy
+  const phil = D.book_philosophy || {};
+  const pillars = Array.isArray(phil.pillars) ? phil.pillars : [];
+  const pillarIds = {};
+  pillars.forEach(p => {
+    const set = new Set();
+    (phil.stages || []).forEach(sg => {
+      ((sg.triad && sg.triad[p.id]) || []).forEach(it => { if (it && byId[it.id]) set.add(it.id); });
+    });
+    pillarIds[p.id] = [...set];
+  });
+
+  const initMini = window.innerWidth > 760;
+
+  container.innerHTML = `<div class="bar">
+      <div class="grp"><span class="lab">Layout</span>
+        <button type="button" class="chip on" data-bcl="flow">Reading flow (DAG)</button>
+        <button type="button" class="chip" data-bcl="shelf">Shelf clusters</button>
+      </div>
+      <div class="grp"><span class="lab">Show</span>
+        <button type="button" class="chip on" data-bcf="all">All <span class="n">${books.length}</span></button>
+        <button type="button" class="chip" data-bcf="canon">★ Essential canon <span class="n">${canonSet.size}</span></button>
+        <button type="button" class="chip" data-bcf="books">Books only <span class="n">${nBooksOnly}</span></button>
+        <button type="button" class="chip" data-bcf="hands">Repos &amp; tutorials <span class="n">${nReposTuts}</span></button>
+        <button type="button" class="chip" data-bcf="free">Free online <span class="n">${nFree}</span></button>
+      </div>
+      ${pillars.length ? `<div class="grp"><span class="lab">Lens</span>
+        <button type="button" class="chip on" data-bclens="all">All</button>
+        ${pillars.map(p => `<button type="button" class="chip dc" data-bclens="${p.id}" style="--c:${p.color}">${esc(p.name)} <span class="n">${pillarIds[p.id].length}</span></button>`).join("")}
+      </div>` : ""}
+      <div class="grp"><span class="lab">Find</span>
+        <span class="c-search-wrap">
+          <input class="search" id="bcq" placeholder="title, author, shelf… (Enter cycles)">
+          <span class="c-search-cnt" id="bcqcnt"></span>
+        </span>
+      </div>
+      <span class="count" id="bccnt"></span>
+    </div>
+    <div class="c-hint-bar" id="bchint">
+      <div class="c-hint-short"><b>Book Dependency Canvas</b> — click a book to trace prerequisites &amp; unlocks, double-click for drawer, scroll to zoom, hold <b>Space</b> to pan, or drag any card.</div>
+      <button type="button" class="c-hint-btn" id="bchintbtn" aria-expanded="false">Tips ▾</button>
+    </div>
+    <div class="bc-wrap" id="bcwrap">
+      <canvas id="bcv"></canvas>
+      <div class="bc-leg">
+        <span><i class="pre"></i>Read before</span>
+        <span><i class="post"></i>Unlocks next</span>
+        <span><i class="def"></i>Dependency</span>
+      </div>
+      <div class="c-lens-pill" id="bclenspill">
+        <span class="c-lens-dot" id="bclensdot"></span>
+        <span class="c-lens-txt" id="bclenstxt"></span>
+        <button type="button" class="c-lens-clr" id="bclensclr">Clear ✕</button>
+      </div>
+      <div class="bc-focus" id="bcfocus"></div>
+      <div class="c-dock-wrap" id="bcdockwrap">
+        <div class="c-pop" id="bcpop" role="menu" aria-label="Book canvas display options">
+          <div class="c-pop-h">Canvas options</div>
+          <div class="c-pop-row" data-bcopt-row="hideBgEdges">
+            <div>Hide non-selected edges<small>Only show hovered, selected, or lens edges</small></div>
+            <button type="button" class="c-switch" role="switch" aria-checked="false" data-bcopt="hideBgEdges" aria-label="Hide non-selected edges"></button>
+          </div>
+          <div class="c-pop-row" data-bcopt-row="edgeWhy">
+            <div>Show edge “why” labels<small>Reason pills along highlighted dependency edges</small></div>
+            <button type="button" class="c-switch" role="switch" aria-checked="true" data-bcopt="edgeWhy" aria-label="Show edge why labels"></button>
+          </div>
+          <div class="c-pop-row" data-bcopt-row="minimap">
+            <div>Show minimap<small>Interactive overview in bottom-right</small></div>
+            <button type="button" class="c-switch" role="switch" aria-checked="${initMini ? "true" : "false"}" data-bcopt="minimap" aria-label="Show minimap"></button>
+          </div>
+          <div class="c-pop-div"></div>
+          <button type="button" class="c-pop-act" id="bcreset">${ico("reset")}Reset card layout</button>
+        </div>
+        <div class="c-dock" role="toolbar" aria-label="Canvas viewport controls">
+          <div class="c-dock-seg" role="group" aria-label="Canvas interaction mode">
+            <button type="button" class="c-dock-btn on" data-bctool="select" title="Select &amp; drag cards (V)">${ico("pointer")}</button>
+            <button type="button" class="c-dock-btn" data-bctool="hand" title="Pan canvas (H or hold Space)">${ico("hand")}</button>
+          </div>
+          <span class="c-dock-sep" aria-hidden="true"></span>
+          <button type="button" class="c-dock-btn" data-bcz="out" title="Zoom out">${ico("minus")}</button>
+          <button type="button" class="c-dock-btn c-dock-pct" id="bczpct" data-bcz="100" title="Reset zoom to 100%">100%</button>
+          <button type="button" class="c-dock-btn" data-bcz="in" title="Zoom in">${ico("plus")}</button>
+          <button type="button" class="c-dock-btn" data-bcz="fit" title="Fit to view">${ico("fit")}<span class="c-fit-lbl">Fit</span></button>
+          <span class="c-dock-sep" aria-hidden="true"></span>
+          <button type="button" class="c-dock-btn" id="bcoptbtn" aria-expanded="false" aria-controls="bcpop" title="Canvas options">${ico("sliders")}</button>
+        </div>
+      </div>
+      <canvas class="c-mini${initMini ? "" : " is-off"}" id="bcmini" width="168" height="108" aria-label="Book canvas minimap"></canvas>
+    </div>`;
+
+  const cv = $("#bcv"), ctx = cv.getContext("2d"), wrap = $("#bcwrap"), focusEl = $("#bcfocus");
+  const miniCv = $("#bcmini"), miniCtx = miniCv.getContext("2d");
+  const lensPill = $("#bclenspill"), lensDot = $("#bclensdot"), lensTxt = $("#bclenstxt");
+  const pctBtn = $("#bczpct"), popEl = $("#bcpop"), optBtn = $("#bcoptbtn");
+  const qEl = $("#bcq"), qCntEl = $("#bcqcnt");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const st = {
+    W: 1100, H: 620, dpr: 1, k: 0.7, tx: 40, ty: 40,
+    layout: "flow", filt: "all", q: "", qIdx: -1,
+    sel: null, hov: null, dragNode: null, pan: null, dirty: false,
+    tool: "select", spacePan: false,
+    lens: null, // {id, title, ids: Set, color}
+    opts: {hideBgEdges: false, edgeWhy: true, minimap: initMini},
+    anim: null, didFitOnce: false, lastPct: "",
+  };
   let visNodes = [], visEdges = [], colHeaders = [], shelfBoxes = [];
   let ancSet = new Set(), descSet = new Set(), dirPre = new Set(), dirPost = new Set();
+  let miniBounds = {x0: 0, y0: 0, x1: 1, y1: 1, s: 1, ox: 0, oy: 0};
 
   // Preload real book cover images asynchronously and repaint cleanly as each loads
   const imgCache = {};
@@ -2544,10 +3049,14 @@ function initBookCanvas(container, books) {
   nodes.forEach(n => { n.col = memoDepth(n.id); });
 
   const FMT_CANVAS = {book: "BOOK", playbook: "PLAY", guide: "GUIDE", repo: "REPO", paper: "PAPER", tutorial: "TUT"};
-  const domShortCol = list => {
+  const domStatsCol = list => {
     const cnt = {};
     list.forEach(n => { cnt[n.s.dom] = (cnt[n.s.dom] || 0) + 1; });
-    return Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([d]) => DOM[d].short).join(" / ");
+    const sorted = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
+    return {
+      dom: sorted[0] ? sorted[0][0] : "x",
+      label: sorted.slice(0, 2).map(([d]) => DOM[d].short).join(" / "),
+    };
   };
 
   const matchFilt = b => st.filt === "all" ? true
@@ -2555,6 +3064,17 @@ function initBookCanvas(container, books) {
     : st.filt === "books" ? (b.fmt || "book") === "book"
     : st.filt === "hands" ? (b.fmt || "book") !== "book"
     : !!b.free;
+
+  const isMatch = n => st.q.length > 1 && (n.s.full + " " + (n.s.by || "") + " " + grpName(n.s) + " " + n.s.what).toLowerCase().includes(st.q);
+  const getMatches = () => st.q.length > 1 ? visNodes.filter(isMatch) : [];
+  function syncSearchBadge() {
+    if (st.q.length <= 1) { qCntEl.classList.remove("on", "zero"); qCntEl.textContent = ""; st.qIdx = -1; return; }
+    const ms = getMatches();
+    qCntEl.classList.add("on");
+    qCntEl.classList.toggle("zero", ms.length === 0);
+    const cur = ms.length ? (st.qIdx >= 0 ? (st.qIdx % ms.length) + 1 : 0) : 0;
+    qCntEl.textContent = ms.length ? (cur ? `${cur}/${ms.length}` : `${ms.length}`) : "0/0";
+  }
 
   function computeLayout(preservePinned) {
     visNodes = nodes.filter(n => { n.on = matchFilt(n.s); return n.on; });
@@ -2564,7 +3084,6 @@ function initBookCanvas(container, books) {
     shelfBoxes = [];
 
     if (st.layout === "flow") {
-      // Compact column indices over currently visible nodes
       const rawCols = [...new Set(visNodes.map(n => n.col))].sort((a, b) => a - b);
       const colMap = Object.fromEntries(rawCols.map((c, i) => [c, i]));
       const byCol = rawCols.map(() => []);
@@ -2580,10 +3099,10 @@ function initBookCanvas(container, books) {
         list.forEach((n, ri) => {
           if (!preservePinned || n.fx === null) { n.x = cx; n.y = startY + ri * rowH; }
         });
-        colHeaders.push({x: cx, y: startY - 62, label: `Step ${ci + 1} · ${domShortCol(list)}`, n: list.length});
+        const ds = domStatsCol(list);
+        colHeaders.push({x: cx, y: startY - 64, step: ci + 1, dom: ds.dom, domLabel: ds.label, n: list.length});
       });
     } else {
-      // Shelf clusters grid (4 columns of tidy shelf frames)
       const groups = SHELF_ORDER.map(gid => [gid, visNodes.filter(n => n.s.grp === gid)]).filter(([, list]) => list.length);
       const nCols = 4, padX = 24, padY = 44, innerGapX = 176, innerGapY = 80, boxGapX = 48, boxGapY = 44;
       const colBottom = new Array(nCols).fill(0);
@@ -2592,7 +3111,6 @@ function initBookCanvas(container, books) {
       for (let c = 0; c < nCols; c++) colX0.push(c * (boxW + boxGapX));
       groups.forEach(([gid, list]) => {
         list.sort((a, b) => a.col - b.col || (b.s.pick - a.s.pick) || a.s.name.localeCompare(b.s.name));
-        // Place in shortest column
         let ci = 0;
         for (let c = 1; c < nCols; c++) if (colBottom[c] < colBottom[ci]) ci = c;
         const bx = colX0[ci], by = colBottom[ci];
@@ -2612,6 +3130,7 @@ function initBookCanvas(container, books) {
     }
     if (st.sel && !visSet.has(st.sel.id)) selectNode(null);
     $("#bccnt").textContent = `${visNodes.length} books · ${visEdges.length} dependencies`;
+    syncSearchBadge();
     updateChain();
   }
 
@@ -2619,10 +3138,8 @@ function initBookCanvas(container, books) {
     ancSet = new Set(); descSet = new Set(); dirPre = new Set(); dirPost = new Set();
     if (!st.sel) { focusEl.classList.remove("on"); return; }
     const id = st.sel.id, visSet = new Set(visNodes.map(n => n.id));
-    // Direct neighbors
     (BPRE[id] || []).forEach(([p]) => { if (visSet.has(p)) dirPre.add(p); });
     (BPOST[id] || []).forEach(([nx]) => { if (visSet.has(nx)) dirPost.add(nx); });
-    // Full upstream BFS
     const q1 = [...dirPre];
     while (q1.length) {
       const u = q1.pop();
@@ -2630,7 +3147,6 @@ function initBookCanvas(container, books) {
       ancSet.add(u);
       (BPRE[u] || []).forEach(([p]) => { if (visSet.has(p) && !ancSet.has(p)) q1.push(p); });
     }
-    // Full downstream BFS
     const q2 = [...dirPost];
     while (q2.length) {
       const u = q2.pop();
@@ -2643,8 +3159,8 @@ function initBookCanvas(container, books) {
     focusEl.classList.add("on");
     focusEl.innerHTML = `<div style="min-width:0"><b>${esc(s.title || s.full)}</b>
       <div class="bfm">${esc(s.by || grpName(s))} · <b>${ancSet.size}</b> prereq${ancSet.size === 1 ? "" : "s"} in chain (${dirPre.size} direct) · unlocks <b>${descSet.size}</b> (${dirPost.size} direct)</div></div>
-      <button class="pri" id="bcopen">Open book details →</button>
-      <button id="bcclear" title="Clear selection">✕</button>`;
+      <button type="button" class="pri" id="bcopen">Open book details →</button>
+      <button type="button" id="bcclear" title="Clear selection">✕</button>`;
     $("#bcopen").onclick = () => nav("source", s.id);
     $("#bcclear").onclick = () => selectNode(null);
   }
@@ -2652,30 +3168,63 @@ function initBookCanvas(container, books) {
 
   const sx = x => x * st.k + st.tx, sy = y => y * st.k + st.ty;
   const wx = px => (px - st.tx) / st.k, wy = py => (py - st.ty) / st.k;
-  function fit() {
-    if (!visNodes.length) return;
-    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    visNodes.forEach(n => {
-      x0 = Math.min(x0, n.x - CW / 2); x1 = Math.max(x1, n.x + CW / 2);
-      y0 = Math.min(y0, n.y - CH / 2 - 40); y1 = Math.max(y1, n.y + CH / 2);
+  const isHandMode = () => st.tool === "hand" || st.spacePan;
+
+  function syncToolUI() {
+    const hand = isHandMode();
+    cv.classList.toggle("hand", hand);
+    if (hand) cv.classList.remove("over");
+    container.querySelectorAll("[data-bctool]").forEach(b => {
+      b.classList.toggle("on", b.dataset.bctool === (hand ? "hand" : "select"));
     });
-    shelfBoxes.forEach(b => { x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.w); y1 = Math.max(y1, b.y + b.h); });
-    const pad = 54;
-    const kw = (st.W - pad * 2) / Math.max(1, x1 - x0);
-    const kh = (st.H - pad * 2) / Math.max(1, y1 - y0);
-    st.k = Math.max(0.22, Math.min(1.25, Math.min(kw, kh)));
-    st.tx = st.W / 2 - (x0 + x1) / 2 * st.k;
-    st.ty = st.H / 2 - (y0 + y1) / 2 * st.k;
+  }
+
+  function animateTo(k2, tx2, ty2, dur = 320) {
+    if (reducedMotion || dur <= 0) {
+      st.anim = null; st.k = k2; st.tx = tx2; st.ty = ty2; schedule(); return;
+    }
+    st.anim = {t0: performance.now(), dur, k0: st.k, tx0: st.tx, ty0: st.ty, k1: k2, tx1: tx2, ty1: ty2};
     schedule();
   }
-  function centerOn(n, minK = 0.92) {
+
+  function computeFitTarget(targetNodes, includeShelves) {
+    if (!targetNodes.length) return null;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    targetNodes.forEach(n => {
+      x0 = Math.min(x0, n.x - CW / 2); x1 = Math.max(x1, n.x + CW / 2);
+      y0 = Math.min(y0, n.y - CH / 2 - 48); y1 = Math.max(y1, n.y + CH / 2 + 12);
+    });
+    if (includeShelves) {
+      shelfBoxes.forEach(b => { x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.w); y1 = Math.max(y1, b.y + b.h); });
+    }
+    const padX = 56, padTop = 64, padBot = 74;
+    const kw = (st.W - padX * 2) / Math.max(1, x1 - x0);
+    const kh = (st.H - padTop - padBot) / Math.max(1, y1 - y0);
+    const k2 = Math.max(0.22, Math.min(1.25, Math.min(kw, kh)));
+    const tx2 = st.W / 2 - (x0 + x1) / 2 * k2;
+    const ty2 = (padTop + (st.H - padTop - padBot) / 2) - (y0 + y1) / 2 * k2;
+    return {k: k2, tx: tx2, ty: ty2};
+  }
+
+  function fit(animate = false) {
+    const t = computeFitTarget(visNodes, true);
+    if (!t) return;
+    st.didFitOnce = true;
+    animateTo(t.k, t.tx, t.ty, animate ? 300 : 0);
+  }
+  function fitToNodes(list, animate = true) {
+    const t = computeFitTarget(list.length ? list : visNodes, !list.length);
+    if (!t) return;
+    st.didFitOnce = true;
+    animateTo(t.k, t.tx, t.ty, animate ? 360 : 0);
+  }
+  function centerOn(n, minK = 0.96, animate = true) {
     if (!n || !n.on) return;
-    st.k = Math.max(st.k, minK);
-    st.tx = st.W / 2 - n.x * st.k;
-    st.ty = st.H / 2 - n.y * st.k;
-    schedule();
+    const k2 = Math.max(st.k, minK);
+    animateTo(k2, st.W / 2 - n.x * k2, st.H / 2 - n.y * k2, animate ? 280 : 0);
   }
   function zoomAt(px, py, k2) {
+    st.anim = null;
     k2 = Math.max(0.18, Math.min(2.6, k2));
     st.tx = px - (px - st.tx) * k2 / st.k;
     st.ty = py - (py - st.ty) * k2 / st.k;
@@ -2688,12 +3237,28 @@ function initBookCanvas(container, books) {
     st.dpr = Math.min(2, window.devicePixelRatio || 1);
     st.W = r.width; st.H = r.height;
     cv.width = Math.round(st.W * st.dpr); cv.height = Math.round(st.H * st.dpr);
+    const mw = miniCv.clientWidth || 168, mh = miniCv.clientHeight || 108;
+    miniCv.width = Math.round(mw * st.dpr); miniCv.height = Math.round(mh * st.dpr);
     schedule();
   }
   function schedule() {
     if (st.dirty) return;
     st.dirty = true;
-    requestAnimationFrame(() => { st.dirty = false; draw(); });
+    requestAnimationFrame(stepFrame);
+  }
+  function stepFrame(now) {
+    st.dirty = false;
+    if (st.anim) {
+      const a = st.anim;
+      const p = Math.min(1, (now - a.t0) / a.dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      st.k = a.k0 + (a.k1 - a.k0) * e;
+      st.tx = a.tx0 + (a.tx1 - a.tx0) * e;
+      st.ty = a.ty0 + (a.ty1 - a.ty0) * e;
+      if (p >= 1) st.anim = null;
+    }
+    draw();
+    if (st.anim) schedule();
   }
 
   function rrect(c, x, y, w, h, r) {
@@ -2722,19 +3287,115 @@ function initBookCanvas(container, books) {
     return lines;
   }
 
+  function syncLensUI() {
+    container.querySelectorAll("[data-bclens]").forEach(b => {
+      const want = st.lens ? st.lens.id : "all";
+      b.classList.toggle("on", b.dataset.bclens === want);
+    });
+    if (st.lens) {
+      lensPill.style.setProperty("--lc", st.lens.color);
+      lensDot.style.background = st.lens.color;
+      lensTxt.innerHTML = `Showing: <b>${esc(st.lens.title)}</b> (${st.lens.ids.size} ${st.lens.ids.size === 1 ? "book" : "books"})`;
+      lensPill.classList.add("on");
+    } else {
+      lensPill.classList.remove("on");
+    }
+  }
+
+  function clearLens(refit = false) {
+    st.lens = null;
+    syncLensUI();
+    if (refit) fit(true);
+    else schedule();
+  }
+
+  function applyLens(opts) {
+    if (!opts || !Array.isArray(opts.ids)) { clearLens(true); return; }
+    const validIds = opts.ids.filter(id => byId[id]);
+    if (!validIds.length) return;
+    // Ensure all books in the lens are visible
+    if (st.filt !== "all" && validIds.some(id => !byId[id].on)) {
+      st.filt = "all";
+      container.querySelectorAll("[data-bcf]").forEach(x => x.classList.toggle("on", x.dataset.bcf === "all"));
+      computeLayout(false);
+    }
+    st.sel = null;
+    updateChain();
+    st.lens = {
+      id: opts.lensId || "custom",
+      title: opts.title || "Curated Lens",
+      ids: new Set(validIds),
+      color: opts.color || color("accent") || "#2a78d6",
+    };
+    syncLensUI();
+    const targetNodes = validIds.map(id => byId[id]).filter(n => n && n.on);
+    requestAnimationFrame(() => {
+      resize();
+      fitToNodes(targetNodes, true);
+    });
+  }
+
+  function drawMinimap() {
+    if (!st.opts.minimap || miniCv.classList.contains("is-off") || !visNodes.length) return;
+    const mw = miniCv.width / st.dpr, mh = miniCv.height / st.dpr;
+    const mc = miniCtx;
+    mc.setTransform(st.dpr, 0, 0, st.dpr, 0, 0);
+    mc.clearRect(0, 0, mw, mh);
+
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    visNodes.forEach(n => {
+      x0 = Math.min(x0, n.x - CW / 2); x1 = Math.max(x1, n.x + CW / 2);
+      y0 = Math.min(y0, n.y - CH / 2 - 40); y1 = Math.max(y1, n.y + CH / 2);
+    });
+    shelfBoxes.forEach(b => { x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.w); y1 = Math.max(y1, b.y + b.h); });
+    const pad = 10, worldW = Math.max(1, x1 - x0), worldH = Math.max(1, y1 - y0);
+    const s = Math.min((mw - pad * 2) / worldW, (mh - pad * 2) / worldH);
+    const ox = (mw - worldW * s) / 2 - x0 * s;
+    const oy = (mh - worldH * s) / 2 - y0 * s;
+    miniBounds = {x0, y0, x1, y1, s, ox, oy};
+
+    const hasSel = !!st.sel, hasLens = !!st.lens;
+    visNodes.forEach(n => {
+      const mx = n.x * s + ox, my = n.y * s + oy;
+      const lit = (hasSel && (n === st.sel || ancSet.has(n.id) || descSet.has(n.id)))
+        || (hasLens && st.lens.ids.has(n.id))
+        || (st.q.length > 1 && isMatch(n));
+      const dim = (hasSel || hasLens || st.q.length > 1) && !lit;
+      mc.fillStyle = color(n.s.dom);
+      mc.globalAlpha = dim ? 0.22 : (lit ? 1 : 0.78);
+      const rw = Math.max(3, CW * s), rh = Math.max(2, CH * s);
+      mc.fillRect(mx - rw / 2, my - rh / 2, rw, rh);
+    });
+    mc.globalAlpha = 1;
+
+    // Live viewport rectangle
+    const vx0 = wx(0) * s + ox, vy0 = wy(0) * s + oy;
+    const vx1 = wx(st.W) * s + ox, vy1 = wy(st.H) * s + oy;
+    const vw = Math.max(8, vx1 - vx0), vh = Math.max(6, vy1 - vy0);
+    const accentC = st.lens ? st.lens.color : (color("accent") || color("ink"));
+    mc.fillStyle = accentC;
+    mc.globalAlpha = 0.12;
+    mc.fillRect(vx0, vy0, vw, vh);
+    mc.globalAlpha = 0.92;
+    mc.strokeStyle = accentC;
+    mc.lineWidth = 1.5;
+    mc.strokeRect(vx0, vy0, vw, vh);
+    mc.globalAlpha = 1;
+  }
+
   function draw() {
     const c = ctx;
     c.setTransform(st.dpr, 0, 0, st.dpr, 0, 0);
-    const bg = color("bg"), panel = color("panel"), raise = color("raise"), ink = color("ink"), ink2 = color("ink2"), ink3 = color("ink3"), line = color("line"), line2 = color("line2"), appC = color("app"), llmC = color("llm");
+    const bg = color("bg"), panel = color("panel"), raise = color("raise"), ink = color("ink"), ink2 = color("ink2"), ink3 = color("ink3"), line = color("line"), line2 = color("line2"), appC = color("app");
     const preC = "#f59e0b";
     c.fillStyle = panel;
     c.fillRect(0, 0, st.W, st.H);
 
-    // Subtle whiteboard dot grid
+    // Subtle whiteboard dot grid (fades smoothly at low zoom)
     const gStep = 36 * st.k;
     if (gStep >= 14) {
       c.fillStyle = line2;
-      c.globalAlpha = 0.45;
+      c.globalAlpha = Math.min(0.45, ((gStep - 14) / 22) * 0.45);
       const ox = ((st.tx % gStep) + gStep) % gStep, oy = ((st.ty % gStep) + gStep) % gStep;
       for (let gx = ox; gx < st.W; gx += gStep) for (let gy = oy; gy < st.H; gy += gStep) c.fillRect(gx, gy, 1.2, 1.2);
       c.globalAlpha = 1;
@@ -2747,11 +3408,31 @@ function initBookCanvas(container, books) {
     // 1. Stage column headers (Reading flow) or Shelf frames (Shelf clusters)
     if (st.layout === "flow") {
       colHeaders.forEach(h => {
+        const dc = color(h.dom);
+        const hx = h.x - CW / 2, hy = h.y - 20, hw = CW, hh = 34;
         c.fillStyle = bg; c.strokeStyle = line2; c.lineWidth = 1;
-        rrect(c, h.x - CW / 2, h.y - 16, CW, 28, 7);
+        rrect(c, hx, hy, hw, hh, 8);
         c.fill(); c.stroke();
-        c.fillStyle = ink2; c.font = "700 11px " + CF; c.textAlign = "center"; c.textBaseline = "middle";
-        c.fillText(`${h.label} (${h.n})`, h.x, h.y - 2);
+        // Colored top accent bar clipped to header capsule
+        c.save();
+        rrect(c, hx, hy, hw, hh, 8);
+        c.clip();
+        c.fillStyle = dc;
+        c.fillRect(hx, hy, hw, 3.5);
+        c.restore();
+        c.fillStyle = ink3; c.font = "700 8.5px " + CF; c.textAlign = "left"; c.textBaseline = "middle";
+        c.fillText(`STEP ${h.step}`, hx + 9, hy + 13);
+        c.fillStyle = ink; c.font = "650 10.5px " + CF;
+        c.fillText(wrapText(c, h.domLabel, hw - 44, 1)[0] || "", hx + 9, hy + 25);
+        // Compact count badge
+        const cntTxt = String(h.n);
+        c.font = "700 9.5px " + CF;
+        const bw = Math.max(20, c.measureText(cntTxt).width + 10);
+        c.fillStyle = panel; c.strokeStyle = line; c.lineWidth = 0.8;
+        rrect(c, hx + hw - bw - 7, hy + 10, bw, 17, 9);
+        c.fill(); c.stroke();
+        c.fillStyle = ink2; c.textAlign = "center";
+        c.fillText(cntTxt, hx + hw - bw / 2 - 7, hy + 18.5);
       });
     } else {
       shelfBoxes.forEach(b => {
@@ -2766,11 +3447,12 @@ function initBookCanvas(container, books) {
     }
 
     const q = st.q;
-    const isMatch = n => q.length > 1 && (n.s.full + " " + (n.s.by || "") + " " + grpName(n.s) + " " + n.s.what).toLowerCase().includes(q);
-    const hasSel = !!st.sel;
+    const hasSel = !!st.sel, hasLens = !!st.lens;
+    const lensC = hasLens ? st.lens.color : preC;
+    const whyLabels = [];
 
-    // 2. Edges (background first, highlighted chain edges on top!)
-    const drawEdge = (e, mode) => {
+    // 2. Edges (background first, highlighted chain/lens edges on top!)
+    const drawEdge = (e, mode, collectLabel) => {
       const ax = e.a.x, ay = e.a.y, bx = e.b.x, by = e.b.y;
       const forward = bx >= ax + 40;
       const x1 = forward ? ax + CW / 2 : (bx < ax - 40 ? ax - CW / 2 : ax);
@@ -2786,16 +3468,17 @@ function initBookCanvas(container, books) {
       c.beginPath();
       c.moveTo(x1, y1);
       c.bezierCurveTo(c1x, c1y, c2x, c2y, x2, y2);
-      if (mode === "dim") { c.strokeStyle = line2; c.lineWidth = 0.9; c.globalAlpha = 0.22; c.setLineDash([]); }
+      if (mode === "dim") { c.strokeStyle = line2; c.lineWidth = 0.9; c.globalAlpha = 0.16; c.setLineDash([]); }
       else if (mode === "def") { c.strokeStyle = ink3; c.lineWidth = 1.15; c.globalAlpha = 0.34; c.setLineDash([]); }
       else if (mode === "pre") { c.strokeStyle = preC; c.lineWidth = 2.4; c.globalAlpha = 0.95; c.setLineDash([]); }
       else if (mode === "pre2") { c.strokeStyle = preC; c.lineWidth = 1.65; c.globalAlpha = 0.62; c.setLineDash([]); }
       else if (mode === "post") { c.strokeStyle = appC; c.lineWidth = 2.4; c.globalAlpha = 0.95; c.setLineDash([6, 4]); }
       else if (mode === "post2") { c.strokeStyle = appC; c.lineWidth = 1.65; c.globalAlpha = 0.62; c.setLineDash([5, 4]); }
+      else if (mode === "lens") { c.strokeStyle = lensC; c.lineWidth = 2.3; c.globalAlpha = 0.92; c.setLineDash([]); }
+      else if (mode === "lens2") { c.strokeStyle = lensC; c.lineWidth = 1.45; c.globalAlpha = 0.48; c.setLineDash([4, 4]); }
       c.stroke();
       c.setLineDash([]);
 
-      // Arrowhead at target
       if (mode !== "dim") {
         const ang = Math.atan2(y2 - c2y, x2 - c2x), al = mode === "def" ? 6 : 8;
         c.fillStyle = c.strokeStyle;
@@ -2806,40 +3489,58 @@ function initBookCanvas(container, books) {
         c.closePath();
         c.fill();
       }
+      if (collectLabel && e.why && st.opts.edgeWhy) {
+        const mx = 0.125 * x1 + 0.375 * c1x + 0.375 * c2x + 0.125 * x2;
+        const my = 0.125 * y1 + 0.375 * c1y + 0.375 * c2y + 0.125 * y2;
+        whyLabels.push({mx, my, txt: e.why, col: c.strokeStyle, prio: (mode === "pre" || mode === "post") ? 0 : 1});
+      }
       c.globalAlpha = 1;
     };
 
     const hiEdges = [];
     visEdges.forEach(e => {
-      if (!hasSel) {
-        if (st.hov && (e.a === st.hov || e.b === st.hov)) hiEdges.push([e, e.b === st.hov ? "pre" : "post"]);
-        else drawEdge(e, "def");
-      } else {
+      if (hasSel) {
         const sid = st.sel.id;
-        if (e.b.id === sid && dirPre.has(e.a.id)) hiEdges.push([e, "pre"]);
-        else if (e.a.id === sid && dirPost.has(e.b.id)) hiEdges.push([e, "post"]);
-        else if ((ancSet.has(e.a.id) && (ancSet.has(e.b.id) || e.b.id === sid))) hiEdges.push([e, "pre2"]);
-        else if (((descSet.has(e.a.id) || e.a.id === sid) && descSet.has(e.b.id))) hiEdges.push([e, "post2"]);
-        else drawEdge(e, "dim");
+        if (e.b.id === sid && dirPre.has(e.a.id)) hiEdges.push([e, "pre", true]);
+        else if (e.a.id === sid && dirPost.has(e.b.id)) hiEdges.push([e, "post", true]);
+        else if (ancSet.has(e.a.id) && (ancSet.has(e.b.id) || e.b.id === sid)) hiEdges.push([e, "pre2", false]);
+        else if ((descSet.has(e.a.id) || e.a.id === sid) && descSet.has(e.b.id)) hiEdges.push([e, "post2", false]);
+        else if (!st.opts.hideBgEdges) drawEdge(e, "dim", false);
+      } else if (hasLens) {
+        const aIn = st.lens.ids.has(e.a.id), bIn = st.lens.ids.has(e.b.id);
+        if (st.hov && (e.a === st.hov || e.b === st.hov)) hiEdges.push([e, e.b === st.hov ? "pre" : "post", true]);
+        else if (aIn && bIn) hiEdges.push([e, "lens", false]);
+        else if (aIn || bIn) hiEdges.push([e, "lens2", false]);
+        else if (!st.opts.hideBgEdges) drawEdge(e, "dim", false);
+      } else {
+        if (st.hov && (e.a === st.hov || e.b === st.hov)) hiEdges.push([e, e.b === st.hov ? "pre" : "post", true]);
+        else if (!st.opts.hideBgEdges) drawEdge(e, "def", false);
       }
     });
-    hiEdges.forEach(([e, m]) => drawEdge(e, m));
+    // Also show labels on internal lens edges when lens is compact and user isn't hovering a single book
+    const showLensWhy = hasLens && !hasSel && !st.hov && hiEdges.filter(([, m]) => m === "lens").length <= 14;
+    hiEdges.forEach(([e, m, lbl]) => drawEdge(e, m, lbl || (showLensWhy && m === "lens")));
 
     // 3. Book cards with real cover photos!
     visNodes.forEach(n => {
       const s = n.s, dc = color(s.dom);
       const isSel = st.sel === n, isHov = st.hov === n;
       const inChain = !hasSel || isSel || ancSet.has(n.id) || descSet.has(n.id);
+      const inLens = !hasLens || st.lens.ids.has(n.id);
       const matched = isMatch(n);
       const x = n.x - CW / 2, y = n.y - CH / 2;
 
-      c.globalAlpha = (hasSel && !inChain && !isHov) ? 0.16 : (q.length > 1 && !matched && !isSel ? 0.22 : 1);
+      let alpha = 1;
+      if (hasSel && !inChain && !isHov) alpha = 0.14;
+      else if (hasLens && !inLens && !isHov && !isSel) alpha = 0.14;
+      else if (q.length > 1 && !matched && !isSel) alpha = 0.22;
+      c.globalAlpha = alpha;
 
       // Card container
       c.save();
-      if (isSel || isHov || matched) {
-        c.shadowColor = isSel ? dc : "rgba(0,0,0,.22)";
-        c.shadowBlur = isSel ? 16 : 8;
+      if (isSel || isHov || matched || (hasLens && inLens && !hasSel)) {
+        c.shadowColor = isSel ? dc : (hasLens && inLens ? lensC : "rgba(0,0,0,.22)");
+        c.shadowBlur = isSel ? 16 : (isHov || matched ? 10 : 7);
         c.shadowOffsetY = 2;
       }
       c.fillStyle = raise;
@@ -2855,12 +3556,17 @@ function initBookCanvas(container, books) {
       c.fillRect(x, y, 4.5, CH);
       c.restore();
 
-      c.strokeStyle = isSel ? dc : (matched ? preC : (isHov ? ink : (ancSet.has(n.id) ? preC : (descSet.has(n.id) ? appC : line2))));
-      c.lineWidth = isSel || matched ? 2.2 : (isHov || (hasSel && inChain) ? 1.6 : 1);
+      c.strokeStyle = isSel ? dc
+        : (matched ? preC
+        : (isHov ? ink
+        : (ancSet.has(n.id) ? preC
+        : (descSet.has(n.id) ? appC
+        : (hasLens && inLens ? lensC : line2)))));
+      c.lineWidth = isSel || matched ? 2.2 : (isHov || (hasSel && inChain) || (hasLens && inLens) ? 1.7 : 1);
       rrect(c, x, y, CW, CH, CR);
       c.stroke();
 
-      // Left cover thumbnail (40x54) or styled mini-format spine
+      // Left cover thumbnail (39x54) or styled mini-format spine
       const cx = x + 9, cy = y + 7, cw = 39, ch = 54;
       const im = imgCache[n.id];
       if (im) {
@@ -2872,9 +3578,9 @@ function initBookCanvas(container, books) {
         c.strokeStyle = line2; c.lineWidth = 0.7;
         rrect(c, cx, cy, cw, ch, 4); c.stroke();
       } else {
-        c.fillStyle = dc; c.globalAlpha *= 0.16;
+        c.fillStyle = dc; c.globalAlpha = alpha * 0.16;
         rrect(c, cx, cy, cw, ch, 4); c.fill();
-        c.globalAlpha = (hasSel && !inChain && !isHov) ? 0.16 : (q.length > 1 && !matched && !isSel ? 0.22 : 1);
+        c.globalAlpha = alpha;
         c.strokeStyle = dc; c.lineWidth = 1;
         rrect(c, cx, cy, cw, ch, 4); c.stroke();
         c.fillStyle = ink; c.font = "700 8.5px ui-monospace,monospace"; c.textAlign = "center"; c.textBaseline = "middle";
@@ -2904,7 +3610,6 @@ function initBookCanvas(container, books) {
         c.fillStyle = appC; c.font = "700 8px ui-monospace,monospace";
         c.fillText("FREE", bx, by); bx += 26;
       }
-      // Level dots
       for (let d = 1; d <= 3; d++) {
         c.beginPath(); c.arc(bx + (d - 1) * 7 + 2, by + 4, 2.2, 0, Math.PI * 2);
         c.fillStyle = d <= (s.level || 2) ? ink2 : line2;
@@ -2914,6 +3619,43 @@ function initBookCanvas(container, books) {
     });
 
     c.restore();
+
+    // 4. Runway-style rounded edge "why" pill labels in crisp screen space (collision-free)
+    if (whyLabels.length && st.k >= 0.35) {
+      c.font = "600 10.5px " + CF;
+      c.textAlign = "center"; c.textBaseline = "middle";
+      const placed = [];
+      const overlaps = (x, y, w, h) => placed.some(b => x < b[0] + b[2] + 4 && x + w + 4 > b[0] && y < b[1] + b[3] + 3 && y + h + 3 > b[1]);
+      whyLabels.sort((a, b) => a.prio - b.prio);
+      for (const wl of whyLabels) {
+        const px = sx(wl.mx), py = sy(wl.my);
+        if (px < 20 || px > st.W - 20 || py < 20 || py > st.H - 64) continue;
+        let txt = wl.txt;
+        if (txt.length > 38) txt = txt.slice(0, 36).replace(/[\s,;:–-]+$/, "") + "…";
+        const tw = c.measureText(txt).width;
+        const pw = tw + 16, ph = 20, bx = px - pw / 2, by = py - ph / 2;
+        if (overlaps(bx, by, pw, ph)) continue;
+        placed.push([bx, by, pw, ph]);
+        c.save();
+        c.shadowColor = "rgba(0,0,0,.16)"; c.shadowBlur = 6; c.shadowOffsetY = 1;
+        c.fillStyle = raise;
+        rrect(c, bx, by, pw, ph, 999);
+        c.fill();
+        c.restore();
+        c.strokeStyle = wl.col; c.lineWidth = 1.25;
+        rrect(c, bx, by, pw, ph, 999);
+        c.stroke();
+        c.fillStyle = ink;
+        c.fillText(txt, px, py + 0.5);
+      }
+    }
+
+    // Update live Zoom % readout
+    const pctStr = Math.round(st.k * 100) + "%";
+    if (pctStr !== st.lastPct) { st.lastPct = pctStr; pctBtn.textContent = pctStr; }
+
+    // Repaint interactive minimap
+    drawMinimap();
   }
 
   function hitNode(px, py) {
@@ -2930,8 +3672,9 @@ function initBookCanvas(container, books) {
 
   cv.addEventListener("pointerdown", e => {
     if (e.button !== 0) return;
+    st.anim = null;
     cv.setPointerCapture(e.pointerId);
-    const p = posOf(e), hit = hitNode(p.x, p.y);
+    const p = posOf(e), hit = isHandMode() ? null : hitNode(p.x, p.y);
     downAt = p; moved = false;
     if (hit) st.dragNode = {n: hit, dx: wx(p.x) - hit.x, dy: wy(p.y) - hit.y};
     else { st.pan = {sx: p.x, sy: p.y, tx: st.tx, ty: st.ty}; cv.classList.add("drag"); }
@@ -2956,6 +3699,7 @@ function initBookCanvas(container, books) {
       schedule();
       return;
     }
+    if (isHandMode()) { hideTip(); return; }
     const hit = hitNode(p.x, p.y);
     cv.classList.toggle("over", !!hit);
     if (hit !== st.hov) { st.hov = hit; schedule(); }
@@ -2974,7 +3718,7 @@ function initBookCanvas(container, books) {
   });
   const endDrag = e => {
     const p = posOf(e);
-    if (!moved && downAt) {
+    if (!moved && downAt && !isHandMode()) {
       const hit = hitNode(p.x, p.y);
       selectNode(hit === st.sel ? null : hit);
     }
@@ -2985,9 +3729,10 @@ function initBookCanvas(container, books) {
   cv.addEventListener("pointercancel", () => { st.dragNode = null; st.pan = null; cv.classList.remove("drag"); });
   cv.addEventListener("mouseleave", () => { if (st.hov) { st.hov = null; schedule(); } hideTip(); });
   cv.addEventListener("dblclick", e => {
+    if (isHandMode()) { fit(true); return; }
     const p = posOf(e), hit = hitNode(p.x, p.y);
     if (hit) nav("source", hit.id);
-    else fit();
+    else fit(true);
   });
   cv.addEventListener("wheel", e => {
     e.preventDefault();
@@ -2995,52 +3740,176 @@ function initBookCanvas(container, books) {
     zoomAt(p.x, p.y, st.k * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018)));
   }, {passive: false});
 
-  // Wire controls
+  // Live interactive minimap pan (click or drag)
+  let miniDrag = false;
+  const panFromMini = (e, smooth) => {
+    const r = miniCv.getBoundingClientRect();
+    const mx = e.clientX - r.left, my = e.clientY - r.top;
+    const worldX = (mx - miniBounds.ox) / (miniBounds.s || 1);
+    const worldY = (my - miniBounds.oy) / (miniBounds.s || 1);
+    const tx2 = st.W / 2 - worldX * st.k, ty2 = st.H / 2 - worldY * st.k;
+    if (smooth) animateTo(st.k, tx2, ty2, 200);
+    else { st.anim = null; st.tx = tx2; st.ty = ty2; schedule(); }
+  };
+  miniCv.addEventListener("pointerdown", e => {
+    if (e.button !== 0) return;
+    miniDrag = true;
+    miniCv.setPointerCapture(e.pointerId);
+    panFromMini(e, true);
+  });
+  miniCv.addEventListener("pointermove", e => { if (miniDrag) panFromMini(e, false); });
+  miniCv.addEventListener("pointerup", () => { miniDrag = false; });
+  miniCv.addEventListener("pointercancel", () => { miniDrag = false; });
+
+  // Space temporary pan + V/H shortcuts when Book Canvas is active
+  const isCanvasActive = () => container.style.display !== "none" && $("#v-books").classList.contains("on");
+  const isTyping = e => /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "") || (e.target && e.target.isContentEditable);
+  window.addEventListener("keydown", e => {
+    if (!isCanvasActive() || isTyping(e)) return;
+    if (e.code === "Space" && !e.repeat) {
+      if (e.target && e.target.tagName === "BUTTON") return;
+      e.preventDefault();
+      st.spacePan = true;
+      syncToolUI();
+    } else if (e.key === "v" || e.key === "V") {
+      st.tool = "select"; syncToolUI();
+    } else if (e.key === "h" || e.key === "H") {
+      st.tool = "hand"; syncToolUI();
+    } else if (e.key === "Escape") {
+      if (popEl.classList.contains("on")) { popEl.classList.remove("on"); optBtn.setAttribute("aria-expanded", "false"); }
+    }
+  });
+  window.addEventListener("keyup", e => {
+    if (e.code === "Space" && st.spacePan) { st.spacePan = false; syncToolUI(); }
+  });
+  window.addEventListener("blur", () => { if (st.spacePan) { st.spacePan = false; syncToolUI(); } });
+
+  // Wire toolbar & dock controls
+  const hintBar = $("#bchint"), hintBtn = $("#bchintbtn");
+  hintBtn.onclick = () => {
+    const open = hintBar.classList.toggle("is-open");
+    hintBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    hintBtn.textContent = open ? "Hide ▴" : "Tips ▾";
+  };
+
   container.querySelectorAll("[data-bcl]").forEach(b => b.onclick = () => {
     st.layout = b.dataset.bcl;
     container.querySelectorAll("[data-bcl]").forEach(x => x.classList.toggle("on", x.dataset.bcl === st.layout));
     nodes.forEach(n => { n.fx = n.fy = null; });
     computeLayout(false);
-    fit();
+    fit(true);
   });
   container.querySelectorAll("[data-bcf]").forEach(b => b.onclick = () => {
     st.filt = b.dataset.bcf;
     container.querySelectorAll("[data-bcf]").forEach(x => x.classList.toggle("on", x.dataset.bcf === st.filt));
     computeLayout(false);
-    fit();
+    fit(true);
+  });
+  container.querySelectorAll("[data-bclens]").forEach(b => b.onclick = () => {
+    const lid = b.dataset.bclens;
+    if (lid === "all" || (st.lens && st.lens.id === lid)) { clearLens(true); return; }
+    const p = pillars.find(x => x.id === lid);
+    if (p) applyLens({title: p.name + " Track", ids: pillarIds[p.id], color: p.color, lensId: p.id});
+  });
+  $("#bclensclr").onclick = () => clearLens(true);
+
+  container.querySelectorAll("[data-bctool]").forEach(b => b.onclick = () => {
+    st.tool = b.dataset.bctool;
+    syncToolUI();
   });
   container.querySelectorAll("[data-bcz]").forEach(b => b.onclick = () => {
     const z = b.dataset.bcz;
-    if (z === "fit") fit();
-    else if (z === "reset") { nodes.forEach(n => { n.fx = n.fy = null; }); computeLayout(false); fit(); }
-    else zoomAt(st.W / 2, st.H / 2, st.k * (z === "in" ? 1.35 : 1 / 1.35));
+    if (z === "fit") fit(true);
+    else if (z === "100") {
+      const cx = wx(st.W / 2), cy = wy(st.H / 2);
+      animateTo(1, st.W / 2 - cx, st.H / 2 - cy, 240);
+    } else zoomAt(st.W / 2, st.H / 2, st.k * (z === "in" ? 1.35 : 1 / 1.35));
   });
-  const qEl = $("#bcq");
-  qEl.oninput = e => { st.q = e.target.value.trim().toLowerCase(); schedule(); };
+
+  // Options popover & switches
+  const toggleOpt = key => {
+    st.opts[key] = !st.opts[key];
+    const sw = popEl.querySelector(`[data-bcopt="${key}"]`);
+    if (sw) sw.setAttribute("aria-checked", st.opts[key] ? "true" : "false");
+    if (key === "minimap") {
+      miniCv.classList.toggle("is-off", !st.opts.minimap);
+      if (st.opts.minimap) resize();
+    }
+    schedule();
+  };
+  optBtn.onclick = e => {
+    e.stopPropagation();
+    const open = popEl.classList.toggle("on");
+    optBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    optBtn.classList.toggle("on", open);
+  };
+  popEl.querySelectorAll("[data-bcopt-row]").forEach(row => {
+    row.onclick = e => { e.stopPropagation(); toggleOpt(row.dataset.bcoptRow); };
+  });
+  $("#bcreset").onclick = () => {
+    nodes.forEach(n => { n.fx = n.fy = null; });
+    computeLayout(false);
+    fit(true);
+    popEl.classList.remove("on");
+    optBtn.setAttribute("aria-expanded", "false");
+    optBtn.classList.remove("on");
+  };
+  document.addEventListener("click", e => {
+    if (popEl.classList.contains("on") && !e.target.closest("#bcdockwrap")) {
+      popEl.classList.remove("on");
+      optBtn.setAttribute("aria-expanded", "false");
+      optBtn.classList.remove("on");
+    }
+  });
+
+  // Enhanced search with live count & Enter / Shift+Enter cycling
+  qEl.oninput = e => {
+    st.q = e.target.value.trim().toLowerCase();
+    st.qIdx = -1;
+    syncSearchBadge();
+    schedule();
+  };
   qEl.onkeydown = e => {
     if (e.key === "Enter" && st.q.length > 1) {
-      const m = visNodes.find(n => (n.s.full + " " + (n.s.by || "") + " " + grpName(n.s)).toLowerCase().includes(st.q));
-      if (m) { selectNode(m); centerOn(m, 1.0); }
+      e.preventDefault();
+      const ms = getMatches();
+      if (!ms.length) return;
+      st.qIdx = e.shiftKey
+        ? (st.qIdx <= 0 ? ms.length - 1 : st.qIdx - 1)
+        : ((st.qIdx + 1) % ms.length);
+      const m = ms[st.qIdx];
+      syncSearchBadge();
+      selectNode(m);
+      centerOn(m, 1.0, true);
     }
   };
-  window.addEventListener("resize", () => { if (container.style.display !== "none" && $("#v-books").classList.contains("on")) resize(); });
+
+  window.addEventListener("resize", () => { if (isCanvasActive()) resize(); });
   new MutationObserver(() => { if (container.style.display !== "none") schedule(); }).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
 
   computeLayout(false);
   return {
-    show() { requestAnimationFrame(() => { resize(); fit(); }); },
+    show() {
+      requestAnimationFrame(() => {
+        resize();
+        if (!st.didFitOnce && !st.lens && !st.sel) fit(false);
+        else schedule();
+      });
+    },
     focus(bid) {
       if (st.filt !== "all" && !byId[bid]?.on) {
         st.filt = "all";
         container.querySelectorAll("[data-bcf]").forEach(x => x.classList.toggle("on", x.dataset.bcf === "all"));
         computeLayout(false);
       }
+      if (st.lens && !st.lens.ids.has(bid)) clearLens(false);
       requestAnimationFrame(() => {
         resize();
         const n = byId[bid];
-        if (n) { selectNode(n); centerOn(n, 1.05); }
+        if (n) { st.didFitOnce = true; selectNode(n); centerOn(n, 1.05, true); }
       });
     },
+    applyLens,
   };
 }
 
@@ -3063,9 +3932,76 @@ const TL_MIN_SPAN = 1 / 24;
 const laneOn = new Set(LANES.map(l => l[0]));
 const linOn = new Set();
 let coreOnly = false, yr = "all", tq = "", pv = "tl", paperFlowBuilt = false;
+let orgKind = "all", orgExpanded = false;
+const orgSel = new Set();
 let tlYear = null, tlZoom = 1, tlV0 = 0, tlV1 = 1, pstatsOpen = false;
 let tlScaleCache = null, tlGeom = null, tlWired = false, tlJustDragged = false, tlSliderDragging = false;
 const yrOk = it => yr === "all" || (yr === "2026" ? it.p.y >= 2026 : yr === "2526" ? it.p.y >= 2025 : yr === "pre25" ? it.p.y <= 2024 : yr === "pre20" ? it.p.y <= 2019 : String(it.p.y) === yr);
+const orgOk = it => {
+  const os = it.p.o || [];
+  if (orgSel.size) return os.some(id => orgSel.has(id));
+  if (orgKind === "company") return os.some(id => ORG_BY_ID[id]?.kind === "company");
+  if (orgKind === "university") return os.some(id => ORG_BY_ID[id]?.kind === "university");
+  return true;
+};
+const orgActive = () => orgSel.size > 0 || orgKind !== "all";
+const orgActiveLabel = () => {
+  if (orgSel.size) return [...orgSel].map(id => ORG_BY_ID[id]?.name || id).join(" + ");
+  if (orgKind === "company") return "Top AI Labs";
+  if (orgKind === "university") return "Top Universities";
+  return "";
+};
+const CO_ORGS = PAPER_ORGS.filter(o => o.kind === "company");
+const UNI_ORGS = PAPER_ORGS.filter(o => o.kind === "university");
+const CO_PAPER_CNT = Object.values(D.papers).filter(p => (p.o || []).some(id => ORG_BY_ID[id]?.kind === "company")).length;
+const UNI_PAPER_CNT = Object.values(D.papers).filter(p => (p.o || []).some(id => ORG_BY_ID[id]?.kind === "university")).length;
+function renderOrgBar() {
+  const bar = $("#pbar-orgs");
+  if (!bar) return;
+  const shownList = orgKind === "company" ? CO_ORGS
+    : orgKind === "university" ? UNI_ORGS
+    : orgExpanded ? [...CO_ORGS, ...UNI_ORGS]
+    : [...CO_ORGS.slice(0, 8), ...UNI_ORGS.slice(0, 6)];
+  const extraN = orgKind === "all" ? (PAPER_ORGS.length - Math.min(CO_ORGS.length, 8) - Math.min(UNI_ORGS.length, 6)) : 0;
+  const chipOf = o => `<button type="button" class="chip ${o.kind === "company" ? "co" : "uni"}${orgSel.has(o.id) ? " on" : ""}" data-org="${esc(o.id)}" title="${esc(o.name)} (${o.n} papers) — click to toggle">${esc(o.name)} <span class="n">${o.n}</span></button>`;
+  bar.innerHTML = `<div class="grp"><span class="lab">Source</span>
+      <button type="button" class="chip${orgKind === "all" && !orgSel.size ? " on" : ""}" data-orgkind="all">All</button>
+      <button type="button" class="chip co${orgKind === "company" && !orgSel.size ? " on" : ""}" data-orgkind="company">Top AI Labs <span class="n">${CO_PAPER_CNT}</span></button>
+      <button type="button" class="chip uni${orgKind === "university" && !orgSel.size ? " on" : ""}" data-orgkind="university">Top Universities <span class="n">${UNI_PAPER_CNT}</span></button>
+    </div>
+    <span class="org-sep" aria-hidden="true"></span>
+    <div class="grp">${shownList.map(chipOf).join("")}${extraN > 0 ? `<button type="button" class="chip" id="orgmore">${orgExpanded ? "Fewer ▴" : `+ ${extraN} more ▾`}</button>` : ""}</div>
+    ${orgActive() ? `<button type="button" class="porg-clear" id="orgclr">Clear source ✕</button>` : ""}`;
+  bar.querySelectorAll("[data-orgkind]").forEach(b => b.onclick = () => {
+    orgKind = b.dataset.orgkind;
+    orgSel.clear();
+    renderOrgBar();
+    drawPapers();
+  });
+  bar.querySelectorAll("[data-org]").forEach(b => b.onclick = () => {
+    const id = b.dataset.org;
+    if (orgSel.has(id)) orgSel.delete(id);
+    else orgSel.add(id);
+    renderOrgBar();
+    drawPapers();
+  });
+  const mBtn = $("#orgmore");
+  if (mBtn) mBtn.onclick = () => { orgExpanded = !orgExpanded; renderOrgBar(); };
+  const cBtn = $("#orgclr");
+  if (cBtn) cBtn.onclick = () => { orgKind = "all"; orgSel.clear(); renderOrgBar(); drawPapers(); };
+}
+window._filterPapersByOrg = oid => {
+  const o = ORG_BY_ID[oid];
+  if (!o) return;
+  showView("papers");
+  orgKind = o.kind;
+  orgSel.clear();
+  orgSel.add(oid);
+  renderOrgBar();
+  if (pv === "flow") setPV("list");
+  else drawPapers();
+};
+renderOrgBar();
 $("#lanechips").innerHTML += LANES.map(([id, nm, , c]) => `<button class="chip dc on" data-lane="${id}" style="--c:var(--${c})">${esc(nm.replace("LLM · ", "LLM: "))}</button>`).join("");
 const syncLaneChips = () => $$("[data-lane]").forEach(b => b.classList.toggle("on", laneOn.has(b.dataset.lane)));
 const syncYrChips = () => $$("[data-yr]").forEach(x => x.classList.toggle("on", x.dataset.yr === yr));
@@ -3085,6 +4021,7 @@ function setPV(v) {
   $("#pv-tl").style.display = v === "tl" ? "" : "none";
   $("#pv-list").style.display = v === "list" ? "" : "none";
   $("#pbar-filters").style.display = v === "flow" ? "none" : "";
+  $("#pbar-orgs").style.display = v === "flow" ? "none" : "";
   $("#linchips").style.display = v === "flow" ? "none" : "";
   if (v === "flow") $("#linedesc").classList.remove("on");
   drawPapers();
@@ -3100,7 +4037,8 @@ function drawPaperStats() {
   const box = $("#pstats");
   if (!box) return;
   const cols = [["pre20", "≤2019", y => y <= 2019], ["2020", "2020", y => y === 2020], ["2021", "2021", y => y === 2021], ["2022", "2022", y => y === 2022], ["2023", "2023", y => y === 2023], ["2024", "2024", y => y === 2024], ["2025", "2025", y => y === 2025], ["2026", "2026", y => y >= 2026]];
-  const byDom = Object.fromEntries(DOMS.map(d => [d, items.filter(it => it.c === d)]));
+  const base = orgActive() ? items.filter(orgOk) : items;
+  const byDom = Object.fromEntries(DOMS.map(d => [d, base.filter(it => it.c === d)]));
   const maxDom = Math.max(1, ...DOMS.map(d => byDom[d].length));
   const cellCounts = {};
   let maxCell = 1;
@@ -3109,11 +4047,12 @@ function drawPaperStats() {
     cellCounts[d + ":" + ck] = n;
     if (n > maxCell) maxCell = n;
   }));
-  const colTots = Object.fromEntries(cols.map(([ck, , fn]) => [ck, items.filter(it => fn(it.p.y)).length]));
+  const colTots = Object.fromEntries(cols.map(([ck, , fn]) => [ck, base.filter(it => fn(it.p.y)).length]));
   const top3 = [...DOMS].sort((a, b) => byDom[b].length - byDom[a].length).slice(0, 3).map(d => `${DOM[d].short}: ${byDom[d].length}`).join(" · ");
+  const orgLbl = orgActiveLabel();
   box.classList.toggle("is-open", pstatsOpen);
   box.innerHTML = `<button class="pstats-head" id="pstatstog" type="button">
-      <b>Papers Breakdown · ${items.length} papers across ${DOMS.length} categories</b>
+      <b>Papers Breakdown · ${base.length} paper${base.length === 1 ? "" : "s"}${orgLbl ? ` from ${esc(orgLbl)}` : ` across ${DOMS.length} categories`}</b>
       <span class="ps-sub">${esc(top3)} · 2026: ${colTots["2026"]} · 2025: ${colTots["2025"]}</span>
       <span class="ps-tog">${pstatsOpen ? "Hide ▴" : "Show ▾"}</span>
     </button>
@@ -3124,7 +4063,7 @@ function drawPaperStats() {
           <div class="pbar-list">${DOMS.map(d => {
             const n = byDom[d].length, pct = (100 * n / maxDom).toFixed(1);
             const active = LANES.filter(l => l[3] === d).some(l => laneOn.has(l[0]));
-            return `<button class="pbar-row${active ? "" : " off"}" data-psdom="${d}" style="--c:var(--${d})" title="${esc(DOM[d].name)}: ${n} papers (${Math.round(100 * n / items.length)}%)">
+            return `<button class="pbar-row${active ? "" : " off"}" data-psdom="${d}" style="--c:var(--${d})" title="${esc(DOM[d].name)}: ${n} papers (${Math.round(100 * n / Math.max(1, base.length))}%)">
               <span class="pbar-nm"><i></i>${esc(DOM[d].short)}</span>
               <span class="pbar-track"><span style="width:${pct}%"></span></span>
               <span class="pbar-val">${n}</span>
@@ -3140,7 +4079,7 @@ function drawPaperStats() {
               const a = Math.round(14 + 54 * (n / maxCell));
               return `<td data-pscell="${d}:${ck}" style="--c:var(--${d});--a:${a}" title="${esc(DOM[d].name)} in ${ck === "pre20" ? "≤2019" : ck}: ${n} paper${n === 1 ? "" : "s"}">${n}</td>`;
             }).join("")}<td class="tot">${byDom[d].length}</td></tr>`).join("")}
-            <tr class="tfoot"><th>All categories</th>${cols.map(([ck]) => `<td>${colTots[ck]}</td>`).join("")}<td>${items.length}</td></tr>
+            <tr class="tfoot"><th>All categories</th>${cols.map(([ck]) => `<td>${colTots[ck]}</td>`).join("")}<td>${base.length}</td></tr>
           </tbody></table></div>
         </div>
       </div>
@@ -3221,14 +4160,16 @@ const items = Object.entries(D.home).map(([k, [tid, core]]) => {
   const t = T[tid], lane = LANES.find(l => l[2](t));
   return {k, tid, core, p: D.papers[k], lane: lane[0], c: lane[3]};
 });
-const pmatch = it => tq.length > 1 && (it.p.t + " " + it.p.a + " " + it.p.y + " " + it.k).toLowerCase().includes(tq);
+const pmatch = it => tq.length > 1 && (it.p.t + " " + it.p.a + " " + orgNames(it.p).join(" ") + " " + it.p.y + " " + it.k).toLowerCase().includes(tq);
 function drawList() {
-  const rows = items.filter(it => laneOn.has(it.lane) && yrOk(it) && (!coreOnly || it.core) && (tq.length < 2 || pmatch(it)))
+  const rows = items.filter(it => laneOn.has(it.lane) && yrOk(it) && orgOk(it) && (!coreOnly || it.core) && (tq.length < 2 || pmatch(it)))
     .sort((a, b) => b.p.y - a.p.y || (b.p.m || 0) - (a.p.m || 0) || b.core - a.core);
-  $("#pl").innerHTML = `<thead><tr><th>Year</th><th></th><th>Paper <span style="font-weight:400;color:var(--ink3)">(${rows.length})</span></th><th>Why it matters</th><th>On the map</th></tr></thead><tbody>` + rows.map(it =>
-    `<tr><td class="yr">${it.p.y}${it.p.m ? "-" + String(Math.floor(it.p.m)).padStart(2, "0") : ""}</td><td>${it.core ? "★" : ""}</td><td><span class="ti" data-paper="${it.k}">${esc(it.p.t)}</span>${it.p.y >= 2026 ? '<span class="yr26">2026</span>' : ""} <a href="${esc(it.p.u)}" target="_blank" rel="noopener" title="Open the paper" style="text-decoration:none">↗</a><div class="au">${esc(it.p.a)}</div></td><td class="wh">${esc(it.p.w)}</td><td><button class="tp" style="--c:var(--${T[it.tid].dom})" data-go="${it.tid}">${esc(T[it.tid].name)}</button></td></tr>`).join("") + `</tbody>`;
+  const orgLbl = orgActiveLabel();
+  $("#pl").innerHTML = `<thead><tr><th>Year</th><th></th><th>Paper <span style="font-weight:400;color:var(--ink3)">(${rows.length}${orgLbl ? " · " + esc(orgLbl) : ""})</span></th><th>Why it matters</th><th>On the map</th></tr></thead><tbody>` + rows.map(it =>
+    `<tr><td class="yr">${it.p.y}${it.p.m ? "-" + String(Math.floor(it.p.m)).padStart(2, "0") : ""}</td><td>${it.core ? "★" : ""}</td><td><span class="ti" data-paper="${it.k}">${esc(it.p.t)}</span>${it.p.y >= 2026 ? '<span class="yr26">2026</span>' : ""} <a href="${esc(it.p.u)}" target="_blank" rel="noopener" title="Open the paper" style="text-decoration:none">↗</a><div class="au">${esc(it.p.a)}${orgPillsHTML(it.p, true)}</div></td><td class="wh">${esc(it.p.w)}</td><td><button class="tp" style="--c:var(--${T[it.tid].dom})" data-go="${it.tid}">${esc(T[it.tid].name)}</button></td></tr>`).join("") + `</tbody>`;
   $("#pl").querySelectorAll("[data-paper]").forEach(b => b.onclick = () => nav("paper", b.dataset.paper));
   $("#pl").querySelectorAll("[data-go]").forEach(b => b.onclick = () => nav("topic", b.dataset.go));
+  $("#pl").querySelectorAll("[data-org-jump]").forEach(b => b.onclick = e => { e.stopPropagation(); window._filterPapersByOrg(b.dataset.orgJump); });
   $("#linedesc").classList.remove("on");
 }
 function buildTLScale() {
@@ -3644,16 +4585,16 @@ function drawTimeline(focus) {
     let shown = 0;
     yrItems.forEach(it => {
       const [y0] = laneY[it.lane], cx = it.x, cy = y0 + 16 + it.row * DY;
-      const off = coreOnly && !it.core, bg = linOn.size && !inLine.has(it.k);
+      const off = (coreOnly && !it.core) || !orgOk(it), bg = linOn.size && !inLine.has(it.k);
       s += `<circle class="dot${off ? " off" : bg ? " bg" : ""}${pmatch(it) || it.k === focus ? " hit" : ""}" cx="${cx}" cy="${cy}" r="${it.core ? 5.6 : 4.2}" fill="${color(it.c)}" fill-opacity="${it.core ? 1 : .62}" stroke="${panel}" stroke-width="1.2" data-k="${esc(it.k)}"/>`;
       if (!off) shown++;
-      if (!off && (it.core || colW >= 105)) {
+      if (!off && (it.core || colW >= 105 || orgActive())) {
         const maxc = Math.floor((it.next - cx - 14) / 5.9), txt0 = D.short[it.k];
         if (maxc >= 4) s += `<text x="${cx + 8}" y="${cy + 4}" font-size="10.5" font-weight="${it.core ? "600" : "400"}" fill="${it.core ? ink : ink2}" pointer-events="none">${esc(txt0.length > maxc ? txt0.slice(0, maxc - 1) + "…" : txt0)}</text>`;
       }
     });
     const hy = lanesEnd + 8, byM = Array.from({length: nCols}, () => []);
-    yrItems.forEach(it => { if (!coreOnly || it.core) byM[it.mi].push(it); });
+    yrItems.forEach(it => { if ((!coreOnly || it.core) && orgOk(it)) byM[it.mi].push(it); });
     const maxM = Math.max(1, ...byM.map(v => v.length));
     byM.forEach((list, i) => {
       if (!list.length) return;
@@ -3667,11 +4608,13 @@ function drawTimeline(focus) {
     svg.innerHTML = s;
     svg.querySelectorAll(".dot").forEach(c => {
       const k = c.dataset.k, p = D.papers[k], [tid, core] = D.home[k];
-      c.onmousemove = e => showTip(e, `<b>${esc(p.t)}</b><br>${esc(p.a)} · ${p.y}${p.m ? "-" + String(Math.floor(p.m)).padStart(2, "0") : ""}<br><i>${esc(T[tid].name)}${core ? " · ★ framing" : ""}</i>`);
+      const oStr = p.o && p.o.length ? ` · ${orgNames(p).join(", ")}` : "";
+      c.onmousemove = e => showTip(e, `<b>${esc(p.t)}</b><br>${esc(p.a)}${esc(oStr)} · ${p.y}${p.m ? "-" + String(Math.floor(p.m)).padStart(2, "0") : ""}<br><i>${esc(T[tid].name)}${core ? " · ★ framing" : ""}</i>`);
       c.onmouseleave = hideTip;
       c.onclick = () => nav("paper", k);
     });
-    $("#tlnote").textContent = `${shown} papers in ${tlYear} across ${byM.filter(v => v.length).length} active months${yrEvents.length ? " · " + yrEvents.length + " milestone events" : ""}.`;
+    const orgLblM = orgActiveLabel();
+    $("#tlnote").textContent = `${shown} papers${orgLblM ? " from " + orgLblM : ""} in ${tlYear} across ${byM.filter(v => v.length).length} active months${yrEvents.length ? " · " + yrEvents.length + " milestone events" : ""}.`;
     // Render Month-by-Month Prominent Papers Grid
     const mCards = [];
     for (let i = 0; i < nCols; i++) {
@@ -3823,11 +4766,11 @@ function drawTimeline(focus) {
   shownItems.forEach(it => {
     const [y0] = laneY[it.lane], cx = it.x, cy = y0 + 16 + it.row * DY;
     pos[it.k] = [cx, cy];
-    const off = (coreOnly && !it.core) || !yrOk(it), bg = linOn.size && !inLine.has(it.k);
+    const off = (coreOnly && !it.core) || !yrOk(it) || !orgOk(it), bg = linOn.size && !inLine.has(it.k);
     if (!off) shown++;
     if (cx < left - 12 || cx > W - right + 12) return;
     s += `<circle class="dot${off ? " off" : bg ? " bg" : ""}${pmatch(it) || it.k === focus ? " hit" : ""}" cx="${cx}" cy="${cy}" r="${it.core ? 5 : 3.6}" fill="${color(it.c)}" fill-opacity="${it.core ? 1 : .58}" stroke="${panel}" stroke-width="1" data-k="${esc(it.k)}"/>`;
-    if (it.core && !linOn.size && !off) {
+    if ((it.core || orgActive()) && !linOn.size && !off) {
       const avail = Math.min(it.next, W - right) - cx - 14;
       const maxc = Math.floor(avail / 5.8), txt0 = D.short[it.k];
       if (maxc >= 4) s += `<text x="${cx + 8}" y="${cy + 4}" font-size="10.5" fill="${ink2}" pointer-events="none">${esc(txt0.length > maxc ? txt0.slice(0, maxc - 1) + "…" : txt0)}</text>`;
@@ -3862,7 +4805,7 @@ function drawTimeline(focus) {
   });
   // Histogram per year inside clip
   const hy = lanesEnd + 8, by = {};
-  shownItems.forEach(it => { const y = it.p.y < Y0 ? (prePx >= 280 ? it.p.y : 0) : it.p.y; (by[y] = by[y] || []).push(it); });
+  shownItems.forEach(it => { if (!orgOk(it) || (coreOnly && !it.core) || !yrOk(it)) return; const y = it.p.y < Y0 ? (prePx >= 280 ? it.p.y : 0) : it.p.y; (by[y] = by[y] || []).push(it); });
   const maxN = Math.max(1, ...Object.values(by).map(v => v.length));
   Object.entries(by).forEach(([yS, list]) => {
     const y = +yS;
@@ -3886,16 +4829,18 @@ function drawTimeline(focus) {
   svg.innerHTML = s;
   svg.querySelectorAll(".dot").forEach(c => {
     const k = c.dataset.k, p = D.papers[k], [tid, core] = D.home[k];
-    c.onmousemove = e => showTip(e, `<b>${esc(p.t)}</b><br>${esc(p.a)} · ${p.y}${p.m ? "-" + String(Math.floor(p.m)).padStart(2, "0") : ""}<br><i>${esc(T[tid].name)}${core ? " · ★ framing" : ""}</i>`);
+    const oStr = p.o && p.o.length ? ` · ${orgNames(p).join(", ")}` : "";
+    c.onmousemove = e => showTip(e, `<b>${esc(p.t)}</b><br>${esc(p.a)}${esc(oStr)} · ${p.y}${p.m ? "-" + String(Math.floor(p.m)).padStart(2, "0") : ""}<br><i>${esc(T[tid].name)}${core ? " · ★ framing" : ""}</i>`);
     c.onmouseleave = hideTip;
     c.onclick = () => { if (!tlJustDragged) nav("paper", k); };
   });
   svg.querySelectorAll("[data-zy]").forEach(t => t.onclick = () => { tlYear = +t.dataset.zy; yr = "all"; syncYrChips(); drawPapers(); });
   svg.querySelectorAll("[data-era]").forEach(t => t.onclick = () => { const [a, b] = t.dataset.era.split(":").map(Number); zoomTLToYears(a, b); });
-  const visCount = shownItems.filter(it => !((coreOnly && !it.core) || !yrOk(it)) && it.x >= left && it.x <= W - right).length;
+  const visCount = shownItems.filter(it => !((coreOnly && !it.core) || !yrOk(it) || !orgOk(it)) && it.x >= left && it.x <= W - right).length;
+  const orgLblA = orgActiveLabel();
   $("#tlnote").textContent = zNow > 1.03
-    ? `Showing ${visCount} papers in ${sc.fmtYr(sc.yrOf(tlV0))}–${sc.fmtYr(sc.yrOf(tlV1))} (${shown} total matching filters). Drag to pan · Shift+drag to zoom tighter · click Reset/Fit for all years.`
-    : `${shown} papers shown. ` + Object.entries(by).filter(([y]) => +y >= 2010).sort((a, b) => b[1].length - a[1].length).slice(0, 4).map(([y, v]) => `${y}: ${v.length}`).join(" · ") + " are the busiest years — drag across any region or click an Era header to zoom in.";
+    ? `Showing ${visCount} papers${orgLblA ? " from " + orgLblA : ""} in ${sc.fmtYr(sc.yrOf(tlV0))}–${sc.fmtYr(sc.yrOf(tlV1))} (${shown} total matching filters). Drag to pan · Shift+drag to zoom tighter · click Reset/Fit for all years.`
+    : `${shown} papers${orgLblA ? " from " + orgLblA : ""} shown. ` + Object.entries(by).filter(([y]) => +y >= 2010).sort((a, b) => b[1].length - a[1].length).slice(0, 4).map(([y, v]) => `${y}: ${v.length}`).join(" · ") + " are the busiest years — drag across any region or click an Era header to zoom in.";
 }
 
 // ---------- MATRIX ----------
@@ -3966,11 +4911,15 @@ const G = (() => {
     t.res.forEach(r => link("s:" + r[0], "t:" + t.id, "teach"));
   });
 
+  const initMini = window.innerWidth > 760;
   const st = {layout: "cluster", show: new Set(), tiers: new Set(["core", "working", "deep"]), doms: new Set(DOMS), q: "", hover: null, sel: null,
-              k: 1, tx: 0, ty: 0, W: 800, H: 600, alpha: 0, tween: null, built: false};
-  let vis = [], vlinks = [], anchor = {}, flow = null, cv, ctx, wrap, raf = 0, drag = null;
+              k: 1, tx: 0, ty: 0, W: 800, H: 600, alpha: 0, tween: null, built: false,
+              tool: "select", spacePan: false, opts: {hideBgEdges: false, minimap: initMini}, lastPct: ""};
+  let vis = [], vlinks = [], anchor = {}, flow = null, cv, ctx, wrap, miniCv, miniCtx, pctBtn, popEl, optBtn, raf = 0, drag = null;
+  let miniBounds = {x0: 0, y0: 0, x1: 1, y1: 1, s: 1, ox: 0, oy: 0};
   const isOn = () => $("#v-graph").classList.contains("on");
   const topicOn = n => n.kind === "topic" && n.on;
+  const isHandMode = () => st.tool === "hand" || st.spacePan;
 
   // ---- what is visible ----
   function refilter() {
@@ -4150,12 +5099,69 @@ const G = (() => {
     c.lineTo(x - size * Math.cos(ang + 0.45), y - size * Math.sin(ang + 0.45));
     c.closePath(); c.fill();
   }
+  function drawMinimap(col, F, Q) {
+    if (!miniCv || !miniCtx || !st.opts.minimap || miniCv.classList.contains("is-off") || !vis.length) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const mw = miniCv.width / dpr, mh = miniCv.height / dpr;
+    const mc = miniCtx;
+    mc.setTransform(dpr, 0, 0, dpr, 0, 0);
+    mc.clearRect(0, 0, mw, mh);
+
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    vis.forEach(n => {
+      x0 = Math.min(x0, n.x - n.r); x1 = Math.max(x1, n.x + n.r);
+      y0 = Math.min(y0, n.y - n.r); y1 = Math.max(y1, n.y + n.r);
+    });
+    if (flow) { x0 = Math.min(x0, -175); y0 = Math.min(y0, -40); x1 = Math.max(x1, flow.w + 180); }
+    const pad = 10, worldW = Math.max(1, x1 - x0), worldH = Math.max(1, y1 - y0);
+    const s = Math.min((mw - pad * 2) / worldW, (mh - pad * 2) / worldH);
+    const ox = (mw - worldW * s) / 2 - x0 * s;
+    const oy = (mh - worldH * s) / 2 - y0 * s;
+    miniBounds = {x0, y0, x1, y1, s, ox, oy};
+
+    for (const n of vis) {
+      const mx = n.x * s + ox, my = n.y * s + oy;
+      const inF = !F || F.N.has(n), hit = Q && matchQ(n);
+      const isLit = (F && F.N.has(n)) || hit || n === st.sel;
+      mc.fillStyle = col[n.dom] || col.ink2;
+      mc.globalAlpha = inF ? (Q && !hit && !F ? 0.22 : (isLit ? 1 : 0.78)) : 0.16;
+      const rr = n.kind === "topic" ? (isLit ? 2.6 : 2) : 1.3;
+      mc.beginPath(); mc.arc(mx, my, rr, 0, Math.PI * 2); mc.fill();
+    }
+    mc.globalAlpha = 1;
+
+    // Live viewport rectangle
+    const vx0 = ((0 - st.tx) / st.k) * s + ox, vy0 = ((0 - st.ty) / st.k) * s + oy;
+    const vx1 = ((st.W - st.tx) / st.k) * s + ox, vy1 = ((st.H - st.ty) / st.k) * s + oy;
+    const vw = Math.max(8, vx1 - vx0), vh = Math.max(6, vy1 - vy0);
+    const acc = col.accent || col.ink;
+    mc.fillStyle = acc;
+    mc.globalAlpha = 0.12;
+    mc.fillRect(vx0, vy0, vw, vh);
+    mc.globalAlpha = 0.92;
+    mc.strokeStyle = acc;
+    mc.lineWidth = 1.5;
+    mc.strokeRect(vx0, vy0, vw, vh);
+    mc.globalAlpha = 1;
+  }
+
   function draw() {
     if (!ctx) return;
     const c = ctx, dpr = window.devicePixelRatio || 1, cs = getComputedStyle(document.documentElement), col = {};
-    ["panel", "raise", "ink", "ink2", "ink3", "line", "line2", "hl", ...DOMS].forEach(v => col[v] = cs.getPropertyValue("--" + v).trim());
+    ["panel", "raise", "ink", "ink2", "ink3", "line", "line2", "hl", "accent", ...DOMS].forEach(v => col[v] = cs.getPropertyValue("--" + v).trim());
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.fillStyle = col.panel; c.fillRect(0, 0, st.W, st.H);
+
+    // Subtle whiteboard dot grid matching Book Canvas (fades smoothly at low zoom)
+    const gStep = 36 * st.k;
+    if (gStep >= 14) {
+      c.fillStyle = col.line2;
+      c.globalAlpha = Math.min(0.45, ((gStep - 14) / 22) * 0.45);
+      const ox = ((st.tx % gStep) + gStep) % gStep, oy = ((st.ty % gStep) + gStep) % gStep;
+      for (let gx = ox; gx < st.W; gx += gStep) for (let gy = oy; gy < st.H; gy += gStep) c.fillRect(gx, gy, 1.2, 1.2);
+      c.globalAlpha = 1;
+    }
+
     const F = focus(), Q = st.q.length > 1;
     c.setTransform(dpr * st.k, 0, 0, dpr * st.k, dpr * st.tx, dpr * st.ty);
     // domain regions
@@ -4183,6 +5189,7 @@ const G = (() => {
     const lit = [];
     for (const l of vlinks) {
       if (F && (F.E.has(l) || F.U.has(l))) { lit.push(l); continue; }
+      if (st.opts.hideBgEdges) continue;
       const base = l.kind === "pre" ? 0.32 : l.kind === "cite" ? 0.3 : 0.16;
       c.globalAlpha = F || Q ? 0.05 : base;
       c.strokeStyle = l.kind === "pre" ? col.ink2 : col[(l.kind === "cite" ? l.t : l.s).dom];
@@ -4270,6 +5277,56 @@ const G = (() => {
       });
     }
     $("#gcount").textContent = `${vis.filter(n => n.kind === "topic").length} topics · ${vis.length - vis.filter(n => n.kind === "topic").length} other nodes · ${vlinks.length} links`;
+    if (pctBtn) {
+      const pct = Math.round(st.k * 100) + "%";
+      if (pct !== st.lastPct) { st.lastPct = pct; pctBtn.textContent = pct; }
+    }
+    drawMini(col, F);
+  }
+
+  function drawMini(col, F) {
+    if (!miniCtx || !st.opts.minimap || !vis.length) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const mw = 168, mh = 108;
+    if (miniCv.width !== Math.round(mw * dpr) || miniCv.height !== Math.round(mh * dpr)) {
+      miniCv.width = Math.round(mw * dpr); miniCv.height = Math.round(mh * dpr);
+    }
+    const mc = miniCtx;
+    mc.setTransform(dpr, 0, 0, dpr, 0, 0);
+    mc.clearRect(0, 0, mw, mh);
+    mc.fillStyle = col.panel; mc.fillRect(0, 0, mw, mh);
+
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    vis.forEach(n => {
+      x0 = Math.min(x0, n.x - n.r - 20); x1 = Math.max(x1, n.x + n.r + 20);
+      y0 = Math.min(y0, n.y - n.r - 20); y1 = Math.max(y1, n.y + n.r + 20);
+    });
+    if (flow) { x0 = Math.min(x0, -175); y0 = Math.min(y0, -40); x1 = Math.max(x1, flow.w + 210); }
+    const pad = 8, bw = Math.max(1, x1 - x0), bh = Math.max(1, y1 - y0);
+    const s = Math.min((mw - pad * 2) / bw, (mh - pad * 2) / bh);
+    const ox = (mw - bw * s) / 2 - x0 * s, oy = (mh - bh * s) / 2 - y0 * s;
+    miniBounds = {x0, y0, x1, y1, s, ox, oy};
+
+    // Nodes
+    for (const n of vis) {
+      const mx = n.x * s + ox, my = n.y * s + oy;
+      const inF = !F || F.N.has(n);
+      mc.globalAlpha = inF ? (n.kind === "topic" ? 0.92 : 0.55) : 0.16;
+      mc.fillStyle = col[n.dom] || col.ink2;
+      mc.beginPath();
+      mc.arc(mx, my, n.kind === "topic" ? (n === st.sel ? 3.2 : 2.1) : 1.3, 0, Math.PI * 2);
+      mc.fill();
+    }
+    mc.globalAlpha = 1;
+
+    // Live viewport rectangle
+    const vx0 = (-st.tx / st.k) * s + ox, vy0 = (-st.ty / st.k) * s + oy;
+    const vw = (st.W / st.k) * s, vh = (st.H / st.k) * s;
+    mc.fillStyle = col.ink2; mc.globalAlpha = 0.08;
+    mc.fillRect(vx0, vy0, vw, vh);
+    mc.globalAlpha = 0.85; mc.strokeStyle = col.ink; mc.lineWidth = 1.25;
+    mc.strokeRect(vx0, vy0, vw, vh);
+    mc.globalAlpha = 1;
   }
 
   // ---- view control ----
@@ -4306,7 +5363,8 @@ const G = (() => {
     const r = wrap.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
     const first = !st.W0;
     st.W = Math.max(200, r.width); st.H = Math.max(200, r.height); st.W0 = 1;
-    cv.width = Math.round(st.W * dpr); cv.height = Math.round(st.H * dpr);
+    const nw = Math.round(st.W * dpr), nh = Math.round(st.H * dpr);
+    if (cv.width !== nw || cv.height !== nh) { cv.width = nw; cv.height = nh; }
     if (first) fit(); else kick();
   }
 
@@ -4314,6 +5372,18 @@ const G = (() => {
     if (st.built) return;
     st.built = true;
     wrap = $("#gwrap"); cv = $("#gcv"); ctx = cv.getContext("2d");
+    miniCv = $("#gmini"); miniCtx = miniCv ? miniCv.getContext("2d") : null;
+    pctBtn = $("#gzpct"); popEl = $("#gpop"); optBtn = $("#goptbtn");
+    const syncToolUI = () => {
+      const hand = isHandMode();
+      cv.classList.toggle("hand", hand);
+      if (hand) cv.style.cursor = "";
+      $$("[data-gtool]").forEach(b => b.classList.toggle("on", b.dataset.gtool === (hand ? "hand" : "select")));
+    };
+    const syncOptUI = () => {
+      $$("[data-gopt]").forEach(b => b.setAttribute("aria-checked", String(!!st.opts[b.dataset.gopt])));
+      if (miniCv) miniCv.classList.toggle("off", !st.opts.minimap);
+    };
     const showTypes = [["paper", PAPERS, "paper", Object.keys(D.papers).length], ...D.types.map(t => [t.id, t.name, t.icon, ofType(t.id).length])];
     $("#gshow").innerHTML = `<span class="lab">Add</span>` + showTypes.filter(x => x[3]).map(([id, nm, ic, n]) => `<button class="chip" data-gs="${id}">${ico(ic)}${esc(nm)} <span class="n">${n}</span></button>`).join("");
     $("#gdoms").innerHTML = `<span class="lab">Domains</span>` + DOMS.map(d => `<button class="chip dc on" data-gd="${d}" style="--c:var(--${d})">${esc(DOM[d].short)}</button>`).join("");
@@ -4324,7 +5394,72 @@ const G = (() => {
     $$("[data-gl]").forEach(b => b.onclick = () => setLayout(b.dataset.gl));
     $("#gq").oninput = e => { st.q = e.target.value.trim().toLowerCase(); kick(); };
     $("#gq").onkeydown = e => { if (e.key === "Enter") { const n = vis.filter(matchQ).sort((a, b) => (b.kind === "topic") - (a.kind === "topic"))[0]; if (n) { center(n); open(n); } } };
-    $$("[data-gz]").forEach(b => b.onclick = () => { const z = b.dataset.gz; if (z === "fit") fit(); else zoomAt(st.W / 2, st.H / 2, st.k * (z === "in" ? 1.35 : 1 / 1.35)); });
+    $$("[data-gz]").forEach(b => b.onclick = () => {
+      const z = b.dataset.gz;
+      if (z === "fit") fit();
+      else if (z === "100") zoomAt(st.W / 2, st.H / 2, 1);
+      else zoomAt(st.W / 2, st.H / 2, st.k * (z === "in" ? 1.35 : 1 / 1.35));
+    });
+    $$("[data-gtool]").forEach(b => b.onclick = () => { st.tool = b.dataset.gtool; syncToolUI(); });
+    if (optBtn && popEl) {
+      optBtn.onclick = e => {
+        e.stopPropagation();
+        const openNow = !popEl.classList.contains("on");
+        popEl.classList.toggle("on", openNow);
+        optBtn.classList.toggle("on", openNow);
+        optBtn.setAttribute("aria-expanded", String(openNow));
+      };
+      document.addEventListener("pointerdown", e => {
+        if (popEl.classList.contains("on") && !popEl.contains(e.target) && !optBtn.contains(e.target)) {
+          popEl.classList.remove("on"); optBtn.classList.remove("on"); optBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+    $$("[data-gopt-row]").forEach(row => row.onclick = () => {
+      const k = row.dataset.goptRow;
+      st.opts[k] = !st.opts[k];
+      syncOptUI();
+      kick();
+    });
+    const rerunBtn = $("#grerun");
+    if (rerunBtn) rerunBtn.onclick = () => {
+      if (st.layout === "flow") { layoutFlow(true); st.tween.fit = true; }
+      else { vis.forEach(n => { n.fx = n.fy = null; }); st.alpha = 1; setTimeout(fit, 850); }
+      if (popEl) { popEl.classList.remove("on"); optBtn?.classList.remove("on"); optBtn?.setAttribute("aria-expanded", "false"); }
+      kick();
+    };
+    window.addEventListener("keydown", e => {
+      if (!isOn() || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "")) return;
+      if (e.code === "Space" && !st.spacePan) { e.preventDefault(); st.spacePan = true; syncToolUI(); }
+      else if (e.key === "v" || e.key === "V") { st.tool = "select"; syncToolUI(); }
+      else if (e.key === "h" || e.key === "H") { st.tool = "hand"; syncToolUI(); }
+    });
+    window.addEventListener("keyup", e => {
+      if (e.code === "Space" && st.spacePan) { st.spacePan = false; syncToolUI(); }
+    });
+    if (miniCv) {
+      let miniDrag = false;
+      const panFromMini = e => {
+        const r = miniCv.getBoundingClientRect();
+        const mx = e.clientX - r.left, my = e.clientY - r.top;
+        const wx = (mx - miniBounds.ox) / (miniBounds.s || 1);
+        const wy = (my - miniBounds.oy) / (miniBounds.s || 1);
+        st.tx = st.W / 2 - wx * st.k;
+        st.ty = st.H / 2 - wy * st.k;
+        kick();
+      };
+      miniCv.addEventListener("pointerdown", e => {
+        if (e.button !== 0) return;
+        miniDrag = true;
+        miniCv.setPointerCapture(e.pointerId);
+        panFromMini(e);
+      });
+      miniCv.addEventListener("pointermove", e => { if (miniDrag) panFromMini(e); });
+      miniCv.addEventListener("pointerup", () => { miniDrag = false; });
+      miniCv.addEventListener("pointercancel", () => { miniDrag = false; });
+    }
+    syncToolUI();
+    syncOptUI();
     const pos = e => { const r = cv.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; };
     const hit = (mx, my) => {
       const x = (mx - st.tx) / st.k, y = (my - st.ty) / st.k;
@@ -4333,7 +5468,7 @@ const G = (() => {
       return best;
     };
     cv.addEventListener("pointerdown", e => {
-      const p = pos(e), n = hit(p.x, p.y);
+      const p = pos(e), n = isHandMode() ? null : hit(p.x, p.y);
       drag = {n, x0: p.x, y0: p.y, tx: st.tx, ty: st.ty, moved: false, fx: n && n.fx};
       cv.setPointerCapture(e.pointerId);
       cv.classList.add("grabbing");
@@ -4350,6 +5485,10 @@ const G = (() => {
           st.alpha = Math.max(st.alpha, 0.15);
         } else { st.tx = drag.tx + dx; st.ty = drag.ty + dy; }
         kick();
+        return;
+      }
+      if (isHandMode()) {
+        if (st.hover) { st.hover = null; hideTip(); kick(); }
         return;
       }
       const n = hit(p.x, p.y);

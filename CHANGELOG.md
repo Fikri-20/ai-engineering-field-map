@@ -2,10 +2,27 @@
 
 All notable changes to **The AI Engineering Field Map** are documented in this file.
 
-This project uses [Semantic Versioning](https://semver.org/):
-- **MAJOR** (`X.0.0`) — structural changes to the atlas layout, views, or data schema
-- **MINOR** (`x.Y.0`) — new topics, eras, lineages, or substantial batches of papers/resources
-- **PATCH** (`x.y.Z`) — link fixes, metadata updates, UI/CSS fixes, and wording improvements
+This project uses `v4.x` [Semantic Versioning](https://semver.org/) (staying on the **v4** major line):
+- **MINOR** (`4.Y.0` — e.g. `v4.1.0`, `v4.2.0`, `v4.3.0`) — new views, interactive canvas/UI features, topics, lineages, or batches of books/papers/resources
+- **PATCH** (`4.y.Z` — e.g. `v4.1.1`, `v4.1.2`) — bug fixes, link fixes, metadata updates, UI/CSS fixes, and wording improvements
+
+## [4.1.0] - 2026-11-29
+
+### Added
+- **Books & Tutorials — 4th View: Philosophy & Lenses (`src/lib_book_philosophy.py`, `src/template.html`):**
+  - Added a dedicated **Philosophy & Lenses** sub-tab beside *Shelves & Paths*, *Dependency Canvas*, and *Learning flow*, organizing the field into a **7-stage conceptual progression** starting from **Philosophy & Science of the Field** (*Start Here*) and climbing through **Mathematical Foundations**, **Classical ML & RL**, **Deep Learning & Generative Models**, **Language Models, LLMs & Reasoning**, **Training & Inference Systems**, and **AI Engineering & Agentic Systems**.
+  - Structured every stage around the **Intuition · Rigor · Applications** reading triad (**100 curated book entries**: 28 Intuition, 34 Rigor, 38 Applications), with guiding questions, stage theses, per-book role notes, narrative bridge connectors between stages, single-lens vertical slicing, and one-click **`Trace on Canvas →`** links.
+- **Classic Philosophy & Science Books (`src/lib_books.py`, `src/lib_book_deps.py`):**
+  - Added **The Book of Why** (Judea Pearl & Dana Mackenzie), **Human Compatible** (Stuart Russell), and **Artificial Intelligence: A Guide for Thinking Humans** (Melanie Mitchell) on the *Safety, limits & the big picture* shelf — growing the library to **135 books & tutorials** connected by **200 acyclic dependency edges**.
+- **Spatial Canvas Upgrades (`Dependency Canvas` & `Graph` in `src/template.html`):**
+  - **Live Interactive Minimap:** Bottom-right overview minimap with live viewport rectangle and click/drag panning on both canvases.
+  - **Floating Bottom-Center Canvas Dock:** Select (`V`) vs. Hand/Pan (`H` or hold `Space`) mode switcher, live zoom `%` readout (click to reset 100%), zoom/fit controls, and a **Canvas Options** popover (*Hide non-selected/background edges*, *Show edge "why" labels*, *Show minimap*, *Reset / Re-run layout*).
+  - **Triad Lens Presets & Active Lens Pill:** Filter or highlight the Book Dependency Canvas by **Intuition**, **Rigor**, **Applications**, or any traced Philosophy stage, plus subtle whiteboard dot-grid backgrounds and non-flashing resize handling on the Topic Graph.
+- **Papers Institution Filters (`src/lib_paper_orgs.py`, `src/template.html`):**
+  - Curated verified lab, company, and university affiliations across **473 landmark papers** (**17 Top AI Labs & Companies** including Google / DeepMind, OpenAI, Anthropic, Meta AI, Microsoft Research, NVIDIA, DeepSeek, Alibaba / Qwen, AllenAI, Hugging Face, ByteDance, Moonshot / Kimi, IBM, Apple, Amazon, Mistral, Cohere; and **18 Top Universities** including Stanford, UC Berkeley, MIT, CMU, Princeton, U of Washington, U of Toronto, Harvard, NYU, ETH Zurich, Mila, UCSD, Peking, Tsinghua, Columbia, Cornell, Oxford, Cambridge).
+  - Added a multi-select **Source** filter bar in **Papers** with quick **Top AI Labs** and **Top Universities** toggles, working across Timeline (all-years & monthly), Reading list, Papers Breakdown stats, hover tooltips, global `/` search, and clickable institution pills in Paper detail drawers.
+- **Renamed "Chronicle" → "History" (`src/template.html`, `README.md`):** Replaced the top-level **Chronicle** label with **History** for clearer, plain-language navigation.
+- **Build Validation & Markdown Edition (`src/build_map.py`):** Validated `BOOK_PHILOSOPHY` against all book and domain IDs, validated `PAPER_AFFILIATIONS` against all papers and institutions, and added a **Philosophy of the Field & Reading Lenses** table to `RESOURCE-MAP.md`.
 
 ## [4.0.0] - 2026-11-28
 

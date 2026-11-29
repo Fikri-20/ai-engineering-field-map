@@ -8,6 +8,8 @@ Reads
   src/lib_papers.py     extended papers catalogue
   src/lib_courses.py    university & platform courses
   src/lib_books.py      books, playbooks, guides & tutorials
+  src/lib_book_deps.py  curated prerequisite & progression DAG across books
+  src/lib_book_philosophy.py  philosophy of the field & reading lenses (Intuition · Rigor · Applications)
   src/lib_guides.py     videos, open courses, essays & feeds
   src/lib_apps.py       LLM application stack extensions
   src/lib_apps_v7.py    whole-field & frontier extensions
@@ -41,6 +43,8 @@ import lib_apps_v7  # noqa: E402
 import lib_foundations  # noqa: E402
 import lib_pioneers  # noqa: E402
 import lib_book_deps  # noqa: E402
+import lib_book_philosophy  # noqa: E402
+import lib_paper_orgs  # noqa: E402
 
 # ---- v3 Atlas: authoritative domain bases + expanded ML/DL/LM foundations -----
 for _d in m.DOMAINS:
@@ -353,6 +357,79 @@ if _orphan_books:
 if _bdep_bad:
     sys.exit("\n".join(_bdep_bad))
 
+# ---- book philosophy & reading lenses validation -----------------------------
+_phil = lib_book_philosophy.BOOK_PHILOSOPHY
+_phil_bad = []
+_REQ_PILLARS = ["intuition", "rigor", "applications"]
+if not isinstance(_phil, dict):
+    _phil_bad.append("book_philosophy: BOOK_PHILOSOPHY must be a dict")
+else:
+    for _k in ("intro", "pillars", "stages"):
+        if _k not in _phil:
+            _phil_bad.append(f"book_philosophy: missing top-level key '{_k}'")
+    _intro = _phil.get("intro") or {}
+    for _k in ("title", "subtitle", "quote"):
+        if not _intro.get(_k):
+            _phil_bad.append(f"book_philosophy.intro: missing '{_k}'")
+    _pillars = _phil.get("pillars") or []
+    _pillar_ids = [p.get("id") for p in _pillars if isinstance(p, dict)]
+    if _pillar_ids != _REQ_PILLARS:
+        _phil_bad.append(f"book_philosophy.pillars: expected IDs {_REQ_PILLARS}, got {_pillar_ids}")
+    _stages = _phil.get("stages") or []
+    if not _stages:
+        _phil_bad.append("book_philosophy.stages: must be non-empty")
+    _stage_ids = set()
+    for _st in _stages:
+        _sid = _st.get("id", "<missing>")
+        if _sid in _stage_ids:
+            _phil_bad.append(f"book_philosophy: duplicate stage id '{_sid}'")
+        _stage_ids.add(_sid)
+        if _st.get("dom") not in dom_by_id:
+            _phil_bad.append(f"book_philosophy stage '{_sid}': unknown domain '{_st.get('dom')}'")
+        _triad = _st.get("triad")
+        if not isinstance(_triad, dict):
+            _phil_bad.append(f"book_philosophy stage '{_sid}': missing triad dict")
+            continue
+        _seen_in_stage = set()
+        for _pid in _REQ_PILLARS:
+            if _pid not in _triad or not isinstance(_triad[_pid], list):
+                _phil_bad.append(f"book_philosophy stage '{_sid}': missing pillar list '{_pid}'")
+                continue
+            for _item in _triad[_pid]:
+                _bid = _item.get("id") if isinstance(_item, dict) else None
+                if _bid not in _book_ids:
+                    _phil_bad.append(f"book_philosophy stage '{_sid}' ({_pid}): unknown book id '{_bid}'")
+                elif _bid in _seen_in_stage:
+                    _phil_bad.append(f"book_philosophy stage '{_sid}': duplicate book id '{_bid}' within same stage")
+                else:
+                    _seen_in_stage.add(_bid)
+                if not (isinstance(_item, dict) and _item.get("note")):
+                    _phil_bad.append(f"book_philosophy stage '{_sid}' ({_pid}): book '{_bid}' missing note")
+if _phil_bad:
+    sys.exit("\n".join(_phil_bad))
+
+# ---- paper institution / lab affiliations validation -------------------------
+_org_meta = {oid: dict(id=oid, name=nm, short=sh, kind=kd) for oid, nm, sh, kd in lib_paper_orgs.PAPER_ORGS}
+_org_bad = []
+for _pk, _oids in lib_paper_orgs.PAPER_AFFILIATIONS.items():
+    if _pk not in papers:
+        _org_bad.append(f"paper_orgs: unknown paper key '{_pk}'")
+        continue
+    if not _oids:
+        continue
+    _clean = []
+    for _oid in _oids:
+        if _oid not in _org_meta:
+            _org_bad.append(f"paper_orgs: paper '{_pk}' references unknown org '{_oid}'")
+        elif _oid not in _clean:
+            _clean.append(_oid)
+    if _clean:
+        papers[_pk]["o"] = _clean
+if _org_bad:
+    sys.exit("\n".join(_org_bad))
+_org_cnt = Counter(_oid for _p in papers.values() for _oid in _p.get("o", []))
+paper_orgs = [dict(_org_meta[oid], n=_org_cnt[oid]) for oid, _, _, _ in lib_paper_orgs.PAPER_ORGS if _org_cnt[oid] > 0]
+
 data = dict(
     version=f"v{VERSION}",
     updated=m.UPDATED,
@@ -363,6 +440,8 @@ data = dict(
     buildpath=[list(x) for x in lib_books.BUILD_PATH],
     book_formats=[list(x) for x in lib_books.FORMATS],
     book_deps=[list(x) for x in lib_book_deps.BOOK_DEPS],
+    book_philosophy=lib_book_philosophy.BOOK_PHILOSOPHY,
+    paper_orgs=paper_orgs,
     topics=topics,
     papers=papers,
     home={k: [v[0], v[1]] for k, v in home.items()},
@@ -637,6 +716,22 @@ w("")
 w("**If you read six:** " + " → ".join(f"{lab}: [{src_by_id[b]['title']}]({src_by_id[b]['url']})" for lab, b in lib_books.START_PATH) + ".")
 w("")
 w("**If you build six from scratch:** " + " → ".join(f"{lab}: [{src_by_id[b]['title']}]({src_by_id[b]['url']})" for lab, b in lib_books.BUILD_PATH) + ".")
+w("")
+w("### Philosophy of the Field & Reading Lenses (Intuition · Rigor · Applications)")
+w("")
+w(f"*{_phil['intro']['subtitle']}*")
+w("")
+w(f"> {_phil['intro']['quote']}")
+w("")
+w("| Stage | Driving question | Intuition | Rigor | Applications |")
+w("| --- | --- | --- | --- | --- |")
+for _st in _phil["stages"]:
+    _triad_cells = []
+    for _pid in _REQ_PILLARS:
+        _links = " · ".join(f"[{cell(src_by_id[x['id']]['name'])}]({src_by_id[x['id']]['url']})" for x in _st["triad"][_pid])
+        _triad_cells.append(_links)
+    _badge = f" *({_st['badge']})*" if _st.get("badge") else ""
+    w(f"| {_st['num']}. **{cell(_st['title'])}**{_badge} | {cell(_st['question'])} | {_triad_cells[0]} | {_triad_cells[1]} | {_triad_cells[2]} |")
 w("")
 for sid, sname, sdesc in lib_books.SHELVES:
     rows = [s for s in of_type("book") if s["grp"] == sid]
