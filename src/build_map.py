@@ -432,6 +432,19 @@ for _pk, _oids in lib_paper_orgs.PAPER_AFFILIATIONS.items():
             _clean.append(_oid)
     if _clean:
         papers[_pk]["o"] = _clean
+for _pk, (_kd, _regs) in getattr(lib_paper_orgs, "PAPER_FALLBACK_ORIGIN", {}).items():
+    if _pk not in papers:
+        _org_bad.append(f"paper_fallback_origin: unknown paper key '{_pk}'")
+        continue
+    if _kd not in ("", "company", "university", "joint"):
+        _org_bad.append(f"paper_fallback_origin: paper '{_pk}' invalid kind '{_kd}'")
+    for _r in _regs:
+        if _r not in _reg_ids:
+            _org_bad.append(f"paper_fallback_origin: paper '{_pk}' unknown region '{_r}'")
+    if _kd:
+        papers[_pk]["ok"] = _kd
+    if _regs:
+        papers[_pk]["or"] = list(dict.fromkeys(_regs))
 if _org_bad:
     sys.exit("\n".join(_org_bad))
 _org_cnt = Counter(_oid for _p in papers.values() for _oid in _p.get("o", []))

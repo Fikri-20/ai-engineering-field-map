@@ -4,7 +4,7 @@
 >
 > *Beneficial knowledge (**ʿIlm Yuntafaʿu Bihi**), dedicated to my mother **Amal Abdelrazek (أمل عبدالرازق)** — may Allah have mercy on her, forgive her, and grant her Paradise.*
 
-[![Version](https://img.shields.io/badge/version-v4.2.1-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
+[![Version](https://img.shields.io/badge/version-v4.2.2-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
 [![Live Atlas](https://img.shields.io/badge/live_atlas-GitHub_Pages-1baf7a)](https://fikri-20.github.io/ai-engineering-field-map/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-5b6472)](LICENSE)
 
@@ -110,7 +110,7 @@ All content is authored in Python modules under `src/` and compiled into `index.
 ## Versioning & Releases
 
 This project stays on the `v4.x` [Semantic Versioning](https://semver.org/) line (`v4.1.0`, `v4.2.0`, `v4.3.0` for feature releases; `v4.1.1`, `v4.1.2` for bug fixes):
-- Current version lives in [`VERSION`](VERSION) (`v4.2.1`) and is embedded automatically into `index.html` and `RESOURCE-MAP.md` on build.
+- Current version lives in [`VERSION`](VERSION) (`v4.2.2`) and is embedded automatically into `index.html` and `RESOURCE-MAP.md` on build.
 - Full version history is tracked in [`CHANGELOG.md`](CHANGELOG.md) and published on [GitHub Releases](https://github.com/Fikri-20/ai-engineering-field-map/releases).
 - Looking for the earlier `v1.0.0` edition that included the opinionated Skills, Industry, Products, and Route tabs? It remains archived under the [`v1.0.0` release tag](https://github.com/Fikri-20/ai-engineering-field-map/releases/tag/v1.0.0).
 
@@ -140,7 +140,7 @@ ai-engineering-field-map/
     ├── book_covers.json    # Manifest mapping book IDs to assets/covers/
     ├── papers.json         # Base papers dataset
     ├── lib_papers.py       # Extended papers catalogue
-    ├── lib_paper_orgs.py   # Verified Top AI Labs & Top Universities affiliations (473 papers)
+    ├── lib_paper_orgs.py   # OpenAlex + arXiv verified lab, university & region affiliations (677/717 papers)
     ├── lib_courses.py      # University & platform courses
     ├── lib_books.py        # Books, playbooks, guides & tutorials
     ├── lib_book_deps.py    # Curated 200-edge book prerequisite DAG for Dependency Canvas

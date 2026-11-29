@@ -6,6 +6,14 @@ This project uses `v4.x` [Semantic Versioning](https://semver.org/) (staying on 
 - **MINOR** (`4.Y.0` — e.g. `v4.1.0`, `v4.2.0`, `v4.3.0`) — new views, interactive canvas/UI features, topics, lineages, or batches of books/papers/resources
 - **PATCH** (`4.y.Z` — e.g. `v4.1.1`, `v4.1.2`) — bug fixes, link fixes, metadata updates, UI/CSS fixes, and wording improvements
 
+## [4.2.2] - 2026-11-29
+
+### Updated
+- **Ground-Truth Paper Affiliation Verification (`src/lib_paper_orgs.py`, `src/build_map.py`, `src/template.html`):**
+  - Cross-checked and expanded affiliations across **667 papers** directly against **OpenAlex ROR institution records** and **arXiv HTML author headers / institutional email domains**, raising verified coverage from `473` to **677 / 717 papers (94.4%)** — including **97% of 2023**, **95% of 2024**, **92% of 2025**, and **94% of 2026** papers.
+  - Expanded named institutions from `35` to **52 Top AI Labs & Top Universities** (adding UIUC, HKU, UCLA, Fudan, CAS/UCAS, Shanghai Jiao Tong, USTC, Georgia Tech, NUS, UT Austin, EPFL, Tencent, Baidu, Salesforce, Shanghai AI Lab, Sakana AI, and Chroma) and added **Asia-Pacific** as a 5th region alongside US, China, Europe & UK, and Canada.
+  - Added verified fallback `(kind, [regions])` metadata (`PAPER_FALLBACK_ORIGIN`) for 94 papers from smaller universities and labs outside the top-52 chips so `Labs vs. Uni`, `US vs. China`, and `Region` counts accurately classify nearly all recent papers.
+
 ## [4.2.1] - 2026-11-29
 
 ### Changed

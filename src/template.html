@@ -1728,7 +1728,9 @@ const PAPER_ORGS = D.paper_orgs || [];
 const ORG_BY_ID = Object.fromEntries(PAPER_ORGS.map(o => [o.id, o]));
 const PAPER_REGIONS = D.paper_regions || [];
 const REG_BY_ID = Object.fromEntries(PAPER_REGIONS.map(r => [r.id, r]));
-const paperRegs = p => [...new Set((p && p.o ? p.o : []).map(id => ORG_BY_ID[id]?.region).filter(Boolean))];
+const paperRegs = p => [...new Set([...((p && p.o ? p.o : []).map(id => ORG_BY_ID[id]?.region).filter(Boolean)), ...((p && p.or) || [])])];
+const paperHasCo = p => !!p && ((p.o || []).some(id => ORG_BY_ID[id]?.kind === "company") || p.ok === "company" || p.ok === "joint");
+const paperHasUni = p => !!p && ((p.o || []).some(id => ORG_BY_ID[id]?.kind === "university") || p.ok === "university" || p.ok === "joint");
 const orgNames = p => (p && p.o ? p.o.map(id => ORG_BY_ID[id]?.name || id) : []);
 const orgPillsHTML = (p, short = true) => (p && p.o && p.o.length)
   ? `<span class="porg-list">${p.o.map(id => { const o = ORG_BY_ID[id]; if (!o) return ""; const rc = o.region ? o.region.toUpperCase() : ""; return `<button type="button" class="porg ${o.kind === "company" ? "co" : "uni"}" data-org-jump="${esc(id)}" title="Filter Papers by ${esc(o.name)}${o.region && REG_BY_ID[o.region] ? " (" + REG_BY_ID[o.region].name + ")" : ""}">${esc(short ? o.short : o.name)}${rc ? `<span class="porg-reg">${rc}</span>` : ""}</button>`; }).join("")}</span>`
@@ -3966,8 +3968,8 @@ const yrOk = it => yr === "all" || (yr === "2026" ? it.p.y >= 2026 : yr === "252
 const orgOk = it => {
   const os = it.p.o || [];
   if (orgSel.size) return os.some(id => orgSel.has(id));
-  if (orgKind === "company") return os.some(id => ORG_BY_ID[id]?.kind === "company");
-  if (orgKind === "university") return os.some(id => ORG_BY_ID[id]?.kind === "university");
+  if (orgKind === "company") return paperHasCo(it.p);
+  if (orgKind === "university") return paperHasUni(it.p);
   return true;
 };
 const regOk = it => !regSel.size || paperRegs(it.p).some(r => regSel.has(r));
@@ -4025,8 +4027,8 @@ function renderOrgBar() {
   const scoped = scopeItemsForCounts();
   const scopedReg = scoped.filter(regOk);
   const scopedOrg = scoped.filter(orgOk);
-  const coCnt = scopedReg.filter(it => (it.p.o || []).some(id => ORG_BY_ID[id]?.kind === "company")).length;
-  const uniCnt = scopedReg.filter(it => (it.p.o || []).some(id => ORG_BY_ID[id]?.kind === "university")).length;
+  const coCnt = scopedReg.filter(it => paperHasCo(it.p)).length;
+  const uniCnt = scopedReg.filter(it => paperHasUni(it.p)).length;
   const dynOrg = {};
   PAPER_ORGS.forEach(o => dynOrg[o.id] = 0);
   scopedReg.forEach(it => (it.p.o || []).forEach(id => { if (dynOrg[id] != null) dynOrg[id]++; }));
@@ -4353,8 +4355,8 @@ const sliderToZ = v => Math.pow(24, Math.max(0, Math.min(100, +v)) / 100);
 function paperVisual(it, ink3) {
   if (tlColor === "domain") return {fill: color(it.c), shape: "circle", bucket: it.c, label: DOM[it.c].short};
   const os = it.p.o || [];
-  const hasCo = os.some(id => ORG_BY_ID[id]?.kind === "company");
-  const hasUni = os.some(id => ORG_BY_ID[id]?.kind === "university");
+  const hasCo = paperHasCo(it.p);
+  const hasUni = paperHasUni(it.p);
   if (tlColor === "kind") {
     if (hasCo && hasUni) return {fill: "#8b5cf6", shape: "diamond", bucket: "joint", label: "Joint (Lab + Uni)"};
     if (hasCo) return {fill: "#2a78d6", shape: "square", bucket: "company", label: "Top AI Lab"};
