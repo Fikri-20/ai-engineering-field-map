@@ -6,6 +6,11 @@ This project uses `v4.x` [Semantic Versioning](https://semver.org/) (staying on 
 - **MINOR** (`4.Y.0` — e.g. `v4.1.0`, `v4.2.0`, `v4.3.0`) — new views, interactive canvas/UI features, topics, lineages, or batches of books/papers/resources
 - **PATCH** (`4.y.Z` — e.g. `v4.1.1`, `v4.1.2`) — bug fixes, link fixes, metadata updates, UI/CSS fixes, and wording improvements
 
+## [4.2.1] - 2026-11-29
+
+### Changed
+- **Footer Dedication (`src/template.html`, `README.md`):** Moved the dedication out of the History hero header so it lives exclusively and consistently in the page footer across all views, updated with the Arabic dedication (`علم ينتفع به، أحتسبه في ميزان حسنات أمي`) and duʿāʾ for Amal Abdelrazek (`اللهم ارحم أمل عبدالرازق واغفر لها...`).
+
 ## [4.2.0] - 2026-11-29
 
 ### Added

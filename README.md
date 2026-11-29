@@ -1,10 +1,10 @@
 # AI Atlas
 
-> **علم ينتفع به على روح أمل عبدالرازق** — نسألكم الدعاء لها بالرحمة والمغفرة، وأن يجعل الله هذا العمل في ميزان حسناتها.
+> **علم ينتفع به، أحتسبه في ميزان حسنات أمي** — اللهم ارحم أمل عبدالرازق واغفر لها، وعافها واعفُ عنها، وأكرم نزلها، ووسّع مدخلها، واجعل قبرها روضةً من رياض الجنة، واجعل هذا العمل في ميزان حسناتها.
 >
-> *This work is dedicated as beneficial knowledge (**ʿIlm Yuntafaʿu Bihi**) in memory of **Amal Abdelrazek (أمل عبدالرازق)**. If you find it helpful, please keep her in your prayers.*
+> *Beneficial knowledge (**ʿIlm Yuntafaʿu Bihi**), dedicated to my mother **Amal Abdelrazek (أمل عبدالرازق)** — may Allah have mercy on her, forgive her, and grant her Paradise.*
 
-[![Version](https://img.shields.io/badge/version-v4.2.0-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
+[![Version](https://img.shields.io/badge/version-v4.2.1-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
 [![Live Atlas](https://img.shields.io/badge/live_atlas-GitHub_Pages-1baf7a)](https://fikri-20.github.io/ai-engineering-field-map/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-5b6472)](LICENSE)
 
@@ -110,7 +110,7 @@ All content is authored in Python modules under `src/` and compiled into `index.
 ## Versioning & Releases
 
 This project stays on the `v4.x` [Semantic Versioning](https://semver.org/) line (`v4.1.0`, `v4.2.0`, `v4.3.0` for feature releases; `v4.1.1`, `v4.1.2` for bug fixes):
-- Current version lives in [`VERSION`](VERSION) (`v4.2.0`) and is embedded automatically into `index.html` and `RESOURCE-MAP.md` on build.
+- Current version lives in [`VERSION`](VERSION) (`v4.2.1`) and is embedded automatically into `index.html` and `RESOURCE-MAP.md` on build.
 - Full version history is tracked in [`CHANGELOG.md`](CHANGELOG.md) and published on [GitHub Releases](https://github.com/Fikri-20/ai-engineering-field-map/releases).
 - Looking for the earlier `v1.0.0` edition that included the opinionated Skills, Industry, Products, and Route tabs? It remains archived under the [`v1.0.0` release tag](https://github.com/Fikri-20/ai-engineering-field-map/releases/tag/v1.0.0).
 

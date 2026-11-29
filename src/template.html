@@ -967,12 +967,13 @@ a.open,button.open{border-radius:var(--r-chip)}
 #tip{border-radius:var(--r-sm);font-family:var(--font-ui)}
 
 /* ---------- dedication + footer ---------- */
-.ded{color:var(--ink2);font-size:14px;line-height:1.6}
+.ded{color:var(--ink2);font-size:13.5px;line-height:1.6;margin:0;max-width:62ch}
 .ded b{color:var(--ink);font-weight:600}
-.ded .ar{display:block;direction:rtl;font-family:var(--font-ar);font-size:17px;color:var(--ink);font-weight:500;line-height:1.9}
+.ded .ar{display:block;direction:rtl;text-align:right;font-family:var(--font-ar);font-size:18px;color:var(--ink);font-weight:600;line-height:1.85;margin-bottom:2px}
+.ded .ar-dua{display:block;direction:rtl;text-align:right;font-family:var(--font-ar);font-size:16px;color:var(--ink2);font-weight:400;line-height:1.95;margin-bottom:6px}
+.ded .en-dua{display:block;font-size:12.5px;color:var(--ink3);line-height:1.55}
 .site-foot{border-top:1px solid var(--line)}
 .site-foot-in{max-width:var(--atlas-max,1600px);margin:0 auto;padding:28px 24px 40px;display:flex;flex-wrap:wrap;gap:18px 48px;justify-content:space-between;align-items:flex-start}
-html[data-view="home"] .site-foot .ded{display:none}
 #foot{margin:0;color:var(--ink2);font-size:13px;line-height:1.6;max-width:72ch}
 #foot a{color:var(--ink);text-underline-offset:3px}
 #foot code{font-family:var(--mono);font-size:12px}
@@ -1534,7 +1535,6 @@ img.pio-av{border-radius:inherit}
         <h1>AI Atlas, <span id="chspan"></span></h1>
         <p class="ch-lede" id="chlede"></p>
       </div>
-      <p class="ded ch-ded">Dedicated as beneficial knowledge (<b>ʿIlm Yuntafaʿu Bihi</b>) in memory of <b>Amal Abdelrazek</b> — please keep her in your prayers.<span class="ar" lang="ar">علم ينتفع به على روح أمل عبدالرازق — نسألكم الدعاء لها بالرحمة والمغفرة</span></p>
     </div>
     <div class="ch-strip-wrap">
       <div class="ch-leg" id="chleg" aria-label="Domain color legend"></div>
@@ -1700,8 +1700,12 @@ img.pio-av{border-radius:inherit}
 
 <footer class="site-foot">
   <div class="site-foot-in">
-    <p class="ded">Dedicated as beneficial knowledge (<b>ʿIlm Yuntafaʿu Bihi</b>) in memory of <b>Amal Abdelrazek</b> — please keep her in your prayers.<span class="ar" lang="ar">علم ينتفع به على روح أمل عبدالرازق — نسألكم الدعاء لها بالرحمة والمغفرة</span></p>
     <p id="foot"></p>
+    <p class="ded">
+      <span class="ar" lang="ar">علم ينتفع به، أحتسبه في ميزان حسنات أمي</span>
+      <span class="ar-dua" lang="ar">اللهم ارحم أمل عبدالرازق واغفر لها، وعافها واعفُ عنها، وأكرم نزلها، ووسّع مدخلها، واجعل قبرها روضةً من رياض الجنة، واجعل هذا العمل في ميزان حسناتها.</span>
+      <span class="en-dua">Beneficial knowledge (<b>ʿIlm Yuntafaʿu Bihi</b>), dedicated to my mother <b>Amal Abdelrazek</b> — may Allah have mercy on her, forgive her, and grant her Paradise.</span>
+    </p>
   </div>
 </footer>
 
