@@ -44,6 +44,7 @@ import lib_foundations  # noqa: E402
 import lib_pioneers  # noqa: E402
 import lib_book_deps  # noqa: E402
 import lib_book_philosophy  # noqa: E402
+import lib_triad  # noqa: E402
 import lib_paper_orgs  # noqa: E402
 
 # ---- v3 Atlas: authoritative domain bases + expanded ML/DL/LM foundations -----
@@ -357,56 +358,116 @@ if _orphan_books:
 if _bdep_bad:
     sys.exit("\n".join(_bdep_bad))
 
-# ---- book philosophy & reading lenses validation -----------------------------
-_phil = lib_book_philosophy.BOOK_PHILOSOPHY
-_phil_bad = []
+# ---- book philosophy & cross-Atlas Triad validation --------------------------
 _REQ_PILLARS = ["intuition", "rigor", "applications"]
-if not isinstance(_phil, dict):
-    _phil_bad.append("book_philosophy: BOOK_PHILOSOPHY must be a dict")
-else:
+
+
+def _validate_philosophy(name, phil, valid_ids, require_all=False):
+    bad = []
+    if not isinstance(phil, dict):
+        return [f"{name}: must be a dict"]
     for _k in ("intro", "pillars", "stages"):
-        if _k not in _phil:
-            _phil_bad.append(f"book_philosophy: missing top-level key '{_k}'")
-    _intro = _phil.get("intro") or {}
+        if _k not in phil:
+            bad.append(f"{name}: missing top-level key '{_k}'")
+    _intro = phil.get("intro") or {}
     for _k in ("title", "subtitle", "quote"):
         if not _intro.get(_k):
-            _phil_bad.append(f"book_philosophy.intro: missing '{_k}'")
-    _pillars = _phil.get("pillars") or []
+            bad.append(f"{name}.intro: missing '{_k}'")
+    _pillars = phil.get("pillars") or []
     _pillar_ids = [p.get("id") for p in _pillars if isinstance(p, dict)]
     if _pillar_ids != _REQ_PILLARS:
-        _phil_bad.append(f"book_philosophy.pillars: expected IDs {_REQ_PILLARS}, got {_pillar_ids}")
-    _stages = _phil.get("stages") or []
+        bad.append(f"{name}.pillars: expected IDs {_REQ_PILLARS}, got {_pillar_ids}")
+    _stages = phil.get("stages") or []
     if not _stages:
-        _phil_bad.append("book_philosophy.stages: must be non-empty")
+        bad.append(f"{name}.stages: must be non-empty")
     _stage_ids = set()
+    _all_seen = set()
     for _st in _stages:
         _sid = _st.get("id", "<missing>")
         if _sid in _stage_ids:
-            _phil_bad.append(f"book_philosophy: duplicate stage id '{_sid}'")
+            bad.append(f"{name}: duplicate stage id '{_sid}'")
         _stage_ids.add(_sid)
         if _st.get("dom") not in dom_by_id:
-            _phil_bad.append(f"book_philosophy stage '{_sid}': unknown domain '{_st.get('dom')}'")
+            bad.append(f"{name} stage '{_sid}': unknown domain '{_st.get('dom')}'")
         _triad = _st.get("triad")
         if not isinstance(_triad, dict):
-            _phil_bad.append(f"book_philosophy stage '{_sid}': missing triad dict")
+            bad.append(f"{name} stage '{_sid}': missing triad dict")
             continue
         _seen_in_stage = set()
         for _pid in _REQ_PILLARS:
             if _pid not in _triad or not isinstance(_triad[_pid], list):
-                _phil_bad.append(f"book_philosophy stage '{_sid}': missing pillar list '{_pid}'")
+                bad.append(f"{name} stage '{_sid}': missing pillar list '{_pid}'")
                 continue
             for _item in _triad[_pid]:
-                _bid = _item.get("id") if isinstance(_item, dict) else None
-                if _bid not in _book_ids:
-                    _phil_bad.append(f"book_philosophy stage '{_sid}' ({_pid}): unknown book id '{_bid}'")
-                elif _bid in _seen_in_stage:
-                    _phil_bad.append(f"book_philosophy stage '{_sid}': duplicate book id '{_bid}' within same stage")
+                _iid = _item.get("id") if isinstance(_item, dict) else None
+                if _iid not in valid_ids:
+                    bad.append(f"{name} stage '{_sid}' ({_pid}): unknown id '{_iid}'")
+                elif _iid in _seen_in_stage:
+                    bad.append(f"{name} stage '{_sid}': duplicate id '{_iid}' within same stage")
                 else:
-                    _seen_in_stage.add(_bid)
+                    _seen_in_stage.add(_iid)
+                    _all_seen.add(_iid)
                 if not (isinstance(_item, dict) and _item.get("note")):
-                    _phil_bad.append(f"book_philosophy stage '{_sid}' ({_pid}): book '{_bid}' missing note")
+                    bad.append(f"{name} stage '{_sid}' ({_pid}): id '{_iid}' missing note")
+    if require_all:
+        _missing = sorted(set(valid_ids) - _all_seen)
+        if _missing:
+            bad.append(f"{name}: missing required IDs {_missing}")
+    return bad
+
+
+_course_ids = {s["id"] for s in sources if s["type"] == "course"}
+_guide_ids = {s["id"] for s in sources if s["type"] not in ("course", "book")}
+_topic_ids = set(by_id.keys())
+_paper_ids = set(papers.keys())
+
+_phil = lib_book_philosophy.BOOK_PHILOSOPHY
+_phil_bad = []
+_phil_bad += _validate_philosophy("book_philosophy", lib_book_philosophy.BOOK_PHILOSOPHY, _book_ids)
+_phil_bad += _validate_philosophy("courses_philosophy", lib_triad.COURSES_PHILOSOPHY, _course_ids)
+_phil_bad += _validate_philosophy("guides_philosophy", lib_triad.GUIDES_PHILOSOPHY, _guide_ids)
+_phil_bad += _validate_philosophy("papers_philosophy", lib_triad.PAPERS_PHILOSOPHY, _paper_ids)
+_phil_bad += _validate_philosophy("topics_philosophy", lib_triad.TOPICS_PHILOSOPHY, _topic_ids, require_all=True)
+_phil_bad += _validate_philosophy("pioneers_philosophy", lib_triad.PIONEERS_PHILOSOPHY, _pio_ids, require_all=True)
+for _cid, _l in lib_triad.COURSE_LENS_EXTRA.items():
+    if _cid not in _course_ids or _l not in _REQ_PILLARS:
+        _phil_bad.append(f"COURSE_LENS_EXTRA invalid entry: {_cid}={_l}")
+for _gid, _l in lib_triad.GUIDE_LENS_EXTRA.items():
+    if _gid not in _guide_ids or _l not in _REQ_PILLARS:
+        _phil_bad.append(f"GUIDE_LENS_EXTRA invalid entry: {_gid}={_l}")
 if _phil_bad:
     sys.exit("\n".join(_phil_bad))
+
+# Attach .triad lens ("intuition" | "rigor" | "applications") to 100% of topics, pioneers, sources, and papers
+_book_lens = lib_triad.extract_lens_map(lib_book_philosophy.BOOK_PHILOSOPHY)
+_course_lens = {**lib_triad.COURSE_LENS_EXTRA, **lib_triad.extract_lens_map(lib_triad.COURSES_PHILOSOPHY)}
+_guide_lens = {**lib_triad.GUIDE_LENS_EXTRA, **lib_triad.extract_lens_map(lib_triad.GUIDES_PHILOSOPHY)}
+_paper_lens_curated = lib_triad.extract_lens_map(lib_triad.PAPERS_PHILOSOPHY)
+_topic_lens = lib_triad.extract_lens_map(lib_triad.TOPICS_PHILOSOPHY)
+_pioneer_lens = lib_triad.extract_lens_map(lib_triad.PIONEERS_PHILOSOPHY)
+
+for _t in topics:
+    _t["triad"] = _topic_lens[_t["id"]]
+for _p in pioneers:
+    _p["triad"] = _pioneer_lens[_p["id"]]
+for _s in sources:
+    _sid, _ty = _s["id"], _s["type"]
+    if _ty == "book":
+        if _sid in _book_lens:
+            _s["triad"] = _book_lens[_sid]
+        elif _s.get("fmt") in ("repo", "playbook", "tutorial") or _s.get("grp") in ("aie", "agents", "systems"):
+            _s["triad"] = "applications"
+        elif _s.get("grp") in ("math", "safety", "ml", "rl"):
+            _s["triad"] = "rigor"
+        else:
+            _s["triad"] = "intuition"
+    elif _ty == "course":
+        _s["triad"] = _course_lens.get(_sid, "rigor" if _s.get("level", 2) == 3 else "applications" if _s.get("kind") == "thirdparty" else "intuition")
+    else:
+        _s["triad"] = _guide_lens.get(_sid, "intuition" if _ty == "video" else "rigor" if _ty == "feed" else "applications")
+for _pk, _po in papers.items():
+    _htid = home[_pk][0] if _pk in home else ""
+    _po["triad"] = lib_triad.classify_paper_lens(_pk, _po, _htid, _paper_lens_curated)
 
 # ---- paper institution / lab affiliations validation -------------------------
 _reg_ids = {rid for rid, _, _ in lib_paper_orgs.PAPER_REGIONS}
@@ -462,6 +523,14 @@ data = dict(
     book_formats=[list(x) for x in lib_books.FORMATS],
     book_deps=[list(x) for x in lib_book_deps.BOOK_DEPS],
     book_philosophy=lib_book_philosophy.BOOK_PHILOSOPHY,
+    triad=dict(
+        books=lib_book_philosophy.BOOK_PHILOSOPHY,
+        courses=lib_triad.COURSES_PHILOSOPHY,
+        guides=lib_triad.GUIDES_PHILOSOPHY,
+        papers=lib_triad.PAPERS_PHILOSOPHY,
+        topics=lib_triad.TOPICS_PHILOSOPHY,
+        pioneers=lib_triad.PIONEERS_PHILOSOPHY,
+    ),
     paper_orgs=paper_orgs,
     paper_regions=paper_regions,
     topics=topics,

@@ -4,7 +4,7 @@
 >
 > *Beneficial knowledge (**ʿIlm Yuntafaʿu Bihi**), dedicated to my mother **Amal Abdelrazek (أمل عبدالرازق)** — may Allah have mercy on her, forgive her, and grant her Paradise.*
 
-[![Version](https://img.shields.io/badge/version-v4.2.3-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
+[![Version](https://img.shields.io/badge/version-v4.3.0-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
 [![Live Atlas](https://img.shields.io/badge/live_atlas-GitHub_Pages-1baf7a)](https://fikri-20.github.io/ai-engineering-field-map/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-5b6472)](LICENSE)
 
@@ -33,15 +33,15 @@ Cross-cutting: Evaluation · Safety & Security · Governance & Privacy · Operat
 
 | Tab | What You Get |
 | --- | --- |
-| **History** | Interactive **1948–2026** AI history timeline — yearly through 2023 and segmented **month by month across 2024–2026** — with an interactive **8-domain color legend** (hover to trace, click to filter), per-month milestone markers, period scrubber/playback, and 1-click month zoom into the Papers Timeline. |
-| **The Map** | All **128 topics** arranged in nested domains with authoritative textbook/paper taxonomy bases, sub-stages across ML, DL, LM & LLMs, prerequisite/unlock dependency arrows, per-category **Pioneers** strips, a "What changed in 2026" snapshot, and a **source lens**. |
-| **Graph** | Interactive pan-and-zoom prerequisite dependency graph across all 128 topics. |
-| **Papers** | **717 papers** on a zoomable interactive timeline with **16 paper lineages**, dynamic interval-aware **Top AI Labs**, **Top Universities**, and **Region** (`US`, `China`, `Europe & UK`, `Canada`) filters, visual **`Color by`** modes (`Domain`, `Labs vs. Uni`, `Company`, `US vs. China`), category breakdowns, and a sortable reading list. |
-| **Pioneers** | **61 pioneering researchers, authors, and engineers** across every domain of the Atlas — with verified portraits, social & academic links (X, GitHub, Google Scholar, LinkedIn, website, Wikipedia), Turing/Nobel honours, and clickable landmark research papers right on every card. |
-| **Courses** | **110 courses** across **28 universities** and leading AI platforms, with a university coverage heatmap, video indicators, and "where to stop" guidance. |
-| **Books & Tutorials** | **135 books, playbooks, guides, repo tutorials, and paper walkthroughs** (**82 free online**, **74 real book cover photos**) across 4 views: **Shelves & Paths**, **Philosophy & Lenses** (7-stage **Intuition · Rigor · Applications** triad), an upgraded **Dependency Canvas** (200 prerequisites, live minimap, floating dock & lens presets), and **Learning flow**. |
-| **Guides & Feeds** | **149 videos, visual explainers, open courses, essays, blogs, and trackers**. |
-| **Coverage** | Source × topic coverage matrix to compare resources side by side. |
+| **History** | Interactive **1948–2026** AI history timeline — yearly through 2023 and segmented **month by month across 2024–2026** — with an interactive **8-domain color legend**, milestone markers, period scrubber/playback, and a **Three-Lens Triad** quick-jump strip into every section. |
+| **The Map** | All **128 topics** arranged in nested domains across **Atlas Grid** (with inline **Intuition · Rigor · Applications** lens highlighting, prerequisite/unlock arrows, **Pioneers** strips, 2026 ribbon, and source lens) and **Philosophy & Lenses** (7-stage Triad view with `Highlight on Map` & `Trace on Graph`). |
+| **Graph** | Interactive pan-and-zoom prerequisite dependency graph across all 128 topics with live minimap, floating dock, and **Intuition · Rigor · Applications** lens highlighting. |
+| **Papers** | **717 papers** on a zoomable interactive timeline with **16 lineages**, dynamic interval-aware **Top AI Labs**, **Top Universities**, **Region** (`US`, `China`, `Europe & UK`, `Canada`, `Asia-Pacific`) and **Triad Lens** filters, 5 **`Color by`** modes (`Domain`, `Triad`, `Labs vs. Uni`, `Company`, `US vs. China`), **Philosophy & Lenses** (7-stage Triad canon), reading list, and learning flow. |
+| **Pioneers** | **61 pioneering researchers, authors, and engineers** across **Category Grid** (with verified portraits, social/academic links, Triad lens filters & clickable papers) and **Philosophy & Lenses** (7-stage **Intuition · Rigor · Applications** lineage). |
+| **Courses** | **110 courses** across **28 universities** and leading AI platforms across **Catalogue & Uni Grid** (with Triad lens filters & university heatmap), **Philosophy & Lenses** (7-stage Triad curriculum), and **Learning flow**. |
+| **Books & Tutorials** | **135 books, playbooks, guides, repo tutorials, and paper walkthroughs** (**82 free online**, **74 real book cover photos**) across 4 views: **Shelves & Paths** (with Triad lens filters), **Philosophy & Lenses** (7-stage **Intuition · Rigor · Applications** triad), an upgraded **Dependency Canvas** (200 prerequisites, live minimap, floating dock & lens presets), and **Learning flow**. |
+| **Guides & Feeds** | **149 videos, visual explainers, open courses, essays, blogs, and trackers** across **Catalogue** (with Triad lens filters), **Philosophy & Lenses** (7-stage Triad view), and **Learning flow**. |
+| **Coverage** | Source × topic coverage matrix with **Intuition · Rigor · Applications** lens filtering to compare resources side by side. |
 
 ### Authoritative Taxonomy Bases
 

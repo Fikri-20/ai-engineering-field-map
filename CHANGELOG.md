@@ -6,6 +6,21 @@ This project uses `v4.x` [Semantic Versioning](https://semver.org/) (staying on 
 - **MINOR** (`4.Y.0` — e.g. `v4.1.0`, `v4.2.0`, `v4.3.0`) — new views, interactive canvas/UI features, topics, lineages, or batches of books/papers/resources
 - **PATCH** (`4.y.Z` — e.g. `v4.1.1`, `v4.1.2`) — bug fixes, link fixes, metadata updates, UI/CSS fixes, and wording improvements
 
+## [4.3.0] - 2026-11-29
+
+### Added
+- **Unified Three-Lens Triad (`Intuition · Rigor · Applications`) across All Sections of AI Atlas (`src/lib_triad.py`, `src/build_map.py`, `src/template.html`):**
+  - Extended the **Books Philosophy & Lenses** triad experience (amber **Intuition** · blue **Rigor** · emerald **Applications**, `All 3 Lenses (Triad)` + single-lens vertical slicing + 3 pillar cards + 7 connected stages) across **every section** of AI Atlas using a shared `renderTriadPhilosophy()` engine and strict build-time validation covering 100% of items:
+    - **The Map (`#v-map`):** Added `Philosophy & Lenses` sub-tab organizing all **128 topics** across the 7 stages (`Intuition 29 · Rigor 30 · Applications 69`), inline `Lens` highlight chips right on the Atlas Grid, and one-click `Highlight on Map →` & `Trace on Graph →`.
+    - **Graph (`#v-graph`):** Added `Lens` filter chips right in the Graph control bar and `window._openGraphLens(...)` banner highlighting matching topic/paper/source nodes in amber, blue, or emerald.
+    - **Papers (`#v-papers`):** Added **`Philosophy & Lenses`** sub-view curating **141 canonical papers** across the 7 stages (`Intuition 37 · Rigor 48 · Applications 56`), classified all **717 papers**, added dynamic interval-aware `Lens` filter chips, added **`Color by: Triad`** (`● Intuition · ■ Rigor · ◆ Applications`) on the Timeline & stacked histogram bars, and wired `Trace on Timeline →`.
+    - **Pioneers (`#v-pioneers`):** Added **`Philosophy & Lenses`** sub-tab organizing all **61 pioneers** with circular portraits across the 7 stages (`Intuition 17 · Rigor 25 · Applications 19`), plus inline `Lens` filter chips in the Category Grid and `Filter Grid →`.
+    - **Courses (`#v-courses`):** Added **`Philosophy & Lenses`** sub-tab curating **100 university & platform courses** across the 7 stages (`Intuition 27 · Rigor 41 · Applications 32`), plus inline `Lens` filter chips across all **110 courses** in Catalogue & Uni Grid and `Filter Catalogue →`.
+    - **Guides & Feeds (`#v-guides`):** Added **`Philosophy & Lenses`** sub-tab curating **103 videos, visual explainers, essays, blogs & cookbooks** across the 7 stages (`Intuition 27 · Rigor 34 · Applications 42`), plus inline `Lens` filter chips across all **149 guides** and `Filter Catalogue →`.
+    - **Books (`#v-books`):** Added matching inline `Lens` filter chips across all **135 books** in `Shelves & Paths`.
+    - **Coverage (`#v-matrix`):** Added `Lens` filter chips slicing source rows and accenting matching topic columns, with Triad color dots on every source row.
+    - **History (`#v-home`) & Detail Drawers:** Added a **Read the entire Atlas through Three Lenses** overview strip with one-click deep jumps into every section's Triad view, plus Triad lens pills in every Topic, Paper, Pioneer, and Source detail drawer.
+
 ## [4.2.3] - 2026-11-29
 
 ### Fixed
