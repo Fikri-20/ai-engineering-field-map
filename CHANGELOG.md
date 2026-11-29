@@ -1,10 +1,15 @@
 # Changelog
 
-All notable changes to **The AI Engineering Field Map** are documented in this file.
+All notable changes to **AI Atlas** (formerly *The AI Engineering Field Map*) are documented in this file.
 
 This project uses `v4.x` [Semantic Versioning](https://semver.org/) (staying on the **v4** major line):
 - **MINOR** (`4.Y.0` — e.g. `v4.1.0`, `v4.2.0`, `v4.3.0`) — new views, interactive canvas/UI features, topics, lineages, or batches of books/papers/resources
 - **PATCH** (`4.y.Z` — e.g. `v4.1.1`, `v4.1.2`) — bug fixes, link fixes, metadata updates, UI/CSS fixes, and wording improvements
+
+## [4.1.1] - 2026-11-29
+
+### Changed
+- **Renamed to AI Atlas (`src/template.html`, `src/build_map.py`, `README.md`):** Updated the navbar brand, landing hero (`AI Atlas, 1948–2026`), page `<title>`, `<meta>` description, and Markdown edition header to **AI Atlas** to better reflect the full breadth of the project (science, math, classical ML, deep learning, LLMs, systems, agents, pioneers, and 1948–2026 history), while keeping the repository slug and GitHub Pages URL (`ai-engineering-field-map`) unchanged.
 
 ## [4.1.0] - 2026-11-29
 

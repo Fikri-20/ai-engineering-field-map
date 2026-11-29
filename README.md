@@ -1,14 +1,14 @@
-# The AI Engineering Field Map
+# AI Atlas
 
 > **علم ينتفع به على روح أمل عبدالرازق** — نسألكم الدعاء لها بالرحمة والمغفرة، وأن يجعل الله هذا العمل في ميزان حسناتها.
 >
 > *This work is dedicated as beneficial knowledge (**ʿIlm Yuntafaʿu Bihi**) in memory of **Amal Abdelrazek (أمل عبدالرازق)**. If you find it helpful, please keep her in your prayers.*
 
-[![Version](https://img.shields.io/badge/version-v4.1.0-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
+[![Version](https://img.shields.io/badge/version-v4.1.1-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
 [![Live Atlas](https://img.shields.io/badge/live_atlas-GitHub_Pages-1baf7a)](https://fikri-20.github.io/ai-engineering-field-map/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-5b6472)](LICENSE)
 
-An interactive, self-contained **atlas** of modern AI engineering — mapping **128 topics** anchored in canonical textbooks and landmark papers, **717 papers** across **16 lineages**, **61 pioneers** (with portraits, verified social links & clickable research papers), and **394 curated resources** (with **74 real book covers**) in one searchable, offline-ready page.
+An interactive, self-contained **atlas** and field map of modern AI & AI engineering — mapping **128 topics** anchored in canonical textbooks and landmark papers, **717 papers** across **16 lineages**, **61 pioneers** (with portraits, verified social links & clickable research papers), and **394 curated resources** (with **74 real book covers**) in one searchable, offline-ready page.
 
 **[Open the Live Interactive Atlas](https://fikri-20.github.io/ai-engineering-field-map/)** · **[Read as Markdown (`RESOURCE-MAP.md`)](RESOURCE-MAP.md)** · **[Releases & Changelog](CHANGELOG.md)**
 
@@ -110,7 +110,7 @@ All content is authored in Python modules under `src/` and compiled into `index.
 ## Versioning & Releases
 
 This project stays on the `v4.x` [Semantic Versioning](https://semver.org/) line (`v4.1.0`, `v4.2.0`, `v4.3.0` for feature releases; `v4.1.1`, `v4.1.2` for bug fixes):
-- Current version lives in [`VERSION`](VERSION) (`v4.1.0`) and is embedded automatically into `index.html` and `RESOURCE-MAP.md` on build.
+- Current version lives in [`VERSION`](VERSION) (`v4.1.1`) and is embedded automatically into `index.html` and `RESOURCE-MAP.md` on build.
 - Full version history is tracked in [`CHANGELOG.md`](CHANGELOG.md) and published on [GitHub Releases](https://github.com/Fikri-20/ai-engineering-field-map/releases).
 - Looking for the earlier `v1.0.0` edition that included the opinionated Skills, Industry, Products, and Route tabs? It remains archived under the [`v1.0.0` release tag](https://github.com/Fikri-20/ai-engineering-field-map/releases/tag/v1.0.0).
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the AI Engineering Field Map (Atlas).
+"""Build AI Atlas (Field Map of AI & AI Engineering).
 
 Reads
   VERSION               semantic version (e.g. 2.0.0)
@@ -516,7 +516,7 @@ SECTIONS.append((fr["name"], 2, domain_intro(fr), section_for(lambda t: t["dom"]
 
 out = []
 w = out.append
-w("# The AI Engineering Field Map")
+w("# AI Atlas")
 w("")
 w("**A map, not a plan.** Large language models sit inside language models, inside deep learning, inside machine learning. "
   "LLM applications are built on top: the five-rung engineering ladder (prompt → context → harness → loop → graph) and thirteen "
