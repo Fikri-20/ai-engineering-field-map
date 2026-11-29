@@ -3290,6 +3290,7 @@ function initBookCanvas(container, books) {
   }
 
   function rrect(c, x, y, w, h, r) {
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
     c.beginPath();
     c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
     c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
@@ -3667,11 +3668,11 @@ function initBookCanvas(container, books) {
         c.save();
         c.shadowColor = "rgba(0,0,0,.16)"; c.shadowBlur = 6; c.shadowOffsetY = 1;
         c.fillStyle = raise;
-        rrect(c, bx, by, pw, ph, 999);
+        rrect(c, bx, by, pw, ph, ph / 2);
         c.fill();
         c.restore();
         c.strokeStyle = wl.col; c.lineWidth = 1.25;
-        rrect(c, bx, by, pw, ph, 999);
+        rrect(c, bx, by, pw, ph, ph / 2);
         c.stroke();
         c.fillStyle = ink;
         c.fillText(txt, px, py + 0.5);

@@ -6,6 +6,11 @@ This project uses `v4.x` [Semantic Versioning](https://semver.org/) (staying on 
 - **MINOR** (`4.Y.0` — e.g. `v4.1.0`, `v4.2.0`, `v4.3.0`) — new views, interactive canvas/UI features, topics, lineages, or batches of books/papers/resources
 - **PATCH** (`4.y.Z` — e.g. `v4.1.1`, `v4.1.2`) — bug fixes, link fixes, metadata updates, UI/CSS fixes, and wording improvements
 
+## [4.2.3] - 2026-11-29
+
+### Fixed
+- **Book Dependency Canvas Edge Label Pill Bug (`src/template.html`):** Clamped corner radius `r = Math.max(0, Math.min(r, w / 2, h / 2))` inside `rrect()` and changed edge `"why"` label pills from `r = 999` to `ph / 2`, fixing an HTML5 Canvas `arcTo` overflow that drew a giant curved diamond across the canvas whenever an edge `"why"` pill appeared on hover or selection.
+
 ## [4.2.2] - 2026-11-29
 
 ### Updated
