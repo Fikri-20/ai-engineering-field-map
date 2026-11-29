@@ -6,6 +6,16 @@ This project uses `v4.x` [Semantic Versioning](https://semver.org/) (staying on 
 - **MINOR** (`4.Y.0` — e.g. `v4.1.0`, `v4.2.0`, `v4.3.0`) — new views, interactive canvas/UI features, topics, lineages, or batches of books/papers/resources
 - **PATCH** (`4.y.Z` — e.g. `v4.1.1`, `v4.1.2`) — bug fixes, link fixes, metadata updates, UI/CSS fixes, and wording improvements
 
+## [4.2.0] - 2026-11-29
+
+### Added
+- **Dynamic Interval & Filter Counts in Papers (`src/template.html`):** All **Source** (`Top AI Labs`, `Top Universities`, individual labs/universities) and **Region** (`US`, `China`, `Europe & UK`, `Canada`) badge counts — as well as year-jump button counts — now recompute live based on the active time interval (single-year zoom, timeline scrubber window, or Era filter) and every pinned filter (`Lanes`, `★ framing`, `Lineages`, `Find`), dynamically sorting the most active institutions first for the selected interval.
+- **Visual Timeline Color & Shape Encoding (`Color by`):** Added a 4-mode visual switcher right on the Papers Timeline (`Domain`, `Labs vs. Uni`, `Company`, `US vs. China`) that recolors and reshapes every paper marker (**■** Top AI Lab, **●** Top University, **◆** Joint Lab + Uni / Multi-region), re-stacks the yearly/monthly histogram bars, and displays an interactive clickable legend with live counts.
+- **Region Metadata & Filters (`src/lib_paper_orgs.py`, `src/build_map.py`, `src/template.html`):** Tagged all 35 institutions with verified geography (`US`, `China`, `Europe & UK`, `Canada`) and distinct company colors, adding multi-select **Region** filter pills and subtle region badges on paper affiliations and tooltips.
+
+### Changed
+- **Chronological Timeline Jump Bar (`src/template.html`):** Ordered year-jump buttons chronologically from older to newer (`2020 → 2021 → 2022 → 2023 → 2024 → 2025 → 2026`) so `2026` sits at the end.
+
 ## [4.1.1] - 2026-11-29
 
 ### Changed

@@ -671,9 +671,27 @@ table.ymat{border-collapse:separate;border-spacing:3px;width:100%;font-size:11.5
 .porg:hover{border-color:var(--ink);color:var(--ink);background:var(--panel)}
 #pbar-orgs{gap:6px 10px}
 #pbar-orgs .org-sep{width:1px;height:18px;background:var(--line2);margin:0 2px;flex:0 0 auto}
-#pbar-orgs .chip.co:before{content:"";width:7px;height:7px;border-radius:2px;background:var(--llm);flex:0 0 auto}
+#pbar-orgs .chip.co:before{content:"";width:7px;height:7px;border-radius:2px;background:var(--oc,var(--llm));flex:0 0 auto}
 #pbar-orgs .chip.uni:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--app);flex:0 0 auto}
-#pbar-orgs .chip.on.co:before,#pbar-orgs .chip.on.uni:before{background:currentColor}
+#pbar-orgs .chip.reg:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--rc,var(--ink3));flex:0 0 auto}
+#pbar-orgs .chip.on.co:before,#pbar-orgs .chip.on.uni:before,#pbar-orgs .chip.on.reg:before{background:currentColor}
+#pbar-orgs .chip.zero{opacity:.42}
+#pbar-orgs .chip.zero:hover{opacity:.85}
+.porg-scope{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font:600 11px/1.2 var(--mono);color:var(--ink2);background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.porg-reg{display:inline-block;margin-left:3px;font:700 9px/1 var(--mono);opacity:.72;letter-spacing:.03em}
+.tl-visleg{display:none;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:7px 12px;margin-bottom:8px;border-radius:var(--r-lg,10px);background:var(--panel);border:1px solid var(--line);font-size:12px;color:var(--ink2)}
+.tl-visleg.on{display:flex}
+.tl-visleg .lab{font:700 10.5px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin-right:2px}
+.tl-vl-item{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink2);font:600 11.5px/1.2 var(--font-ui);cursor:pointer;transition:border-color .13s,color .13s,background .13s}
+.tl-vl-item:hover{border-color:var(--ink3);color:var(--ink)}
+.tl-vl-item.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.tl-vl-item.static{cursor:default}
+.tl-vl-item.static:hover{border-color:var(--line);color:var(--ink2)}
+.tl-vl-sw{display:inline-block;width:9px;height:9px;background:var(--vc);flex:0 0 auto}
+.tl-vl-sw.circle{border-radius:50%}
+.tl-vl-sw.square{border-radius:2px}
+.tl-vl-sw.diamond{border-radius:1.5px;transform:rotate(45deg) scale(.82)}
+.tl-vl-item .n{font:600 10.5px/1 var(--mono);opacity:.72}
 .porg-clear{margin-left:auto;border:1px solid var(--line2);background:var(--bg);color:var(--ink2);border-radius:999px;padding:3px 10px;font:600 11.5px/1.2 var(--font-ui);cursor:pointer}
 .porg-clear:hover{border-color:var(--ink);color:var(--ink)}
 .tl-zslider{width:108px;accent-color:var(--llm);cursor:pointer;vertical-align:middle}
@@ -1596,6 +1614,7 @@ img.pio-av{border-radius:inherit}
   <div id="pv-tl">
     <div class="tl-ctl" id="tlctl"></div>
     <div class="tl-mini" id="tlmini"></div>
+    <div class="tl-visleg" id="tlvisleg"></div>
     <div class="hint" id="tlhint">Every paper in the map, placed by year and domain. Drag across any crowded area to zoom straight into it, drag the overview scrubber handles, double-click to zoom in, or click any Era header or Year label.</div>
     <div class="tl-wrap" id="tlwrap"><svg id="tl"></svg><div class="tl-brush" id="tlbrush"><span></span></div></div>
     <div class="tl-note" id="tlnote"></div>
@@ -1703,9 +1722,12 @@ const TYPE = Object.fromEntries(D.types.map(t => [t.id, t]));
 const FMT = Object.fromEntries((D.book_formats || []).map(x => [x[0], x[1]]));
 const PAPER_ORGS = D.paper_orgs || [];
 const ORG_BY_ID = Object.fromEntries(PAPER_ORGS.map(o => [o.id, o]));
+const PAPER_REGIONS = D.paper_regions || [];
+const REG_BY_ID = Object.fromEntries(PAPER_REGIONS.map(r => [r.id, r]));
+const paperRegs = p => [...new Set((p && p.o ? p.o : []).map(id => ORG_BY_ID[id]?.region).filter(Boolean))];
 const orgNames = p => (p && p.o ? p.o.map(id => ORG_BY_ID[id]?.name || id) : []);
 const orgPillsHTML = (p, short = true) => (p && p.o && p.o.length)
-  ? `<span class="porg-list">${p.o.map(id => { const o = ORG_BY_ID[id]; if (!o) return ""; return `<button type="button" class="porg ${o.kind === "company" ? "co" : "uni"}" data-org-jump="${esc(id)}" title="Filter Papers by ${esc(o.name)}">${esc(short ? o.short : o.name)}</button>`; }).join("")}</span>`
+  ? `<span class="porg-list">${p.o.map(id => { const o = ORG_BY_ID[id]; if (!o) return ""; const rc = o.region ? o.region.toUpperCase() : ""; return `<button type="button" class="porg ${o.kind === "company" ? "co" : "uni"}" data-org-jump="${esc(id)}" title="Filter Papers by ${esc(o.name)}${o.region && REG_BY_ID[o.region] ? " (" + REG_BY_ID[o.region].name + ")" : ""}">${esc(short ? o.short : o.name)}${rc ? `<span class="porg-reg">${rc}</span>` : ""}</button>`; }).join("")}</span>`
   : "";
 const FMT_SHORT = {book: "Book", playbook: "Playbook", guide: "Guide", repo: "Repo tut", paper: "Paper tut", tutorial: "Tutorial"};
 const GRP = {}; D.types.forEach(t => t.groups.forEach(g => GRP[t.id + ":" + g.id] = g));
@@ -2410,7 +2432,7 @@ function renderSource(id) {
 function showOnTimeline(k) {
   showView("papers");
   if (!yrOk({p: D.papers[k]})) { yr = "all"; $$("[data-yr]").forEach(b => b.classList.toggle("on", b.dataset.yr === "all")); }
-  if (!orgOk({p: D.papers[k]})) { orgKind = "all"; orgSel.clear(); renderOrgBar(); }
+  if (!orgOk({p: D.papers[k]}) || !regOk({p: D.papers[k]})) { orgKind = "all"; orgSel.clear(); regSel.clear(); renderOrgBar(); }
   setPV("tl");
   lineOf(k).forEach(l => linOn.add(l.id));
   drawTimeline(k);
@@ -3932,8 +3954,8 @@ const TL_MIN_SPAN = 1 / 24;
 const laneOn = new Set(LANES.map(l => l[0]));
 const linOn = new Set();
 let coreOnly = false, yr = "all", tq = "", pv = "tl", paperFlowBuilt = false;
-let orgKind = "all", orgExpanded = false;
-const orgSel = new Set();
+let orgKind = "all", orgExpanded = false, tlColor = "domain";
+const orgSel = new Set(), regSel = new Set();
 let tlYear = null, tlZoom = 1, tlV0 = 0, tlV1 = 1, pstatsOpen = false;
 let tlScaleCache = null, tlGeom = null, tlWired = false, tlJustDragged = false, tlSliderDragging = false;
 const yrOk = it => yr === "all" || (yr === "2026" ? it.p.y >= 2026 : yr === "2526" ? it.p.y >= 2025 : yr === "pre25" ? it.p.y <= 2024 : yr === "pre20" ? it.p.y <= 2019 : String(it.p.y) === yr);
@@ -3944,51 +3966,125 @@ const orgOk = it => {
   if (orgKind === "university") return os.some(id => ORG_BY_ID[id]?.kind === "university");
   return true;
 };
-const orgActive = () => orgSel.size > 0 || orgKind !== "all";
+const regOk = it => !regSel.size || paperRegs(it.p).some(r => regSel.has(r));
+const srcOk = it => orgOk(it) && regOk(it);
+const orgActive = () => orgSel.size > 0 || orgKind !== "all" || regSel.size > 0;
 const orgActiveLabel = () => {
-  if (orgSel.size) return [...orgSel].map(id => ORG_BY_ID[id]?.name || id).join(" + ");
-  if (orgKind === "company") return "Top AI Labs";
-  if (orgKind === "university") return "Top Universities";
-  return "";
+  const parts = [];
+  if (orgSel.size) parts.push([...orgSel].map(id => ORG_BY_ID[id]?.name || id).join(" + "));
+  else if (orgKind === "company") parts.push("Top AI Labs");
+  else if (orgKind === "university") parts.push("Top Universities");
+  if (regSel.size) parts.push([...regSel].map(r => REG_BY_ID[r]?.name || r).join(" + "));
+  return parts.join(" · ");
 };
 const CO_ORGS = PAPER_ORGS.filter(o => o.kind === "company");
 const UNI_ORGS = PAPER_ORGS.filter(o => o.kind === "university");
-const CO_PAPER_CNT = Object.values(D.papers).filter(p => (p.o || []).some(id => ORG_BY_ID[id]?.kind === "company")).length;
-const UNI_PAPER_CNT = Object.values(D.papers).filter(p => (p.o || []).some(id => ORG_BY_ID[id]?.kind === "university")).length;
+const TOP_CO_IDS = ["google", "openai", "anthropic", "meta", "microsoft", "nvidia", "deepseek", "alibaba"];
+
+function intervalOkForCounts(it) {
+  if (tlYear !== null) return it.p.y === tlYear;
+  if (pv === "tl" && (tlV1 - tlV0) < 0.992) {
+    const sc = buildTLScale();
+    const u = sc.u(it.p.y + (it.p.m ? (it.p.m - 0.5) / 12 : 0.5));
+    return u >= tlV0 - 1e-4 && u <= tlV1 + 1e-4;
+  }
+  return yrOk(it);
+}
+function activeScopeBadge() {
+  const parts = [];
+  if (tlYear !== null) parts.push(String(tlYear));
+  else if (pv === "tl" && (tlV1 - tlV0) < 0.992) {
+    const sc = buildTLScale();
+    parts.push(`${sc.fmtYr(sc.yrOf(tlV0))}–${sc.fmtYr(sc.yrOf(tlV1), true)}`);
+  } else if (yr !== "all") {
+    parts.push(yr === "2026" ? "2026" : yr === "2526" ? "2025–26" : yr === "pre25" ? "≤2024" : yr === "pre20" ? "≤2019" : yr);
+  }
+  if (laneOn.size < LANES.length) parts.push(`${laneOn.size} lane${laneOn.size === 1 ? "" : "s"}`);
+  if (coreOnly) parts.push("★ framing");
+  if (linOn.size) parts.push(`${linOn.size} lineage${linOn.size === 1 ? "" : "s"}`);
+  if (tq.length > 1) parts.push(`“${tq}”`);
+  return parts.join(" · ");
+}
+function scopeItemsForCounts() {
+  const inLine = linOn.size ? new Set(D.lineages.filter(l => linOn.has(l.id)).flatMap(l => l.papers)) : null;
+  return items.filter(it =>
+    laneOn.has(it.lane)
+    && intervalOkForCounts(it)
+    && (!coreOnly || it.core)
+    && (!inLine || inLine.has(it.k))
+    && (tq.length < 2 || pmatch(it))
+  );
+}
 function renderOrgBar() {
   const bar = $("#pbar-orgs");
-  if (!bar) return;
-  const shownList = orgKind === "company" ? CO_ORGS
-    : orgKind === "university" ? UNI_ORGS
-    : orgExpanded ? [...CO_ORGS, ...UNI_ORGS]
-    : [...CO_ORGS.slice(0, 8), ...UNI_ORGS.slice(0, 6)];
-  const extraN = orgKind === "all" ? (PAPER_ORGS.length - Math.min(CO_ORGS.length, 8) - Math.min(UNI_ORGS.length, 6)) : 0;
-  const chipOf = o => `<button type="button" class="chip ${o.kind === "company" ? "co" : "uni"}${orgSel.has(o.id) ? " on" : ""}" data-org="${esc(o.id)}" title="${esc(o.name)} (${o.n} papers) — click to toggle">${esc(o.name)} <span class="n">${o.n}</span></button>`;
+  if (!bar || typeof items === "undefined") return;
+  const scoped = scopeItemsForCounts();
+  const scopedReg = scoped.filter(regOk);
+  const scopedOrg = scoped.filter(orgOk);
+  const coCnt = scopedReg.filter(it => (it.p.o || []).some(id => ORG_BY_ID[id]?.kind === "company")).length;
+  const uniCnt = scopedReg.filter(it => (it.p.o || []).some(id => ORG_BY_ID[id]?.kind === "university")).length;
+  const dynOrg = {};
+  PAPER_ORGS.forEach(o => dynOrg[o.id] = 0);
+  scopedReg.forEach(it => (it.p.o || []).forEach(id => { if (dynOrg[id] != null) dynOrg[id]++; }));
+  const dynReg = {};
+  PAPER_REGIONS.forEach(r => dynReg[r.id] = 0);
+  scopedOrg.forEach(it => paperRegs(it.p).forEach(r => { if (dynReg[r] != null) dynReg[r]++; }));
+
+  const sortDyn = list => list.slice().sort((a, b) => (orgSel.has(b.id) - orgSel.has(a.id)) || (dynOrg[b.id] - dynOrg[a.id]) || (b.n - a.n));
+  const coSorted = sortDyn(CO_ORGS.filter(o => !regSel.size || regSel.has(o.region)));
+  const uniSorted = sortDyn(UNI_ORGS.filter(o => !regSel.size || regSel.has(o.region)));
+  const pool = orgKind === "company" ? coSorted : orgKind === "university" ? uniSorted : [...coSorted, ...uniSorted];
+  const shownList = orgKind === "company" ? coSorted
+    : orgKind === "university" ? uniSorted
+    : orgExpanded ? [...coSorted, ...uniSorted]
+    : [...coSorted.slice(0, 8), ...uniSorted.slice(0, 6)];
+  const extraN = orgKind === "all" ? Math.max(0, pool.length - shownList.length) : 0;
+  const scopeLbl = activeScopeBadge();
+
+  const chipOf = o => {
+    const n = dynOrg[o.id] || 0;
+    const isOn = orgSel.has(o.id);
+    const style = o.kind === "company" ? ` style="--oc:${o.color}"` : "";
+    return `<button type="button" class="chip ${o.kind === "company" ? "co" : "uni"}${isOn ? " on" : ""}${n === 0 && !isOn ? " zero" : ""}" data-org="${esc(o.id)}"${style} title="${esc(o.name)} (${REG_BY_ID[o.region]?.name || ""}) · ${n} paper${n === 1 ? "" : "s"} in current view — click to toggle">${esc(o.name)} <span class="n">${n}</span></button>`;
+  };
+  const regChipOf = r => {
+    const n = dynReg[r.id] || 0;
+    const isOn = regSel.has(r.id);
+    return `<button type="button" class="chip reg${isOn ? " on" : ""}${n === 0 && !isOn ? " zero" : ""}" data-reg="${esc(r.id)}" style="--rc:${r.color}" title="${esc(r.name)}: ${n} paper${n === 1 ? "" : "s"} in current view">${esc(r.name)} <span class="n">${n}</span></button>`;
+  };
+
   bar.innerHTML = `<div class="grp"><span class="lab">Source</span>
-      <button type="button" class="chip${orgKind === "all" && !orgSel.size ? " on" : ""}" data-orgkind="all">All</button>
-      <button type="button" class="chip co${orgKind === "company" && !orgSel.size ? " on" : ""}" data-orgkind="company">Top AI Labs <span class="n">${CO_PAPER_CNT}</span></button>
-      <button type="button" class="chip uni${orgKind === "university" && !orgSel.size ? " on" : ""}" data-orgkind="university">Top Universities <span class="n">${UNI_PAPER_CNT}</span></button>
+      <button type="button" class="chip${orgKind === "all" && !orgSel.size ? " on" : ""}" data-orgkind="all">All <span class="n">${scopedReg.length}</span></button>
+      <button type="button" class="chip co${orgKind === "company" && !orgSel.size ? " on" : ""}" data-orgkind="company">Top AI Labs <span class="n">${coCnt}</span></button>
+      <button type="button" class="chip uni${orgKind === "university" && !orgSel.size ? " on" : ""}" data-orgkind="university">Top Universities <span class="n">${uniCnt}</span></button>
     </div>
     <span class="org-sep" aria-hidden="true"></span>
-    <div class="grp">${shownList.map(chipOf).join("")}${extraN > 0 ? `<button type="button" class="chip" id="orgmore">${orgExpanded ? "Fewer ▴" : `+ ${extraN} more ▾`}</button>` : ""}</div>
-    ${orgActive() ? `<button type="button" class="porg-clear" id="orgclr">Clear source ✕</button>` : ""}`;
+    <div class="grp"><span class="lab">Region</span>${PAPER_REGIONS.map(regChipOf).join("")}</div>
+    ${scopeLbl ? `<span class="porg-scope" title="Counts reflect active interval and pinned filters">${esc(scopeLbl)}</span>` : ""}
+    ${orgActive() ? `<button type="button" class="porg-clear" id="orgclr">Clear source ✕</button>` : ""}
+    <div class="grp" style="flex-basis:100%">${shownList.map(chipOf).join("")}${extraN > 0 ? `<button type="button" class="chip" id="orgmore">${orgExpanded ? "Fewer ▴" : `+ ${extraN} more ▾`}</button>` : ""}</div>`;
+
   bar.querySelectorAll("[data-orgkind]").forEach(b => b.onclick = () => {
     orgKind = b.dataset.orgkind;
     orgSel.clear();
-    renderOrgBar();
     drawPapers();
   });
   bar.querySelectorAll("[data-org]").forEach(b => b.onclick = () => {
     const id = b.dataset.org;
     if (orgSel.has(id)) orgSel.delete(id);
     else orgSel.add(id);
-    renderOrgBar();
+    drawPapers();
+  });
+  bar.querySelectorAll("[data-reg]").forEach(b => b.onclick = () => {
+    const r = b.dataset.reg;
+    if (regSel.has(r)) regSel.delete(r);
+    else regSel.add(r);
     drawPapers();
   });
   const mBtn = $("#orgmore");
   if (mBtn) mBtn.onclick = () => { orgExpanded = !orgExpanded; renderOrgBar(); };
   const cBtn = $("#orgclr");
-  if (cBtn) cBtn.onclick = () => { orgKind = "all"; orgSel.clear(); renderOrgBar(); drawPapers(); };
+  if (cBtn) cBtn.onclick = () => { orgKind = "all"; orgSel.clear(); regSel.clear(); drawPapers(); };
 }
 window._filterPapersByOrg = oid => {
   const o = ORG_BY_ID[oid];
@@ -3996,12 +4092,11 @@ window._filterPapersByOrg = oid => {
   showView("papers");
   orgKind = o.kind;
   orgSel.clear();
+  regSel.clear();
   orgSel.add(oid);
-  renderOrgBar();
   if (pv === "flow") setPV("list");
   else drawPapers();
 };
-renderOrgBar();
 $("#lanechips").innerHTML += LANES.map(([id, nm, , c]) => `<button class="chip dc on" data-lane="${id}" style="--c:var(--${c})">${esc(nm.replace("LLM · ", "LLM: "))}</button>`).join("");
 const syncLaneChips = () => $$("[data-lane]").forEach(b => b.classList.toggle("on", laneOn.has(b.dataset.lane)));
 const syncYrChips = () => $$("[data-yr]").forEach(x => x.classList.toggle("on", x.dataset.yr === yr));
@@ -4037,7 +4132,7 @@ function drawPaperStats() {
   const box = $("#pstats");
   if (!box) return;
   const cols = [["pre20", "≤2019", y => y <= 2019], ["2020", "2020", y => y === 2020], ["2021", "2021", y => y === 2021], ["2022", "2022", y => y === 2022], ["2023", "2023", y => y === 2023], ["2024", "2024", y => y === 2024], ["2025", "2025", y => y === 2025], ["2026", "2026", y => y >= 2026]];
-  const base = orgActive() ? items.filter(orgOk) : items;
+  const base = orgActive() ? items.filter(srcOk) : items;
   const byDom = Object.fromEntries(DOMS.map(d => [d, base.filter(it => it.c === d)]));
   const maxDom = Math.max(1, ...DOMS.map(d => byDom[d].length));
   const cellCounts = {};
@@ -4103,7 +4198,7 @@ function drawPaperStats() {
     else { tlYear = +ck; yr = "all"; syncYrChips(); setPV("tl"); }
   });
 }
-function drawPapers() { drawPaperStats(); if (pv === "flow") drawPaperFlow(); else if (pv === "tl") drawTimeline(); else drawList(); }
+function drawPapers() { renderOrgBar(); drawPaperStats(); if (pv === "flow") drawPaperFlow(); else if (pv === "tl") drawTimeline(); else drawList(); }
 function drawPaperFlow() {
   if (paperFlowBuilt) return;
   paperFlowBuilt = true;
@@ -4160,9 +4255,9 @@ const items = Object.entries(D.home).map(([k, [tid, core]]) => {
   const t = T[tid], lane = LANES.find(l => l[2](t));
   return {k, tid, core, p: D.papers[k], lane: lane[0], c: lane[3]};
 });
-const pmatch = it => tq.length > 1 && (it.p.t + " " + it.p.a + " " + orgNames(it.p).join(" ") + " " + it.p.y + " " + it.k).toLowerCase().includes(tq);
+const pmatch = it => tq.length > 1 && (it.p.t + " " + it.p.a + " " + orgNames(it.p).join(" ") + " " + paperRegs(it.p).map(r => REG_BY_ID[r]?.name || r).join(" ") + " " + it.p.y + " " + it.k).toLowerCase().includes(tq);
 function drawList() {
-  const rows = items.filter(it => laneOn.has(it.lane) && yrOk(it) && orgOk(it) && (!coreOnly || it.core) && (tq.length < 2 || pmatch(it)))
+  const rows = items.filter(it => laneOn.has(it.lane) && yrOk(it) && srcOk(it) && (!coreOnly || it.core) && (tq.length < 2 || pmatch(it)))
     .sort((a, b) => b.p.y - a.p.y || (b.p.m || 0) - (a.p.m || 0) || b.core - a.core);
   const orgLbl = orgActiveLabel();
   $("#pl").innerHTML = `<thead><tr><th>Year</th><th></th><th>Paper <span style="font-weight:400;color:var(--ink3)">(${rows.length}${orgLbl ? " · " + esc(orgLbl) : ""})</span></th><th>Why it matters</th><th>On the map</th></tr></thead><tbody>` + rows.map(it =>
@@ -4201,10 +4296,11 @@ function buildTLScale() {
     }
     return knots[knots.length - 1][0];
   };
-  const fmtYr = yf => {
-    const y = Math.min(2026, Math.max(1948, Math.floor(yf)));
+  const fmtYr = (yf, isEnd = false) => {
+    const adj = isEnd && Math.abs(yf - Math.round(yf)) < 0.02 && yf > 1948 ? yf - 0.01 : yf;
+    const y = Math.min(2026, Math.max(1948, Math.floor(adj)));
     if (y >= 2018 && (tlV1 - tlV0) < 0.22) {
-      const mi = Math.min(11, Math.max(0, Math.floor((yf - y) * 12)));
+      const mi = Math.min(11, Math.max(0, Math.floor((adj - y) * 12)));
       return `${MONTHS[mi]} ${y}`;
     }
     return String(y);
@@ -4219,6 +4315,7 @@ function clampTL(v0, v1) {
 }
 function setTLWindow(v0, v1) {
   [tlV0, tlV1] = clampTL(v0, v1);
+  renderOrgBar();
   drawTimeline();
 }
 function zoomTLAt(factor, anchorU) {
@@ -4229,10 +4326,8 @@ function zoomTLAt(factor, anchorU) {
 }
 function zoomTLToYears(yA, yB) {
   const sc = buildTLScale();
-  const uA = sc.u(yA), uB = sc.u(yB);
-  const pad = Math.max(0.008, (uB - uA) * 0.05);
   tlYear = null;
-  setTLWindow(uA - pad, uB + pad);
+  setTLWindow(sc.u(yA), sc.u(yB));
 }
 function fitActiveLineages() {
   if (!linOn.size) return;
@@ -4251,22 +4346,120 @@ const tlZ = () => 1 / Math.max(TL_MIN_SPAN, tlV1 - tlV0);
 const zToSlider = z => Math.round(100 * Math.log(Math.max(1, Math.min(24, z))) / Math.log(24));
 const sliderToZ = v => Math.pow(24, Math.max(0, Math.min(100, +v)) / 100);
 
+function paperVisual(it, ink3) {
+  if (tlColor === "domain") return {fill: color(it.c), shape: "circle", bucket: it.c, label: DOM[it.c].short};
+  const os = it.p.o || [];
+  const hasCo = os.some(id => ORG_BY_ID[id]?.kind === "company");
+  const hasUni = os.some(id => ORG_BY_ID[id]?.kind === "university");
+  if (tlColor === "kind") {
+    if (hasCo && hasUni) return {fill: "#8b5cf6", shape: "diamond", bucket: "joint", label: "Joint (Lab + Uni)"};
+    if (hasCo) return {fill: "#2a78d6", shape: "square", bucket: "company", label: "Top AI Lab"};
+    if (hasUni) return {fill: "#1baf7a", shape: "circle", bucket: "university", label: "Top University"};
+    return {fill: ink3, shape: "circle", bucket: "other", label: "Other"};
+  }
+  if (tlColor === "company") {
+    const topCo = TOP_CO_IDS.find(id => os.includes(id));
+    if (topCo) return {fill: ORG_BY_ID[topCo].color, shape: "square", bucket: topCo, label: ORG_BY_ID[topCo].short};
+    if (hasCo) return {fill: "#64748b", shape: "square", bucket: "other_co", label: "Other AI Lab"};
+    if (hasUni) return {fill: "#1baf7a", shape: "circle", bucket: "university", label: "Top University"};
+    return {fill: ink3, shape: "circle", bucket: "other", label: "Other"};
+  }
+  // region: US vs China vs Europe & UK vs Canada
+  const regs = paperRegs(it.p);
+  const sh = hasCo && hasUni ? "diamond" : hasCo ? "square" : "circle";
+  if (regs.length > 1) return {fill: "#8b5cf6", shape: "diamond", bucket: "multi", label: "Multi-region"};
+  if (regs.length === 1 && REG_BY_ID[regs[0]]) return {fill: REG_BY_ID[regs[0]].color, shape: sh, bucket: regs[0], label: REG_BY_ID[regs[0]].name};
+  return {fill: ink3, shape: "circle", bucket: "other", label: "Other"};
+}
+
+function dotShapeSVG(vis, cx, cy, r, cls, op, panel, sw, k) {
+  const attrs = `class="${cls}" fill="${vis.fill}" fill-opacity="${op}" stroke="${panel}" stroke-width="${sw}" data-k="${esc(k)}"`;
+  if (vis.shape === "square") {
+    const s = r * 1.85, rx = Math.max(1.2, r * 0.35);
+    return `<rect x="${(cx - s / 2).toFixed(2)}" y="${(cy - s / 2).toFixed(2)}" width="${s.toFixed(2)}" height="${s.toFixed(2)}" rx="${rx.toFixed(2)}" ${attrs}/>`;
+  }
+  if (vis.shape === "diamond") {
+    const d = r * 1.25;
+    return `<polygon points="${cx.toFixed(2)},${(cy - d).toFixed(2)} ${(cx + d).toFixed(2)},${cy.toFixed(2)} ${cx.toFixed(2)},${(cy + d).toFixed(2)} ${(cx - d).toFixed(2)},${cy.toFixed(2)}" ${attrs}/>`;
+  }
+  return `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${r}" ${attrs}/>`;
+}
+
+function tlBucketOrder(ink3) {
+  if (tlColor === "domain") return DOMS.map(d => ({id: d, label: DOM[d].name, fill: color(d), shape: "circle"}));
+  if (tlColor === "kind") return [
+    {id: "company", label: "Top AI Lab", fill: "#2a78d6", shape: "square", act: () => { orgKind = orgKind === "company" && !orgSel.size ? "all" : "company"; orgSel.clear(); drawPapers(); }, on: () => orgKind === "company" && !orgSel.size},
+    {id: "university", label: "Top University", fill: "#1baf7a", shape: "circle", act: () => { orgKind = orgKind === "university" && !orgSel.size ? "all" : "university"; orgSel.clear(); drawPapers(); }, on: () => orgKind === "university" && !orgSel.size},
+    {id: "joint", label: "Joint (Lab + Uni)", fill: "#8b5cf6", shape: "diamond"},
+    {id: "other", label: "Other", fill: ink3, shape: "circle"},
+  ];
+  if (tlColor === "company") return [
+    ...TOP_CO_IDS.filter(id => ORG_BY_ID[id]).map(id => ({
+      id, label: ORG_BY_ID[id].name, fill: ORG_BY_ID[id].color, shape: "square",
+      act: () => { if (orgSel.has(id)) orgSel.delete(id); else orgSel.add(id); drawPapers(); },
+      on: () => orgSel.has(id),
+    })),
+    {id: "other_co", label: "Other AI Labs", fill: "#64748b", shape: "square"},
+    {id: "university", label: "Top Universities", fill: "#1baf7a", shape: "circle", act: () => { orgKind = orgKind === "university" && !orgSel.size ? "all" : "university"; orgSel.clear(); drawPapers(); }, on: () => orgKind === "university" && !orgSel.size},
+    {id: "other", label: "Other", fill: ink3, shape: "circle"},
+  ];
+  return [
+    ...PAPER_REGIONS.map(r => ({
+      id: r.id, label: r.name, fill: r.color, shape: "circle",
+      act: () => { if (regSel.has(r.id)) regSel.delete(r.id); else regSel.add(r.id); drawPapers(); },
+      on: () => regSel.has(r.id),
+    })),
+    {id: "multi", label: "Multi-region", fill: "#8b5cf6", shape: "diamond"},
+    {id: "other", label: "Other", fill: ink3, shape: "circle"},
+  ];
+}
+
+function renderTimelineVisLegend(activeList, ink3) {
+  const elLeg = $("#tlvisleg");
+  if (!elLeg) return;
+  if (tlColor === "domain") { elLeg.classList.remove("on"); elLeg.innerHTML = ""; return; }
+  const counts = {};
+  activeList.forEach(it => { const v = paperVisual(it, ink3); counts[v.bucket] = (counts[v.bucket] || 0) + 1; });
+  const order = tlBucketOrder(ink3);
+  const title = tlColor === "kind" ? "Labs vs. Universities" : tlColor === "company" ? "By Company / Lab" : "By Region (■ Lab · ● Uni · ◆ Joint)";
+  elLeg.classList.add("on");
+  elLeg.innerHTML = `<span class="lab">${esc(title)}</span>` + order.map((b, i) => {
+    const n = counts[b.id] || 0;
+    const isOn = b.on && b.on();
+    const cls = `tl-vl-item${isOn ? " on" : ""}${b.act ? "" : " static"}`;
+    return `<button type="button" class="${cls}" data-vl="${i}" style="--vc:${b.fill}" title="${b.act ? "Click to filter by " + esc(b.label) : esc(b.label)}"><i class="tl-vl-sw ${b.shape}"></i>${esc(b.label)} <span class="n">${n}</span></button>`;
+  }).join("");
+  elLeg.querySelectorAll("[data-vl]").forEach(btn => {
+    const item = order[+btn.dataset.vl];
+    if (item && item.act) btn.onclick = item.act;
+  });
+}
+
 function renderTimelineControls() {
   const ctl = $("#tlctl");
   if (!ctl) return;
-  const focusYrs = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
-  const cntByY = y => items.filter(it => laneOn.has(it.lane) && it.p.y === y).length;
+  const focusYrs = [2020, 2021, 2022, 2023, 2024, 2025, 2026];
+  const inLine = linOn.size ? new Set(D.lineages.filter(l => linOn.has(l.id)).flatMap(l => l.papers)) : null;
+  const cntByY = y => items.filter(it =>
+    laneOn.has(it.lane) && it.p.y === y && srcOk(it) && (!coreOnly || it.core) && (!inLine || inLine.has(it.k)) && (tq.length < 2 || pmatch(it))
+  ).length;
   const sc = buildTLScale();
   const z = tlYear !== null ? tlZoom : tlZ();
   const isZoomed = tlYear === null && z > 1.03;
   const spanLab = tlYear !== null
     ? `${tlYear} · ${tlZoom === 1 ? "Fit" : tlZoom + "×"}`
-    : `${z.toFixed(z >= 10 ? 0 : 1)}× · ${sc.fmtYr(sc.yrOf(tlV0))}–${sc.fmtYr(sc.yrOf(tlV1))}`;
+    : `${z.toFixed(z >= 10 ? 0 : 1)}× · ${sc.fmtYr(sc.yrOf(tlV0))}–${sc.fmtYr(sc.yrOf(tlV1), true)}`;
   if (tlSliderDragging && $("#tlzbadge")) {
     $("#tlzbadge").textContent = spanLab;
     return;
   }
   const ranges = [["1948-2016", "1948–2016", 1948, 2017], ["2017-2021", "2017–21", 2017, 2022], ["2022-2024", "2022–24", 2022, 2025]];
+  const isRngOn = (a, b) => {
+    if (tlYear !== null || !isZoomed) return false;
+    const [e0, e1] = clampTL(sc.u(a), sc.u(b));
+    return Math.abs(tlV0 - e0) < 0.015 && Math.abs(tlV1 - e1) < 0.015;
+  };
+  const colorModes = [["domain", "Domain"], ["kind", "Labs vs. Uni"], ["company", "Company"], ["region", "US vs. China"]];
   ctl.innerHTML = `<div class="grp"><span class="lab">Zoom</span>
       <button class="zbtn" data-tlz="down" title="Zoom out (−)">−</button>
       ${tlYear === null ? `<input type="range" class="tl-zslider" id="tlzrange" min="0" max="100" value="${zToSlider(z)}" title="Zoom level (1× to 24×)">` : ""}
@@ -4278,11 +4471,18 @@ function renderTimelineControls() {
       ${linOn.size && tlYear === null ? `<button class="zbtn accent" id="tlfitlin" title="Zoom tightly to the selected lineage(s)">⌖ Fit lineage</button>` : ""}
       ${isZoomed ? `<button class="zbtn" data-tlz="1" title="Reset zoom to full timeline">Reset</button>` : ""}
     </div>
+    <div class="grp"><span class="lab">Color by</span>
+      ${colorModes.map(([cm, cl]) => `<button class="chip${tlColor === cm ? " on" : ""}" data-tlcol="${cm}" title="Color timeline dots &amp; bars by ${esc(cl)}">${esc(cl)}</button>`).join("")}
+    </div>
     <div class="grp"><span class="lab">Jump</span>
       <button class="chip${tlYear === null && !isZoomed ? " on" : ""}" data-tlyr="all">All</button>
-      ${ranges.map(([rid, rlab, a, b]) => `<button class="chip" data-tlrng="${a}:${b}" title="Zoom timeline to ${rlab}">${rlab}</button>`).join("")}
+      ${ranges.map(([rid, rlab, a, b]) => `<button class="chip${isRngOn(a, b) ? " on" : ""}" data-tlrng="${a}:${b}" title="Zoom timeline to ${rlab}">${rlab}</button>`).join("")}
       ${focusYrs.map(y => `<button class="chip${tlYear === y ? " on" : ""}" data-tlyr="${y}" title="Zoom into ${y} month-by-month">${y} <span class="n">${cntByY(y)}</span></button>`).join("")}
     </div>`;
+  ctl.querySelectorAll("[data-tlcol]").forEach(b => b.onclick = () => {
+    tlColor = b.dataset.tlcol;
+    drawTimeline();
+  });
   ctl.querySelectorAll("[data-tlyr]").forEach(b => b.onclick = () => {
     const v = b.dataset.tlyr;
     if (v === "all") { tlYear = null; tlV0 = 0; tlV1 = 1; }
@@ -4332,7 +4532,7 @@ function renderTimelineMinimap() {
   const sc = buildTLScale();
   const ink3 = color("ink3"), ink2 = color("ink2"), llmC = color("llm");
   const bins = 90, counts = new Array(bins).fill(0);
-  items.filter(it => laneOn.has(it.lane)).forEach(it => {
+  items.filter(it => laneOn.has(it.lane) && srcOk(it) && (!coreOnly || it.core)).forEach(it => {
     const uu = sc.u(it.p.y + (it.p.m ? (it.p.m - 0.5) / 12 : 0.5));
     counts[Math.min(bins - 1, Math.max(0, Math.floor(uu * bins)))]++;
   });
@@ -4582,26 +4782,33 @@ function drawTimeline(focus) {
       s += `<line x1="${left}" x2="${W - right}" y1="${y0 + h}" y2="${y0 + h}" stroke="${line}"/>`;
     });
     const inLine = new Set(D.lineages.filter(l => linOn.has(l.id)).flatMap(l => l.papers));
+    const activeYrItems = [];
     let shown = 0;
     yrItems.forEach(it => {
       const [y0] = laneY[it.lane], cx = it.x, cy = y0 + 16 + it.row * DY;
-      const off = (coreOnly && !it.core) || !orgOk(it), bg = linOn.size && !inLine.has(it.k);
-      s += `<circle class="dot${off ? " off" : bg ? " bg" : ""}${pmatch(it) || it.k === focus ? " hit" : ""}" cx="${cx}" cy="${cy}" r="${it.core ? 5.6 : 4.2}" fill="${color(it.c)}" fill-opacity="${it.core ? 1 : .62}" stroke="${panel}" stroke-width="1.2" data-k="${esc(it.k)}"/>`;
-      if (!off) shown++;
-      if (!off && (it.core || colW >= 105 || orgActive())) {
-        const maxc = Math.floor((it.next - cx - 14) / 5.9), txt0 = D.short[it.k];
+      const off = (coreOnly && !it.core) || !srcOk(it), bg = linOn.size && !inLine.has(it.k);
+      const vis = paperVisual(it, ink3);
+      const cls = `dot${off ? " off" : bg ? " bg" : ""}${pmatch(it) || it.k === focus ? " hit" : ""}`;
+      s += dotShapeSVG(vis, cx, cy, it.core ? 5.6 : 4.2, cls, it.core ? 1 : .72, panel, 1.2, it.k);
+      if (!off) { shown++; activeYrItems.push(it); }
+      if (!off && (it.core || colW >= 105 || orgActive() || tlColor !== "domain")) {
+        const maxc = Math.floor((it.next - cx - 14) / 5.9);
+        const tag = tlColor === "company" && it.p.o && it.p.o.length ? ` · ${ORG_BY_ID[it.p.o[0]]?.short || ""}` : "";
+        const txt0 = D.short[it.k] + tag;
         if (maxc >= 4) s += `<text x="${cx + 8}" y="${cy + 4}" font-size="10.5" font-weight="${it.core ? "600" : "400"}" fill="${it.core ? ink : ink2}" pointer-events="none">${esc(txt0.length > maxc ? txt0.slice(0, maxc - 1) + "…" : txt0)}</text>`;
       }
     });
+    renderTimelineVisLegend(activeYrItems, ink3);
     const hy = lanesEnd + 8, byM = Array.from({length: nCols}, () => []);
-    yrItems.forEach(it => { if ((!coreOnly || it.core) && orgOk(it)) byM[it.mi].push(it); });
+    yrItems.forEach(it => { if ((!coreOnly || it.core) && srcOk(it)) byM[it.mi].push(it); });
     const maxM = Math.max(1, ...byM.map(v => v.length));
+    const bOrdM = tlBucketOrder(ink3);
     byM.forEach((list, i) => {
       if (!list.length) return;
       const x = colX(i) + 6, w = Math.max(8, colW - 12);
       let topY = hy + histH - 6;
-      const per = {}; list.forEach(it => per[it.c] = (per[it.c] || 0) + 1);
-      DOMS.filter(c => per[c]).forEach(c => { const hh = (histH - 16) * per[c] / maxM; topY -= hh; s += `<rect x="${x}" y="${topY}" width="${w}" height="${Math.max(hh - 1.2, 1.2)}" rx="2" fill="${color(c)}"><title>${i < 12 ? MONTHS[i] : "Undated"} ${tlYear} · ${esc(DOM[c].name)}: ${per[c]}</title></rect>`; });
+      const per = {}; list.forEach(it => { const b = paperVisual(it, ink3).bucket; per[b] = (per[b] || 0) + 1; });
+      bOrdM.filter(b => per[b.id]).forEach(b => { const hh = (histH - 16) * per[b.id] / maxM; topY -= hh; s += `<rect x="${x}" y="${topY}" width="${w}" height="${Math.max(hh - 1.2, 1.2)}" rx="2" fill="${b.fill}"><title>${i < 12 ? MONTHS[i] : "Undated"} ${tlYear} · ${esc(b.label)}: ${per[b.id]}</title></rect>`; });
       s += `<text x="${x + w / 2}" y="${topY - 3}" text-anchor="middle" font-size="10" font-weight="600" fill="${ink2}">${list.length}</text>`;
     });
     s += `<text x="15" y="${hy + histH / 2 + 4}" font-size="11" fill="${ink3}">papers / month</text>`;
@@ -4609,7 +4816,8 @@ function drawTimeline(focus) {
     svg.querySelectorAll(".dot").forEach(c => {
       const k = c.dataset.k, p = D.papers[k], [tid, core] = D.home[k];
       const oStr = p.o && p.o.length ? ` · ${orgNames(p).join(", ")}` : "";
-      c.onmousemove = e => showTip(e, `<b>${esc(p.t)}</b><br>${esc(p.a)}${esc(oStr)} · ${p.y}${p.m ? "-" + String(Math.floor(p.m)).padStart(2, "0") : ""}<br><i>${esc(T[tid].name)}${core ? " · ★ framing" : ""}</i>`);
+      const rStr = paperRegs(p).length ? ` [${paperRegs(p).map(r => REG_BY_ID[r]?.name || r).join(" / ")}]` : "";
+      c.onmousemove = e => showTip(e, `<b>${esc(p.t)}</b><br>${esc(p.a)}${esc(oStr)}${esc(rStr)} · ${p.y}${p.m ? "-" + String(Math.floor(p.m)).padStart(2, "0") : ""}<br><i>${esc(T[tid].name)}${core ? " · ★ framing" : ""}</i>`);
       c.onmouseleave = hideTip;
       c.onclick = () => nav("paper", k);
     });
@@ -4762,20 +4970,27 @@ function drawTimeline(focus) {
   lanes.forEach(([id]) => { const [y0, h] = laneY[id]; s += `<line x1="${left}" x2="${W - right}" y1="${y0 + h}" y2="${y0 + h}" stroke="${line}"/>`; });
   const inLine = new Set(D.lineages.filter(l => linOn.has(l.id)).flatMap(l => l.papers));
   const pos = {};
+  const visActiveList = [];
   let shown = 0;
   shownItems.forEach(it => {
     const [y0] = laneY[it.lane], cx = it.x, cy = y0 + 16 + it.row * DY;
     pos[it.k] = [cx, cy];
-    const off = (coreOnly && !it.core) || !yrOk(it) || !orgOk(it), bg = linOn.size && !inLine.has(it.k);
+    const off = (coreOnly && !it.core) || !yrOk(it) || !srcOk(it), bg = linOn.size && !inLine.has(it.k);
     if (!off) shown++;
     if (cx < left - 12 || cx > W - right + 12) return;
-    s += `<circle class="dot${off ? " off" : bg ? " bg" : ""}${pmatch(it) || it.k === focus ? " hit" : ""}" cx="${cx}" cy="${cy}" r="${it.core ? 5 : 3.6}" fill="${color(it.c)}" fill-opacity="${it.core ? 1 : .58}" stroke="${panel}" stroke-width="1" data-k="${esc(it.k)}"/>`;
+    if (!off && (!linOn.size || inLine.has(it.k))) visActiveList.push(it);
+    const vis = paperVisual(it, ink3);
+    const cls = `dot${off ? " off" : bg ? " bg" : ""}${pmatch(it) || it.k === focus ? " hit" : ""}`;
+    s += dotShapeSVG(vis, cx, cy, it.core ? 5 : 3.6, cls, it.core ? 1 : .7, panel, 1, it.k);
     if ((it.core || orgActive()) && !linOn.size && !off) {
       const avail = Math.min(it.next, W - right) - cx - 14;
-      const maxc = Math.floor(avail / 5.8), txt0 = D.short[it.k];
+      const maxc = Math.floor(avail / 5.8);
+      const tag = tlColor === "company" && it.p.o && it.p.o.length && zNow >= 2 ? ` · ${ORG_BY_ID[it.p.o[0]]?.short || ""}` : "";
+      const txt0 = D.short[it.k] + tag;
       if (maxc >= 4) s += `<text x="${cx + 8}" y="${cy + 4}" font-size="10.5" fill="${ink2}" pointer-events="none">${esc(txt0.length > maxc ? txt0.slice(0, maxc - 1) + "…" : txt0)}</text>`;
     }
   });
+  renderTimelineVisLegend(visActiveList, ink3);
   // Lineages + collision-free labels with leader lines
   const taken = [], labelled = new Set();
   const OFFSETS = [[0, -10], [0, 18], [0, -24], [0, 32], [0, -38], [0, 46], [-26, -13], [26, -13], [-26, 20], [26, 20], [0, -52], [0, 60]];
@@ -4805,16 +5020,17 @@ function drawTimeline(focus) {
   });
   // Histogram per year inside clip
   const hy = lanesEnd + 8, by = {};
-  shownItems.forEach(it => { if (!orgOk(it) || (coreOnly && !it.core) || !yrOk(it)) return; const y = it.p.y < Y0 ? (prePx >= 280 ? it.p.y : 0) : it.p.y; (by[y] = by[y] || []).push(it); });
+  shownItems.forEach(it => { if (!srcOk(it) || (coreOnly && !it.core) || !yrOk(it)) return; const y = it.p.y < Y0 ? (prePx >= 280 ? it.p.y : 0) : it.p.y; (by[y] = by[y] || []).push(it); });
   const maxN = Math.max(1, ...Object.values(by).map(v => v.length));
+  const bOrdA = tlBucketOrder(ink3);
   Object.entries(by).forEach(([yS, list]) => {
     const y = +yS;
     const xA = y ? X(y) : X(1948), xB = y ? X(y + 1) : X(Y0);
     if (xB < left || xA > W - right) return;
     const x = xA + 2, w = Math.max(4, (xB - xA) - 4);
     let topY = hy + histH - 6;
-    const per = {}; list.forEach(it => per[it.c] = (per[it.c] || 0) + 1);
-    DOMS.filter(c => per[c]).forEach(c => { const hh = (histH - 16) * per[c] / maxN; topY -= hh; s += `<rect x="${x}" y="${topY}" width="${w}" height="${Math.max(hh - 1.3, 1)}" fill="${color(c)}"><title>${y || "before 2010"} · ${esc(DOM[c].name)}: ${per[c]}</title></rect>`; });
+    const per = {}; list.forEach(it => { const b = paperVisual(it, ink3).bucket; per[b] = (per[b] || 0) + 1; });
+    bOrdA.filter(b => per[b.id]).forEach(b => { const hh = (histH - 16) * per[b.id] / maxN; topY -= hh; s += `<rect x="${x}" y="${topY}" width="${w}" height="${Math.max(hh - 1.3, 1)}" fill="${b.fill}"><title>${y || "before 2010"} · ${esc(b.label)}: ${per[b.id]}</title></rect>`; });
     if (w >= 14) s += `<text x="${x + w / 2}" y="${topY - 3}" text-anchor="middle" font-size="9.5" fill="${ink3}">${list.length}</text>`;
   });
   s += `</g>`;
@@ -4830,13 +5046,14 @@ function drawTimeline(focus) {
   svg.querySelectorAll(".dot").forEach(c => {
     const k = c.dataset.k, p = D.papers[k], [tid, core] = D.home[k];
     const oStr = p.o && p.o.length ? ` · ${orgNames(p).join(", ")}` : "";
-    c.onmousemove = e => showTip(e, `<b>${esc(p.t)}</b><br>${esc(p.a)}${esc(oStr)} · ${p.y}${p.m ? "-" + String(Math.floor(p.m)).padStart(2, "0") : ""}<br><i>${esc(T[tid].name)}${core ? " · ★ framing" : ""}</i>`);
+    const rStr = paperRegs(p).length ? ` [${paperRegs(p).map(r => REG_BY_ID[r]?.name || r).join(" / ")}]` : "";
+    c.onmousemove = e => showTip(e, `<b>${esc(p.t)}</b><br>${esc(p.a)}${esc(oStr)}${esc(rStr)} · ${p.y}${p.m ? "-" + String(Math.floor(p.m)).padStart(2, "0") : ""}<br><i>${esc(T[tid].name)}${core ? " · ★ framing" : ""}</i>`);
     c.onmouseleave = hideTip;
     c.onclick = () => { if (!tlJustDragged) nav("paper", k); };
   });
   svg.querySelectorAll("[data-zy]").forEach(t => t.onclick = () => { tlYear = +t.dataset.zy; yr = "all"; syncYrChips(); drawPapers(); });
   svg.querySelectorAll("[data-era]").forEach(t => t.onclick = () => { const [a, b] = t.dataset.era.split(":").map(Number); zoomTLToYears(a, b); });
-  const visCount = shownItems.filter(it => !((coreOnly && !it.core) || !yrOk(it) || !orgOk(it)) && it.x >= left && it.x <= W - right).length;
+  const visCount = shownItems.filter(it => !((coreOnly && !it.core) || !yrOk(it) || !srcOk(it)) && it.x >= left && it.x <= W - right).length;
   const orgLblA = orgActiveLabel();
   $("#tlnote").textContent = zNow > 1.03
     ? `Showing ${visCount} papers${orgLblA ? " from " + orgLblA : ""} in ${sc.fmtYr(sc.yrOf(tlV0))}–${sc.fmtYr(sc.yrOf(tlV1))} (${shown} total matching filters). Drag to pan · Shift+drag to zoom tighter · click Reset/Fit for all years.`

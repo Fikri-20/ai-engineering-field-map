@@ -409,8 +409,15 @@ if _phil_bad:
     sys.exit("\n".join(_phil_bad))
 
 # ---- paper institution / lab affiliations validation -------------------------
-_org_meta = {oid: dict(id=oid, name=nm, short=sh, kind=kd) for oid, nm, sh, kd in lib_paper_orgs.PAPER_ORGS}
-_org_bad = []
+_reg_ids = {rid for rid, _, _ in lib_paper_orgs.PAPER_REGIONS}
+_org_meta = {
+    oid: dict(id=oid, name=nm, short=sh, kind=kd, region=reg, color=col)
+    for oid, nm, sh, kd, reg, col in lib_paper_orgs.PAPER_ORGS
+}
+_org_bad = [
+    f"paper_orgs: org '{oid}' has unknown region '{m['region']}'"
+    for oid, m in _org_meta.items() if m["region"] not in _reg_ids
+]
 for _pk, _oids in lib_paper_orgs.PAPER_AFFILIATIONS.items():
     if _pk not in papers:
         _org_bad.append(f"paper_orgs: unknown paper key '{_pk}'")
@@ -428,7 +435,8 @@ for _pk, _oids in lib_paper_orgs.PAPER_AFFILIATIONS.items():
 if _org_bad:
     sys.exit("\n".join(_org_bad))
 _org_cnt = Counter(_oid for _p in papers.values() for _oid in _p.get("o", []))
-paper_orgs = [dict(_org_meta[oid], n=_org_cnt[oid]) for oid, _, _, _ in lib_paper_orgs.PAPER_ORGS if _org_cnt[oid] > 0]
+paper_orgs = [dict(_org_meta[oid], n=_org_cnt[oid]) for oid, *_ in lib_paper_orgs.PAPER_ORGS if _org_cnt[oid] > 0]
+paper_regions = [dict(id=rid, name=nm, color=col) for rid, nm, col in lib_paper_orgs.PAPER_REGIONS]
 
 data = dict(
     version=f"v{VERSION}",
@@ -442,6 +450,7 @@ data = dict(
     book_deps=[list(x) for x in lib_book_deps.BOOK_DEPS],
     book_philosophy=lib_book_philosophy.BOOK_PHILOSOPHY,
     paper_orgs=paper_orgs,
+    paper_regions=paper_regions,
     topics=topics,
     papers=papers,
     home={k: [v[0], v[1]] for k, v in home.items()},
