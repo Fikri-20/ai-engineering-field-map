@@ -1890,7 +1890,9 @@ const SRC_TOPICS = {}, COV = {};
 D.sources.forEach(s => { SRC_TOPICS[s.id] = []; COV[s.id] = Object.fromEntries(DOMS.map(d => [d, 0])); });
 D.topics.forEach(t => t.res.forEach(r => { if (!SRC_TOPICS[r[0]].some(x => x.t === t)) { SRC_TOPICS[r[0]].push({t, r}); COV[r[0]][t.dom]++; } }));
 const ofType = ty => D.sources.filter(s => s.type === ty);
-const strip = (sid, onlyDom = null) => `<span class="strip" title="${esc(DOMS.filter(d => (!onlyDom || d === onlyDom) && COV[sid][d]).map(d => DOM[d].name + " " + COV[sid][d]).join(" · ") || "not placed")}">${DOMS.map(d => `<i class="${COV[sid][d] && (!onlyDom || d === onlyDom) ? "on" : ""}" style="--c:var(--${d})${onlyDom && d !== onlyDom ? ";opacity:.16" : ""}"></i>`).join("")}</span>`;
+const strip = (sid, onlyDom = null) => { const od = onlyDom == null || (Array.isArray(onlyDom) && !onlyDom.length) ? null : [].concat(onlyDom); return `<span class="strip" title="${esc(DOMS.filter(d => (!od || od.includes(d)) && COV[sid][d]).map(d => DOM[d].name + " " + COV[sid][d]).join(" · ") || "not placed")}">${DOMS.map(d => `<i class="${COV[sid][d] && (!od || od.includes(d)) ? "on" : ""}" style="--c:var(--${d})${od && !od.includes(d) ? ";opacity:.16" : ""}"></i>`).join("")}</span>`; };
+// Filter scopes may hold one id, a list, a Set, or "all"; normalise to an array (empty = no filter).
+const scopeList = v => v == null || v === "all" || v === "" ? [] : v instanceof Set ? [...v] : Array.isArray(v) ? v.filter(x => x && x !== "all") : [v];
 const lv = n => n ? `<span class="lv" title="${LEVEL[n]}">${[1, 2, 3].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span>` : "";
 const stripKey = () => `<div class="stripkey"><b style="font-weight:600">Where it sits:</b>${DOMS.map(d => `<span><i style="--c:var(--${d})"></i>${esc(DOM[d].short)}</span>`).join("")}<span>${lv(1)} intro ${lv(2)} intermediate ${lv(3)} advanced</span></div>`;
 
@@ -2726,14 +2728,15 @@ let activeSrcScope = null;
 function renderSource(id, scopeOverride = undefined) {
   const s = S[id], ty = TYPE[s.type], cov = SRC_TOPICS[id];
   const scope = scopeOverride === undefined ? activeSrcScope : scopeOverride;
-  const scopedDom = scope && scope.dom ? scope.dom : null;
-  const scopedTriad = scope && scope.triad && scope.triad !== "all" ? scope.triad : null;
+  const scopedDoms = scopeList(scope && scope.dom), scopedTriads = scopeList(scope && scope.triad);
+  const scopedDom = scopedDoms.length ? scopedDoms : null;
+  const scopedTriad = scopedTriads.length ? scopedTriads : null;
   const facts = [];
   if (s.type === "course") { facts.push(["University / Platform", s.uni]); if (s.by) facts.push(["Taught by", s.by]); if (s.when) facts.push(["Latest offering", s.when]); facts.push(["Lecture videos", s.video ? "Public" : "Not public: notes, slides or assignments only"]); }
   else if (s.type === "book") { facts.push(["Format", FMT[s.fmt] || "Book"]); if (s.by) facts.push(["Authors", s.by]); if (s.when) facts.push(["Edition / updated", s.when]); facts.push(["Access", s.free ? "Free, legally, at the link below" : "Paid"]); }
   else { if (s.by) facts.push(["By", s.by]); if (s.when) facts.push(["When", s.when]); }
   if (s.level) facts.push(["Level", LEVEL[s.level]]);
-  const filteredCov = cov.filter(x => (!scopedDom || x.t.dom === scopedDom) && (!scopedTriad || x.t.triad === scopedTriad));
+  const filteredCov = cov.filter(x => (!scopedDom || scopedDom.includes(x.t.dom)) && (!scopedTriad || scopedTriad.includes(x.t.triad)));
   const useScoped = (scopedDom || scopedTriad) && filteredCov.length > 0 && filteredCov.length < cov.length;
   const shownCov = useScoped ? filteredCov : cov;
   const byDom = DOMS.map(d => [d, shownCov.filter(x => x.t.dom === d)]).filter(x => x[1].length);
@@ -2746,8 +2749,8 @@ function renderSource(id, scopeOverride = undefined) {
   const preB = s.type === "book" ? (BPRE[id] || []) : [];
   const postB = s.type === "book" ? (BPOST[id] || []) : [];
   const depRows = list => `<div class="bdep-list">${list.map(([bid, why]) => `<div class="bdep-row"><button style="--c:var(--${S[bid].dom})" data-so="${bid}">${esc(S[bid].title || S[bid].name)}</button><span>${esc(why)}</span></div>`).join("")}</div>`;
-  const scopeCol = scopedDom ? `var(--${scopedDom})` : (scopedTriad && TRIAD_BY_ID[scopedTriad] ? TRIAD_BY_ID[scopedTriad].color : `var(--${s.dom})`);
-  const scopeLabel = [scopedDom && DOM[scopedDom].name, scopedTriad && TRIAD_BY_ID[scopedTriad]?.name + " lens"].filter(Boolean).join(" · ");
+  const scopeCol = scopedDoms.length === 1 ? `var(--${scopedDoms[0]})` : (scopedTriads.length === 1 && TRIAD_BY_ID[scopedTriads[0]] ? TRIAD_BY_ID[scopedTriads[0]].color : `var(--${s.dom})`);
+  const scopeLabel = [scopedDom && scopedDom.map(d => DOM[d].name).join(" + "), scopedTriad && scopedTriad.map(t => TRIAD_BY_ID[t]?.name).join(" + ") + " lens"].filter(Boolean).join(" · ");
   const scopeBarHTML = useScoped
     ? `<div class="src-scope-bar" style="--sc:${scopeCol}"><span>Filtered to <b>${esc(scopeLabel)}</b> (${shownCov.length} of ${cov.length} topics)</span><button type="button" class="tlb" id="srcshowall">Show all ${cov.length} topics</button></div>`
     : "";
@@ -2836,14 +2839,15 @@ const CAT = {
 function scopedTopicsOf(s, ctx) {
   const all = SRC_TOPICS[s.id] || [];
   if (!ctx) return {active: false, list: all, total: all.length, label: "", col: `var(--${s.dom})`};
-  const hasDom = !!ctx.dom;
-  const hasTriad = !!(ctx.triad && ctx.triad !== "all");
+  const doms = scopeList(ctx.dom), triads = scopeList(ctx.triad);
+  const hasDom = doms.length > 0;
+  const hasTriad = triads.length > 0;
   const hasQ = !!(ctx.q && ctx.q.length >= 2);
   if (!hasDom && !hasTriad && !hasQ) return {active: false, list: all, total: all.length, label: "", col: `var(--${s.dom})`};
   let list = all;
-  if (hasDom) list = list.filter(({t}) => t.dom === ctx.dom);
+  if (hasDom) list = list.filter(({t}) => doms.includes(t.dom));
   if (hasTriad) {
-    const byT = list.filter(({t}) => t.triad === ctx.triad);
+    const byT = list.filter(({t}) => triads.includes(t.triad));
     if (byT.length || !hasDom) list = byT;
   }
   if (hasQ && !hasDom && !hasTriad) {
@@ -2853,12 +2857,12 @@ function scopedTopicsOf(s, ctx) {
     list = byQ;
   }
   const label = [
-    hasDom && DOM[ctx.dom]?.short,
-    hasTriad && TRIAD_BY_ID[ctx.triad]?.name,
+    hasDom && doms.map(d => DOM[d]?.short).join(" + "),
+    hasTriad && triads.map(t => TRIAD_BY_ID[t]?.name).join(" + "),
     !hasDom && !hasTriad && hasQ && `“${ctx.q}”`,
   ].filter(Boolean).join(" · ");
-  const col = hasDom ? `var(--${ctx.dom})` : (hasTriad && TRIAD_BY_ID[ctx.triad] ? TRIAD_BY_ID[ctx.triad].color : `var(--${s.dom})`);
-  return {active: true, list, total: all.length, label, col, dom: ctx.dom || null};
+  const col = doms.length === 1 ? `var(--${doms[0]})` : (triads.length === 1 && TRIAD_BY_ID[triads[0]] ? TRIAD_BY_ID[triads[0]].color : `var(--${s.dom})`);
+  return {active: true, list, total: all.length, label, col, dom: hasDom ? doms : null};
 }
 function card(s, ctx) {
   const sc = scopedTopicsOf(s, ctx);
@@ -2881,7 +2885,7 @@ function card(s, ctx) {
   const countTxt = sc.active && sc.list.length
     ? `${sc.list.length} ${esc(sc.label)} · ${n} total`
     : `${n} topic${n === 1 ? "" : "s"}`;
-  return `<div class="card" role="button" tabindex="0" data-so="${s.id}" style="--c:${sc.active && sc.dom ? `var(--${sc.dom})` : `var(--${s.dom})`}">
+  return `<div class="card" role="button" tabindex="0" data-so="${s.id}" style="--c:${sc.active && sc.dom && sc.dom.length === 1 ? `var(--${sc.dom[0]})` : `var(--${s.dom})`}">
     <div class="cc">${top}${s.pick ? '<span class="star" title="Start here">★</span>' : ""}${priceBadge}${s.isnew ? '<span class="badge" title="New or newly public in 2025–26">new</span>' : ""}</div>
     <div class="ct">${esc(s.title || s.full)}</div>${by ? `<div class="cb">${esc(by)}</div>` : ""}
     <div class="cd">${esc(s.what)}</div>
@@ -2966,7 +2970,7 @@ function buildCatalogueFlow(kind, all) {
 }
 function catalogue(kind) {
   const cfg = CAT[kind], root = $("#v-" + cfg.view), all = D.sources.filter(s => cfg.types.includes(s.type));
-  const f = {q: "", level: new Set(), free: false, paid: false, video: false, isnew: false, pick: false, dom: null, grp: null, fmt: null, prov: "all", triad: "all", stageIds: null};
+  const f = {q: "", level: new Set(), free: false, paid: false, video: false, isnew: false, pick: false, dom: new Set(), grp: new Set(), fmt: new Set(), prov: new Set(), triad: new Set(), stageIds: null};
   const isBook = kind === "book", isCourse = kind === "course", isGuide = kind === "guide";
   const philSpec = isBook ? D.book_philosophy : isCourse ? D.triad?.courses : D.triad?.guides;
   const triadCounts = Object.fromEntries(TRIAD_PILLARS.map(p => [p.id, all.filter(s => s.triad === p.id).length]));
@@ -3040,11 +3044,11 @@ function catalogue(kind) {
           stageTraceLabel: "Show stage in Catalogue →",
           onTracePillar: p => {
             f.stageIds = null;
-            f.triad = p.id;
+            f.triad = new Set([p.id]);
             setMode("browse");
           },
           onTraceStage: (sg, ids, idx, domCol) => {
-            f.triad = "all";
+            f.triad.clear();
             f.stageIds = {title: `Stage ${sg.num ?? idx + 1}: ${sg.title}`, ids: new Set(ids), color: domCol};
             setMode("browse");
           },
@@ -3075,15 +3079,15 @@ function catalogue(kind) {
     };
   }
   const hay = s => (s.full + " " + s.name + " " + (s.by || "") + " " + (s.uni || "") + " " + (s.code || "") + " " + (s.fmt ? (FMT[s.fmt] || "") : "") + " " + s.what + " " + grpName(s)).toLowerCase();
-  const okProv = s => !isCourse || f.prov === "all" || (f.prov === "uni" ? s.kind !== "thirdparty" : s.prov === f.prov);
+  const okProv = s => !isCourse || !f.prov.size || (f.prov.has("uni") && s.kind !== "thirdparty") || f.prov.has(s.prov);
   const ok = (s, skip) => okProv(s) && (!f.level.size || f.level.has(s.level)) && (!f.free || s.free) && (!f.paid || !s.free) && (!f.video || s.video) && (!f.isnew || s.isnew) && (!f.pick || s.pick)
-    && (skip === "triad" || f.triad === "all" || s.triad === f.triad)
+    && (skip === "triad" || !f.triad.size || f.triad.has(s.triad))
     && (!f.stageIds || f.stageIds.ids.has(s.id))
-    && (skip === "dom" || !f.dom || COV[s.id][f.dom]) && (skip === "grp" || !f.grp || s.grp === f.grp) && (skip === "fmt" || !f.fmt || (s.fmt || "book") === f.fmt) && (!f.q || f.q.split(/\s+/).every(w => hay(s).includes(w)));
+    && (skip === "dom" || !f.dom.size || [...f.dom].some(d => COV[s.id][d])) && (skip === "grp" || !f.grp.size || f.grp.has(s.grp)) && (skip === "fmt" || !f.fmt.size || f.fmt.has(s.fmt || "book")) && (!f.q || f.q.split(/\s+/).every(w => hay(s).includes(w)));
   function draw() {
     const shown = all.filter(s => ok(s));
     root.querySelector("[data-count]").textContent = shown.length === all.length ? `${all.length} ${cfg.noun}` : `${shown.length} of ${all.length} ${cfg.noun}`;
-    root.querySelectorAll("[data-f]").forEach(b => { if (b.tagName !== "BUTTON") return; const k = b.dataset.f, v = b.dataset.val; b.classList.toggle("on", k === "level" ? f.level.has(+v) : v !== undefined ? f[k] === v : !!f[k]); });
+    root.querySelectorAll("[data-f]").forEach(b => { if (b.tagName !== "BUTTON") return; const k = b.dataset.f, v = b.dataset.val; b.classList.toggle("on", k === "level" ? f.level.has(+v) : f[k] instanceof Set ? (v === "all" ? !f[k].size : f[k].has(v)) : v !== undefined ? f[k] === v : !!f[k]); });
     if (stageBanner) {
       if (f.stageIds) {
         stageBanner.style.setProperty("--tc", f.stageIds.color);
@@ -3097,18 +3101,18 @@ function catalogue(kind) {
     }
     // top block
     if (isCourse) {
-      if ((f.prov === "all" || f.prov === "uni") && !f.stageIds) drawUniGrid();
+      if ((!f.prov.size || f.prov.has("uni")) && !f.stageIds) drawUniGrid();
       else top.innerHTML = "";
     }
     if (isBook) {
-      const idle = !f.q && !f.level.size && !f.free && !f.isnew && !f.pick && !f.dom && !f.grp && !f.fmt && f.triad === "all" && !f.stageIds;
+      const idle = !f.q && !f.level.size && !f.free && !f.isnew && !f.pick && !f.dom.size && !f.grp.size && !f.fmt.size && !f.triad.size && !f.stageIds;
       top.innerHTML = idle ? `<div class="starts"><h3>If you read six</h3><p>One book per step, from the mathematics to shipping an application. Everything else on the shelves below is depth, living playbooks, or hands-on builds.</p>
         <div class="books path">${D.startpath.map(([lab, id], i) => (i ? '<span class="arr">→</span>' : "") + `<div class="step"><span>${esc(lab)}</span>${cover(S[id])}</div>`).join("")}</div></div>`
         + (D.buildpath && D.buildpath.length ? `<div class="starts"><h3>If you build six from scratch</h3><p>Six hands-on GitHub repos &amp; puzzles — from tensor broadcasting and Llama 3 to GPU Triton kernels, modded-nanogpt, GRPO, and nano-vLLM.</p>
         <div class="books path">${D.buildpath.map(([lab, id], i) => (i ? '<span class="arr">→</span>' : "") + `<div class="step"><span>${esc(lab)}</span>${cover(S[id])}</div>`).join("")}</div></div>` : "") : "";
     }
     // sections
-    const cardCtx = (f.dom || f.triad !== "all" || (f.q && f.q.length >= 2)) ? {dom: f.dom, triad: f.triad, q: f.q} : null;
+    const cardCtx = (f.dom.size || f.triad.size || (f.q && f.q.length >= 2)) ? {dom: [...f.dom], triad: [...f.triad], q: f.q} : null;
     let h = "";
     groupsOf().forEach(g => {
       const ss = shown.filter(s => s.grp === g.id && s.type === g.ty);
@@ -3119,7 +3123,7 @@ function catalogue(kind) {
     body.innerHTML = h || `<div class="empty">Nothing matches these filters. <button class="tlb" data-clear>clear filters</button></div>`;
     browseEl.querySelectorAll("[data-so]").forEach(b => {
       const openSrc = () => {
-        activeSrcScope = cardCtx && (cardCtx.dom || (cardCtx.triad && cardCtx.triad !== "all")) ? cardCtx : null;
+        activeSrcScope = cardCtx && (cardCtx.dom.length || cardCtx.triad.length) ? cardCtx : null;
         nav("source", b.dataset.so);
       };
       b.onclick = e => {
@@ -3136,27 +3140,37 @@ function catalogue(kind) {
     });
     const cl = body.querySelector("[data-clear]"); if (cl) cl.onclick = clear;
   }
-  function clear() { Object.assign(f, {q: "", free: false, paid: false, video: false, isnew: false, pick: false, dom: null, grp: null, fmt: null, prov: "all", triad: "all", stageIds: null}); f.level.clear(); root.querySelector('[data-f="q"]').value = ""; draw(); }
+  function clear() { Object.assign(f, {q: "", free: false, paid: false, video: false, isnew: false, pick: false, stageIds: null}); [f.level, f.dom, f.grp, f.fmt, f.prov, f.triad].forEach(x => x.clear()); root.querySelector('[data-f="q"]').value = ""; draw(); }
   function drawUniGrid() {
     const gs = TYPE.course.groups.filter(g => g.kind !== "thirdparty");
-    const base = uniAll.filter(s => !f.q || f.q.split(/\s+/).every(w => hay(s).includes(w))).filter(s => (!f.level.size || f.level.has(s.level)) && (f.triad === "all" || s.triad === f.triad) && (!f.video || s.video) && (!f.isnew || s.isnew) && (!f.pick || s.pick) && (!f.free || s.free) && (!f.paid || !s.free));
+    const base = uniAll.filter(s => !f.q || f.q.split(/\s+/).every(w => hay(s).includes(w))).filter(s => (!f.level.size || f.level.has(s.level)) && (!f.triad.size || f.triad.has(s.triad)) && (!f.video || s.video) && (!f.isnew || s.isnew) && (!f.pick || s.pick) && (!f.free || s.free) && (!f.paid || !s.free));
     const n = (g, d) => base.filter(s => s.grp === g && COV[s.id][d]).length;
-    top.innerHTML = `<div class="ugwrap"><div class="ugscroll"><table class="ug"><thead><tr><th></th>${DOMS.map(d => `<th class="${f.dom === d && !f.grp ? "on" : ""}" data-d="${d}" style="--c:var(--${d})" title="${esc(DOM[d].name)}">${esc(DOM[d].short)}<i></i></th>`).join("")}<th class="tot"></th></tr></thead><tbody>
-      ${gs.map(g => `<tr><th class="${f.grp === g.id && !f.dom ? "on" : ""}" data-g="${g.id}">${esc(g.name)}</th>${DOMS.map(d => { const c = n(g.id, d); return c ? `<td class="${f.grp === g.id && f.dom === d ? "on" : ""}" data-g="${g.id}" data-d="${d}" style="--c:var(--${d});--a:${12 + 15 * Math.min(c, 5)}" title="${esc(g.name)}: ${c} course${c === 1 ? "" : "s"} covering ${esc(DOM[d].name)}">${c}</td>` : `<td class="z"></td>`; }).join("")}<th class="tot">${base.filter(s => s.grp === g.id).length}</th></tr>`).join("")}
+    top.innerHTML = `<div class="ugwrap"><div class="ugscroll"><table class="ug"><thead><tr><th></th>${DOMS.map(d => `<th class="${f.dom.has(d) && !f.grp.size ? "on" : ""}" data-d="${d}" style="--c:var(--${d})" title="${esc(DOM[d].name)}">${esc(DOM[d].short)}<i></i></th>`).join("")}<th class="tot"></th></tr></thead><tbody>
+      ${gs.map(g => `<tr><th class="${f.grp.has(g.id) && !f.dom.size ? "on" : ""}" data-g="${g.id}">${esc(g.name)}</th>${DOMS.map(d => { const c = n(g.id, d); return c ? `<td class="${f.grp.has(g.id) && f.dom.has(d) ? "on" : ""}" data-g="${g.id}" data-d="${d}" style="--c:var(--${d});--a:${12 + 15 * Math.min(c, 5)}" title="${esc(g.name)}: ${c} course${c === 1 ? "" : "s"} covering ${esc(DOM[d].name)}">${c}</td>` : `<td class="z"></td>`; }).join("")}<th class="tot">${base.filter(s => s.grp === g.id).length}</th></tr>`).join("")}
       </tbody></table></div>
       <div><h3>Who teaches what · University Courses</h3><p>Each cell counts the university courses at that institution teaching at least one topic in that part of the map; darker means more courses. Click any cell, university, or column to filter below. Third-party platforms (Coursera, DeepLearning.AI, Udemy, Lab Academies, Cohorts) live in their own category pills above and sections below.</p>
       <p>Stanford's LLM sequence (CS336, CME295, CS329Z, CS224V) is the densest, while CMU covers systems and NLP end to end, MIT is strongest on efficiency and generative models, Harvard added CS249r ML Systems, and Berkeley leads on agents and RL.</p>
-      ${f.grp || f.dom ? `<button class="chip on" data-clearug>✕ ${esc([f.grp && GRP["course:" + f.grp].name, f.dom && DOM[f.dom].name].filter(Boolean).join(" · "))}</button>` : ""}</div></div>`;
-    top.querySelectorAll("td[data-g]").forEach(c => c.onclick = () => { const same = f.grp === c.dataset.g && f.dom === c.dataset.d; f.grp = same ? null : c.dataset.g; f.dom = same ? null : c.dataset.d; draw(); });
-    top.querySelectorAll("tbody th[data-g]").forEach(c => c.onclick = () => { f.grp = f.grp === c.dataset.g && !f.dom ? null : c.dataset.g; f.dom = null; draw(); });
-    top.querySelectorAll("thead th[data-d]").forEach(c => c.onclick = () => { f.dom = f.dom === c.dataset.d && !f.grp ? null : c.dataset.d; f.grp = null; draw(); });
-    const cu = top.querySelector("[data-clearug]"); if (cu) cu.onclick = () => { f.grp = f.dom = null; draw(); };
+      ${f.grp.size || f.dom.size ? `<button class="chip on" data-clearug>✕ ${esc([[...f.grp].map(g => GRP["course:" + g].name).join(" + "), [...f.dom].map(d => DOM[d].name).join(" + ")].filter(Boolean).join(" · "))}</button>` : ""}</div></div>`;
+    // Grid clicks toggle one entry in the same multi-select sets the chips use.
+    const tog = (set, v) => set.has(v) ? set.delete(v) : set.add(v);
+    top.querySelectorAll("td[data-g]").forEach(c => c.onclick = () => {
+      const g = c.dataset.g, d = c.dataset.d, same = f.grp.has(g) && f.dom.has(d);
+      if (same) { f.grp.delete(g); f.dom.delete(d); } else { f.grp.add(g); f.dom.add(d); }
+      draw();
+    });
+    top.querySelectorAll("tbody th[data-g]").forEach(c => c.onclick = () => { tog(f.grp, c.dataset.g); draw(); });
+    top.querySelectorAll("thead th[data-d]").forEach(c => c.onclick = () => { tog(f.dom, c.dataset.d); draw(); });
+    const cu = top.querySelector("[data-clearug]"); if (cu) cu.onclick = () => { f.grp.clear(); f.dom.clear(); draw(); };
   }
   root.querySelectorAll("button[data-f]").forEach(b => b.onclick = () => {
     const k = b.dataset.f, v = b.dataset.val;
     if (k === "level") f.level.has(+v) ? f.level.delete(+v) : f.level.add(+v);
-    else if (k === "prov") { f.prov = v; f.grp = null; }
-    else if (k === "triad") { f.stageIds = null; f.triad = v === "all" ? "all" : (f.triad === v ? "all" : v); }
+    else if (f[k] instanceof Set) {
+      // Multi-select: click adds, click again removes, "all" clears the group.
+      if (k === "triad") f.stageIds = null;
+      if (v === "all") f[k].clear();
+      else f[k].has(v) ? f[k].delete(v) : f[k].add(v);
+    }
     else if (k === "free") { f.free = !f.free; if (f.free) f.paid = false; }
     else if (k === "paid") { f.paid = !f.paid; if (f.paid) f.free = false; }
     else if (v !== undefined) f[k] = f[k] === v ? null : v;
