@@ -1283,129 +1283,179 @@ img.pio-av{border-radius:inherit}
   #chcoll{padding:28px 20px 32px;border-radius:var(--r-md)}
 }
 
-/* ===== Books: Philosophy & Lenses (Triad Curriculum) ===== */
-.bp-wrap{display:flex;flex-direction:column;gap:18px;padding-bottom:24px}
+/* ===== Philosophy & Lenses (shared Triad view: Map · Papers · Pioneers · Courses · Books · Guides) =====
+   Layout: hero (thesis + lens mix) → lens switcher → sticky stage navigator → stage panels with three lens lanes.
+   One panel level per stage; lanes are separated by space and a coloured rule, not by nested boxes. */
 .bp-empty{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;text-align:center;color:var(--ink2)}
-.bp-hero{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px 26px 22px;overflow:hidden}
-.bp-hero::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,#f59e0b 0%,#2a78d6 50%,#1baf7a 100%)}
-.bp-hero-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-bottom:10px}
-.bp-kicker{display:inline-flex;align-items:center;gap:6px;font:700 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,var(--bg));border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);border-radius:999px;padding:4px 10px}
-.bp-meta-pills{display:flex;flex-wrap:wrap;gap:6px}
-.bp-mpill{font:600 11.5px/1 var(--mono);color:var(--ink2);background:var(--wall);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
-.bp-hero h2{font:600 clamp(1.45rem,1.1rem + 1vw,2rem)/1.14 var(--serif);letter-spacing:-.012em;margin:0 0 8px;color:var(--ink)}
-.bp-hero .bp-sub{margin:0 0 14px;font-size:15px;line-height:1.55;color:var(--ink2);max-width:74ch}
-.bp-quote{margin:0;padding:10px 14px;border-left:3px solid var(--line2);background:color-mix(in srgb,var(--ink) 3%,var(--bg));border-radius:0 var(--r-sm) var(--r-sm) 0;font:italic 14.5px/1.55 var(--serif);color:var(--ink2);max-width:72ch}
+.bp-trace-row{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 
-.bp-triad-bar{display:flex;flex-direction:column;gap:12px}
-.bp-modes{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:8px 12px}
-.bp-modes .lab{margin-right:4px}
-.bp-mode-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--bg);color:var(--ink2);border-radius:999px;padding:5px 12px;font:600 12.5px/1.2 var(--font-ui);cursor:pointer;transition:background .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease)}
-.bp-mode-btn:hover{border-color:var(--ink3);color:var(--ink)}
-.bp-mode-btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.bp-mode-btn .bp-dot{width:8px;height:8px;border-radius:50%;background:var(--pc);flex:0 0 auto}
-.bp-mode-btn.on .bp-dot{box-shadow:0 0 0 1.5px var(--bg)}
-.bp-mode-hint{margin-left:auto;font-size:12px;color:var(--ink3)}
+.ph{display:flex;flex-direction:column;gap:16px;padding-bottom:32px}
+.ph button{font-family:inherit}
 
-.bp-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.bp-pillar{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--pc);border-radius:var(--r-md);padding:14px 16px 13px;transition:border-color .16s var(--ease),box-shadow .16s var(--ease),opacity .16s var(--ease),transform .16s var(--ease)}
-.bp-pillar:hover{box-shadow:var(--shadow-lift);border-color:color-mix(in srgb,var(--pc) 55%,var(--line2))}
-.bp-pillar.active{background:color-mix(in srgb,var(--pc) 8%,var(--panel));border-color:var(--pc);box-shadow:var(--shadow-lift)}
-.bp-pillar.dim{opacity:.52}
-.bp-pillar.dim:hover{opacity:.9}
-.bp-p-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.bp-p-title{display:inline-flex;align-items:center;gap:7px;font:650 15.5px/1.2 var(--serif);color:var(--ink);cursor:pointer;background:none;border:0;padding:0;text-align:left}
-.bp-p-title:hover{color:var(--pc)}
-.bp-p-title i{width:9px;height:9px;border-radius:3px;background:var(--pc);flex:0 0 auto}
-.bp-p-cnt{font:600 11px/1 var(--mono);color:var(--ink2);background:color-mix(in srgb,var(--pc) 14%,var(--bg));border:1px solid color-mix(in srgb,var(--pc) 35%,transparent);border-radius:999px;padding:3px 8px;white-space:nowrap}
-.bp-p-short{font:600 12px/1.25 var(--font-ui);color:var(--pc);letter-spacing:.01em}
-.bp-p-desc{font-size:13px;line-height:1.45;color:var(--ink2);margin:0;flex:1}
-.bp-p-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px solid var(--line)}
-.bp-focus-btn{border:0;background:none;padding:3px 0;font:600 12px/1 var(--font-ui);color:var(--ink2);cursor:pointer;transition:color .14s}
-.bp-focus-btn:hover{color:var(--ink);text-decoration:underline}
-.bp-trace{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 10px;font:600 11.5px/1.2 var(--font-ui);cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s,color .15s}
-.bp-trace:hover{border-color:var(--pc,var(--c,var(--ink)));background:color-mix(in srgb,var(--pc,var(--c,var(--ink))) 12%,var(--panel));color:var(--ink)}
+/* Hero */
+.ph-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 40px;align-items:stretch;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 30px}
+.ph-hero-main{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ph-kicker{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font:700 11.5px/1 var(--font-ui);letter-spacing:.09em;text-transform:uppercase;color:var(--ink3)}
+.ph-kicker .ic{width:14px;height:14px;color:var(--accent)}
+.ph-hero h2{margin:0;font:600 clamp(1.6rem,1.15rem + 1.3vw,2.35rem)/1.1 var(--serif);letter-spacing:-.018em;color:var(--ink);text-wrap:balance}
+.ph-sub{margin:0;font-size:15.5px;line-height:1.6;color:var(--ink2);max-width:84ch;text-wrap:pretty}
+.ph-stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin:6px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
+.ph-stats div{display:flex;flex-direction:column-reverse;gap:3px}
+.ph-stats dt{font:600 11.5px/1.2 var(--font-ui);letter-spacing:.04em;text-transform:uppercase;color:var(--ink3)}
+.ph-stats dd{margin:0;font:600 26px/1 var(--serif);color:var(--ink)}
+.ph-hero-aside{display:flex;flex-direction:column;justify-content:space-between;gap:20px;margin:0;padding:22px 24px;border-radius:var(--r-md);background:var(--wall);min-width:0}
+.ph-quote{position:relative;margin:0;padding-left:28px;font:italic 400 17px/1.5 var(--serif);color:var(--ink);text-wrap:pretty}
+.ph-quote::before{content:"\201C";position:absolute;left:-2px;top:-10px;font:600 46px/1 var(--serif);color:var(--accent);opacity:.75}
+.ph-mix-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;font:600 11.5px/1.2 var(--font-ui);letter-spacing:.04em;text-transform:uppercase;color:var(--ink3)}
+.ph-bar{display:flex;gap:3px;height:10px;border-radius:999px;overflow:hidden}
+.ph-bar i{display:block;height:100%;background:var(--pc);min-width:4px}
+.ph-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--ink2)}
+.ph-legend span{display:inline-flex;align-items:center;gap:6px}
+.ph-legend i{width:8px;height:8px;border-radius:50%;background:var(--pc)}
+.ph-legend b{color:var(--ink);font-weight:650}
 
-/* Connected 7-stage vertical progression rail */
-.bp-stages{display:flex;flex-direction:column;gap:0}
-.bp-stage{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 16px;position:relative}
-.bp-rail{display:flex;flex-direction:column;align-items:center;position:relative}
-.bp-num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 13.5px/1 var(--mono);color:var(--ink);background:color-mix(in srgb,var(--c) 18%,var(--panel));border:2px solid var(--c);box-shadow:0 0 0 4px var(--bg);z-index:2;flex:0 0 auto;margin-top:18px;font-variant-numeric:tabular-nums}
-.bp-stage.is-first .bp-num{background:var(--c);color:#fff;box-shadow:0 0 0 4px var(--bg),0 4px 14px -4px color-mix(in srgb,var(--c) 65%,transparent)}
-.bp-rail-line{width:2px;flex:1;background:linear-gradient(180deg,var(--c),var(--line2));margin-top:4px;opacity:.55;border-radius:2px}
-.bp-stage.is-last .bp-rail-line{display:none}
-.bp-st-wrap{display:flex;flex-direction:column;gap:0;min-width:0}
-.bp-st-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px 20px;transition:border-color .18s var(--ease)}
-.bp-stage.is-first .bp-st-card{border-color:color-mix(in srgb,var(--c) 45%,var(--line2))}
-.bp-st-head{display:flex;flex-direction:column;gap:6px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
-.bp-st-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}
-.bp-st-pills{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.bp-badge{display:inline-flex;align-items:center;gap:5px;font:700 11px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 13%,var(--bg));color:var(--ink);border:1px solid color-mix(in srgb,var(--c) 38%,transparent)}
-.bp-badge.start{background:linear-gradient(135deg,#f59e0b,#e0612e);color:#fff;border-color:transparent;box-shadow:0 4px 12px -4px rgba(224,97,46,.55)}
-.bp-dom-pill{display:inline-flex;align-items:center;gap:5px;font:600 11px/1 var(--font-ui);color:var(--ink2);background:var(--wall);border:1px solid var(--line);border-radius:999px;padding:3.5px 9px}
-.bp-dom-pill i{width:7px;height:7px;border-radius:2px;background:var(--c)}
-.bp-st-card h3{font:600 20px/1.2 var(--serif);margin:2px 0 0;color:var(--ink);letter-spacing:-.01em}
-.bp-st-q{font:italic 15px/1.45 var(--serif);color:var(--ink);margin:0;opacity:.92}
-.bp-st-thesis{font-size:13.5px;line-height:1.55;color:var(--ink2);margin:0;max-width:86ch}
+/* Lens switcher */
+.ph-lenses{display:grid;grid-template-columns:minmax(180px,.72fr) repeat(3,minmax(0,1fr));gap:10px}
+.ph-lens{--pc:var(--ink);position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px 12px;cursor:pointer;color:var(--ink);transition:border-color .16s var(--ease),background .16s var(--ease),box-shadow .16s var(--ease)}
+.ph-lens:hover{border-color:color-mix(in srgb,var(--pc) 50%,var(--line2))}
+.ph-lens.on{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 7%,var(--panel));box-shadow:inset 0 0 0 1px var(--pc)}
+.ph-lens:focus-visible{outline:2px solid var(--pc);outline-offset:2px}
+.ph-lens-top{display:flex;align-items:center;gap:8px}
+.ph-lens-name{display:inline-flex;align-items:center;gap:8px;font:650 16px/1.2 var(--serif)}
+.ph-lens-name i{width:10px;height:10px;border-radius:50%;background:var(--pc);flex:0 0 auto}
+.ph-lens-n{margin-left:auto;font:650 13px/1 var(--font-ui);color:var(--ink2)}
+.ph-lens-n small{font-weight:500;color:var(--ink3);font-size:12px}
+.ph-lens-short{font:600 12.5px/1.3 var(--font-ui);color:color-mix(in srgb,var(--pc) 78%,var(--ink))}
+.ph-lens-desc{margin:0;font-size:13px;line-height:1.5;color:var(--ink2);flex:1}
+.ph-lens-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
+.ph-lens-all{--pc:var(--ink3);justify-content:space-between;background:var(--wall)}
+.ph-lens-all.on{background:var(--panel);box-shadow:none;border-color:var(--ink3)}
+.ph-lens-all .ph-bar{height:6px;margin-top:4px}
+.ph-lens-state{font:600 12px/1 var(--font-ui);color:var(--ink3)}
+.ph-lens.on .ph-lens-state{color:var(--ink)}
+.ph-act{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line2);background:var(--panel);color:var(--ink2);border-radius:999px;padding:5px 11px;font:600 12px/1.2 var(--font-ui);cursor:pointer;white-space:nowrap;transition:border-color .14s,background .14s,color .14s}
+.ph-act:hover{border-color:var(--pc,var(--c,var(--ink)));color:var(--ink);background:color-mix(in srgb,var(--pc,var(--c,var(--ink))) 9%,var(--panel))}
 
-.bp-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
-.bp-cols.single{grid-template-columns:1fr}
-.bp-col{display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb,var(--pc) 4%,var(--bg));border:1px solid color-mix(in srgb,var(--pc) 22%,var(--line));border-radius:var(--r-md);padding:10px}
-.bp-col-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 6px;border-bottom:1px solid color-mix(in srgb,var(--pc) 20%,var(--line))}
-.bp-col-name{display:inline-flex;align-items:center;gap:6px;font:700 12px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.05em;color:var(--ink)}
-.bp-col-name i{width:8px;height:8px;border-radius:50%;background:var(--pc)}
-.bp-col-sub{font:500 11.5px/1.2 var(--font-ui);color:var(--ink3);text-transform:none;letter-spacing:0;margin-left:4px}
-.bp-col-cnt{font:600 11px/1 var(--mono);color:var(--ink3)}
-.bp-col-list{display:flex;flex-direction:column;gap:8px}
-.bp-cols.single .bp-col-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+/* Sticky stage navigator */
+.ph-nav{position:sticky;top:var(--ph-top,0px);z-index:12;display:flex;align-items:center;gap:10px;padding:8px;background:color-mix(in srgb,var(--panel) 90%,transparent);-webkit-backdrop-filter:blur(12px) saturate(1.1);backdrop-filter:blur(12px) saturate(1.1);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:0 10px 24px -20px oklch(0.2 0.01 260 / .45)}
+.ph-steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.ph-steps::-webkit-scrollbar{display:none}
+.ph-step{display:flex;align-items:center;gap:8px;min-width:0;border:0;background:none;border-radius:var(--r-sm);padding:7px 10px;color:var(--ink2);cursor:pointer;text-align:left;transition:background .14s,color .14s}
+.ph-step:hover{background:var(--wall);color:var(--ink)}
+.ph-step b{flex:0 0 auto;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font:700 11.5px/1 var(--font-ui);color:var(--ink2);border:1.5px solid color-mix(in srgb,var(--c) 60%,var(--line2));background:var(--panel)}
+.ph-step span{font:600 12.5px/1.25 var(--font-ui);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph-step.on{background:color-mix(in srgb,var(--c) 11%,var(--panel));color:var(--ink)}
+.ph-step.on b{background:var(--c);border-color:var(--c);color:#fff}
+.ph-seg{flex:0 0 auto;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--wall);border:1px solid var(--line)}
+.ph-seg button{display:inline-flex;align-items:center;gap:5px;border:0;background:none;border-radius:999px;padding:5px 10px;font:600 12px/1 var(--font-ui);color:var(--ink2);cursor:pointer}
+.ph-seg button:hover{color:var(--ink)}
+.ph-seg button i{width:7px;height:7px;border-radius:50%;background:var(--pc)}
+.ph-seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px oklch(0.2 0.01 260 / .14),0 0 0 1px var(--line2)}
 
-.bp-card{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 10px;cursor:pointer;transition:border-color .16s var(--ease),box-shadow .16s var(--ease),transform .14s var(--ease)}
-.bp-card:hover{border-color:color-mix(in srgb,var(--pc) 65%,var(--ink3));box-shadow:var(--shadow-lift);transform:translateY(-1px)}
-.bp-card.lg{padding:12px 14px;gap:14px}
-.bp-cov-wrap{flex:0 0 42px;width:42px;height:58px;border-radius:var(--r-xs);overflow:hidden;position:relative;border:1px solid var(--line2);background:var(--bg)}
-.bp-card.lg .bp-cov-wrap{flex-basis:52px;width:52px;height:72px}
-.bp-cov{width:100%;height:100%;object-fit:cover;display:block}
-.bp-spine{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 3px;text-align:center;background:color-mix(in srgb,var(--bc,var(--c)) 14%,var(--panel));border-left:3.5px solid var(--bc,var(--c))}
-.bp-spine b{font:700 8.5px/1.1 var(--mono);letter-spacing:.03em;text-transform:uppercase;color:var(--ink)}
-.bp-spine span{font:600 8px/1 var(--mono);color:var(--ink3)}
-.bp-card-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
-.bp-card-title{font:650 13.5px/1.28 var(--serif);color:var(--ink)}
-.bp-card.lg .bp-card-title{font-size:15px}
-.bp-card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;font-size:11.5px;color:var(--ink3)}
-.bp-card-by{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bp-tag-pk{color:#f59e0b;font-weight:700}
-.bp-tag-free{font:700 9.5px/1 var(--mono);color:var(--app);background:color-mix(in srgb,var(--app) 14%,var(--panel));border:1px solid color-mix(in srgb,var(--app) 35%,transparent);border-radius:4px;padding:1.5px 4.5px}
-.bp-note{font-size:12.5px;line-height:1.45;color:var(--ink2);margin:3px 0 0}
-.bp-card.lg .bp-note{font-size:13.5px;line-height:1.5}
-.bp-col-empty{font-size:12px;color:var(--ink3);padding:8px 4px;font-style:italic}
+/* Stages */
+.ph-stages{display:flex;flex-direction:column}
+.ph-stage{scroll-margin-top:50px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.ph-st-head{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(220px,280px);gap:6px 22px;padding:24px 26px 22px;border-top:3px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 6%,var(--panel)),var(--panel) 85%)}
+.ph-st-num{font:500 48px/.9 var(--serif);color:var(--c);letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums;padding-top:2px}
+.ph-st-text{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ph-st-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:600 12px/1.2 var(--font-ui);color:var(--ink3)}
+.ph-st-meta .sep{width:3px;height:3px;border-radius:50%;background:var(--line2)}
+.ph-tag{display:inline-flex;align-items:center;gap:5px;font:700 11px/1 var(--font-ui);letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;color:color-mix(in srgb,var(--c) 70%,var(--ink));background:color-mix(in srgb,var(--c) 12%,var(--panel))}
+.ph-tag.start{background:var(--accent);color:var(--accent-ink)}
+.ph-dom{display:inline-flex;align-items:center;gap:6px}
+.ph-dom i{width:8px;height:8px;border-radius:2px;background:var(--c)}
+.ph-st-text h3{margin:0;font:600 clamp(1.25rem,1.05rem + .6vw,1.6rem)/1.18 var(--serif);letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
+.ph-st-q{margin:0;font:italic 400 16px/1.5 var(--serif);color:var(--ink);max-width:96ch;text-wrap:pretty}
+.ph-st-thesis{margin:0;font-size:14px;line-height:1.6;color:var(--ink2);max-width:108ch;text-wrap:pretty}
+.ph-st-side{display:flex;flex-direction:column;gap:14px;align-self:start;padding:14px 16px;border-radius:var(--r-md);background:var(--panel);border:1px solid var(--line)}
+.ph-st-side .ph-legend{margin-top:8px;font-size:12.5px;gap:4px 12px}
+.ph-st-side .ph-mix-h{margin-bottom:7px}
+.ph-st-side .ph-mix-h b{font:650 13px/1 var(--font-ui);letter-spacing:0;text-transform:none;color:var(--ink)}
+.ph-st-acts{display:flex;flex-direction:column;gap:6px}
+.ph-st-acts .ph-act{justify-content:center}
 
-.bp-bridge{display:flex;align-items:center;gap:10px;padding:11px 14px;margin:10px 0 12px;border-radius:var(--r-md);background:color-mix(in srgb,var(--ink) 3%,var(--bg));border:1px dashed var(--line2);color:var(--ink2);font-size:13px;line-height:1.45}
-.bp-bridge-arr{flex:0 0 24px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line2);color:var(--ink);font:700 12px/1 var(--mono)}
-.bp-bridge b{color:var(--ink);font-weight:600}
+.ph-lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.ph-lane{display:flex;flex-direction:column;min-width:0;padding:16px 16px 18px}
+.ph-lane + .ph-lane{border-left:1px solid var(--line)}
+.ph-lane-h{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:0 4px 9px;border-bottom:2px solid var(--pc)}
+.ph-lane-h strong{display:inline-flex;align-items:center;gap:7px;font:700 12.5px/1 var(--font-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
+.ph-lane-h strong i{width:8px;height:8px;border-radius:50%;background:var(--pc)}
+.ph-lane-h small{font:500 12.5px/1.2 var(--font-ui);color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ph-lane-h em{margin-left:auto;font:650 12px/1 var(--font-ui);font-style:normal;color:var(--ink2);background:color-mix(in srgb,var(--pc) 13%,var(--panel));border-radius:999px;padding:4px 8px}
+.ph-list{display:flex;flex-direction:column;gap:6px}
+.ph-lanes.single{grid-template-columns:1fr}
+.ph-lanes.single .ph-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px}
+.ph-empty{padding:14px 4px;font-size:13px;color:var(--ink3);font-style:italic}
 
+/* Items */
+.ph-item{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:var(--r-sm);padding:10px;margin:0 -1px;cursor:pointer;color:var(--ink);transition:background .14s var(--ease),border-color .14s var(--ease)}
+.ph-list > .ph-item + .ph-item{position:relative}
+.ph-list > .ph-item + .ph-item::before{content:"";position:absolute;left:10px;right:10px;top:-4px;height:1px;background:var(--line)}
+.ph-lanes.single .ph-item{border-color:var(--line)}
+.ph-lanes.single .ph-item::before{display:none}
+.ph-item:hover,.ph-item:focus-visible{background:color-mix(in srgb,var(--pc) 7%,var(--panel));border-color:color-mix(in srgb,var(--pc) 40%,var(--line))}
+.ph-item:hover::before,.ph-item:hover + .ph-item::before{opacity:0}
+.ph-item:focus-visible{outline:2px solid var(--pc);outline-offset:1px}
+.ph-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.ph-title{font:600 14.5px/1.3 var(--serif);color:var(--ink);text-wrap:pretty}
+.ph-meta{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;font-size:12px;line-height:1.35;color:var(--ink3)}
+.ph-by{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph-star{color:#e09400;font-weight:700}
+.ph-chip{font:700 10px/1 var(--font-ui);letter-spacing:.03em;border-radius:4px;padding:2.5px 5px;color:var(--ink2);background:var(--wall);border:1px solid var(--line)}
+.ph-chip.free,.ph-chip.now{color:color-mix(in srgb,var(--app) 80%,var(--ink));background:color-mix(in srgb,var(--app) 11%,var(--panel));border-color:color-mix(in srgb,var(--app) 30%,transparent)}
+.ph-note{margin:3px 0 0;font-size:13px;line-height:1.5;color:var(--ink2);text-wrap:pretty}
+
+/* Item thumbnails: book cover, token (course/paper/topic/guide), avatar (pioneer) */
+.ph-cover{flex:0 0 40px;width:40px;height:56px;border-radius:4px;overflow:hidden;background:var(--wall);box-shadow:0 0 0 1px var(--line2),0 4px 10px -6px oklch(0.2 0.01 260 / .5)}
+.ph-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-spine{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 2px;text-align:center;background:color-mix(in srgb,var(--bc) 16%,var(--panel));box-shadow:inset 3px 0 0 var(--bc)}
+.ph-spine b{font:700 8.5px/1.1 var(--font-ui);letter-spacing:.03em;text-transform:uppercase;color:var(--ink)}
+.ph-spine span{font:600 8.5px/1 var(--font-ui);color:var(--ink3)}
+.ph-token{flex:0 0 46px;width:46px;height:46px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:3px;text-align:center;background:color-mix(in srgb,var(--bc) 12%,var(--panel));color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bc) 26%,transparent)}
+.ph-token b{font:700 10.5px/1.05 var(--font-ui);letter-spacing:.01em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph-token.yr b{font:600 13px/1 var(--serif)}
+.ph-token span{font:700 8.5px/1 var(--font-ui);letter-spacing:.05em;text-transform:uppercase;color:color-mix(in srgb,var(--bc) 70%,var(--ink));max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph-token .ic{width:18px;height:18px;color:color-mix(in srgb,var(--bc) 80%,var(--ink))}
+.ph-av{flex:0 0 44px;width:44px;height:44px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--bc) 14%,var(--panel));box-shadow:0 0 0 2px var(--panel),0 0 0 3.5px color-mix(in srgb,var(--bc) 55%,var(--line))}
+.ph-av img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-av span{font:700 13px/1 var(--font-ui);color:var(--ink)}
+
+/* Bridge between stages */
+.ph-bridge{display:flex;align-items:stretch;gap:16px;margin:0 0 0 46px;min-height:20px}
+.ph-bridge-line{flex:0 0 2px;background:repeating-linear-gradient(180deg,var(--line2) 0 5px,transparent 5px 10px)}
+.ph-bridge p{margin:12px 0;display:flex;align-items:baseline;gap:10px;font-size:13.5px;line-height:1.5;color:var(--ink2);max-width:90ch}
+.ph-bridge p b{flex:0 0 auto;font:700 11px/1.4 var(--font-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--ink3)}
+.ph-gap{height:16px}
+
+@media (max-width:1180px){
+  .ph-hero{grid-template-columns:1fr}
+  .ph-lenses{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ph-st-head{grid-template-columns:auto minmax(0,1fr)}
+  .ph-st-side{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:flex-end;justify-content:space-between}
+  .ph-st-side > div:first-child{flex:1 1 220px}
+  .ph-st-acts{flex-direction:row;flex-wrap:wrap}
+  .ph-steps{grid-auto-columns:minmax(150px,1fr)}
+}
 @media (max-width:900px){
-  .bp-pillars,.bp-cols{grid-template-columns:1fr}
-  .bp-stage{grid-template-columns:34px minmax(0,1fr);gap:0 10px}
-  .bp-num{width:30px;height:30px;font-size:11.5px;margin-top:16px}
-  .bp-st-card{padding:14px 14px 16px}
-  .bp-mode-hint{display:none}
+  .ph-lanes{grid-template-columns:1fr}
+  .ph-lane + .ph-lane{border-left:0;border-top:1px solid var(--line)}
+  .ph-nav{flex-wrap:wrap}
+  .ph-seg{order:-1;width:100%;justify-content:space-between}
+  .ph-seg button{flex:1;justify-content:center}
+  .ph-steps{flex:1 1 100%}
 }
 @media (max-width:640px){
-  .bp-hero{padding:18px 16px}
-  .bp-cols.single .bp-col-list{grid-template-columns:1fr}
+  .ph-hero{padding:20px 16px;gap:20px}
+  .ph-hero-aside{padding:16px}
+  .ph-lenses{grid-template-columns:1fr}
+  .ph-st-head{grid-template-columns:1fr;padding:18px 16px}
+  .ph-st-num{font-size:34px}
+  .ph-st-side{grid-column:1}
+  .ph-lane{padding:14px 10px 16px}
+  .ph-lanes.single .ph-list{grid-template-columns:1fr}
+  .ph-bridge{margin-left:22px}
+  .ph-steps{grid-auto-columns:minmax(128px,1fr)}
 }
-
-/* Cross-Atlas Triad badges, chips, Map highlight, and History Triad strip */
-.bp-badge-box{flex:0 0 48px;width:48px;min-height:48px;border-radius:var(--r-sm);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 3px;text-align:center;background:color-mix(in srgb,var(--bc,var(--pc)) 14%,var(--panel));border:1px solid color-mix(in srgb,var(--bc,var(--pc)) 34%,var(--line));border-left:3.5px solid var(--bc,var(--pc));color:var(--ink)}
-.bp-card.lg .bp-badge-box{flex-basis:56px;width:56px;min-height:56px}
-.bp-badge-box b{font:700 9px/1.12 var(--mono);letter-spacing:.01em;color:var(--ink);overflow-wrap:anywhere}
-.bp-badge-box span{font:600 8px/1.05 var(--mono);text-transform:uppercase;color:var(--ink3);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bp-badge-box .ic{width:17px;height:17px;color:var(--bc,var(--pc))}
-.bp-pio-av{flex:0 0 44px;width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid color-mix(in srgb,var(--bc,var(--pc)) 55%,var(--line));background:color-mix(in srgb,var(--bc,var(--pc)) 14%,var(--panel));display:grid;place-items:center}
-.bp-card.lg .bp-pio-av{flex-basis:52px;width:52px;height:52px}
-.bp-pio-av img{width:100%;height:100%;object-fit:cover;display:block}
-.bp-pio-av span{font:700 13px/1 var(--font-ui);color:var(--ink)}
-.bp-trace-row{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
-.bp-tag-org{font:600 9.5px/1 var(--font-ui);color:var(--ink2);background:var(--bg);border:1px solid var(--line2);border-radius:4px;padding:1.5px 5px}
 
 .chip.tl{--tc:var(--ink2);display:inline-flex;align-items:center;gap:5px}
 .chip.tl .tdot{width:7px;height:7px;border-radius:50%;background:var(--tc);flex:0 0 7px}
@@ -3118,6 +3168,8 @@ function catalogue(kind) {
 }
 
 // ---------- SHARED PHILOSOPHY & LENSES (TRIAD CURRICULUM ENGINE) ----------
+// One renderer for every "Philosophy & Lenses" sub-view (Map, Papers, Pioneers, Courses, Books, Guides).
+// Layout: hero → lens switcher → sticky stage navigator (with lens toggle) → stage panels with lens lanes.
 function renderTriadPhilosophy(container, phil, opts = {}) {
   if (!phil || !Array.isArray(phil.stages) || !phil.stages.length) {
     container.innerHTML = `<div class="bp-empty">Philosophy &amp; Lenses data is not available in this build yet.</div>`;
@@ -3132,6 +3184,7 @@ function renderTriadPhilosophy(container, phil, opts = {}) {
   const intro = phil.intro || {};
   const pillars = (phil.pillars && phil.pillars.length) ? phil.pillars : TRIAD_PILLARS.map(p => ({...p, desc: ""}));
   const stages = phil.stages;
+  const unit = n => n === 1 ? unitOne : unitMany;
 
   const lookup = id => {
     if (kind === "paper") return D.papers[id];
@@ -3139,247 +3192,255 @@ function renderTriadPhilosophy(container, phil, opts = {}) {
     if (kind === "pioneer") return PIO_BY_ID[id];
     return S[id];
   };
+  const itemsOf = (sg, pid) => ((sg.triad && sg.triad[pid]) || []).filter(it => it && lookup(it.id));
+  const stageDom = sg => DOM[sg.dom] ? sg.dom : "x";
 
-  // Collect unique valid IDs per pillar and overall
+  // Unique valid IDs per pillar and overall
   const pillarIds = {};
   const allUniqueIds = new Set();
   pillars.forEach(p => {
     const set = new Set();
-    stages.forEach(sg => {
-      ((sg.triad && sg.triad[p.id]) || []).forEach(item => {
-        if (item && lookup(item.id)) { set.add(item.id); allUniqueIds.add(item.id); }
-      });
-    });
+    stages.forEach(sg => itemsOf(sg, p.id).forEach(it => { set.add(it.id); allUniqueIds.add(it.id); }));
     pillarIds[p.id] = [...set];
   });
-
   const stageIdsOf = sg => {
     const set = new Set();
-    pillars.forEach(p => {
-      ((sg.triad && sg.triad[p.id]) || []).forEach(item => { if (item && lookup(item.id)) set.add(item.id); });
-    });
+    pillars.forEach(p => itemsOf(sg, p.id).forEach(it => set.add(it.id)));
     return [...set];
   };
 
   let activeLens = "all";
 
-  const renderCard = (item, isSingle) => {
+  // A stacked bar of lens counts; `counts` maps pillar id → number
+  const mixBar = counts => {
+    const total = pillars.reduce((a, p) => a + (counts[p.id] || 0), 0) || 1;
+    return `<div class="ph-bar" role="img" aria-label="${esc(pillars.map(p => `${p.name} ${counts[p.id] || 0}`).join(", "))}">${pillars.filter(p => counts[p.id]).map(p => `<i style="--pc:${p.color};flex:${counts[p.id] / total}"></i>`).join("")}</div>`;
+  };
+  const legend = counts => `<div class="ph-legend">${pillars.map(p => `<span style="--pc:${p.color}"><i></i>${esc(p.name)} <b>${counts[p.id] || 0}</b></span>`).join("")}</div>`;
+
+  const thumbToken = (bc, top, bottom, cls = "") => `<span class="ph-token${cls}" style="--bc:var(--${bc})" aria-hidden="true">${top}<span>${esc(bottom)}</span></span>`;
+  const itemShell = (nav, id, bc, thumb, title, meta, note) => `<button type="button" class="ph-item" data-triad-nav="${nav}" data-triad-id="${esc(id)}" style="--bc:var(--${bc})">
+      ${thumb}
+      <span class="ph-body">
+        <span class="ph-title">${esc(title)}</span>
+        <span class="ph-meta">${meta}</span>
+        ${note ? `<span class="ph-note">${esc(note)}</span>` : ""}
+      </span>
+    </button>`;
+
+  const renderItem = item => {
     const obj = lookup(item.id);
     if (!obj) return "";
     if (kind === "book") {
       const s = obj, fm = s.fmt || "book", title = s.title || s.full;
-      return `<button type="button" class="bp-card${isSingle ? " lg" : ""}" data-triad-nav="source" data-triad-id="${s.id}" style="--bc:var(--${s.dom})">
-        <div class="bp-cov-wrap" style="--bc:var(--${s.dom})">${s.cover
-          ? `<img class="bp-cov" src="${esc(s.cover)}" alt="${esc(title)}" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
-          : ""}<div class="bp-spine" style="${s.cover ? "display:none" : ""}"><b>${esc(FMT_SHORT[fm] || "Book")}</b><span>${esc(s.year || "")}</span></div></div>
-        <div class="bp-card-body">
-          <div class="bp-card-title">${esc(title)}</div>
-          <div class="bp-card-meta">
-            ${s.by ? `<span class="bp-card-by">${esc(s.by)}</span>` : ""}
-            ${s.pick ? `<span class="bp-tag-pk" title="Start here">★</span>` : ""}
-            ${s.free ? `<span class="bp-tag-free" title="Free online">FREE</span>` : ""}
-            ${lv(s.level)}
-          </div>
-          ${item.note ? `<p class="bp-note">${esc(item.note)}</p>` : ""}
-        </div>
-      </button>`;
+      const thumb = `<span class="ph-cover" style="--bc:var(--${s.dom})" aria-hidden="true">${s.cover
+        ? `<img src="${esc(s.cover)}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+        : ""}<span class="ph-spine" style="${s.cover ? "display:none" : ""}"><b>${esc(FMT_SHORT[fm] || "Book")}</b><span>${esc(s.year || "")}</span></span></span>`;
+      const meta = `${s.by ? `<span class="ph-by">${esc(s.by)}</span>` : ""}${s.pick ? `<span class="ph-star" title="Start here">★</span>` : ""}${s.free ? `<span class="ph-chip free" title="Free online">FREE</span>` : ""}${lv(s.level)}`;
+      return itemShell("source", s.id, s.dom, thumb, title, meta, item.note);
     }
     if (kind === "course") {
       const s = obj;
       const provTag = {"p-coursera": "DL.AI", "p-hf": "HF", "p-kaggle": "KAGGLE", "p-youtube": "YT", "p-udemy": "UDEMY", "p-lab": "LAB", "p-cohort": "COHORT"}[s.prov] || "PRO";
       const badge = (s.code && s.code.length <= 9 ? s.code : (s.kind === "thirdparty" ? provTag : "UNI")).toUpperCase();
-      const sub = s.kind === "thirdparty" ? ({ "p-lab": "ACAD", "p-cohort": "LIVE", "p-hf": "LEARN", "p-kaggle": "LEARN", "p-youtube": "VIDEO" }[s.prov] || "TRACK") : (s.uni ? s.uni.split(" ")[0].slice(0, 8) : "");
-      return `<button type="button" class="bp-card${isSingle ? " lg" : ""}" data-triad-nav="source" data-triad-id="${s.id}" style="--bc:var(--${s.dom})">
-        <div class="bp-badge-box" style="--bc:var(--${s.dom})"><b>${esc(badge)}</b><span>${esc(sub)}</span></div>
-        <div class="bp-card-body">
-          <div class="bp-card-title">${esc(s.full || s.name)}</div>
-          <div class="bp-card-meta">
-            <span class="bp-card-by">${esc(s.uni || grpName(s))}${s.by ? " · " + esc(s.by) : ""}</span>
-            ${s.pick ? `<span class="bp-tag-pk" title="Start here">★</span>` : ""}
-            ${s.free ? `<span class="bp-tag-free">FREE</span>` : ""}
-            ${lv(s.level)}
-          </div>
-          ${item.note ? `<p class="bp-note">${esc(item.note)}</p>` : ""}
-        </div>
-      </button>`;
+      const sub = s.kind === "thirdparty" ? ({"p-lab": "ACAD", "p-cohort": "LIVE", "p-hf": "LEARN", "p-kaggle": "LEARN", "p-youtube": "VIDEO"}[s.prov] || "TRACK") : (s.uni ? s.uni.split(" ")[0].slice(0, 8) : "");
+      const meta = `<span class="ph-by">${esc(s.uni || grpName(s))}${s.by ? " · " + esc(s.by) : ""}</span>${s.pick ? `<span class="ph-star" title="Start here">★</span>` : ""}${s.free ? `<span class="ph-chip free">FREE</span>` : ""}${lv(s.level)}`;
+      return itemShell("source", s.id, s.dom, thumbToken(s.dom, `<b>${esc(badge)}</b>`, sub), s.full || s.name, meta, item.note);
     }
     if (kind === "guide") {
       const s = obj, ty = TYPE[s.type];
-      return `<button type="button" class="bp-card${isSingle ? " lg" : ""}" data-triad-nav="source" data-triad-id="${s.id}" style="--bc:var(--${s.dom})">
-        <div class="bp-badge-box" style="--bc:var(--${s.dom})">${ico(ty ? ty.icon : "essay")}<span>${esc(ty ? ty.one.split(" ")[0] : s.type)}</span></div>
-        <div class="bp-card-body">
-          <div class="bp-card-title">${esc(s.name)}</div>
-          <div class="bp-card-meta">
-            ${s.by ? `<span class="bp-card-by">${esc(s.by)}</span>` : ""}
-            ${s.pick ? `<span class="bp-tag-pk" title="Start here">★</span>` : ""}
-            ${lv(s.level)}
-          </div>
-          ${item.note ? `<p class="bp-note">${esc(item.note)}</p>` : ""}
-        </div>
-      </button>`;
+      const meta = `${s.by ? `<span class="ph-by">${esc(s.by)}</span>` : ""}${s.pick ? `<span class="ph-star" title="Start here">★</span>` : ""}${lv(s.level)}`;
+      return itemShell("source", s.id, s.dom, thumbToken(s.dom, ico(ty ? ty.icon : "essay"), ty ? ty.one.split(" ")[0].replace(/[^\w-]/g, "") : s.type), s.name, meta, item.note);
     }
     if (kind === "paper") {
       const p = obj, h = D.home[item.id], domKey = h && T[h[0]] ? T[h[0]].dom : "llm", isCore = h ? h[1] : false;
       const orgTag = p.o && p.o.length && ORG_BY_ID[p.o[0]] ? ORG_BY_ID[p.o[0]].short : "";
-      return `<button type="button" class="bp-card${isSingle ? " lg" : ""}" data-triad-nav="paper" data-triad-id="${item.id}" style="--bc:var(--${domKey})">
-        <div class="bp-badge-box" style="--bc:var(--${domKey})"><b>${p.y}</b><span>${esc(DOM[domKey] ? DOM[domKey].short : "")}</span></div>
-        <div class="bp-card-body">
-          <div class="bp-card-title">${esc(D.short[item.id] || p.t)}</div>
-          <div class="bp-card-meta">
-            <span class="bp-card-by">${esc(p.a)}</span>
-            ${isCore ? `<span class="bp-tag-pk" title="Framing paper">★</span>` : ""}
-            ${orgTag ? `<span class="bp-tag-org">${esc(orgTag)}</span>` : ""}
-          </div>
-          ${item.note ? `<p class="bp-note">${esc(item.note)}</p>` : ""}
-        </div>
-      </button>`;
+      const meta = `<span class="ph-by">${esc(p.a)}</span>${isCore ? `<span class="ph-star" title="Framing paper">★</span>` : ""}${orgTag ? `<span class="ph-chip">${esc(orgTag)}</span>` : ""}`;
+      return itemShell("paper", item.id, domKey, thumbToken(domKey, `<b>${p.y}</b>`, DOM[domKey] ? DOM[domKey].short : "", " yr"), D.short[item.id] || p.t, meta, item.note);
     }
     if (kind === "topic") {
       const t = obj, np = t.core.length + t.more.length;
-      const tierShort = t.tier === "core" ? "CORE" : t.tier === "working" ? "WORK" : "DEEP";
-      return `<button type="button" class="bp-card${isSingle ? " lg" : ""}" data-triad-nav="topic" data-triad-id="${t.id}" style="--bc:var(--${t.dom})">
-        <div class="bp-badge-box" style="--bc:var(--${t.dom})"><b>${esc(DOM[t.dom].short)}</b><span>${tierShort}</span></div>
-        <div class="bp-card-body">
-          <div class="bp-card-title">${esc(t.name)}</div>
-          <div class="bp-card-meta">
-            <span>${np} paper${np === 1 ? "" : "s"} · ${t.res.length} source${t.res.length === 1 ? "" : "s"}</span>
-            ${t.now ? `<span class="bp-tag-free">2026</span>` : ""}
-          </div>
-          ${item.note ? `<p class="bp-note">${esc(item.note)}</p>` : ""}
-        </div>
-      </button>`;
+      const tierShort = t.tier === "core" ? "Core" : t.tier === "working" ? "Work" : "Deep";
+      const meta = `<span>${np} paper${np === 1 ? "" : "s"} · ${t.res.length} source${t.res.length === 1 ? "" : "s"}</span>${t.now ? `<span class="ph-chip now">2026</span>` : ""}`;
+      return itemShell("topic", t.id, t.dom, thumbToken(t.dom, `<b>${esc(DOM[t.dom].short)}</b>`, tierShort), t.name, meta, item.note);
     }
     if (kind === "pioneer") {
       const p = obj;
-      return `<button type="button" class="bp-card${isSingle ? " lg" : ""}" data-triad-nav="pioneer" data-triad-id="${p.id}" style="--bc:var(--${p.dom})">
-        <div class="bp-pio-av" style="--bc:var(--${p.dom})">${p.photo
-          ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" onerror="this.outerHTML='<span>${esc(pioInitials(p.name))}</span>'">`
-          : `<span>${esc(pioInitials(p.name))}</span>`}</div>
-        <div class="bp-card-body">
-          <div class="bp-card-title">${esc(p.name)}</div>
-          <div class="bp-card-meta">
-            <span class="bp-card-by">${esc(p.role)}</span>
-            ${p.awards && p.awards.length ? `<span class="bp-tag-pk" title="${esc(p.awards.join(" · "))}">🏆</span>` : ""}
-          </div>
-          ${item.note ? `<p class="bp-note">${esc(item.note)}</p>` : ""}
-        </div>
-      </button>`;
+      const thumb = `<span class="ph-av" style="--bc:var(--${p.dom})" aria-hidden="true">${p.photo
+        ? `<img src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.outerHTML='<span>${esc(pioInitials(p.name))}</span>'">`
+        : `<span>${esc(pioInitials(p.name))}</span>`}</span>`;
+      const meta = `<span class="ph-by">${esc(p.role)}</span>${p.awards && p.awards.length ? `<span class="ph-star" title="${esc(p.awards.join(" · "))}">🏆</span>` : ""}`;
+      return itemShell("pioneer", p.id, p.dom, thumb, p.name, meta, item.note);
     }
     return "";
   };
 
-  function draw() {
+  const totals = Object.fromEntries(pillars.map(p => [p.id, pillarIds[p.id].length]));
+
+  const heroHTML = () => `<header class="ph-hero">
+      <div class="ph-hero-main">
+        <span class="ph-kicker">${ico("compass")}${esc(kicker)}</span>
+        <h2>${esc(intro.title || "Philosophy & Lenses")}</h2>
+        ${intro.subtitle ? `<p class="ph-sub">${esc(intro.subtitle)}</p>` : ""}
+        <dl class="ph-stats">
+          <div><dt>Connected stages</dt><dd>${stages.length}</dd></div>
+          <div><dt>Reading lenses</dt><dd>${pillars.length}</dd></div>
+          <div><dt>Curated ${esc(unitMany)}</dt><dd>${allUniqueIds.size}</dd></div>
+        </dl>
+      </div>
+      <figure class="ph-hero-aside">
+        ${intro.quote ? `<blockquote class="ph-quote">${esc(intro.quote)}</blockquote>` : "<span></span>"}
+        <figcaption>
+          <div class="ph-mix-h"><span>How the ${esc(unitMany)} split across lenses</span></div>
+          ${mixBar(totals)}
+          ${legend(totals)}
+        </figcaption>
+      </figure>
+    </header>`;
+
+  const lensesHTML = () => `<section class="ph-lenses" aria-label="Choose a reading lens">
+      <div class="ph-lens ph-lens-all${activeLens === "all" ? " on" : ""}" role="button" tabindex="0" data-bplens="all" aria-pressed="${activeLens === "all"}">
+        <div class="ph-lens-top"><span class="ph-lens-name">All three lenses</span></div>
+        <p class="ph-lens-desc">See every stage side by side: Intuition · Rigor · Applications.</p>
+        <span class="ph-lens-state">${activeLens === "all" ? "✓ Showing side by side" : "Show side by side"}</span>
+      </div>
+      ${pillars.map(p => {
+        const cnt = pillarIds[p.id].length, on = activeLens === p.id;
+        const acts = [
+          traceLabel && opts.onTracePillar ? `<button type="button" class="ph-act" data-bptrace-pillar="${p.id}">${esc(traceLabel)}</button>` : "",
+          secondaryTraceLabel && opts.onSecondaryTracePillar ? `<button type="button" class="ph-act" data-bptrace2-pillar="${p.id}">${esc(secondaryTraceLabel)}</button>` : "",
+        ].join("");
+        return `<div class="ph-lens${on ? " on" : ""}" role="button" tabindex="0" data-bplens-tog="${p.id}" aria-pressed="${on}" style="--pc:${p.color}" title="${on ? "Show all three lenses" : "Focus on the " + esc(p.name) + " lens"}">
+          <div class="ph-lens-top"><span class="ph-lens-name"><i></i>${esc(p.name)}</span><span class="ph-lens-n">${cnt} <small>${esc(unit(cnt))}</small></span></div>
+          ${p.short ? `<span class="ph-lens-short">${esc(p.short)}</span>` : ""}
+          ${p.desc ? `<p class="ph-lens-desc">${esc(p.desc)}</p>` : ""}
+          ${acts ? `<div class="ph-lens-acts">${acts}</div>` : ""}
+        </div>`;
+      }).join("")}
+    </section>`;
+
+  const navHTML = () => `<nav class="ph-nav" aria-label="Stages">
+      <div class="ph-steps">${stages.map((sg, idx) => `<button type="button" class="ph-step" data-ph-jump="${idx}" style="--c:var(--${stageDom(sg)})" title="${esc(sg.title)}"><b>${idx + 1}</b><span>${esc(sg.title)}</span></button>`).join("")}</div>
+      <div class="ph-seg" role="group" aria-label="Lens">
+        <button type="button" class="${activeLens === "all" ? "on" : ""}" data-bplens="all" aria-pressed="${activeLens === "all"}">All</button>
+        ${pillars.map(p => `<button type="button" class="${activeLens === p.id ? "on" : ""}" data-bplens="${p.id}" aria-pressed="${activeLens === p.id}" style="--pc:${p.color}"><i></i>${esc(p.name)}</button>`).join("")}
+      </div>
+    </nav>`;
+
+  const stageHTML = (sg, idx) => {
     const isSingle = activeLens !== "all";
     const shownPillars = isSingle ? pillars.filter(p => p.id === activeLens) : pillars;
-
-    container.innerHTML = `<div class="bp-wrap">
-      <section class="bp-hero">
-        <div class="bp-hero-top">
-          <span class="bp-kicker">${ico("compass")}${esc(kicker)}</span>
-          <div class="bp-meta-pills">
-            <span class="bp-mpill">${stages.length} connected stages</span>
-            <span class="bp-mpill">${pillars.length} lenses</span>
-            <span class="bp-mpill">${allUniqueIds.size} curated ${esc(unitMany)}</span>
+    const domKey = stageDom(sg);
+    const numStr = String(sg.num != null ? sg.num : idx + 1).padStart(2, "0");
+    const isFirst = idx === 0;
+    const stageIds = stageIdsOf(sg);
+    const counts = Object.fromEntries(pillars.map(p => [p.id, itemsOf(sg, p.id).length]));
+    const acts = [
+      stageIds.length && stageTraceLabel && opts.onTraceStage ? `<button type="button" class="ph-act" data-bptrace-stage="${idx}">${esc(stageTraceLabel)}</button>` : "",
+      stageIds.length && secondaryTraceLabel && opts.onSecondaryTraceStage ? `<button type="button" class="ph-act" data-bptrace2-stage="${idx}">${esc(secondaryTraceLabel)}</button>` : "",
+    ].join("");
+    return `<article class="ph-stage" id="ph-${esc(container.id || kind)}-${idx}" data-ph-stage="${idx}" style="--c:var(--${domKey})">
+      <header class="ph-st-head">
+        <div class="ph-st-num" aria-hidden="true">${numStr}</div>
+        <div class="ph-st-text">
+          <div class="ph-st-meta">
+            ${isFirst ? `<span class="ph-tag start">★ ${esc(sg.badge || "Start here")}</span>` : (sg.badge ? `<span class="ph-tag">${esc(sg.badge)}</span>` : "")}
+            ${DOM[domKey] ? `<span class="ph-dom"><i></i>${esc(DOM[domKey].name || DOM[domKey].short)}</span>` : ""}
           </div>
+          <h3><span class="sr-only">Stage ${idx + 1}: </span>${esc(sg.title)}</h3>
+          ${sg.question ? `<p class="ph-st-q">“${esc(sg.question)}”</p>` : ""}
+          ${sg.thesis ? `<p class="ph-st-thesis">${esc(sg.thesis)}</p>` : ""}
         </div>
-        <h2>${esc(intro.title || "Philosophy & Lenses")}</h2>
-        ${intro.subtitle ? `<p class="bp-sub">${esc(intro.subtitle)}</p>` : ""}
-        ${intro.quote ? `<blockquote class="bp-quote">${esc(intro.quote)}</blockquote>` : ""}
-      </section>
-
-      <div class="bp-triad-bar">
-        <div class="bp-modes" role="tablist" aria-label="Curriculum lens mode">
-          <span class="lab">Lens</span>
-          <button type="button" class="bp-mode-btn${activeLens === "all" ? " on" : ""}" data-bplens="all" role="tab" aria-selected="${activeLens === "all"}">All 3 Lenses (Triad)</button>
-          ${pillars.map(p => `<button type="button" class="bp-mode-btn${activeLens === p.id ? " on" : ""}" data-bplens="${p.id}" style="--pc:${p.color}" role="tab" aria-selected="${activeLens === p.id}"><span class="bp-dot"></span>${esc(p.name)} <span style="opacity:.7;font-size:11px">${pillarIds[p.id].length}</span></button>`).join("")}
-          <span class="bp-mode-hint">${isSingle ? "Focused single-lens vertical slice across all stages" : "Side-by-side Triad: Intuition · Rigor · Applications"}</span>
+        <div class="ph-st-side">
+          <div>
+            <div class="ph-mix-h"><b>${stageIds.length} ${esc(unit(stageIds.length))}</b><span>in this stage</span></div>
+            ${mixBar(counts)}
+            ${legend(counts)}
+          </div>
+          ${acts ? `<div class="ph-st-acts">${acts}</div>` : ""}
         </div>
-
-        <div class="bp-pillars">
-          ${pillars.map(p => {
-            const cnt = pillarIds[p.id].length;
-            const isAct = activeLens === p.id;
-            const isDim = isSingle && !isAct;
-            return `<div class="bp-pillar${isAct ? " active" : ""}${isDim ? " dim" : ""}" style="--pc:${p.color}">
-              <div class="bp-p-head">
-                <button type="button" class="bp-p-title" data-bplens-tog="${p.id}"><i></i>${esc(p.name)}</button>
-                <span class="bp-p-cnt">${cnt} ${esc(cnt === 1 ? unitOne : unitMany)}</span>
-              </div>
-              <div class="bp-p-short">${esc(p.short || "")}</div>
-              ${p.desc ? `<p class="bp-p-desc">${esc(p.desc)}</p>` : ""}
-              <div class="bp-p-foot">
-                <button type="button" class="bp-focus-btn" data-bplens-tog="${p.id}">${isAct ? "← Show all 3 lenses" : "Focus this lens ↓"}</button>
-                <span class="bp-trace-row">
-                  ${traceLabel && opts.onTracePillar ? `<button type="button" class="bp-trace" data-bptrace-pillar="${p.id}">${esc(traceLabel)}</button>` : ""}
-                  ${secondaryTraceLabel && opts.onSecondaryTracePillar ? `<button type="button" class="bp-trace" data-bptrace2-pillar="${p.id}">${esc(secondaryTraceLabel)}</button>` : ""}
-                </span>
-              </div>
-            </div>`;
-          }).join("")}
-        </div>
-      </div>
-
-      <div class="bp-stages">
-        ${stages.map((sg, idx) => {
-          const domKey = DOM[sg.dom] ? sg.dom : "x";
-          const numStr = String(sg.num != null ? sg.num : idx + 1).padStart(2, "0");
-          const isFirst = idx === 0;
-          const isLast = idx === stages.length - 1;
-          const stageIds = stageIdsOf(sg);
-          return `<article class="bp-stage${isFirst ? " is-first" : ""}${isLast ? " is-last" : ""}" style="--c:var(--${domKey})">
-            <div class="bp-rail" aria-hidden="true">
-              <div class="bp-num">${numStr}</div>
-              <div class="bp-rail-line"></div>
-            </div>
-            <div class="bp-st-wrap">
-              <div class="bp-st-card">
-                <div class="bp-st-head">
-                  <div class="bp-st-top">
-                    <div class="bp-st-pills">
-                      ${isFirst
-                        ? `<span class="bp-badge start">★ ${esc((sg.badge || "Start Here").toUpperCase())}</span>`
-                        : (sg.badge ? `<span class="bp-badge">${esc(sg.badge)}</span>` : "")}
-                      ${DOM[domKey] ? `<span class="bp-dom-pill"><i></i>${esc(DOM[domKey].short)}</span>` : ""}
-                      <span class="bp-dom-pill">${stageIds.length} ${esc(stageIds.length === 1 ? unitOne : unitMany)}</span>
-                    </div>
-                    <span class="bp-trace-row">
-                      ${stageIds.length && stageTraceLabel && opts.onTraceStage ? `<button type="button" class="bp-trace" data-bptrace-stage="${idx}">${esc(stageTraceLabel)}</button>` : ""}
-                      ${stageIds.length && secondaryTraceLabel && opts.onSecondaryTraceStage ? `<button type="button" class="bp-trace" data-bptrace2-stage="${idx}">${esc(secondaryTraceLabel)}</button>` : ""}
-                    </span>
-                  </div>
-                  <h3>${esc(sg.title)}</h3>
-                  ${sg.question ? `<p class="bp-st-q">“${esc(sg.question)}”</p>` : ""}
-                  ${sg.thesis ? `<p class="bp-st-thesis">${esc(sg.thesis)}</p>` : ""}
-                </div>
-
-                <div class="bp-cols${isSingle ? " single" : ""}">
-                  ${shownPillars.map(p => {
-                    const items = ((sg.triad && sg.triad[p.id]) || []).filter(it => it && lookup(it.id));
-                    return `<div class="bp-col" style="--pc:${p.color}">
-                      <div class="bp-col-h">
-                        <span class="bp-col-name"><i></i>${esc(p.name)}${isSingle && p.short ? `<span class="bp-col-sub">· ${esc(p.short)}</span>` : ""}</span>
-                        <span class="bp-col-cnt">${items.length}</span>
-                      </div>
-                      <div class="bp-col-list">
-                        ${items.length ? items.map(it => renderCard(it, isSingle)).join("") : `<div class="bp-col-empty">No ${esc(unitMany)} assigned in this lens for this stage.</div>`}
-                      </div>
-                    </div>`;
-                  }).join("")}
-                </div>
-              </div>
-              ${!isLast && sg.next_bridge ? `<div class="bp-bridge"><span class="bp-bridge-arr" aria-hidden="true">↓</span><div><b>Next step:</b> ${esc(sg.next_bridge)}</div></div>` : ""}
-            </div>
-          </article>`;
+      </header>
+      <div class="ph-lanes${isSingle ? " single" : ""}">
+        ${shownPillars.map(p => {
+          const items = itemsOf(sg, p.id);
+          return `<section class="ph-lane" style="--pc:${p.color}" aria-label="${esc(p.name)}">
+            <h4 class="ph-lane-h"><strong><i></i>${esc(p.name)}</strong>${p.short ? `<small>${esc(p.short)}</small>` : ""}<em>${items.length}</em></h4>
+            <div class="ph-list">${items.length ? items.map(renderItem).join("") : `<div class="ph-empty">No ${esc(unitMany)} in this lens for this stage.</div>`}</div>
+          </section>`;
         }).join("")}
       </div>
+    </article>`;
+  };
+
+  const bridgeHTML = (sg, idx) => idx === stages.length - 1 ? ""
+    : sg.next_bridge ? `<div class="ph-bridge" style="--c:var(--${stageDom(sg)})"><span class="ph-bridge-line" aria-hidden="true"></span><p><b>Next</b><span>${esc(sg.next_bridge)}</span></p></div>`
+    : `<div class="ph-gap"></div>`;
+
+  // Sticky offset = the site header's height
+  const syncTop = () => {
+    const hdr = document.querySelector(".hdr");
+    container.style.setProperty("--ph-top", (hdr && getComputedStyle(hdr).position === "sticky" ? hdr.offsetHeight : 0) + "px");
+  };
+
+  // Highlight the stage being read in the sticky navigator
+  const spy = () => {
+    const wrap = container.querySelector(".ph");
+    if (!wrap || !wrap.offsetParent) return;
+    const navEl = wrap.querySelector(".ph-nav");
+    const line = navEl.getBoundingClientRect().bottom + 24;
+    const els = [...wrap.querySelectorAll("[data-ph-stage]")];
+    let cur = 0;
+    els.forEach((el, i) => { if (el.getBoundingClientRect().top <= line) cur = i; });
+    const steps = wrap.querySelectorAll(".ph-step");
+    steps.forEach((b, i) => { const on = i === cur; b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    const st = steps[cur], bar = wrap.querySelector(".ph-steps");
+    if (st && bar && bar.scrollWidth > bar.clientWidth) {
+      const l = st.offsetLeft - bar.offsetLeft, r = l + st.offsetWidth;
+      if (l < bar.scrollLeft || r > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = l - 12;
+    }
+  };
+  if (container._phScroll) window.removeEventListener("scroll", container._phScroll);
+  let spyQueued = false;
+  container._phScroll = () => { if (spyQueued) return; spyQueued = true; requestAnimationFrame(() => { spyQueued = false; spy(); }); };
+  window.addEventListener("scroll", container._phScroll, {passive: true});
+
+  const jumpTo = idx => {
+    syncTop();
+    const el = container.querySelector(`[data-ph-stage="${idx}"]`);
+    if (el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+  };
+
+  // Which stage is in view, so a lens switch from the sticky bar keeps the reader in place
+  const currentStage = () => {
+    const on = container.querySelector(".ph-step.on");
+    return on ? +on.dataset.phJump : 0;
+  };
+
+  function setLens(l, keepStage) {
+    const navEl = container.querySelector(".ph-nav");
+    const stuck = keepStage && navEl && navEl.getBoundingClientRect().top <= parseFloat(getComputedStyle(container).getPropertyValue("--ph-top")) + 1;
+    const stage = stuck ? currentStage() : null;
+    activeLens = l;
+    draw();
+    if (stage != null) { const el = container.querySelector(`[data-ph-stage="${stage}"]`); if (el) el.scrollIntoView({block: "start"}); }
+  }
+
+  function draw() {
+    syncTop();
+    container.innerHTML = `<div class="ph">
+      ${heroHTML()}
+      ${lensesHTML()}
+      ${navHTML()}
+      <div class="ph-stages">${stages.map((sg, idx) => stageHTML(sg, idx) + bridgeHTML(sg, idx)).join("")}</div>
     </div>`;
 
-    container.querySelectorAll("[data-bplens]").forEach(b => b.onclick = () => { activeLens = b.dataset.bplens; draw(); });
-    container.querySelectorAll("[data-bplens-tog]").forEach(b => b.onclick = () => {
-      const pid = b.dataset.bplensTog;
-      activeLens = activeLens === pid ? "all" : pid;
-      draw();
-    });
+    const activate = (el, fn) => {
+      el.onclick = e => { if (e.target.closest(".ph-act")) return; fn(); };
+      if (el.getAttribute("role") === "button") el.onkeydown = e => { if ((e.key === "Enter" || e.key === " ") && e.target === el) { e.preventDefault(); fn(); } };
+    };
+    container.querySelectorAll("[data-bplens]").forEach(b => activate(b, () => setLens(b.dataset.bplens, !!b.closest(".ph-nav"))));
+    container.querySelectorAll("[data-bplens-tog]").forEach(b => activate(b, () => setLens(activeLens === b.dataset.bplensTog ? "all" : b.dataset.bplensTog)));
+    container.querySelectorAll("[data-ph-jump]").forEach(b => b.onclick = () => jumpTo(+b.dataset.phJump));
     if (opts.onTracePillar) {
       container.querySelectorAll("[data-bptrace-pillar]").forEach(b => b.onclick = () => {
         const p = pillars.find(x => x.id === b.dataset.bptracePillar);
@@ -3395,20 +3456,17 @@ function renderTriadPhilosophy(container, phil, opts = {}) {
     if (opts.onTraceStage) {
       container.querySelectorAll("[data-bptrace-stage]").forEach(b => b.onclick = () => {
         const idx = +b.dataset.bptraceStage, sg = stages[idx];
-        if (!sg) return;
-        const domKey = DOM[sg.dom] ? sg.dom : "x";
-        opts.onTraceStage(sg, stageIdsOf(sg), idx, color(domKey) || "#2a78d6");
+        if (sg) opts.onTraceStage(sg, stageIdsOf(sg), idx, color(stageDom(sg)) || "#2a78d6");
       });
     }
     if (opts.onSecondaryTraceStage) {
       container.querySelectorAll("[data-bptrace2-stage]").forEach(b => b.onclick = () => {
         const idx = +b.dataset.bptrace2Stage, sg = stages[idx];
-        if (!sg) return;
-        const domKey = DOM[sg.dom] ? sg.dom : "x";
-        opts.onSecondaryTraceStage(sg, stageIdsOf(sg), idx, color(domKey) || "#2a78d6");
+        if (sg) opts.onSecondaryTraceStage(sg, stageIdsOf(sg), idx, color(stageDom(sg)) || "#2a78d6");
       });
     }
     container.querySelectorAll("[data-triad-nav]").forEach(b => b.onclick = () => nav(b.dataset.triadNav, b.dataset.triadId));
+    spy();
   }
 
   container._setLens = l => {
