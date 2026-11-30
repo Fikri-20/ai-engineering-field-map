@@ -4,11 +4,11 @@
 >
 > *Beneficial knowledge (**ʿIlm Yuntafaʿu Bihi**), dedicated to my mother **Amal Abdelrazek (أمل عبدالرازق)** — may Allah have mercy on her, forgive her, and grant her Paradise.*
 
-[![Version](https://img.shields.io/badge/version-v4.4.0-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
+[![Version](https://img.shields.io/badge/version-v4.5.0-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
 [![Live Atlas](https://img.shields.io/badge/live_atlas-GitHub_Pages-1baf7a)](https://fikri-20.github.io/ai-engineering-field-map/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-5b6472)](LICENSE)
 
-An interactive, self-contained **atlas** and field map of modern AI & AI engineering — mapping **131 topics** anchored in canonical textbooks and landmark papers, **717 papers** across **16 lineages**, **61 pioneers** (with portraits, verified social links & clickable research papers), and **447 curated resources** (**159 courses**, **135 books & tutorials** with **74 real covers**, and **153 guides & feeds**) in one searchable, offline-ready page.
+An interactive, self-contained **atlas** and field map of modern AI & AI engineering — mapping **131 topics** anchored in canonical textbooks and landmark papers, **717 papers** across **16 lineages**, **61 pioneers** (with portraits, verified social links & clickable research papers), and **655 curated resources** (**367 courses**, **135 books & tutorials** with **74 real covers**, and **153 guides & feeds**) in one searchable, offline-ready page.
 
 **[Open the Live Interactive Atlas](https://fikri-20.github.io/ai-engineering-field-map/)** · **[Read as Markdown (`RESOURCE-MAP.md`)](RESOURCE-MAP.md)** · **[Releases & Changelog](CHANGELOG.md)**
 
@@ -38,7 +38,7 @@ Cross-cutting: Evaluation · Safety & Security · Governance & Privacy · Operat
 | **Graph** | Interactive pan-and-zoom prerequisite dependency graph across all 131 topics with live minimap, floating dock, and **Intuition · Rigor · Applications** lens highlighting. |
 | **Papers** | **717 papers** on a zoomable interactive timeline with **16 lineages**, dynamic interval-aware **Top AI Labs**, **Top Universities**, **Region** (`US`, `China`, `Europe & UK`, `Canada`, `Asia-Pacific`) and **Triad Lens** filters, 5 **`Color by`** modes (`Domain`, `Triad`, `Labs vs. Uni`, `Company`, `US vs. China`), **Philosophy & Lenses** (7-stage Triad canon), reading list, and learning flow. |
 | **Pioneers** | **61 pioneering researchers, authors, and engineers** across **Category Grid** (with verified portraits, social/academic links, Triad lens filters & clickable papers) and **Philosophy & Lenses** (7-stage **Intuition · Rigor · Applications** lineage). |
-| **Courses** | **159 courses** across **28 universities**, **DeepLearning.AI & Coursera**, **Hugging Face Learn**, **Kaggle Learn & Google Intensives**, **Famous YouTube Courses**, **Lab Academies**, **Cohorts (Maven, AI Hero, fast.ai, FSDL)**, and **Udemy** — with **filter-scoped topic previews inside every card**, university heatmap, **Philosophy & Lenses** (7-stage Triad curriculum), and **Learning flow**. |
+| **Courses** | **367 courses** across **36 universities** (North America, Europe & UK, Asia), **DeepLearning.AI & Coursera**, **Hugging Face Learn**, **Kaggle Learn & Google Intensives**, **Famous YouTube Courses**, **Lab Academies**, **Cohorts (Maven, AI Hero, fast.ai, FSDL)**, and **Udemy** — with **Schools & Focus** comparison profiles, per-course syllabus outlines, **filter-scoped topic previews inside every card**, university heatmap, **Philosophy & Lenses** (7-stage Triad curriculum), and **Learning flow**. |
 | **Books & Tutorials** | **135 books, playbooks, guides, repo tutorials, and paper walkthroughs** (**82 free online**, **74 real book cover photos**) across 4 views: **Shelves & Paths** (with Triad lens filters & filter-scoped topic badges), **Philosophy & Lenses** (7-stage **Intuition · Rigor · Applications** triad), an upgraded **Dependency Canvas** (200 prerequisites, live minimap, floating dock & lens presets), and **Learning flow**. |
 | **Guides & Feeds** | **153 videos, visual explainers, open courses, essays, blogs, Ladder toolkits, and trackers** across **Catalogue** (with filter-scoped topic previews & Triad lens filters), **Philosophy & Lenses** (7-stage Triad view), and **Learning flow**. |
 | **Coverage** | Source × topic coverage matrix with **Intuition · Rigor · Applications** lens filtering to compare resources side by side. |
@@ -110,7 +110,7 @@ All content is authored in Python modules under `src/` and compiled into `index.
 ## Versioning & Releases
 
 This project stays on the `v4.x` [Semantic Versioning](https://semver.org/) line (`v4.1.0`, `v4.2.0`, `v4.3.0` for feature releases; `v4.1.1`, `v4.1.2` for bug fixes):
-- Current version lives in [`VERSION`](VERSION) (`v4.2.3`) and is embedded automatically into `index.html` and `RESOURCE-MAP.md` on build.
+- Current version lives in [`VERSION`](VERSION) (`v4.5.0`) and is embedded automatically into `index.html` and `RESOURCE-MAP.md` on build.
 - Full version history is tracked in [`CHANGELOG.md`](CHANGELOG.md) and published on [GitHub Releases](https://github.com/Fikri-20/ai-engineering-field-map/releases).
 - Looking for the earlier `v1.0.0` edition that included the opinionated Skills, Industry, Products, and Route tabs? It remains archived under the [`v1.0.0` release tag](https://github.com/Fikri-20/ai-engineering-field-map/releases/tag/v1.0.0).
 
@@ -142,6 +142,7 @@ ai-engineering-field-map/
     ├── lib_papers.py       # Extended papers catalogue
     ├── lib_paper_orgs.py   # OpenAlex + arXiv verified lab, university & region affiliations (677/717 papers)
     ├── lib_courses.py      # University & platform courses
+    ├── lib_uni_catalog.py  # Extended 36-university AI/ML course catalogue, syllabi & school focus profiles
     ├── lib_books.py        # Books, playbooks, guides & tutorials
     ├── lib_book_deps.py    # Curated 200-edge book prerequisite DAG for Dependency Canvas
     ├── lib_book_philosophy.py # 7-stage Philosophy & Lenses (Intuition · Rigor · Applications) triad

@@ -6,6 +6,21 @@ This project uses `v4.x` [Semantic Versioning](https://semver.org/) (staying on 
 - **MINOR** (`4.Y.0` — e.g. `v4.1.0`, `v4.2.0`, `v4.3.0`) — new views, interactive canvas/UI features, topics, lineages, or batches of books/papers/resources
 - **PATCH** (`4.y.Z` — e.g. `v4.1.1`, `v4.1.2`) — bug fixes, link fixes, metadata updates, UI/CSS fixes, and wording improvements
 
+## [4.5.0] - 2026-11-30
+
+### Added
+- **Global University AI/ML Catalogue Expansion (`src/lib_uni_catalog.py`, `src/lib_courses.py`, `src/build_map.py`):**
+  - Expanded Courses from `159` to **367 courses** (**+208 verified university courses**, **294 university courses** total) across **36 universities** spanning North America, Europe & UK, and Asia:
+    - **North America:** Stanford (55), MIT (24), CMU (21), Berkeley (17), Harvard (13), Princeton (12), UW (9), Cornell (8), Toronto (8), Columbia (6), UIUC (6), NYU (6), Michigan (6), UT Austin (6), Caltech (6), Georgia Tech (5), plus UMass, JHU, Penn, Waterloo, and Mila.
+    - **Europe & UK:** Cambridge (10), ETH Zurich (9), University of Edinburgh (9), EPFL (8), TU Munich (8), Oxford (7), UCL × DeepMind (6), Imperial College London (6), Tübingen (4), Geneva, and UvA.
+    - **Asia:** NUS (4), NTU (3), Tsinghua University (3), and KAIST (2).
+  - Verified live HTTP status across all 241 new course and catalog URLs (`236` direct `200 OK`, `5` live Princeton/Harvard pages behind bot-403, `0` 404/broken links).
+- **Schools & Focus View (`src/template.html`, `src/build_map.py`, `src/lib_uni_catalog.py`):**
+  - Added a dedicated **Schools & Focus** sub-tab inside **Courses** comparing all **36 universities** side by side with domain-coverage distribution bars (`ML · DL · LM · LLM · Ladder · Apps · Cross-cuts · Frontier`), written focus statements, key strengths, most-taught topics, suggested course order (`path`), and clickable syllabus cards.
+  - Added a **"What each school focuses on"** summary table and **"What it teaches"** column to [RESOURCE-MAP.md](RESOURCE-MAP.md).
+- **Per-Course Syllabus Outlines (`units`):**
+  - Populated ordered syllabus blocks (`units`) across **100% of university courses (294 / 294)** and surfaced them directly inside Course cards, Course detail drawers (with a one-click jump to the school's profile), and `RESOURCE-MAP.md`.
+
 ## [4.4.0] - 2026-11-30
 
 ### Added

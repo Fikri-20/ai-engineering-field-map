@@ -46,6 +46,7 @@ import lib_book_deps  # noqa: E402
 import lib_book_philosophy  # noqa: E402
 import lib_triad  # noqa: E402
 import lib_paper_orgs  # noqa: E402
+import lib_uni_catalog  # noqa: E402
 
 # ---- v3 Atlas: authoritative domain bases + expanded ML/DL/LM foundations -----
 for _d in m.DOMAINS:
@@ -90,11 +91,16 @@ m.TOPICS[:] = _rest[:_first] + _app + _rest[_first:]
 lib_papers.V4_PAPERS += lib_foundations.FOUNDATION_PAPERS + lib_apps.PAPERS + lib_apps_v7.PAPERS
 lib_guides.GUIDES += lib_apps.GUIDES + lib_apps_v7.GUIDES
 lib_books.BOOKS += lib_apps.BOOKS
-lib_courses.COURSES += lib_apps.COURSES
+lib_courses.COURSES += lib_apps.COURSES + lib_uni_catalog.COURSES
+_course_by_id = {c["id"]: c for c in lib_courses.COURSES}
+_unit_errors = [f"UNITS for unknown course: {cid}" for cid in lib_uni_catalog.UNITS if cid not in _course_by_id]
+for _cid, _units in lib_uni_catalog.UNITS.items():
+    if _cid in _course_by_id and not _course_by_id[_cid].get("units"):
+        _course_by_id[_cid]["units"] = list(_units)
 
 topics = m.TOPICS
 by_id = {}
-errors = []
+errors = list(_unit_errors)
 for _t in topics:
     if _t["id"] in by_id:
         errors.append(f"duplicate topic id: {_t['id']}")
@@ -177,7 +183,9 @@ for g in lib_guides.GUIDES:
     sources.append(dict(g, free=True))
 
 n_at = Counter(c["unikey"] for c in lib_courses.COURSES if c.get("kind", "university") == "university")
-own = [u for u in lib_courses.UNIS if n_at[u] >= 3]  # a university with three or more courses gets its own section
+_REG_ORDER = {rid: i for i, (rid, _) in enumerate(lib_courses.REGIONS)}
+# a university with three or more courses gets its own section: by region, then most courses first
+own = sorted([u for u in lib_courses.UNIS if n_at[u] >= 3], key=lambda u: (_REG_ORDER[lib_courses.UNIS[u][2]], -n_at[u], list(lib_courses.UNIS).index(u)))
 course_groups = (
     [dict(id=u, name=lib_courses.UNIS[u][0], desc="", kind="university") for u in own]
     + [dict(id="r-" + rid, name=rname, desc="", kind="university") for rid, rname in lib_courses.REGIONS]
@@ -237,6 +245,30 @@ for s in sources:
             errors.append(f"{s['id']}: covers unknown topic {cov[0]}")
         elif not any(r[0] == s["id"] for r in by_id[cov[0]]["res"]):
             by_id[cov[0]]["res"].append((s["id"],) + tuple(cov[1:]))
+
+# ---- school profiles: what each university focuses on --------------------------
+def _norm_code(x):
+    return re.sub(r"[^a-z0-9]", "", str(x).lower())
+
+
+errors += [f"profile for unknown university: {u}" for u in lib_uni_catalog.PROFILES if u not in lib_courses.UNIS]
+uni_profiles = []
+for u, (uname, ushort, region) in lib_courses.UNIS.items():
+    if not n_at[u]:
+        continue
+    prof = lib_uni_catalog.PROFILES.get(u, {})
+    mine = [c for c in lib_courses.COURSES if c.get("kind", "university") == "university" and c["unikey"] == u]
+    path = []
+    for code in prof.get("path", []):
+        hit = next((c for c in mine if _norm_code(code) in (_norm_code(c["code"]), _norm_code(c["id"]), _norm_code(c["title"]))), None)
+        if hit is None:
+            hit = next((c for c in mine if _norm_code(code) and _norm_code(code) in _norm_code(c["code"])), None)
+        if hit is None:
+            errors.append(f"profile {u}: path course not found: {code}")
+        else:
+            path.append([code, hit["id"]])
+    uni_profiles.append(dict(id=u, name=uname, short=ushort, region=region, focus=prof.get("focus", ""),
+                             strengths=list(prof.get("strengths", [])), catalog=prof.get("catalog", ""), path=path))
 
 # ---- checks: every reference must resolve ------------------------------------
 for t in topics:
@@ -548,6 +580,7 @@ data = dict(
     weekdirs={int(d.name[1:3]): d.name for d in (ROOT / "curriculum").glob("w[0-9][0-9]-*") if d.is_dir()} if (ROOT / "curriculum").is_dir() else {},
     chdirs={d.name[:2]: d.name for d in (ROOT / "archive" / "challenges").glob("[0-9][0-9]-*") if d.is_dir()} if (ROOT / "archive" / "challenges").is_dir() else {},
     course_providers=[list(x) for x in lib_courses.PROVIDERS],
+    uni_profiles=uni_profiles,
 )
 
 template = (HERE / "template.html").read_text()
@@ -787,15 +820,34 @@ w("")
 w(f"{len(of_type('course'))} courses across {n_uni} universities and leading AI platforms. ★ = start here · 🆕 = new or newly public in 2025–26 · ▶ = lecture videos are public "
   "(sometimes from an earlier term than the one listed).")
 w("")
+w("### What each school focuses on")
+w("")
+w("Share of each school's topic coverage by part of the map (ML · DL · LM · LLM · Ladder · Apps · Cross-cuts · Frontier), "
+  "with what it is known for. Schools are listed by number of courses.")
+w("")
+w("| School | Courses | Known for | Focus | Where its courses sit |")
+w("| --- | --- | --- | --- | --- |")
+_dshort = {d["id"]: d["short"] for d in m.DOMAINS}
+for _p in sorted(uni_profiles, key=lambda p: (-n_at[p["id"]], p["name"])):
+    _n = Counter()
+    for _c in of_type("course"):
+        if _c.get("kind", "university") == "university" and _c["unikey"] == _p["id"]:
+            _n.update(t["dom"] for t in covered[_c["id"]])
+    _tot = sum(_n.values()) or 1
+    _mix = " · ".join(f"{_dshort[d]} {round(100 * _n[d] / _tot)}%" for d in sorted(DOM_ORDER, key=lambda d: -_n[d]) if _n[d] / _tot >= 0.05)
+    _cat = f" ([course list]({_p['catalog']}))" if _p["catalog"] else ""
+    w(f"| {cell(_p['name'])}{_cat} | {n_at[_p['id']]} | {cell(', '.join(_p['strengths']))} | {cell(_p['focus'])} | {cell(_mix)} |")
+w("")
 for g in next(t for t in types if t["id"] == "course")["groups"]:
     rows = [s for s in of_type("course") if s["grp"] == g["id"]]
     w(f"### {g['name']}")
     w("")
-    w("| Course | Taught by · term | Level | Covers | Where to stop |")
-    w("| --- | --- | --- | --- | --- |")
+    w("| Course | Taught by · term | Level | What it teaches | Covers | Where to stop |")
+    w("| --- | --- | --- | --- | --- | --- |")
     for s in rows:
         who = " · ".join(x for x in (s["by"], s["when"]) if x)
-        w(f"| {marks(s)}[{cell(s['full'])}]({s['url']}){' ▶' if s['video'] else ''} | {cell(who)} | {LEVELS[s['level']]} | {cell(covers_of(s))} | {cell(s['stop'])} |")
+        units = " → ".join(s.get("units") or []) or s["what"]
+        w(f"| {marks(s)}[{cell(s['full'])}]({s['url']}){' ▶' if s['video'] else ''} | {cell(who)} | {LEVELS[s['level']]} | {cell(units)} | {cell(covers_of(s))} | {cell(s['stop'])} |")
     w("")
 
 _fmt_label = {x[0]: x[1] for x in lib_books.FORMATS}
