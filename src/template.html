@@ -1436,6 +1436,28 @@ img.pio-av{border-radius:inherit}
 .ch-triad-links button:hover{border-color:var(--ink);background:var(--panel)}
 @media (max-width:820px){.ch-triad-grid{grid-template-columns:1fr}}
 
+/* Filter-scoped matching topics inside Course / Guide / Book cards */
+.ctopics{margin:8px 0 4px;padding:7px 9px;border-radius:var(--r-sm);background:color-mix(in srgb,var(--sc,var(--c)) 6%,var(--bg));border:1px solid color-mix(in srgb,var(--sc,var(--c)) 24%,var(--line));border-left:3px solid var(--sc,var(--c));display:flex;flex-direction:column;gap:5px}
+.ctopics-h{display:flex;align-items:center;justify-content:space-between;gap:6px;font:700 10.5px/1.1 var(--font-ui);text-transform:uppercase;letter-spacing:.04em;color:var(--ink2)}
+.ctopics-h b{color:var(--ink);display:inline-flex;align-items:center;gap:5px}
+.ctopics-h b i{width:7px;height:7px;border-radius:2px;background:var(--sc,var(--c))}
+.ctopics-list{display:flex;flex-wrap:wrap;gap:4px}
+.ctopic{display:inline-flex;align-items:baseline;gap:4px;max-width:100%;padding:2.5px 7px;border-radius:5px;background:var(--panel);border:1px solid color-mix(in srgb,var(--tc,var(--c)) 32%,var(--line2));font:500 11px/1.25 var(--font-ui);color:var(--ink);cursor:pointer;transition:border-color .14s,background .14s}
+.ctopic:hover{border-color:var(--tc,var(--c));background:color-mix(in srgb,var(--tc,var(--c)) 10%,var(--panel))}
+.ctopic small{font:400 10px/1.1 var(--font-ui);color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:140px}
+.bscope{font:700 9.5px/1 var(--mono);color:var(--ink);background:color-mix(in srgb,var(--sc,var(--c)) 18%,var(--panel));border:1px solid color-mix(in srgb,var(--sc,var(--c)) 45%,transparent);border-radius:4px;padding:2px 5px;margin-top:3px;display:inline-block}
+.src-scope-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:7px 10px;margin:8px 0;border-radius:var(--r-sm);background:color-mix(in srgb,var(--sc,var(--ink)) 10%,var(--bg));border:1px solid color-mix(in srgb,var(--sc,var(--ink)) 34%,var(--line));font-size:12px;color:var(--ink2)}
+.src-scope-bar b{color:var(--ink)}
+
+/* Engineering Ladder — Building Software with AI Workbench sub-strip */
+.ladder-wb{margin-top:10px;padding-top:10px;border-top:1px dashed color-mix(in srgb,var(--ladder) 38%,var(--line2))}
+.ladder-wb-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.ladder-wb-h .wtag{font:700 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--panel);background:var(--ladder);padding:3px 7px;border-radius:4px}
+.ladder-wb-h b{font:650 13px/1.2 var(--serif);color:var(--ink)}
+.ladder-wb-h span{font-size:12px;color:var(--ink3)}
+.ladder-wb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:860px){.ladder-wb-grid{grid-template-columns:1fr}}
+
 /* ===== Mobbin-Inspired Spatial Canvas UI (Book Canvas + Topic Graph) ===== */
 .c-hint-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-2px 0 8px;padding:5px 11px;border-radius:var(--r-sm);background:color-mix(in srgb,var(--ink) 3%,var(--panel));border:1px solid var(--line);font-size:12px;color:var(--ink2)}
 .c-hint-bar .c-hint-short{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -1818,7 +1840,7 @@ const SRC_TOPICS = {}, COV = {};
 D.sources.forEach(s => { SRC_TOPICS[s.id] = []; COV[s.id] = Object.fromEntries(DOMS.map(d => [d, 0])); });
 D.topics.forEach(t => t.res.forEach(r => { if (!SRC_TOPICS[r[0]].some(x => x.t === t)) { SRC_TOPICS[r[0]].push({t, r}); COV[r[0]][t.dom]++; } }));
 const ofType = ty => D.sources.filter(s => s.type === ty);
-const strip = sid => `<span class="strip" title="${esc(DOMS.filter(d => COV[sid][d]).map(d => DOM[d].name + " " + COV[sid][d]).join(" · ") || "not placed")}">${DOMS.map(d => `<i class="${COV[sid][d] ? "on" : ""}" style="--c:var(--${d})"></i>`).join("")}</span>`;
+const strip = (sid, onlyDom = null) => `<span class="strip" title="${esc(DOMS.filter(d => (!onlyDom || d === onlyDom) && COV[sid][d]).map(d => DOM[d].name + " " + COV[sid][d]).join(" · ") || "not placed")}">${DOMS.map(d => `<i class="${COV[sid][d] && (!onlyDom || d === onlyDom) ? "on" : ""}" style="--c:var(--${d})${onlyDom && d !== onlyDom ? ";opacity:.16" : ""}"></i>`).join("")}</span>`;
 const lv = n => n ? `<span class="lv" title="${LEVEL[n]}">${[1, 2, 3].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span>` : "";
 const stripKey = () => `<div class="stripkey"><b style="font-weight:600">Where it sits:</b>${DOMS.map(d => `<span><i style="--c:var(--${d})"></i>${esc(DOM[d].short)}</span>`).join("")}<span>${lv(1)} intro ${lv(2)} intermediate ${lv(3)} advanced</span></div>`;
 
@@ -1865,6 +1887,7 @@ const bookCovers = ofType("book").filter(s => s.cover).length;
 ].map(([v, n, ic, s, sm]) => `<button class="stat" data-v="${v}"><b>${n}</b><span>${ico(ic)}${s}</span><small>${sm}</small></button>`).join("");
 const built = {};
 function showView(v, keepHash) {
+  activeSrcScope = null;
   if (!VIEWS.some(x => x[0] === v)) v = "home";
   $$(".tab").forEach(x => x.classList.toggle("on", x.dataset.v === v));
   $$(".view").forEach(x => x.classList.toggle("on", x.id === "v-" + v));
@@ -1966,13 +1989,22 @@ const lad = DOM.ladder, ladBox = el("div", {class: "ladder", style: "--c:var(--l
 ladBox.appendChild(el("div", {class: "dh"}, `<span class="tag">LADDER</span><span class="nm">${esc(lad.name)}</span><span class="q">${esc(lad.q)}</span><span class="gv">${esc(lad.gives)}</span>`));
 { const bs = domBaseEl(lad); if (bs) { bs.style.marginBottom = "6px"; ladBox.appendChild(bs); } }
 const rungs = el("div", {class: "rungs"});
-D.topics.filter(t => t.dom === "ladder").sort((a, b) => a.rung - b.rung).forEach((t, i) => {
+D.topics.filter(t => t.dom === "ladder" && t.rung).sort((a, b) => a.rung - b.rung).forEach((t, i) => {
   const c = el("div", {class: "rungcell", style: `padding-bottom:${i * 18}px`});
   if (i) c.appendChild(el("span", {class: "ar"}, "→"));
   c.appendChild(tile(t));
   rungs.appendChild(c);
 });
 ladBox.appendChild(rungs);
+const wbTopics = D.topics.filter(t => t.dom === "ladder" && !t.rung);
+if (wbTopics.length) {
+  const wb = el("div", {class: "ladder-wb"});
+  wb.appendChild(el("div", {class: "ladder-wb-h"}, `<span class="wtag">BUILD WITH AI</span><b>Building Software with AI &amp; LLMs · The Practitioner's Workbench</b><span>How engineers ship real software with agents: specs &amp; skills (Matt Pocock / Superpowers), type-safe Code Mode stacks (TanStack AI), and parallel worktree ADEs (Orca).</span>`));
+  const wg = el("div", {class: "ladder-wb-grid"});
+  wbTopics.forEach(t => wg.appendChild(tile(t)));
+  wb.appendChild(wg);
+  ladBox.appendChild(wb);
+}
 { const ps = domPioEl("ladder"); if (ps) { ps.style.marginTop = "7px"; ladBox.appendChild(ps); } }
 appBox.appendChild(ladBox);
 const appGroupById = Object.fromEntries(app.groups.map(g => [g[0], g]));
@@ -2640,14 +2672,21 @@ BDEPS.forEach(([a, b, w]) => {
   (BPRE[b] = BPRE[b] || []).push([a, w]);
   (BPOST[a] = BPOST[a] || []).push([b, w]);
 });
-function renderSource(id) {
+let activeSrcScope = null;
+function renderSource(id, scopeOverride = undefined) {
   const s = S[id], ty = TYPE[s.type], cov = SRC_TOPICS[id];
+  const scope = scopeOverride === undefined ? activeSrcScope : scopeOverride;
+  const scopedDom = scope && scope.dom ? scope.dom : null;
+  const scopedTriad = scope && scope.triad && scope.triad !== "all" ? scope.triad : null;
   const facts = [];
-  if (s.type === "course") { facts.push(["University", s.uni]); if (s.by) facts.push(["Taught by", s.by]); if (s.when) facts.push(["Latest offering", s.when]); facts.push(["Lecture videos", s.video ? "Public" : "Not public: notes, slides or assignments only"]); }
+  if (s.type === "course") { facts.push(["University / Platform", s.uni]); if (s.by) facts.push(["Taught by", s.by]); if (s.when) facts.push(["Latest offering", s.when]); facts.push(["Lecture videos", s.video ? "Public" : "Not public: notes, slides or assignments only"]); }
   else if (s.type === "book") { facts.push(["Format", FMT[s.fmt] || "Book"]); if (s.by) facts.push(["Authors", s.by]); if (s.when) facts.push(["Edition / updated", s.when]); facts.push(["Access", s.free ? "Free, legally, at the link below" : "Paid"]); }
   else { if (s.by) facts.push(["By", s.by]); if (s.when) facts.push(["When", s.when]); }
   if (s.level) facts.push(["Level", LEVEL[s.level]]);
-  const byDom = DOMS.map(d => [d, cov.filter(x => x.t.dom === d)]).filter(x => x[1].length);
+  const filteredCov = cov.filter(x => (!scopedDom || x.t.dom === scopedDom) && (!scopedTriad || x.t.triad === scopedTriad));
+  const useScoped = (scopedDom || scopedTriad) && filteredCov.length > 0 && filteredCov.length < cov.length;
+  const shownCov = useScoped ? filteredCov : cov;
+  const byDom = DOMS.map(d => [d, shownCov.filter(x => x.t.dom === d)]).filter(x => x[1].length);
   const typeLabel = s.type === "book" ? (FMT[s.fmt] || "Book") : ty.one;
   const stopHead = s.type !== "book" ? "Where to stop." : s.fmt === "repo" ? "How to work through it." : s.fmt === "paper" ? "How to read it." : "What to read.";
   const pills = `<span class="pill">${ico(ty.icon)}${esc(typeLabel)}</span><span class="pill dot" style="--c:var(--${s.dom})">${esc(grpName(s))}</span>${triadPillHTML(s.triad)}${s.pick ? `<span class="pill">★ start here</span>` : ""}${s.isnew ? `<span class="pill">new 2025–26</span>` : ""}`;
@@ -2657,6 +2696,11 @@ function renderSource(id) {
   const preB = s.type === "book" ? (BPRE[id] || []) : [];
   const postB = s.type === "book" ? (BPOST[id] || []) : [];
   const depRows = list => `<div class="bdep-list">${list.map(([bid, why]) => `<div class="bdep-row"><button style="--c:var(--${S[bid].dom})" data-so="${bid}">${esc(S[bid].title || S[bid].name)}</button><span>${esc(why)}</span></div>`).join("")}</div>`;
+  const scopeCol = scopedDom ? `var(--${scopedDom})` : (scopedTriad && TRIAD_BY_ID[scopedTriad] ? TRIAD_BY_ID[scopedTriad].color : `var(--${s.dom})`);
+  const scopeLabel = [scopedDom && DOM[scopedDom].name, scopedTriad && TRIAD_BY_ID[scopedTriad]?.name + " lens"].filter(Boolean).join(" · ");
+  const scopeBarHTML = useScoped
+    ? `<div class="src-scope-bar" style="--sc:${scopeCol}"><span>Filtered to <b>${esc(scopeLabel)}</b> (${shownCov.length} of ${cov.length} topics)</span><button type="button" class="tlb" id="srcshowall">Show all ${cov.length} topics</button></div>`
+    : "";
   $("#din").innerHTML = `${headHTML}
     <div class="know" style="--c:var(--${s.dom})">${esc(s.what)}</div>
     ${s.stop ? `<div class="nowbox"><b>${stopHead}</b> ${esc(s.stop)}</div>` : ""}
@@ -2664,8 +2708,21 @@ function renderSource(id) {
     <a class="open" href="${esc(s.url)}" target="_blank" rel="noopener">${ico(ty.icon)}Open ↗</a>${s.type === "book" ? `<button class="open ghost" data-bcanvas="${id}">${ico("graph")}Show on Books Canvas</button>` : ""}${cov.length ? `<button class="open ghost" data-lens="${id}">${ico("map")}Show on the map</button>` : ""}
     ${preB.length ? `<h4>Read / build before this · ${preB.length}</h4>${depRows(preB)}` : ""}
     ${postB.length ? `<h4>Unlocks next · ${postB.length}</h4>${depRows(postB)}` : ""}
-    <h4>Where it sits on the map · ${cov.length} topic${cov.length === 1 ? "" : "s"} ${strip(id)}</h4>
+    <h4>Where it sits on the map · ${shownCov.length}${useScoped ? " of " + cov.length : ""} topic${shownCov.length === 1 ? "" : "s"} ${strip(id, useScoped ? scopedDom : null)}</h4>
+    ${scopeBarHTML}
     ${byDom.map(([d, xs]) => `<div style="margin:10px 0 5px"><span class="pill dot" style="--c:var(--${d})">${esc(DOM[d].name)}</span></div><div class="cov">${xs.map(({t, r}) => `<div class="rel"><button style="--c:var(--${d})" data-go="${t.id}">${esc(t.name)}</button></div><div>${r[3] ? `<a class="pt" href="${esc(r[3])}" target="_blank" rel="noopener" style="font-weight:600">${esc(r[1])} ↗</a>` : `<b style="font-weight:600">${esc(r[1])}</b>`} <span class="wy" style="color:var(--ink2);font-size:12.5px">— ${esc(r[2])}</span></div>`).join("")}</div>`).join("") || `<span style="color:var(--ink3)">A general reference: not tied to a single topic.</span>`}`;
+  const sa = $("#srcshowall");
+  if (sa) sa.onclick = () => {
+    renderSource(id, null);
+    const din = $("#din");
+    din.insertAdjacentHTML("afterbegin", `<div class="dtop"><button id="dback" ${hist.length > 1 ? "" : "disabled"} title="Back">← back</button><button id="dclose" title="Close (Esc)">✕</button></div>`);
+    $("#dback").onclick = () => { hist.pop(); const [k, i] = hist[hist.length - 1]; nav(k, i, true); };
+    $("#dclose").onclick = closeDrawer;
+    din.querySelectorAll("[data-go]").forEach(b => b.onclick = () => nav("topic", b.dataset.go));
+    din.querySelectorAll("[data-so]").forEach(b => b.onclick = () => nav("source", b.dataset.so));
+    din.querySelectorAll("[data-bcanvas]").forEach(b => b.onclick = () => showOnBookCanvas(b.dataset.bcanvas));
+    din.querySelectorAll("[data-lens]").forEach(b => b.onclick = () => { showView("map"); setLens(b.dataset.lens); closeDrawer(); window.scrollTo({top: $("#lensTypes").getBoundingClientRect().top + scrollY - 10, behavior: "smooth"}); });
+  };
 }
 function showOnTimeline(k) {
   showView("papers");
@@ -2726,28 +2783,71 @@ const CAT = {
   book: {view: "books", types: ["book"], title: "Books, guides & tutorials", noun: "items"},
   guide: {view: "guides", types: D.types.map(t => t.id).filter(t => !["course", "book"].includes(t)), title: "Guides & feeds", noun: "sources"},
 };
-function card(s) {
-  const n = SRC_TOPICS[s.id].length;
+function scopedTopicsOf(s, ctx) {
+  const all = SRC_TOPICS[s.id] || [];
+  if (!ctx) return {active: false, list: all, total: all.length, label: "", col: `var(--${s.dom})`};
+  const hasDom = !!ctx.dom;
+  const hasTriad = !!(ctx.triad && ctx.triad !== "all");
+  const hasQ = !!(ctx.q && ctx.q.length >= 2);
+  if (!hasDom && !hasTriad && !hasQ) return {active: false, list: all, total: all.length, label: "", col: `var(--${s.dom})`};
+  let list = all;
+  if (hasDom) list = list.filter(({t}) => t.dom === ctx.dom);
+  if (hasTriad) {
+    const byT = list.filter(({t}) => t.triad === ctx.triad);
+    if (byT.length || !hasDom) list = byT;
+  }
+  if (hasQ && !hasDom && !hasTriad) {
+    const ws = ctx.q.split(/\s+/).filter(Boolean);
+    const byQ = list.filter(({t, r}) => ws.every(w => (t.name + " " + r[1] + " " + r[2]).toLowerCase().includes(w)));
+    if (!byQ.length) return {active: false, list: all, total: all.length, label: "", col: `var(--${s.dom})`};
+    list = byQ;
+  }
+  const label = [
+    hasDom && DOM[ctx.dom]?.short,
+    hasTriad && TRIAD_BY_ID[ctx.triad]?.name,
+    !hasDom && !hasTriad && hasQ && `“${ctx.q}”`,
+  ].filter(Boolean).join(" · ");
+  const col = hasDom ? `var(--${ctx.dom})` : (hasTriad && TRIAD_BY_ID[ctx.triad] ? TRIAD_BY_ID[ctx.triad].color : `var(--${s.dom})`);
+  return {active: true, list, total: all.length, label, col, dom: ctx.dom || null};
+}
+function card(s, ctx) {
+  const sc = scopedTopicsOf(s, ctx);
+  const n = sc.total;
   const isTP = s.type === "course" && s.kind === "thirdparty";
   const top = s.type === "course"
     ? `<span>${esc(s.code || s.name)}</span>${(s.sec || isTP) && s.uni ? `<span style="font-weight:500;color:var(--ink3)">${esc(s.uni)}</span>` : ""}`
     : `<span>${esc(grpName(s))}</span>`;
   const by = [s.by, s.when].filter(Boolean).join(" · ");
   const priceBadge = isTP ? (s.free ? '<span class="badge free" title="Free or free to audit">free</span>' : '<span class="badge paid" title="Paid course or subscription">paid</span>') : "";
-  return `<button class="card" data-so="${s.id}" style="--c:var(--${s.dom})">
+  const scopedHTML = sc.active && sc.list.length
+    ? `<div class="ctopics" style="--sc:${sc.col}">
+        <div class="ctopics-h"><b><i></i>${esc(sc.label)} topics only</b><span>${sc.list.length} of ${n}</span></div>
+        <div class="ctopics-list">${sc.list.map(({t, r}) => {
+          const part = (r[1] || "").split("·")[0].trim();
+          return `<span class="ctopic" role="button" tabindex="0" data-card-topic="${t.id}" style="--tc:var(--${t.dom})" title="${esc(t.name + (r[1] ? " — " + r[1] : "") + (r[2] ? ": " + r[2] : ""))}">${esc(t.name)}${part && part.length <= 26 ? `<small>${esc(part)}</small>` : ""}</span>`;
+        }).join("")}</div>
+      </div>`
+    : "";
+  const countTxt = sc.active && sc.list.length
+    ? `${sc.list.length} ${esc(sc.label)} · ${n} total`
+    : `${n} topic${n === 1 ? "" : "s"}`;
+  return `<div class="card" role="button" tabindex="0" data-so="${s.id}" style="--c:${sc.active && sc.dom ? `var(--${sc.dom})` : `var(--${s.dom})`}">
     <div class="cc">${top}${s.pick ? '<span class="star" title="Start here">★</span>' : ""}${priceBadge}${s.isnew ? '<span class="badge" title="New or newly public in 2025–26">new</span>' : ""}</div>
     <div class="ct">${esc(s.title || s.full)}</div>${by ? `<div class="cb">${esc(by)}</div>` : ""}
     <div class="cd">${esc(s.what)}</div>
-    <div class="cf">${strip(s.id)}<span>${n} topic${n === 1 ? "" : "s"}</span>${s.video ? `<span title="Lecture videos are public">${ico("video")}videos</span>` : ""}${lv(s.level)}</div></button>`;
+    ${scopedHTML}
+    <div class="cf">${strip(s.id, sc.active ? sc.dom : null)}<span>${countTxt}</span>${s.video ? `<span title="Lecture videos are public">${ico("video")}videos</span>` : ""}${lv(s.level)}</div></div>`;
 }
-function cover(s) {
+function cover(s, ctx) {
   const fm = s.fmt || "book";
+  const sc = scopedTopicsOf(s, ctx);
   const img = s.cover ? `<img class="bcov" src="${esc(s.cover)}" alt="${esc(s.title || s.full)}" loading="lazy" onerror="this.closest('.book').classList.remove('has-cover');this.remove()">` : "";
-  return `<button class="book${s.cover ? " has-cover" : ""}${s.free ? "" : " nofree"}" data-so="${s.id}" style="--c:var(--${s.dom})" title="${esc((s.title || s.full) + (s.by ? " — " + s.by : "") + " (" + (FMT[fm] || "Book") + ")")}">
+  const scopeTag = sc.active && sc.list.length ? `<div class="bscope" style="--sc:${sc.col}" title="${esc(sc.list.map(x => x.t.name).join(" · "))}">${sc.list.length} ${esc(sc.label)}</div>` : "";
+  return `<button class="book${s.cover ? " has-cover" : ""}${s.free ? "" : " nofree"}" data-so="${s.id}" style="--c:var(--${s.dom})" title="${esc((s.title || s.full) + (s.by ? " — " + s.by : "") + " (" + (FMT[fm] || "Book") + ")" + (sc.active && sc.list.length ? " · " + sc.label + ": " + sc.list.map(x => x.t.name).join(", ") : ""))}">
     ${img}${s.free ? '<span class="free" title="Free online">FREE</span>' : ""}${s.pick ? '<span class="pk" title="Start here">★</span>' : ""}
     <div class="bfmt${fm !== "book" ? " alt" : ""}">${esc(FMT_SHORT[fm] || "Book")}</div>
-    <div class="bt">${esc(s.title || s.full)}</div><div class="ba">${esc(s.by || "")}</div>
-    <div class="bm"><span>${esc(s.year || "")}</span>${lv(s.level)}${strip(s.id)}</div></button>`;
+    <div class="bt">${esc(s.title || s.full)}</div><div class="ba">${esc(s.by || "")}</div>${scopeTag}
+    <div class="bm"><span>${esc(s.year || "")}</span>${lv(s.level)}${strip(s.id, sc.active ? sc.dom : null)}</div></button>`;
 }
 function buildCatalogueFlow(kind, all) {
   const isBook = kind === "book", isCourse = kind === "course";
@@ -2958,15 +3058,32 @@ function catalogue(kind) {
         <div class="books path">${D.buildpath.map(([lab, id], i) => (i ? '<span class="arr">→</span>' : "") + `<div class="step"><span>${esc(lab)}</span>${cover(S[id])}</div>`).join("")}</div></div>` : "") : "";
     }
     // sections
+    const cardCtx = (f.dom || f.triad !== "all" || (f.q && f.q.length >= 2)) ? {dom: f.dom, triad: f.triad, q: f.q} : null;
     let h = "";
     groupsOf().forEach(g => {
       const ss = shown.filter(s => s.grp === g.id && s.type === g.ty);
       if (!ss.length) return;
-      h += isBook ? `<div class="shelf"><h3>${esc(g.name)} <small>${ss.length} ${ss.length === 1 ? "item" : "items"}</small></h3>${g.desc ? `<div class="sd">${esc(g.desc)}</div>` : ""}<div class="books">${ss.map(cover).join("")}</div></div>`
-        : `<div class="sec"><h3>${esc(g.name)} <small>${ss.length} ${isCourse ? "course" : "source"}${ss.length === 1 ? "" : "s"}</small></h3>${g.desc ? `<div class="sd">${esc(g.desc)}</div>` : ""}<div class="cards">${ss.map(card).join("")}</div></div>`;
+      h += isBook ? `<div class="shelf"><h3>${esc(g.name)} <small>${ss.length} ${ss.length === 1 ? "item" : "items"}</small></h3>${g.desc ? `<div class="sd">${esc(g.desc)}</div>` : ""}<div class="books">${ss.map(s => cover(s, cardCtx)).join("")}</div></div>`
+        : `<div class="sec"><h3>${esc(g.name)} <small>${ss.length} ${isCourse ? "course" : "source"}${ss.length === 1 ? "" : "s"}</small></h3>${g.desc ? `<div class="sd">${esc(g.desc)}</div>` : ""}<div class="cards">${ss.map(s => card(s, cardCtx)).join("")}</div></div>`;
     });
     body.innerHTML = h || `<div class="empty">Nothing matches these filters. <button class="tlb" data-clear>clear filters</button></div>`;
-    browseEl.querySelectorAll("[data-so]").forEach(b => b.onclick = () => nav("source", b.dataset.so));
+    browseEl.querySelectorAll("[data-so]").forEach(b => {
+      const openSrc = () => {
+        activeSrcScope = cardCtx && (cardCtx.dom || (cardCtx.triad && cardCtx.triad !== "all")) ? cardCtx : null;
+        nav("source", b.dataset.so);
+      };
+      b.onclick = e => {
+        const tp = e.target.closest("[data-card-topic]");
+        if (tp) { e.stopPropagation(); nav("topic", tp.dataset.cardTopic); return; }
+        openSrc();
+      };
+      b.onkeydown = e => {
+        if ((e.key === "Enter" || e.key === " ") && e.target === b) { e.preventDefault(); openSrc(); }
+      };
+    });
+    browseEl.querySelectorAll("[data-card-topic]").forEach(tp => {
+      tp.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); nav("topic", tp.dataset.cardTopic); } };
+    });
     const cl = body.querySelector("[data-clear]"); if (cl) cl.onclick = clear;
   }
   function clear() { Object.assign(f, {q: "", free: false, paid: false, video: false, isnew: false, pick: false, dom: null, grp: null, fmt: null, prov: "all", triad: "all", stageIds: null}); f.level.clear(); root.querySelector('[data-f="q"]').value = ""; draw(); }
@@ -3069,9 +3186,9 @@ function renderTriadPhilosophy(container, phil, opts = {}) {
     }
     if (kind === "course") {
       const s = obj;
-      const provTag = {"p-coursera": "DL.AI", "p-udemy": "UDEMY", "p-lab": "LAB", "p-cohort": "COHORT"}[s.prov] || "PRO";
+      const provTag = {"p-coursera": "DL.AI", "p-hf": "HF", "p-kaggle": "KAGGLE", "p-youtube": "YT", "p-udemy": "UDEMY", "p-lab": "LAB", "p-cohort": "COHORT"}[s.prov] || "PRO";
       const badge = (s.code && s.code.length <= 9 ? s.code : (s.kind === "thirdparty" ? provTag : "UNI")).toUpperCase();
-      const sub = s.kind === "thirdparty" ? (s.prov === "p-lab" ? "ACAD" : s.prov === "p-cohort" ? "LIVE" : "TRACK") : (s.uni ? s.uni.split(" ")[0].slice(0, 8) : "");
+      const sub = s.kind === "thirdparty" ? ({ "p-lab": "ACAD", "p-cohort": "LIVE", "p-hf": "LEARN", "p-kaggle": "LEARN", "p-youtube": "VIDEO" }[s.prov] || "TRACK") : (s.uni ? s.uni.split(" ")[0].slice(0, 8) : "");
       return `<button type="button" class="bp-card${isSingle ? " lg" : ""}" data-triad-nav="source" data-triad-id="${s.id}" style="--bc:var(--${s.dom})">
         <div class="bp-badge-box" style="--bc:var(--${s.dom})"><b>${esc(badge)}</b><span>${esc(sub)}</span></div>
         <div class="bp-card-body">

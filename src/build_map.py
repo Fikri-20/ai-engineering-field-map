@@ -595,7 +595,7 @@ SECTIONS.append((app["name"], 2, domain_intro(app) + " Two parts: the engineerin
                  "and the application families (what you build).", []))
 lad = dom_by_id["ladder"]
 SECTIONS.append((lad["name"], 3, domain_intro(lad),
-                 sorted(section_for(lambda t: t["dom"] == "ladder"), key=lambda t: t["rung"])))
+                 sorted(section_for(lambda t: t["dom"] == "ladder"), key=lambda t: t.get("rung", 99))))
 for gid, nm, sub in app["groups"]:
     SECTIONS.append((nm, 3, f"*{sub}.*", section_for(lambda t, gid=gid: t["dom"] == "app" and t["group"] == gid)))
 x = dom_by_id["x"]
@@ -675,7 +675,7 @@ w("## The engineering ladder, in one table")
 w("")
 w("| Rung | Named | Engineers | Question | Framing papers |")
 w("| --- | --- | --- | --- | --- |")
-for t in sorted([t for t in topics if t["dom"] == "ladder"], key=lambda t: t["rung"]):
+for t in sorted([t for t in topics if t["dom"] == "ladder" and t.get("rung")], key=lambda t: t["rung"]):
     w(f"| {t['rung']}. **{t['name']}** | {t['era']} | {t['unit']} | {t['q']} | "
       + "; ".join(f"[{papers[k]['t'].split(':')[0]}]({papers[k]['u']})" for k in t["core"]) + " |")
 w("")

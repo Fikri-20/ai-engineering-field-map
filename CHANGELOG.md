@@ -6,6 +6,26 @@ This project uses `v4.x` [Semantic Versioning](https://semver.org/) (staying on 
 - **MINOR** (`4.Y.0` — e.g. `v4.1.0`, `v4.2.0`, `v4.3.0`) — new views, interactive canvas/UI features, topics, lineages, or batches of books/papers/resources
 - **PATCH** (`4.y.Z` — e.g. `v4.1.1`, `v4.1.2`) — bug fixes, link fixes, metadata updates, UI/CSS fixes, and wording improvements
 
+## [4.4.0] - 2026-11-30
+
+### Added
+- **Filter-Scoped Topic Preview Inside Course, Guide & Book Cards (`src/template.html`):**
+  - Filtering Courses, Guides, or Books by domain (`Covers: LLM`, `ML`, `DL`, `LM`, `Ladder`, `Apps`, `Cross-cuts`, `Frontier` — or clicking a University Grid cell/column), Triad `Lens`, or search now displays a dedicated **matching topics only** box right inside each card (e.g., filtering Courses by `LLM` shows *Stanford CME295* with ONLY its 9 LLM topics and exact lecture tags `L2`–`L4`), scopes the coverage strip dot & count (`9 LLM · 17 total`), makes every topic pill clickable, and scopes the opened Source Detail Drawer to the filtered domain with a 1-click `Show all N topics` toggle.
+- **Complete DeepLearning.AI, Hugging Face, Kaggle & YouTube Courses Expansion (`src/lib_courses.py`, `src/lib_triad.py`):**
+  - Expanded Courses from `110` to **159 courses** (+49 new verified free & flagship courses) organized under dedicated platform category pills:
+    - **DeepLearning.AI & Coursera (29):** Added 20 flagship short courses covering *Claude Code*, *MCP*, *Agent Skills*, *A2A*, *LangGraph*, *LangMem*, *crewAI*, *DSPy*, *LiveKit Voice Agents*, *E2B Coding Agents*, *Browser Agents*, *Computer Use*, *Spec-Driven Development (JetBrains)*, *Vibe Coding (Replit)*, *Guardrails*, *Agentic RAG (LlamaIndex)*, *Agent Memory (Oracle)*, *Loop Engineering*, *Post-training (UW/NexusFlow)*, and *Multimodal Llama 3.2*.
+    - **Hugging Face Learn (9):** Full free HF Learn catalog — *LLM Course*, *AI Agents Course*, *MCP Course*, *A Smol Course*, *Deep RL*, *Diffusion Models*, *Audio Course*, *Community Computer Vision*, and *Robotics (LeRobot)*.
+    - **Kaggle Learn & Google Intensives (11):** *5-Day AI Agents Intensive*, *5-Day Gen AI Intensive*, *AI Agents: Vibe Coding Guide*, *Intro & Intermediate ML (XGBoost)*, *Feature Engineering*, *ML Explainability (SHAP)*, *Intro to Deep Learning*, *Computer Vision*, *Time Series*, and *Game AI & RL*.
+    - **Famous YouTube Courses (12):** *Andrej Karpathy (Zero to Hero & Deep Dive into LLMs)*, *3Blue1Brown*, *StatQuest*, *Umar Jamil*, *GPU MODE (CUDA/Triton)*, *Welch Labs*, *Sebastian Raschka*, *Daniel Bourke / freeCodeCamp PyTorch (25h)*, *Aladdin Persson*, *Yannic Kilcher*, and *Aleksa Gordić (The AI Epiphany)*.
+    - **Cohorts & Independent:** Added *Matt Pocock's AI Hero* (`aihero.dev`).
+  - Integrated the top picks directly into the Map topics, Learning Flow roadmap, and **Philosophy & Lenses** Triad.
+- **Elevated Engineering Ladder — "Building Software with AI · The Practitioner's Workbench" (`src/map_data.py`, `src/lib_guides.py`, `src/lib_triad.py`, `src/template.html`):**
+  - Expanded the Engineering Ladder box on the Map from `5` to **8 topics** (`131 topics` total across the Atlas) by adding a dedicated **`BUILD WITH AI`** practitioner workbench row beneath the 5 ascending rungs:
+    1. **Spec-driven dev & agent skills** (`mattpocock/skills` Idea → Ship spine `/grill-with-docs → /to-spec → /implement → /retro`, `obra/superpowers` Socratic specs & Red-Green-Refactor TDD, `CLAUDE.md`/`AGENTS.md`, `SKILL.md`).
+    2. **AI-native dev stacks & Code Mode** (`TanStack AI / @tanstack/ai`, Code Mode TypeScript sandbox isolates, `@tanstack/ai-claude-code`, Vercel AI SDK, E2B/Modal microVMs).
+    3. **Agentic workspaces & parallel worktrees** (**Orca** open-source Agent Development Environment for automated Git worktrees, shared caches, parallel Claude Code/Codex/Gemini orchestration, inline diff feedback & embedded Chromium Design Mode).
+  - Added 4 dedicated verified Ladder playbooks/tool entries in **Guides & Feeds** (`153 guides`): `Matt Pocock · Agent Skills`, `Superpowers (obra/superpowers)`, `TanStack AI (@tanstack/ai)`, and `Orca · Agent Dev Environment`.
+
 ## [4.3.0] - 2026-11-29
 
 ### Added

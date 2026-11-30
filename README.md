@@ -4,11 +4,11 @@
 >
 > *Beneficial knowledge (**ʿIlm Yuntafaʿu Bihi**), dedicated to my mother **Amal Abdelrazek (أمل عبدالرازق)** — may Allah have mercy on her, forgive her, and grant her Paradise.*
 
-[![Version](https://img.shields.io/badge/version-v4.3.0-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
+[![Version](https://img.shields.io/badge/version-v4.4.0-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
 [![Live Atlas](https://img.shields.io/badge/live_atlas-GitHub_Pages-1baf7a)](https://fikri-20.github.io/ai-engineering-field-map/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-5b6472)](LICENSE)
 
-An interactive, self-contained **atlas** and field map of modern AI & AI engineering — mapping **128 topics** anchored in canonical textbooks and landmark papers, **717 papers** across **16 lineages**, **61 pioneers** (with portraits, verified social links & clickable research papers), and **394 curated resources** (with **74 real book covers**) in one searchable, offline-ready page.
+An interactive, self-contained **atlas** and field map of modern AI & AI engineering — mapping **131 topics** anchored in canonical textbooks and landmark papers, **717 papers** across **16 lineages**, **61 pioneers** (with portraits, verified social links & clickable research papers), and **447 curated resources** (**159 courses**, **135 books & tutorials** with **74 real covers**, and **153 guides & feeds**) in one searchable, offline-ready page.
 
 **[Open the Live Interactive Atlas](https://fikri-20.github.io/ai-engineering-field-map/)** · **[Read as Markdown (`RESOURCE-MAP.md`)](RESOURCE-MAP.md)** · **[Releases & Changelog](CHANGELOG.md)**
 
@@ -34,13 +34,13 @@ Cross-cutting: Evaluation · Safety & Security · Governance & Privacy · Operat
 | Tab | What You Get |
 | --- | --- |
 | **History** | Interactive **1948–2026** AI history timeline — yearly through 2023 and segmented **month by month across 2024–2026** — with an interactive **8-domain color legend**, milestone markers, period scrubber/playback, and a **Three-Lens Triad** quick-jump strip into every section. |
-| **The Map** | All **128 topics** arranged in nested domains across **Atlas Grid** (with inline **Intuition · Rigor · Applications** lens highlighting, prerequisite/unlock arrows, **Pioneers** strips, 2026 ribbon, and source lens) and **Philosophy & Lenses** (7-stage Triad view with `Highlight on Map` & `Trace on Graph`). |
-| **Graph** | Interactive pan-and-zoom prerequisite dependency graph across all 128 topics with live minimap, floating dock, and **Intuition · Rigor · Applications** lens highlighting. |
+| **The Map** | All **131 topics** arranged in nested domains across **Atlas Grid** (including the 5-rung **Engineering Ladder** + **Build with AI Practitioner's Workbench** covering Matt Pocock Skills, Superpowers, TanStack AI Code Mode & Orca ADE, inline **Intuition · Rigor · Applications** lens highlighting, prerequisite arrows, **Pioneers** strips, 2026 ribbon, and source lens) and **Philosophy & Lenses** (7-stage Triad view with `Highlight on Map` & `Trace on Graph`). |
+| **Graph** | Interactive pan-and-zoom prerequisite dependency graph across all 131 topics with live minimap, floating dock, and **Intuition · Rigor · Applications** lens highlighting. |
 | **Papers** | **717 papers** on a zoomable interactive timeline with **16 lineages**, dynamic interval-aware **Top AI Labs**, **Top Universities**, **Region** (`US`, `China`, `Europe & UK`, `Canada`, `Asia-Pacific`) and **Triad Lens** filters, 5 **`Color by`** modes (`Domain`, `Triad`, `Labs vs. Uni`, `Company`, `US vs. China`), **Philosophy & Lenses** (7-stage Triad canon), reading list, and learning flow. |
 | **Pioneers** | **61 pioneering researchers, authors, and engineers** across **Category Grid** (with verified portraits, social/academic links, Triad lens filters & clickable papers) and **Philosophy & Lenses** (7-stage **Intuition · Rigor · Applications** lineage). |
-| **Courses** | **110 courses** across **28 universities** and leading AI platforms across **Catalogue & Uni Grid** (with Triad lens filters & university heatmap), **Philosophy & Lenses** (7-stage Triad curriculum), and **Learning flow**. |
-| **Books & Tutorials** | **135 books, playbooks, guides, repo tutorials, and paper walkthroughs** (**82 free online**, **74 real book cover photos**) across 4 views: **Shelves & Paths** (with Triad lens filters), **Philosophy & Lenses** (7-stage **Intuition · Rigor · Applications** triad), an upgraded **Dependency Canvas** (200 prerequisites, live minimap, floating dock & lens presets), and **Learning flow**. |
-| **Guides & Feeds** | **149 videos, visual explainers, open courses, essays, blogs, and trackers** across **Catalogue** (with Triad lens filters), **Philosophy & Lenses** (7-stage Triad view), and **Learning flow**. |
+| **Courses** | **159 courses** across **28 universities**, **DeepLearning.AI & Coursera**, **Hugging Face Learn**, **Kaggle Learn & Google Intensives**, **Famous YouTube Courses**, **Lab Academies**, **Cohorts (Maven, AI Hero, fast.ai, FSDL)**, and **Udemy** — with **filter-scoped topic previews inside every card**, university heatmap, **Philosophy & Lenses** (7-stage Triad curriculum), and **Learning flow**. |
+| **Books & Tutorials** | **135 books, playbooks, guides, repo tutorials, and paper walkthroughs** (**82 free online**, **74 real book cover photos**) across 4 views: **Shelves & Paths** (with Triad lens filters & filter-scoped topic badges), **Philosophy & Lenses** (7-stage **Intuition · Rigor · Applications** triad), an upgraded **Dependency Canvas** (200 prerequisites, live minimap, floating dock & lens presets), and **Learning flow**. |
+| **Guides & Feeds** | **153 videos, visual explainers, open courses, essays, blogs, Ladder toolkits, and trackers** across **Catalogue** (with filter-scoped topic previews & Triad lens filters), **Philosophy & Lenses** (7-stage Triad view), and **Learning flow**. |
 | **Coverage** | Source × topic coverage matrix with **Intuition · Rigor · Applications** lens filtering to compare resources side by side. |
 
 ### Authoritative Taxonomy Bases
