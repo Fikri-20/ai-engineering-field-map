@@ -6,6 +6,22 @@ This project uses `v4.x` [Semantic Versioning](https://semver.org/) (staying on 
 - **MINOR** (`4.Y.0` — e.g. `v4.1.0`, `v4.2.0`, `v4.3.0`) — new views, interactive canvas/UI features, topics, lineages, or batches of books/papers/resources
 - **PATCH** (`4.y.Z` — e.g. `v4.1.1`, `v4.1.2`) — bug fixes, link fixes, metadata updates, UI/CSS fixes, and wording improvements
 
+## [4.5.0] - 2026-12-01
+
+### Added
+- **Build — a fourth lens beside Intuition · Rigor · Applications (`src/lib_build.py`, `src/build_map.py`, `src/template.html`):**
+  - *"What I cannot create, I do not understand."* Build means learning a mechanism by implementing it yourself, at any size: one function (backprop, attention, BM25), a working system, or a months-long route. Applications now means shipping and operating; from-scratch building moved to Build.
+  - All six **Philosophy & Lenses** views (Map, Papers, Pioneers, Courses, Books, Guides) gain a purple **Build** lane in every stage (order: Intuition → Rigor → Build → Applications; 4 lanes on desktop, 2×2 on tablets, stacked on phones), and every lens filter, the Coverage matrix, the Graph, the paper timeline (`Color by: Lens`, Build = ▲) and the History **Four Lenses** strip include it.
+  - Moved into Build: **15 topics** (backprop & autograd, tokenization, the Transformer, the modern block, a pretraining run, MoE, PEFT, kernels, serving, retrieval, the agent loop, coding agents, LLM judges, n-grams, deep RL), **18 papers to reimplement** (backprop, LeNet, ResNet, DDPM, ViT, Attention, GPT-2, BPE, LoRA, DPO, GRPO, FlashAttention, PagedAttention, ReAct, SWE-agent, DQN, PPO, Towards Monosemanticity), **5 builder pioneers**, and **111 books, courses & guides** in total.
+  - Each section's intro and Applications pillar were reworded so the four lenses do not overlap; the curated three-lens dicts stay untouched and the Build pillar is applied on top (`lib_build.apply_build_lens`).
+- **New Build view (`#build`): 84 exercises · 35 projects · 10 routes (`src/lib_build_data.py`):**
+  - **Exercises** — one mechanism in 30–120 minutes with a testable *Done when* (e.g. RoPE, KV-cache decoding, DPO loss, GRPO advantages, im2col conv, online softmax, a paged block table, ring all-reduce, BM25, RRF, HNSW, a hand-written MCP server, an LLM judge with an agreement check).
+  - **Projects** — milestones, a finish line and a stretch goal (scalar autograd, mini-PyTorch, DDPM + flow matching, a GPT-2 with real weights and a KV cache, GRPO reasoning, SGEMM at 80% of cuBLAS, FlashAttention-2 in Triton, a mini vLLM, DP/ZeRO/TP/PP from primitives, a tiny tensor compiler, a coding agent grown into a Claude-Code-like harness, a calibrated eval harness, grokking, SAEs, an MLRC-style reproduction).
+  - **Routes** — Classical ML & RL in NumPy · Interpretability & evals by building · Karpathy · Raschka · Graded assignments (CS231n → CS336) · Kernels · Inference engine · Coding agent · RAG from raw parts · the 7-stage capstone *From micrograd to your own coding agent*.
+  - Filter by stage, level, topic and search; every topic drawer gains **Build it yourself** links into the view; `RESOURCE-MAP.md` gets a matching section.
+- **62 new verified from-scratch resources (`src/lib_build_sources.py`)** — 35 books & repo/paper tutorials (micrograd, microgpt, picoGPT, build-nanogpt, nanoVLM, nanoAhaMoment, mamba-minimal, makeMoE, CleanRL, ML-From-Scratch, flash-attention-minimal, Simon Boehm's SGEMM, gpt-fast, mini-sglang, picotron, LLM Training Puzzles, mini-swe-agent, learn-claude-code, Huntley's coding-agent workshop, VMLS, Think Bayes, …), 13 courses (MiniTorch, Practical RL, MLC, freeCodeCamp CUDA, CodeCrafters *Build your own Claude Code*, Vector DB from Scratch, Made With ML, …) and 14 guides, including a new **Build katas, puzzles & competitions** group (Deep-ML, TensorTonic, TorchLeet, LeetGPU, Tensara, GPU MODE kernels, KernelBench, build-your-own-x, MLRC). Every URL fetched on 1 December 2026; each new book joins the Dependency Canvas (235 edges).
+- `build_map.py` validates every exercise, project and route (unique ids, stages, levels, topic ids, and refs that must resolve to an Atlas source, paper, topic or URL).
+
 ## [4.4.0] - 2026-11-30
 
 ### Added

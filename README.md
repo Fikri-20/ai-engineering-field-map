@@ -4,11 +4,11 @@
 >
 > *Beneficial knowledge (**ʿIlm Yuntafaʿu Bihi**), dedicated to my mother **Amal Abdelrazek (أمل عبدالرازق)** — may Allah have mercy on her, forgive her, and grant her Paradise.*
 
-[![Version](https://img.shields.io/badge/version-v4.4.0-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
+[![Version](https://img.shields.io/badge/version-v4.5.0-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
 [![Live Atlas](https://img.shields.io/badge/live_atlas-GitHub_Pages-1baf7a)](https://fikri-20.github.io/ai-engineering-field-map/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-5b6472)](LICENSE)
 
-An interactive, self-contained **atlas** and field map of modern AI & AI engineering — mapping **131 topics** anchored in canonical textbooks and landmark papers, **717 papers** across **16 lineages**, **61 pioneers** (with portraits, verified social links & clickable research papers), and **447 curated resources** (**159 courses**, **135 books & tutorials** with **74 real covers**, and **153 guides & feeds**) in one searchable, offline-ready page.
+An interactive, self-contained **atlas** and field map of modern AI & AI engineering — mapping **131 topics** anchored in canonical textbooks and landmark papers, **717 papers** across **16 lineages**, **61 pioneers** (with portraits, verified social links & clickable research papers), and **509 curated resources** (**172 courses**, **170 books & tutorials** with **74 real covers**, and **167 guides & feeds**), read through **four lenses — Intuition · Rigor · Build · Applications** — plus a **Build** view of **84 exercises, 35 projects and 10 routes** for learning each mechanism by implementing it, in one searchable, offline-ready page.
 
 **[Open the Live Interactive Atlas](https://fikri-20.github.io/ai-engineering-field-map/)** · **[Read as Markdown (`RESOURCE-MAP.md`)](RESOURCE-MAP.md)** · **[Releases & Changelog](CHANGELOG.md)**
 
@@ -29,19 +29,20 @@ LLM Applications:
 Cross-cutting: Evaluation · Safety & Security · Governance & Privacy · Operations
 ```
 
-### What's Inside (9 Interactive Views)
+### What's Inside (10 Interactive Views)
 
 | Tab | What You Get |
 | --- | --- |
-| **History** | Interactive **1948–2026** AI history timeline — yearly through 2023 and segmented **month by month across 2024–2026** — with an interactive **8-domain color legend**, milestone markers, period scrubber/playback, and a **Three-Lens Triad** quick-jump strip into every section. |
-| **The Map** | All **131 topics** arranged in nested domains across **Atlas Grid** (including the 5-rung **Engineering Ladder** + **Build with AI Practitioner's Workbench** covering Matt Pocock Skills, Superpowers, TanStack AI Code Mode & Orca ADE, inline **Intuition · Rigor · Applications** lens highlighting, prerequisite arrows, **Pioneers** strips, 2026 ribbon, and source lens) and **Philosophy & Lenses** (7-stage Triad view with `Highlight on Map` & `Trace on Graph`). |
-| **Graph** | Interactive pan-and-zoom prerequisite dependency graph across all 131 topics with live minimap, floating dock, and **Intuition · Rigor · Applications** lens highlighting. |
-| **Papers** | **717 papers** on a zoomable interactive timeline with **16 lineages**, dynamic interval-aware **Top AI Labs**, **Top Universities**, **Region** (`US`, `China`, `Europe & UK`, `Canada`, `Asia-Pacific`) and **Triad Lens** filters, 5 **`Color by`** modes (`Domain`, `Triad`, `Labs vs. Uni`, `Company`, `US vs. China`), **Philosophy & Lenses** (7-stage Triad canon), reading list, and learning flow. |
-| **Pioneers** | **61 pioneering researchers, authors, and engineers** across **Category Grid** (with verified portraits, social/academic links, Triad lens filters & clickable papers) and **Philosophy & Lenses** (7-stage **Intuition · Rigor · Applications** lineage). |
-| **Courses** | **159 courses** across **28 universities**, **DeepLearning.AI & Coursera**, **Hugging Face Learn**, **Kaggle Learn & Google Intensives**, **Famous YouTube Courses**, **Lab Academies**, **Cohorts (Maven, AI Hero, fast.ai, FSDL)**, and **Udemy** — with **filter-scoped topic previews inside every card**, university heatmap, **Philosophy & Lenses** (7-stage Triad curriculum), and **Learning flow**. |
-| **Books & Tutorials** | **135 books, playbooks, guides, repo tutorials, and paper walkthroughs** (**82 free online**, **74 real book cover photos**) across 4 views: **Shelves & Paths** (with Triad lens filters & filter-scoped topic badges), **Philosophy & Lenses** (7-stage **Intuition · Rigor · Applications** triad), an upgraded **Dependency Canvas** (200 prerequisites, live minimap, floating dock & lens presets), and **Learning flow**. |
-| **Guides & Feeds** | **153 videos, visual explainers, open courses, essays, blogs, Ladder toolkits, and trackers** across **Catalogue** (with filter-scoped topic previews & Triad lens filters), **Philosophy & Lenses** (7-stage Triad view), and **Learning flow**. |
-| **Coverage** | Source × topic coverage matrix with **Intuition · Rigor · Applications** lens filtering to compare resources side by side. |
+| **History** | Interactive **1948–2026** AI history timeline — yearly through 2023 and segmented **month by month across 2024–2026** — with an interactive **8-domain color legend**, milestone markers, period scrubber/playback, and a **Four Lenses** quick-jump strip into every section. |
+| **The Map** | All **131 topics** arranged in nested domains across **Atlas Grid** (including the 5-rung **Engineering Ladder** + **Build with AI Practitioner's Workbench** covering Matt Pocock Skills, Superpowers, TanStack AI Code Mode & Orca ADE, inline **Intuition · Rigor · Build · Applications** lens highlighting, prerequisite arrows, **Pioneers** strips, 2026 ribbon, and source lens) and **Philosophy & Lenses** (7-stage four-lens view with `Highlight on Map` & `Trace on Graph`). |
+| **Graph** | Interactive pan-and-zoom prerequisite dependency graph across all 131 topics with live minimap, floating dock, and **Intuition · Rigor · Build · Applications** lens highlighting. |
+| **Papers** | **717 papers** on a zoomable interactive timeline with **16 lineages**, dynamic interval-aware **Top AI Labs**, **Top Universities**, **Region** (`US`, `China`, `Europe & UK`, `Canada`, `Asia-Pacific`) and **Lens** filters, 5 **`Color by`** modes (`Domain`, `Lens`, `Labs vs. Uni`, `Company`, `US vs. China`), **Philosophy & Lenses** (7-stage canon, incl. 18 **papers to reimplement**), reading list, and learning flow. |
+| **Pioneers** | **61 pioneering researchers, authors, and engineers** across **Category Grid** (with verified portraits, social/academic links, lens filters & clickable papers) and **Philosophy & Lenses** (7-stage **Intuition · Rigor · Build · Applications** lineage). |
+| **Courses** | **172 courses** across **28 universities**, **DeepLearning.AI & Coursera**, **Hugging Face Learn**, **Kaggle Learn & Google Intensives**, **Famous YouTube Courses**, **Lab Academies**, **Cohorts (Maven, AI Hero, fast.ai, FSDL)**, and **Udemy** — with **filter-scoped topic previews inside every card**, university heatmap, **Philosophy & Lenses** (7-stage four-lens curriculum), and **Learning flow**. |
+| **Books & Tutorials** | **170 books, playbooks, guides, repo tutorials, and paper walkthroughs** (**115 free online**, **74 real book cover photos**) across 4 views: **Shelves & Paths** (with lens filters & filter-scoped topic badges), **Philosophy & Lenses** (7-stage **Intuition · Rigor · Build · Applications**), an upgraded **Dependency Canvas** (235 prerequisites, live minimap, floating dock & lens presets), and **Learning flow**. |
+| **Guides & Feeds** | **167 videos, visual explainers, open courses, build katas & puzzles, essays, blogs, Ladder toolkits, and trackers** across **Catalogue** (with filter-scoped topic previews & lens filters), **Philosophy & Lenses** (7-stage four-lens view), and **Learning flow**. |
+| **Build** | The **Build lens made actionable**: **84 exercises** (one mechanism in 30–120 min — backprop, attention, RoPE, BM25, a KV cache, ring all-reduce…), **35 projects** (milestones + a testable *Done when*), and **10 routes** (Karpathy, Raschka, graded assignments, kernels, inference engine, coding agent, RAG from raw parts, and a 7-stage capstone *From micrograd to your own coding agent*), filterable by stage, level, topic and search; every topic drawer links its builds. |
+| **Coverage** | Source × topic coverage matrix with **Intuition · Rigor · Build · Applications** lens filtering to compare resources side by side. |
 
 ### Authoritative Taxonomy Bases
 
@@ -143,8 +144,12 @@ ai-engineering-field-map/
     ├── lib_paper_orgs.py   # OpenAlex + arXiv verified lab, university & region affiliations (677/717 papers)
     ├── lib_courses.py      # University & platform courses
     ├── lib_books.py        # Books, playbooks, guides & tutorials
-    ├── lib_book_deps.py    # Curated 200-edge book prerequisite DAG for Dependency Canvas
-    ├── lib_book_philosophy.py # 7-stage Philosophy & Lenses (Intuition · Rigor · Applications) triad
+    ├── lib_book_deps.py    # Curated book prerequisite DAG for Dependency Canvas
+    ├── lib_book_philosophy.py # 7-stage Philosophy & Lenses for Books (three curated lenses)
+    ├── lib_triad.py        # 7-stage lenses for Courses, Guides, Papers, Topics & Pioneers
+    ├── lib_build.py        # The Build lens: pillar, lens moves, and the Build view's content
+    ├── lib_build_data.py   # Build exercises, projects & routes (Dec 2026 research pass)
+    ├── lib_build_sources.py # New from-scratch books, courses & guides (Dec 2026 research pass)
     ├── lib_guides.py       # Videos, essays, blogs & feeds
     ├── lib_apps.py         # LLM application stack topics & resources
     └── lib_apps_v7.py      # Whole-field & 2026–2027 frontier extensions
