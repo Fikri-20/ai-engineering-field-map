@@ -61,12 +61,13 @@ PROVIDERS = [
 ]
 
 
-def C(id, uni, code, title, by, when, url, what, stop, covers=(), level=2, video=False, pick=False, new=False):
+def C(id, uni, code, title, by, when, url, what, stop, covers=(), level=2, video=False, pick=False, new=False, units=()):
     short = UNIS[uni][1]
     name = f"{short} {code}" if code else f"{short} · {title}"
     return dict(id=id, type="course", kind="university", prov="uni", free=True, unikey=uni, uni=UNIS[uni][0], code=code or short,
                 title=title, by=by, when=when, url=url, what=what, stop=stop,
-                covers=list(covers), level=level, video=video, pick=pick, isnew=new, name=name, full=f"{name} · {title}" if code else name)
+                covers=list(covers), level=level, video=video, pick=pick, isnew=new, name=name, full=f"{name} · {title}" if code else name,
+                units=list(units))
 
 
 def P(id, prov, platform, title, by, when, url, what, stop, covers=(), level=2, video=True, pick=False, new=False, free=True):

@@ -309,6 +309,68 @@ table.ug{border-collapse:separate;border-spacing:3px;font-size:12px}
 .ug td.on{outline:2px solid var(--ink)}
 .ug td.z{background:transparent;border:1px dashed var(--line);cursor:default;outline:0}
 .ug .tot{color:var(--ink3);font-weight:400;padding-left:8px;cursor:default;background:none}
+.ug-go{margin-top:2px}
+
+/* course syllabus units (cards + drawer) */
+.cunits{display:flex;flex-wrap:wrap;gap:3px;margin-top:2px}
+.cunits span{font-size:10.5px;line-height:1.3;padding:1px 6px;border-radius:4px;background:color-mix(in srgb,var(--c,var(--ink3)) 9%,var(--panel));border:1px solid color-mix(in srgb,var(--c,var(--ink3)) 22%,var(--line));color:var(--ink2)}
+.cunits .more{background:none;border-style:dashed;color:var(--ink3)}
+ol.syl{margin:4px 0 12px;padding-left:22px;font-size:13px;color:var(--ink2);columns:2;column-gap:22px}
+ol.syl li{margin:0 0 3px;break-inside:avoid}
+@media (max-width:640px){ol.syl{columns:1}}
+
+/* schools & focus */
+.sch-head{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.sch-head h3{font:600 19px/1.2 var(--serif);margin:0 0 4px}
+.sch-head>p{margin:0 0 10px;color:var(--ink2);font-size:13px;max-width:860px}
+.sch-ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:10px}
+.sch-cmp{display:grid;grid-template-columns:minmax(120px,190px) 34px minmax(0,1fr) minmax(0,1.1fr);gap:4px 12px;align-items:center;font-size:12px}
+.sch-cmp .h{font:600 10.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink3);padding-bottom:2px}
+.sch-cmp button.nm{all:unset;cursor:pointer;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:4px;padding:1px 4px}
+.sch-cmp button.nm:hover,.sch-cmp button.nm:focus-visible{background:color-mix(in srgb,var(--ink) 9%,transparent);outline:none}
+.sch-cmp .n{color:var(--ink3);text-align:right;font-variant-numeric:tabular-nums}
+.sch-cmp .tags{color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fbar{display:flex;height:12px;border-radius:3px;overflow:hidden;background:var(--line);min-width:80px}
+.fbar i{display:block;height:100%;background:var(--c);flex:0 0 auto}
+.fbar.lg{height:16px;border-radius:4px}
+.fkey{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11.5px;color:var(--ink2);margin:6px 0 0}
+.fkey span{display:inline-flex;align-items:center;gap:4px}
+.fkey i{width:9px;height:9px;border-radius:2px;background:var(--c)}
+.fkey b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.sch-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:14px}
+.sch{background:var(--panel);border:1px solid var(--line2);border-radius:11px;padding:14px 16px;display:flex;flex-direction:column;gap:9px;scroll-margin-top:80px;transition:box-shadow .3s}
+.sch.flash{box-shadow:0 0 0 2px var(--ink)}
+.sch-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sch-top h4{font:600 18px/1.2 var(--serif);margin:0}
+.sch-top .meta{font-size:12px;color:var(--ink3)}
+.sch-top a{margin-left:auto;font-size:12px;color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line2)}
+.sch-top a:hover{color:var(--ink)}
+.sch-focus{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink)}
+.sch-tags{display:flex;flex-wrap:wrap;gap:4px}
+.sch-tags span{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line2);background:var(--raise)}
+.sch-tags span:first-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sch-lab{font:600 10.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);margin:2px 0 -3px}
+.sch-tops{display:flex;flex-wrap:wrap;gap:4px}
+.sch-tops button{all:unset;cursor:pointer;font-size:11.5px;padding:2px 8px;border-radius:5px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:color-mix(in srgb,var(--c) 10%,var(--panel))}
+.sch-tops button:hover,.sch-tops button:focus-visible{outline:1px solid var(--ink)}
+.sch-tops small{color:var(--ink3);margin-left:4px}
+.sch-path{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px}
+.sch-path button{all:unset;cursor:pointer;font:700 11px var(--mono);padding:2px 7px;border-radius:5px;border:1px solid var(--line2);background:var(--raise)}
+.sch-path button:hover,.sch-path button:focus-visible{outline:1px solid var(--ink)}
+.sch-path .ar{color:var(--ink3)}
+.sch-cs{display:flex;flex-direction:column;border-top:1px solid var(--line);margin-top:2px}
+.sch-c{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:4px minmax(0,1fr);gap:0 10px;padding:8px 2px;border-bottom:1px solid var(--line)}
+.sch-c:hover,.sch-c:focus-visible{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.sch-c>i{border-radius:2px;background:var(--c)}
+.sch-c .l1{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.sch-c .code{font:700 11px var(--mono);color:var(--ink2)}
+.sch-c .tt{font-weight:600;font-size:13.5px}
+.sch-c .l1 .r{margin-left:auto;display:inline-flex;gap:7px;align-items:center;font-size:11px;color:var(--ink3)}
+.sch-c .l2{font-size:11.5px;color:var(--ink3);margin-top:1px}
+.sch-c .wh{font-size:12.5px;color:var(--ink2);margin-top:3px}
+.sch-more{all:unset;cursor:pointer;font-size:12px;color:var(--ink2);padding:7px 2px 0}
+.sch-more:hover{color:var(--ink)}
+@media (max-width:640px){.sch-list{grid-template-columns:1fr}.sch-cmp{grid-template-columns:minmax(90px,1fr) 28px minmax(0,1.4fr)}.sch-cmp .tags,.sch-cmp .h.tg{display:none}}
 
 /* library */
 .shelf{margin:0 0 26px}
@@ -2736,6 +2798,7 @@ function nav(kind, id, replace) {
   din.querySelectorAll("[data-so]").forEach(b => b.onclick = () => nav("source", b.dataset.so));
   din.querySelectorAll("[data-bopen]").forEach(b => b.onclick = () => openBuildFrom(b.dataset.bmode, b.dataset.btopic, b.dataset.bopen));
   din.querySelectorAll("[data-bcanvas]").forEach(b => b.onclick = () => showOnBookCanvas(b.dataset.bcanvas));
+  din.querySelectorAll("[data-school]").forEach(b => b.onclick = () => { closeDrawer(); if (!built.courses) showView("courses"); window._openSchool && window._openSchool(b.dataset.school); });
   din.querySelectorAll("[data-org-jump]").forEach(b => b.onclick = () => { if (window._filterPapersByOrg) window._filterPapersByOrg(b.dataset.orgJump); closeDrawer(); });
   din.querySelectorAll("[data-lens]").forEach(b => b.onclick = () => { showView("map"); setLens(b.dataset.lens); closeDrawer(); window.scrollTo({top: $("#lensTypes").getBoundingClientRect().top + scrollY - 10, behavior: "smooth"}); });
   $("#drawer").classList.add("on");
@@ -2844,9 +2907,10 @@ function renderSource(id, scopeOverride = undefined) {
     : "";
   $("#din").innerHTML = `${headHTML}
     <div class="know" style="--c:var(--${s.dom})">${esc(s.what)}</div>
+    ${s.units && s.units.length ? `<h4>Syllabus · what it teaches</h4><ol class="syl">${s.units.map(u => `<li>${esc(u)}</li>`).join("")}</ol>` : ""}
     ${s.stop ? `<div class="nowbox"><b>${stopHead}</b> ${esc(s.stop)}</div>` : ""}
     <dl class="facts">${facts.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
-    <a class="open" href="${esc(s.url)}" target="_blank" rel="noopener">${ico(ty.icon)}Open ↗</a>${s.type === "book" ? `<button class="open ghost" data-bcanvas="${id}">${ico("graph")}Show on Books Canvas</button>` : ""}${cov.length ? `<button class="open ghost" data-lens="${id}">${ico("map")}Show on the map</button>` : ""}
+    <a class="open" href="${esc(s.url)}" target="_blank" rel="noopener">${ico(ty.icon)}Open ↗</a>${s.type === "book" ? `<button class="open ghost" data-bcanvas="${id}">${ico("graph")}Show on Books Canvas</button>` : ""}${s.type === "course" && s.kind !== "thirdparty" ? `<button class="open ghost" data-school="${esc(s.unikey)}">${ico("people")}${esc(String(s.uni || "School").split(" ×")[0].split(" ·")[0])} focus profile</button>` : ""}${cov.length ? `<button class="open ghost" data-lens="${id}">${ico("map")}Show on the map</button>` : ""}
     ${preB.length ? `<h4>Read / build before this · ${preB.length}</h4>${depRows(preB)}` : ""}
     ${postB.length ? `<h4>Unlocks next · ${postB.length}</h4>${depRows(postB)}` : ""}
     <h4>Where it sits on the map · ${shownCov.length}${useScoped ? " of " + cov.length : ""} topic${shownCov.length === 1 ? "" : "s"} ${strip(id, useScoped ? scopedDom : null)}</h4>
@@ -2862,6 +2926,7 @@ function renderSource(id, scopeOverride = undefined) {
     din.querySelectorAll("[data-go]").forEach(b => b.onclick = () => nav("topic", b.dataset.go));
     din.querySelectorAll("[data-so]").forEach(b => b.onclick = () => nav("source", b.dataset.so));
     din.querySelectorAll("[data-bcanvas]").forEach(b => b.onclick = () => showOnBookCanvas(b.dataset.bcanvas));
+    din.querySelectorAll("[data-school]").forEach(b => b.onclick = () => { closeDrawer(); if (!built.courses) showView("courses"); window._openSchool && window._openSchool(b.dataset.school); });
     din.querySelectorAll("[data-lens]").forEach(b => b.onclick = () => { showView("map"); setLens(b.dataset.lens); closeDrawer(); window.scrollTo({top: $("#lensTypes").getBoundingClientRect().top + scrollY - 10, behavior: "smooth"}); });
   };
 }
@@ -2977,6 +3042,7 @@ function card(s, ctx) {
     <div class="cc">${top}${s.pick ? '<span class="star" title="Start here">★</span>' : ""}${priceBadge}${s.isnew ? '<span class="badge" title="New or newly public in 2025–26">new</span>' : ""}</div>
     <div class="ct">${esc(s.title || s.full)}</div>${by ? `<div class="cb">${esc(by)}</div>` : ""}
     <div class="cd">${esc(s.what)}</div>
+    ${s.type === "course" && !scopedHTML ? unitsHTML(s) : ""}
     ${scopedHTML}
     <div class="cf">${strip(s.id, sc.active ? sc.dom : null)}<span>${countTxt}</span>${s.video ? `<span title="Lecture videos are public">${ico("video")}videos</span>` : ""}${lv(s.level)}</div></div>`;
 }
@@ -3056,6 +3122,101 @@ function buildCatalogueFlow(kind, all) {
     hint: `Every ${isCourse ? "university & third-party course" : isBook ? "book, living playbook, guide, repo tutorial and paper walkthrough" : "guide, open course, essay and feed"} placed in learning order from foundations to frontier. Click any item for its coverage strip and exact chapters/exercises on the map.`,
   };
 }
+// ---------- schools & focus: what each university teaches ----------
+const unitsHTML = (s, max = 5) => {
+  const u = s.units || [];
+  if (!u.length) return "";
+  const xs = u.slice(0, max).map(x => `<span>${esc(x)}</span>`).join("");
+  return `<div class="cunits" style="--c:var(--${s.dom})" title="${esc(u.join(" → "))}">${xs}${u.length > max ? `<span class="more">+${u.length - max}</span>` : ""}</div>`;
+};
+function schoolStats(all) {
+  const profs = Object.fromEntries((D.uni_profiles || []).map(p => [p.id, p]));
+  const byU = {};
+  all.filter(s => s.type === "course" && s.kind !== "thirdparty").forEach(s => (byU[s.unikey] = byU[s.unikey] || []).push(s));
+  return Object.keys(byU).map(id => {
+    const p = profs[id] || {};
+    const cs = byU[id].slice().sort((a, b) => (a.level || 2) - (b.level || 2) || (b.pick ? 1 : 0) - (a.pick ? 1 : 0) || String(a.code).localeCompare(String(b.code), undefined, {numeric: true}));
+    const dn = Object.fromEntries(DOMS.map(d => [d, 0])), dc = Object.fromEntries(DOMS.map(d => [d, 0])), tc = {};
+    cs.forEach(s => {
+      SRC_TOPICS[s.id].forEach(({t}) => { dn[t.dom]++; tc[t.id] = (tc[t.id] || 0) + 1; });
+      DOMS.forEach(d => { if (COV[s.id][d]) dc[d]++; });
+    });
+    const tot = DOMS.reduce((a, d) => a + dn[d], 0) || 1;
+    const share = Object.fromEntries(DOMS.map(d => [d, dn[d] / tot]));
+    const tops = Object.entries(tc).sort((a, b) => b[1] - a[1] || T[a[0]].name.localeCompare(T[b[0]].name)).slice(0, 8);
+    return {id, p, name: p.name || cs[0].uni, short: p.short || cs[0].uni, region: p.region || "na", cs, share, dc, tops, video: cs.filter(s => s.video).length};
+  });
+}
+const focusBar = (sc, lg) => `<div class="fbar${lg ? " lg" : ""}" role="img" aria-label="${esc(DOMS.filter(d => sc.share[d] > 0).map(d => DOM[d].short + " " + Math.round(sc.share[d] * 100) + "%").join(", "))}">${DOMS.filter(d => sc.share[d] > 0).map(d => `<i style="--c:var(--${d});width:${(sc.share[d] * 100).toFixed(2)}%" title="${esc(DOM[d].name)}: ${Math.round(sc.share[d] * 100)}% of topic coverage"></i>`).join("")}</div>`;
+function renderSchools(el) {
+  const REG = [["all", "All regions"], ["na", "North America"], ["eu", "Europe"], ["asia", "Asia"]];
+  const schools = schoolStats(D.sources);
+  const st = {reg: "all", rank: "count", open: new Set()};
+  const ranked = () => {
+    const xs = schools.filter(sc => st.reg === "all" || sc.region === st.reg);
+    if (st.rank === "az") return xs.sort((a, b) => a.name.localeCompare(b.name));
+    if (st.rank === "count") return xs.sort((a, b) => b.cs.length - a.cs.length || a.name.localeCompare(b.name));
+    const d = st.rank;
+    return xs.filter(sc => sc.dc[d]).sort((a, b) => b.dc[d] - a.dc[d] || b.share[d] - a.share[d] || a.name.localeCompare(b.name));
+  };
+  const panel = sc => {
+    const p = sc.p, open = st.open.has(sc.id), lim = 8;
+    const cs = open ? sc.cs : sc.cs.slice(0, lim);
+    const keyDoms = DOMS.filter(d => sc.share[d] >= 0.04).sort((a, b) => sc.share[b] - sc.share[a]);
+    const codeOf = s => (s.code && s.code !== sc.short && s.code !== sc.name && s.code !== s.uni) ? s.code : "";
+    return `<section class="sch" id="sch-${sc.id}" data-sch="${sc.id}">
+      <div class="sch-top"><h4>${esc(sc.name)}</h4><span class="meta">${esc((REG.find(r => r[0] === sc.region) || [])[1] || "")} · ${sc.cs.length} course${sc.cs.length === 1 ? "" : "s"}${sc.video ? ` · ${sc.video} with public videos` : ""}</span>${p.catalog ? `<a href="${esc(p.catalog)}" target="_blank" rel="noopener">Official course list ↗</a>` : ""}</div>
+      ${p.focus ? `<p class="sch-focus">${esc(p.focus)}</p>` : ""}
+      ${p.strengths && p.strengths.length ? `<div class="sch-tags">${p.strengths.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
+      <div class="sch-lab">Focus fingerprint · where its courses sit on the map</div>
+      <div>${focusBar(sc, true)}<div class="fkey">${keyDoms.map(d => `<span><i style="--c:var(--${d})"></i>${esc(DOM[d].short)} <b>${Math.round(sc.share[d] * 100)}%</b></span>`).join("")}</div></div>
+      ${sc.tops.length ? `<div class="sch-lab">Most-taught topics</div><div class="sch-tops">${sc.tops.map(([tid, n]) => `<button type="button" data-go="${tid}" style="--c:var(--${T[tid].dom})" title="${n} ${esc(sc.short)} course${n === 1 ? "" : "s"} teach ${esc(T[tid].name)}">${esc(T[tid].name)}<small>${n}</small></button>`).join("")}</div>` : ""}
+      ${p.path && p.path.length > 1 ? `<div class="sch-lab">Suggested order</div><div class="sch-path">${p.path.map(([code, id], i) => (i ? `<span class="ar">→</span>` : "") + `<button type="button" data-so="${id}" title="${esc(S[id].title)}">${esc(code)}</button>`).join("")}</div>` : ""}
+      <div class="sch-lab">Courses &amp; what each one teaches</div>
+      <div class="sch-cs">${cs.map(s => `<div class="sch-c" role="button" tabindex="0" data-so="${s.id}" style="--c:var(--${s.dom})"><i></i><div>
+        <div class="l1">${codeOf(s) ? `<span class="code">${esc(codeOf(s))}</span>` : ""}<span class="tt">${esc(s.title)}</span><span class="r">${s.pick ? "★" : ""}${s.isnew ? '<span class="badge">new</span>' : ""}${s.video ? `<span title="Lecture videos are public">${ico("video")}</span>` : ""}${lv(s.level)}</span></div>
+        <div class="l2">${esc([s.by, s.when].filter(Boolean).join(" · "))}</div>
+        ${s.units && s.units.length ? unitsHTML(s, 8) : `<div class="wh">${esc(s.what)}</div>`}
+      </div></div>`).join("")}</div>
+      ${sc.cs.length > lim ? `<button type="button" class="sch-more" data-more="${sc.id}">${open ? "Show fewer ▴" : `Show all ${sc.cs.length} courses ▾`}</button>` : ""}
+    </section>`;
+  };
+  const draw = () => {
+    const xs = ranked();
+    const nCourses = schools.reduce((a, sc) => a + sc.cs.length, 0);
+    el.innerHTML = `<div class="sch-head">
+        <h3>What each school focuses on</h3>
+        <p>${schools.length} universities, ${nCourses} courses. Each bar shows how a school's courses spread over the eight parts of the map, so you can see at a glance which schools teach foundations, which teach LLM systems, and which teach applications. Click a school to jump to its profile, then any course to see the topics it covers.</p>
+        <div class="sch-ctl">
+          <div class="grp"><span class="lab">Region</span>${REG.map(([id, nm]) => `<button type="button" class="chip${st.reg === id ? " on" : ""}" data-reg="${id}">${esc(nm)} <span class="n">${id === "all" ? schools.length : schools.filter(sc => sc.region === id).length}</span></button>`).join("")}</div>
+          <div class="grp"><span class="lab">Rank by</span><button type="button" class="chip${st.rank === "count" ? " on" : ""}" data-rank="count">Most courses</button><button type="button" class="chip${st.rank === "az" ? " on" : ""}" data-rank="az">A–Z</button>${DOMS.map(d => `<button type="button" class="chip dc${st.rank === d ? " on" : ""}" data-rank="${d}" style="--c:var(--${d})" title="Schools with the most courses teaching ${esc(DOM[d].name)}">${esc(DOM[d].short)}</button>`).join("")}</div>
+        </div>
+        <div class="sch-cmp"><span class="h">School</span><span class="h" style="text-align:right">${st.rank !== "count" && st.rank !== "az" ? esc(DOM[st.rank].short) : "N"}</span><span class="h">Focus fingerprint</span><span class="h tg">Known for</span>
+          ${xs.map(sc => `<button type="button" class="nm" data-jump="${sc.id}" title="Jump to ${esc(sc.name)}">${esc(sc.name)}</button><span class="n">${st.rank !== "count" && st.rank !== "az" ? sc.dc[st.rank] + "/" + sc.cs.length : sc.cs.length}</span>${focusBar(sc)}<span class="tags">${esc((sc.p.strengths || []).slice(0, 3).join(" · "))}</span>`).join("")}
+        </div>
+        <div class="fkey" style="margin-top:10px">${DOMS.map(d => `<span><i style="--c:var(--${d})"></i>${esc(DOM[d].name)}</span>`).join("")}</div>
+      </div>
+      <div class="sch-list">${xs.map(panel).join("")}</div>`;
+    el.querySelectorAll("[data-reg]").forEach(b => b.onclick = () => { st.reg = b.dataset.reg; draw(); });
+    el.querySelectorAll("[data-rank]").forEach(b => b.onclick = () => { st.rank = b.dataset.rank; draw(); });
+    el.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => focusSchool(b.dataset.jump));
+    el.querySelectorAll("[data-more]").forEach(b => b.onclick = () => { const id = b.dataset.more; st.open.has(id) ? st.open.delete(id) : st.open.add(id); draw(); focusSchool(id, true); });
+    el.querySelectorAll("[data-go]").forEach(b => b.onclick = () => nav("topic", b.dataset.go));
+    el.querySelectorAll("[data-so]").forEach(b => {
+      b.onclick = () => nav("source", b.dataset.so);
+      b.onkeydown = e => { if ((e.key === "Enter" || e.key === " ") && e.target === b) { e.preventDefault(); nav("source", b.dataset.so); } };
+    });
+  };
+  const focusSchool = (id, quiet) => {
+    let box = el.querySelector(`#sch-${CSS.escape(id)}`);
+    if (!box && st.reg !== "all") { st.reg = "all"; draw(); box = el.querySelector(`#sch-${CSS.escape(id)}`); }
+    if (!box) return;
+    box.scrollIntoView({behavior: quiet ? "auto" : "smooth", block: "start"});
+    if (!quiet) { box.classList.add("flash"); setTimeout(() => box.classList.remove("flash"), 1400); }
+  };
+  draw();
+  el._focus = focusSchool;
+}
 function catalogue(kind) {
   const cfg = CAT[kind], root = $("#v-" + cfg.view), all = D.sources.filter(s => cfg.types.includes(s.type));
   const f = {q: "", level: new Set(), free: false, paid: false, video: false, isnew: false, pick: false, dom: new Set(), grp: new Set(), fmt: new Set(), prov: new Set(), triad: new Set(), stageIds: null};
@@ -3069,6 +3230,7 @@ function catalogue(kind) {
   root.innerHTML = `<div class="subtabs" data-cattabs>
       ${isCourse
         ? `<button class="stab on" data-cmode="browse">${ico("course")}Catalogue &amp; Uni Grid <i>${all.length}</i></button>
+           <button class="stab" data-cmode="schools">${ico("people")}Schools &amp; Focus <i>${new Set(uniAll.map(s => s.unikey)).size}</i></button>
            <button class="stab" data-cmode="philosophy">${ico("compass")}Philosophy &amp; Lenses <i>${(philSpec?.stages || []).length} stages</i></button>
            <button class="stab" data-cmode="flow">${ico("route")}Learning flow <i>${all.length}</i></button>`
         : isBook
@@ -3082,6 +3244,7 @@ function catalogue(kind) {
     </div>
     <div data-cflow style="display:none"></div>
     <div data-cphil style="display:none"></div>
+    ${isCourse ? `<div data-cschools style="display:none"></div>` : ""}
     ${isBook ? `<div data-ccanvas style="display:none"></div>` : ""}
     <div data-cbrowse>
       ${isCourse ? `<div class="bar" style="padding:7px 12px">
@@ -3109,10 +3272,10 @@ function catalogue(kind) {
       <div class="hint">${stripKey()}</div>
       <div data-top></div><div data-body></div>
     </div>`;
-  const flowEl = root.querySelector("[data-cflow]"), browseEl = root.querySelector("[data-cbrowse]"), canvasEl = root.querySelector("[data-ccanvas]"), philEl = root.querySelector("[data-cphil]"), stageBanner = root.querySelector("[data-catstage]");
+  const flowEl = root.querySelector("[data-cflow]"), browseEl = root.querySelector("[data-cbrowse]"), canvasEl = root.querySelector("[data-ccanvas]"), philEl = root.querySelector("[data-cphil]"), schoolsEl = root.querySelector("[data-cschools]"), stageBanner = root.querySelector("[data-catstage]");
   const body = root.querySelector("[data-body]"), top = root.querySelector("[data-top]");
   renderFlow(flowEl, buildCatalogueFlow(kind, all));
-  let bookCanvas = null, philBuilt = false;
+  let bookCanvas = null, philBuilt = false, schoolsBuilt = false;
   const setMode = (m, initialLens) => {
     mode = m;
     root.querySelectorAll("[data-cmode]").forEach(x => x.classList.toggle("on", x.dataset.cmode === mode));
@@ -3120,7 +3283,9 @@ function catalogue(kind) {
     browseEl.style.display = mode === "browse" ? "" : "none";
     if (philEl) philEl.style.display = mode === "philosophy" ? "" : "none";
     if (canvasEl) canvasEl.style.display = mode === "canvas" ? "" : "none";
+    if (schoolsEl) schoolsEl.style.display = mode === "schools" ? "" : "none";
     if (mode === "browse") draw();
+    if (mode === "schools" && !schoolsBuilt) { renderSchools(schoolsEl); schoolsBuilt = true; }
     if (mode === "philosophy") {
       if (!philBuilt) {
         if (isBook) renderBookPhilosophy(philEl);
@@ -3151,6 +3316,11 @@ function catalogue(kind) {
     }
   };
   root.querySelectorAll("[data-cmode]").forEach(b => b.onclick = () => setMode(b.dataset.cmode));
+  if (isCourse) window._openSchool = uid => {
+    if (curView() !== cfg.view) showView(cfg.view);
+    setMode("schools");
+    if (uid && schoolsEl._focus) setTimeout(() => schoolsEl._focus(uid), 30);
+  };
   window["_open" + (isBook ? "Books" : isCourse ? "Courses" : "Guides") + "Triad"] = (lensId = "all") => {
     if (curView() !== cfg.view) showView(cfg.view);
     setMode("philosophy", lensId);
@@ -3238,6 +3408,7 @@ function catalogue(kind) {
       </tbody></table></div>
       <div><h3>Who teaches what · University Courses</h3><p>Each cell counts the university courses at that institution teaching at least one topic in that part of the map; darker means more courses. Click any cell, university, or column to filter below. Third-party platforms (Coursera, DeepLearning.AI, Udemy, Lab Academies, Cohorts) live in their own category pills above and sections below.</p>
       <p>Stanford's LLM sequence (CS336, CME295, CS329Z, CS224V) is the densest, while CMU covers systems and NLP end to end, MIT is strongest on efficiency and generative models, Harvard added CS249r ML Systems, and Berkeley leads on agents and RL.</p>
+      <button type="button" class="chip ug-go" data-schools>${ico("people")}Compare what each school focuses on →</button>
       ${f.grp.size || f.dom.size ? `<button class="chip on" data-clearug>✕ ${esc([[...f.grp].map(g => GRP["course:" + g].name).join(" + "), [...f.dom].map(d => DOM[d].name).join(" + ")].filter(Boolean).join(" · "))}</button>` : ""}</div></div>`;
     // Grid clicks toggle one entry in the same multi-select sets the chips use.
     const tog = (set, v) => set.has(v) ? set.delete(v) : set.add(v);
@@ -3248,6 +3419,7 @@ function catalogue(kind) {
     });
     top.querySelectorAll("tbody th[data-g]").forEach(c => c.onclick = () => { tog(f.grp, c.dataset.g); draw(); });
     top.querySelectorAll("thead th[data-d]").forEach(c => c.onclick = () => { tog(f.dom, c.dataset.d); draw(); });
+    top.querySelector("[data-schools]").onclick = () => window._openSchool();
     const cu = top.querySelector("[data-clearug]"); if (cu) cu.onclick = () => { f.grp.clear(); f.dom.clear(); draw(); };
   }
   root.querySelectorAll("button[data-f]").forEach(b => b.onclick = () => {
