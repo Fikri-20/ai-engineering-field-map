@@ -48,6 +48,7 @@ import lib_triad  # noqa: E402
 import lib_build  # noqa: E402
 import lib_paper_orgs  # noqa: E402
 import lib_uni_catalog  # noqa: E402
+import lib_hours  # noqa: E402
 
 # ---- v3 Atlas: authoritative domain bases + expanded ML/DL/LM foundations -----
 for _d in m.DOMAINS:
@@ -603,6 +604,24 @@ _org_cnt = Counter(_oid for _p in papers.values() for _oid in _p.get("o", []))
 paper_orgs = [dict(_org_meta[oid], n=_org_cnt[oid]) for oid, *_ in lib_paper_orgs.PAPER_ORGS if _org_cnt[oid] > 0]
 paper_regions = [dict(id=rid, name=nm, color=col) for rid, nm, col in lib_paper_orgs.PAPER_REGIONS]
 
+# ---- hours to finish: two numbers per source, a reading time per paper, totals per route --------
+_hours_err = [f"hours research for unknown source: {k}" for k in lib_hours.RESEARCH if k not in {s["id"] for s in sources}]
+_hours_err += [f"paper pages for unknown paper: {k}" for k in lib_hours.PAPER_PAGES if k not in papers]
+for _s in sources:
+    _s.update(lib_hours.source_hours(_s))
+    if not _s.get("ongoing") and not (_s["h"] and 0 < _s["h"][0] <= _s["h"][1]):
+        _hours_err.append(f"bad hours for {_s['id']}: {_s.get('h')}")
+for _k in papers:
+    papers[_k]["h"] = lib_hours.paper_hours(_k)
+for _x in lib_build.EXERCISES:
+    _x["h"] = lib_hours.exercise_hours(_x["minutes"]) or _hours_err.append(f"exercise {_x['id']}: unreadable minutes {_x['minutes']!r}")
+for _x in lib_build.PROJECTS:
+    _x["h"] = lib_hours.project_hours(_x["hours"]) or _hours_err.append(f"project {_x['id']}: unreadable hours {_x['hours']!r}")
+for _x in lib_build.ROUTES:
+    _x["h"] = lib_hours.route_hours(_x.get("duration")) or _hours_err.append(f"route {_x['id']}: unreadable duration {_x.get('duration')!r}")
+if _hours_err:
+    sys.exit("\n".join(_hours_err))
+
 data = dict(
     version=f"v{VERSION}",
     updated=m.UPDATED,
@@ -871,6 +890,15 @@ def covers_of(s):
     return " · ".join(t["name"] for t in covered[s["id"]])
 
 
+def hrs(s):
+    """'25 h / 60 h' = recommended part / whole resource; '(est.)' when no published size was found."""
+    if s.get("ongoing"):
+        return "ongoing"
+    r, f, c = s["h"]
+    t = lambda x: f"{x:g} h"
+    return (t(f) if r == f else f"{t(r)} / {t(f)}") + (" (est.)" if c == "e" else "")
+
+
 def marks(s):
     return ("★ " if s["pick"] else "") + ("🆕 " if s["isnew"] else "")
 
@@ -878,7 +906,7 @@ def marks(s):
 w("## Courses")
 w("")
 w(f"{len(of_type('course'))} courses across {n_uni} universities and leading AI platforms. ★ = start here · 🆕 = new or newly public in 2025–26 · ▶ = lecture videos are public "
-  "(sometimes from an earlier term than the one listed).")
+  "(sometimes from an earlier term than the one listed). **Time** = hours for the recommended part / the whole thing (est. = no published length, so a rule-based estimate).")
 w("")
 w("### What each school focuses on")
 w("")
@@ -902,19 +930,19 @@ for g in next(t for t in types if t["id"] == "course")["groups"]:
     rows = [s for s in of_type("course") if s["grp"] == g["id"]]
     w(f"### {g['name']}")
     w("")
-    w("| Course | Taught by · term | Level | What it teaches | Covers | Where to stop |")
-    w("| --- | --- | --- | --- | --- | --- |")
+    w("| Course | Taught by · term | Level | Time | What it teaches | Covers | Where to stop |")
+    w("| --- | --- | --- | --- | --- | --- | --- |")
     for s in rows:
         who = " · ".join(x for x in (s["by"], s["when"]) if x)
         units = " → ".join(s.get("units") or []) or s["what"]
-        w(f"| {marks(s)}[{cell(s['full'])}]({s['url']}){' ▶' if s['video'] else ''} | {cell(who)} | {LEVELS[s['level']]} | {cell(units)} | {cell(covers_of(s))} | {cell(s['stop'])} |")
+        w(f"| {marks(s)}[{cell(s['full'])}]({s['url']}){' ▶' if s['video'] else ''} | {cell(who)} | {LEVELS[s['level']]} | {hrs(s)} | {cell(units)} | {cell(covers_of(s))} | {cell(s['stop'])} |")
     w("")
 
 _fmt_label = {x[0]: x[1] for x in lib_books.FORMATS}
 w("## The library: books, playbooks, guides & tutorials")
 w("")
 w(f"{len(of_type('book'))} books, living playbooks, guides, repo tutorials and paper walkthroughs on {len(lib_books.SHELVES)} shelves; "
-  f"{n_free} are free online, legally, at the link (marked **free**). ★ = start here · 🆕 = published or newly revised in 2025–26.")
+  f"{n_free} are free online, legally, at the link (marked **free**). ★ = start here · 🆕 = published or newly revised in 2025–26. **Time** = hours for the recommended part / the whole thing (est. = no published length, so a rule-based estimate).")
 w("")
 w("**If you read six:** " + " → ".join(f"{lab}: [{src_by_id[b]['title']}]({src_by_id[b]['url']})" for lab, b in lib_books.START_PATH) + ".")
 w("")
@@ -944,11 +972,11 @@ for sid, sname, sdesc in lib_books.SHELVES:
     w("")
     w(sdesc)
     w("")
-    w("| Title | Format | Authors · edition | Level | Covers | Where to start and stop |")
-    w("| --- | --- | --- | --- | --- | --- |")
+    w("| Title | Format | Authors · edition | Level | Time | Covers | Where to start and stop |")
+    w("| --- | --- | --- | --- | --- | --- | --- |")
     for s in rows:
         flab = _fmt_label.get(s.get("fmt", "book"), "Book")
-        w(f"| {marks(s)}[{cell(s['title'])}]({s['url']}){' · **free**' if s['free'] else ''} | {cell(flab)} | {cell(s['by'])} · {cell(s['when'])} | {LEVELS[s['level']]} | {cell(covers_of(s))} | {cell(s['stop'])} |")
+        w(f"| {marks(s)}[{cell(s['title'])}]({s['url']}){' · **free**' if s['free'] else ''} | {cell(flab)} | {cell(s['by'])} · {cell(s['when'])} | {LEVELS[s['level']]} | {hrs(s)} | {cell(covers_of(s))} | {cell(s['stop'])} |")
     w("")
 
 _ref_md = lambda r: (f"[{cell(src_by_id[r]['name'])}]({src_by_id[r]['url']})" if r in src_by_id
@@ -963,7 +991,7 @@ w("")
 w("### Routes")
 w("")
 for _r in lib_build.ROUTES:
-    w(f"**{cell(_r['name'])}** — {cell(_r['for'])} · {cell(_r['duration'])}")
+    w(f"**{cell(_r['name'])}** — {cell(_r['for'])} · {cell(_r['duration'])} (≈ {_r['h'][0]:g}–{_r['h'][1]:g} h in all)")
     w("")
     for _i, _st in enumerate(_r["steps"], 1):
         w(f"{_i}. **{cell(_st['label'])}**{' · ' + _ref_md(_st['ref']) if _st.get('ref') else ''} — {cell(_st['do'])}")
@@ -980,7 +1008,7 @@ for _title, _rows, _size in (("Projects", lib_build.PROJECTS, "hours"), ("Exerci
 
 w("## Guides and feeds")
 w("")
-w("Videos and visual guides, open courses, essays and practitioner shelves, blogs and trackers. ★ = start here.")
+w("Videos and visual guides, open courses, essays and practitioner shelves, blogs and trackers. ★ = start here. **Time** = hours for the recommended part / the whole thing (est. = no published length, so a rule-based estimate).")
 w("")
 for ty in types:
     if ty["id"] in ("course", "book"):
@@ -991,11 +1019,11 @@ for ty in types:
         if g["desc"]:
             w(g["desc"])
             w("")
-        w("| Source | By · when | Covers | Where to stop |")
-        w("| --- | --- | --- | --- |")
+        w("| Source | By · when | Time | Covers | Where to stop |")
+        w("| --- | --- | --- | --- | --- |")
         for s in [s for s in of_type(ty["id"]) if s["grp"] == g["id"]]:
             who = " · ".join(x for x in (s["by"], s["when"]) if x)
-            w(f"| {marks(s)}[{cell(s['full'])}]({s['url']}) | {cell(who)} | {cell(covers_of(s))} | {cell(s['stop'])} |")
+            w(f"| {marks(s)}[{cell(s['full'])}]({s['url']}) | {cell(who)} | {hrs(s)} | {cell(covers_of(s))} | {cell(s['stop'])} |")
         w("")
 
 n_covers = sum(1 for s in of_type("book") if s.get("cover"))

@@ -285,6 +285,11 @@ svg#edges path.u{stroke-dasharray:5 4}
 .card .cd{font-size:12.5px;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .card .cf{display:flex;align-items:center;gap:9px;margin-top:auto;padding-top:5px;font-size:11px;color:var(--ink3);flex-wrap:wrap}
 .card .cf span{display:inline-flex;align-items:center;gap:3px}
+.hrs{font-variant-numeric:tabular-nums;white-space:nowrap}
+.hrs small{font-size:inherit;opacity:.7}
+.hrs.est{opacity:.85}.hrs.est::after{content:"est.";font-size:.85em;opacity:.7;margin-left:3px}
+.hrs-how{font-size:12px;color:var(--ink3);margin:6px 0 0}
+.hrs-how a{color:inherit}
 .badge{font:700 9.5px var(--mono);letter-spacing:.05em;border:1px solid var(--ink3);color:var(--ink2);border-radius:3px;padding:0 4px;text-transform:uppercase;white-space:nowrap}
 .badge.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .badge.free{background:color-mix(in srgb,var(--app) 16%,var(--panel));border-color:color-mix(in srgb,var(--app) 55%,transparent);color:var(--ink)}
@@ -2812,7 +2817,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") { if ($("#gsres").classList.contains("on")) closeSearch(); else closeDrawer(); }
   if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $("#gs").focus(); }
 });
-const paperHTML = k => { const p = D.papers[k]; return `<a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.t)}</a> <span class="by">— ${esc(p.a)}, ${p.y}</span> <button class="tlb" data-paper="${k}" title="Lineage and details">details</button><button class="tlb" data-tl="${k}" title="Show on the timeline">◷ timeline</button><div class="why">${esc(p.w)}</div>`; };
+const paperHTML = k => { const p = D.papers[k]; return `<a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.t)}</a> <span class="by">— ${esc(p.a)}, ${p.y}${p.h ? ` · ⏱ ${fmtH(p.h[0])}` : ""}</span> <button class="tlb" data-paper="${k}" title="Lineage and details">details</button><button class="tlb" data-tl="${k}" title="Show on the timeline">◷ timeline</button><div class="why">${esc(p.w)}</div>`; };
 const relBtns = ids => ids.length ? `<div class="rel">${ids.map(i => `<button style="--c:var(--${T[i].dom})" data-go="${i}">${esc(T[i].name)}</button>`).join("")}</div>` : `<span style="color:var(--ink3)">—</span>`;
 const srcMeta = s => s.type === "course" ? s.uni : s.type === "book" ? (s.by || "") : grpName(s);
 function renderTopic(id) {
@@ -2862,7 +2867,7 @@ function renderPaper(k) {
     return `<div class="lin" style="--lc:${l.color}"><b>${esc(l.name)}</b>${l.papers.map((x, j) => j === i ? `<span class="me">${esc(D.short[x])}</span>` : nm(j)).join(" → ")}
       <div style="margin-top:4px;color:var(--ink3)">Builds on: ${i ? nm(i - 1) : "—"} · Built upon by: ${i < l.papers.length - 1 ? nm(i + 1) : "—"}</div></div>`;
   }).join("");
-  $("#din").innerHTML = `<span class="pill dot" style="--c:var(--${ht.dom})">${esc(where(ht))}</span><span class="pill">${p.y}${p.m ? "-" + String(p.m).padStart(2, "0") : ""}</span>${triadPillHTML(p.triad)}${p.y >= 2026 ? `<span class="pill">⚡ 2026 frontier</span>` : ""}${core ? `<span class="pill">★ framing</span>` : ""}
+  $("#din").innerHTML = `<span class="pill dot" style="--c:var(--${ht.dom})">${esc(where(ht))}</span><span class="pill">${p.y}${p.m ? "-" + String(p.m).padStart(2, "0") : ""}</span>${triadPillHTML(p.triad)}${p.h ? `<span class="pill" title="${esc((p.h[3] ? p.h[3] + " pages (arXiv)" : "Page count not published: assumes a 14-page paper") + " at 3 pages an hour; the core read is the main body, up to 10 pages")}">⏱ ${p.h[0] === p.h[1] ? fmtH(p.h[1]) : `${fmtH(p.h[0])} core · ${fmtH(p.h[1])} full`}</span>` : ""}${p.y >= 2026 ? `<span class="pill">⚡ 2026 frontier</span>` : ""}${core ? `<span class="pill">★ framing</span>` : ""}
     <h2>${esc(p.t)}</h2><p class="qq">${esc(p.a)}${orgPillsHTML(p, false)}</p>
     <div class="know" style="--c:var(--${ht.dom})">${esc(p.w)}</div>
     <a class="open" href="${esc(p.u)}" target="_blank" rel="noopener">${ico("paper")}Read the paper ↗</a><button class="open ghost" data-tl="${k}">◷ Show on the timeline</button>
@@ -2887,6 +2892,7 @@ function renderSource(id, scopeOverride = undefined) {
   else if (s.type === "book") { facts.push(["Format", FMT[s.fmt] || "Book"]); if (s.by) facts.push(["Authors", s.by]); if (s.when) facts.push(["Edition / updated", s.when]); facts.push(["Access", s.free ? "Free, legally, at the link below" : "Paid"]); }
   else { if (s.by) facts.push(["By", s.by]); if (s.when) facts.push(["When", s.when]); }
   if (s.level) facts.push(["Level", LEVEL[s.level]]);
+  if (s.h || s.ongoing) facts.push(["Time to finish", hoursLong(s)]);
   const filteredCov = cov.filter(x => (!scopedDom || scopedDom.includes(x.t.dom)) && (!scopedTriad || scopedTriad.includes(x.t.triad)));
   const useScoped = (scopedDom || scopedTriad) && filteredCov.length > 0 && filteredCov.length < cov.length;
   const shownCov = useScoped ? filteredCov : cov;
@@ -2910,6 +2916,7 @@ function renderSource(id, scopeOverride = undefined) {
     ${s.units && s.units.length ? `<h4>Syllabus · what it teaches</h4><ol class="syl">${s.units.map(u => `<li>${esc(u)}</li>`).join("")}</ol>` : ""}
     ${s.stop ? `<div class="nowbox"><b>${stopHead}</b> ${esc(s.stop)}</div>` : ""}
     <dl class="facts">${facts.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
+    ${s.h ? `<p class="hrs-how"><b>${s.h[2] === "e" ? "Estimated" : s.h[2] === "m" ? "Measured" : "Derived"}:</b> ${esc(s.hb || CONF_TXT[s.h[2]])}${s.he ? ` · <a href="${esc(s.he)}" target="_blank" rel="noopener">source ↗</a>` : ""}</p>` : ""}
     <a class="open" href="${esc(s.url)}" target="_blank" rel="noopener">${ico(ty.icon)}Open ↗</a>${s.type === "book" ? `<button class="open ghost" data-bcanvas="${id}">${ico("graph")}Show on Books Canvas</button>` : ""}${s.type === "course" && s.kind !== "thirdparty" ? `<button class="open ghost" data-school="${esc(s.unikey)}">${ico("people")}${esc(String(s.uni || "School").split(" ×")[0].split(" ·")[0])} focus profile</button>` : ""}${cov.length ? `<button class="open ghost" data-lens="${id}">${ico("map")}Show on the map</button>` : ""}
     ${preB.length ? `<h4>Read / build before this · ${preB.length}</h4>${depRows(preB)}` : ""}
     ${postB.length ? `<h4>Unlocks next · ${postB.length}</h4>${depRows(postB)}` : ""}
@@ -3017,6 +3024,25 @@ function scopedTopicsOf(s, ctx) {
   const col = doms.length === 1 ? `var(--${doms[0]})` : (triads.length === 1 && TRIAD_BY_ID[triads[0]] ? TRIAD_BY_ID[triads[0]].color : `var(--${s.dom})`);
   return {active: true, list, total: all.length, label, col, dom: hasDom ? doms : null};
 }
+// Hours to finish. Sources: s.h = [recommended part, whole resource, conf]; papers: p.h = [core read, full read, conf, pages].
+const fmtH = x => x == null ? "" : x < 1 ? `${Math.round(x * 60)} min` : `${+x.toFixed(1)} h`;
+const CONF_TXT = {m: "measured from the published length", d: "derived from the published size", e: "estimate"};
+const TIME_BANDS = [["s", "Under 5 h", 0, 5], ["m", "5–20 h", 5, 20], ["l", "20–60 h", 20, 60], ["x", "60 h +", 60, Infinity]];
+const inBand = (s, b) => { const t = TIME_BANDS.find(x => x[0] === b); return !!(s.h && t && s.h[0] >= t[2] && s.h[0] < t[3]); };
+function hoursLong(s) {
+  if (s.ongoing) return "Ongoing: a living feed with no finish line";
+  if (!s.h) return "";
+  const [r, f] = s.h;
+  return r === f ? `About ${fmtH(f)} to finish` : `About ${fmtH(r)} for the recommended part · ${fmtH(f)} for all of it`;
+}
+function hoursTag(s, compact) {
+  if (s.ongoing) return `<span class="hrs" title="A living feed: there is no finish line">⏱ ongoing</span>`;
+  if (!s.h) return "";
+  const [r, f, c] = s.h;
+  const tip = `${hoursLong(s)} · ${CONF_TXT[c]}${s.hb ? ": " + s.hb : ""}`;
+  const txt = compact || r === f ? fmtH(r) : `${fmtH(r)}<small> / ${fmtH(f)}</small>`;
+  return `<span class="hrs${c === "e" ? " est" : ""}" title="${esc(tip)}">⏱ ${txt}</span>`;
+}
 function card(s, ctx) {
   const sc = scopedTopicsOf(s, ctx);
   const n = sc.total;
@@ -3044,7 +3070,7 @@ function card(s, ctx) {
     <div class="cd">${esc(s.what)}</div>
     ${s.type === "course" && !scopedHTML ? unitsHTML(s) : ""}
     ${scopedHTML}
-    <div class="cf">${strip(s.id, sc.active ? sc.dom : null)}<span>${countTxt}</span>${s.video ? `<span title="Lecture videos are public">${ico("video")}videos</span>` : ""}${lv(s.level)}</div></div>`;
+    <div class="cf">${strip(s.id, sc.active ? sc.dom : null)}<span>${countTxt}</span>${hoursTag(s)}${s.video ? `<span title="Lecture videos are public">${ico("video")}videos</span>` : ""}${lv(s.level)}</div></div>`;
 }
 function cover(s, ctx) {
   const fm = s.fmt || "book";
@@ -3055,7 +3081,7 @@ function cover(s, ctx) {
     ${img}${s.free ? '<span class="free" title="Free online">FREE</span>' : ""}${s.pick ? '<span class="pk" title="Start here">★</span>' : ""}
     <div class="bfmt${fm !== "book" ? " alt" : ""}">${esc(FMT_SHORT[fm] || "Book")}</div>
     <div class="bt">${esc(s.title || s.full)}</div><div class="ba">${esc(s.by || "")}</div>${scopeTag}
-    <div class="bm"><span>${esc(s.year || "")}</span>${lv(s.level)}${strip(s.id, sc.active ? sc.dom : null)}</div></button>`;
+    <div class="bm"><span>${esc(s.year || "")}</span>${hoursTag(s, true)}${lv(s.level)}${strip(s.id, sc.active ? sc.dom : null)}</div></button>`;
 }
 function buildCatalogueFlow(kind, all) {
   const isBook = kind === "book", isCourse = kind === "course";
@@ -3219,7 +3245,7 @@ function renderSchools(el) {
 }
 function catalogue(kind) {
   const cfg = CAT[kind], root = $("#v-" + cfg.view), all = D.sources.filter(s => cfg.types.includes(s.type));
-  const f = {q: "", level: new Set(), free: false, paid: false, video: false, isnew: false, pick: false, dom: new Set(), grp: new Set(), fmt: new Set(), prov: new Set(), triad: new Set(), stageIds: null};
+  const f = {q: "", level: new Set(), free: false, paid: false, video: false, isnew: false, pick: false, dom: new Set(), grp: new Set(), fmt: new Set(), prov: new Set(), triad: new Set(), time: new Set(), stageIds: null};
   const isBook = kind === "book", isCourse = kind === "course", isGuide = kind === "guide";
   const philSpec = isBook ? D.book_philosophy : isCourse ? D.triad?.courses : D.triad?.guides;
   const triadCounts = Object.fromEntries(TRIAD_PILLARS.map(p => [p.id, all.filter(s => s.triad === p.id).length]));
@@ -3263,6 +3289,7 @@ function catalogue(kind) {
         <div class="grp">${triadChipsHTML('data-f="triad" data-val', "all", triadCounts)}</div>
         <div class="grp"><span class="lab">Level</span>${[1, 2, 3].map(i => `<button class="chip" data-f="level" data-val="${i}">${lv(i)} ${LEVEL[i]}</button>`).join("")}</div>
         <div class="grp">${isBook ? `<button class="chip" data-f="free">Free online</button>` : ""}${isCourse ? `<button class="chip" data-f="video">${ico("video")}Public videos</button><button class="chip" data-f="free">Free</button><button class="chip" data-f="paid">Paid</button>` : ""}<button class="chip" data-f="pick">★ Start here</button><button class="chip" data-f="isnew">New 2025–26</button></div>
+        <div class="grp"><span class="lab" title="Hours for the recommended part of each resource">Time</span>${TIME_BANDS.map(([id, nm]) => `<button class="chip" data-f="time" data-val="${id}">${nm} <span class="n">${all.filter(s => inBand(s, id)).length}</span></button>`).join("")}</div>
         <div class="grp"><span class="lab">Covers</span>${DOMS.map(d => `<button class="chip dc" data-f="dom" data-val="${d}" style="--c:var(--${d})">${esc(DOM[d].short)}</button>`).join("")}</div>
         ${isCourse ? "" : `<span class="count" data-count></span>`}
       </div>
@@ -3341,6 +3368,7 @@ function catalogue(kind) {
   const ok = (s, skip) => okProv(s) && (!f.level.size || f.level.has(s.level)) && (!f.free || s.free) && (!f.paid || !s.free) && (!f.video || s.video) && (!f.isnew || s.isnew) && (!f.pick || s.pick)
     && (skip === "triad" || !f.triad.size || f.triad.has(s.triad))
     && (!f.stageIds || f.stageIds.ids.has(s.id))
+    && (!f.time.size || [...f.time].some(b => inBand(s, b)))
     && (skip === "dom" || !f.dom.size || [...f.dom].some(d => COV[s.id][d])) && (skip === "grp" || !f.grp.size || f.grp.has(s.grp)) && (skip === "fmt" || !f.fmt.size || f.fmt.has(s.fmt || "book")) && (!f.q || f.q.split(/\s+/).every(w => hay(s).includes(w)));
   function draw() {
     const shown = all.filter(s => ok(s));
@@ -3363,7 +3391,7 @@ function catalogue(kind) {
       else top.innerHTML = "";
     }
     if (isBook) {
-      const idle = !f.q && !f.level.size && !f.free && !f.isnew && !f.pick && !f.dom.size && !f.grp.size && !f.fmt.size && !f.triad.size && !f.stageIds;
+      const idle = !f.q && !f.level.size && !f.free && !f.isnew && !f.pick && !f.dom.size && !f.grp.size && !f.fmt.size && !f.triad.size && !f.time.size && !f.stageIds;
       top.innerHTML = idle ? `<div class="starts"><h3>If you read six</h3><p>One book per step, from the mathematics to shipping an application. Everything else on the shelves below is depth, living playbooks, or hands-on builds.</p>
         <div class="books path">${D.startpath.map(([lab, id], i) => (i ? '<span class="arr">→</span>' : "") + `<div class="step"><span>${esc(lab)}</span>${cover(S[id])}</div>`).join("")}</div></div>`
         + (D.buildpath && D.buildpath.length ? `<div class="starts"><h3>If you build six from scratch</h3><p>Six hands-on GitHub repos &amp; puzzles — from tensor broadcasting and Llama 3 to GPU Triton kernels, modded-nanogpt, GRPO, and nano-vLLM.</p>
@@ -3398,7 +3426,7 @@ function catalogue(kind) {
     });
     const cl = body.querySelector("[data-clear]"); if (cl) cl.onclick = clear;
   }
-  function clear() { Object.assign(f, {q: "", free: false, paid: false, video: false, isnew: false, pick: false, stageIds: null}); [f.level, f.dom, f.grp, f.fmt, f.prov, f.triad].forEach(x => x.clear()); root.querySelector('[data-f="q"]').value = ""; draw(); }
+  function clear() { Object.assign(f, {q: "", free: false, paid: false, video: false, isnew: false, pick: false, stageIds: null}); [f.level, f.dom, f.grp, f.fmt, f.prov, f.triad, f.time].forEach(x => x.clear()); root.querySelector('[data-f="q"]').value = ""; draw(); }
   function drawUniGrid() {
     const gs = TYPE.course.groups.filter(g => g.kind !== "thirdparty");
     const base = uniAll.filter(s => !f.q || f.q.split(/\s+/).every(w => hay(s).includes(w))).filter(s => (!f.level.size || f.level.has(s.level)) && (!f.triad.size || f.triad.has(s.triad)) && (!f.video || s.video) && (!f.isnew || s.isnew) && (!f.pick || s.pick) && (!f.free || s.free) && (!f.paid || !s.free));
@@ -7321,7 +7349,7 @@ function buildBuildView() {
       ${(x.refs || []).length ? `<div class="bv-refs"><span class="lab">Reference</span>${x.refs.map(refHTML).join("")}</div>` : ""}
     </article>`;
   const routeCard = r => `<article class="bv-route" id="bx-${esc(r.id)}">
-      <header><h3>${esc(r.name)}</h3><span class="bv-meta"><span class="t">⏱ ${esc(r.duration || "")}</span><span>${r.steps.length} steps</span></span></header>
+      <header><h3>${esc(r.name)}</h3><span class="bv-meta"><span class="t">⏱ ${esc(r.duration || "")}</span>${r.h ? `<span title="Weeks × hours a week">≈ ${r.h[0]}–${r.h[1]} h in all</span>` : ""}<span>${r.steps.length} steps</span></span></header>
       ${r.for ? `<p class="for"><b>For:</b> ${esc(r.for)}</p>` : ""}
       ${r.philosophy ? `<p class="phil">${esc(r.philosophy)}</p>` : ""}
       <ol class="bv-steps">${r.steps.map(s => `<li><b>${esc(s.label)}</b>${s.ref ? `<div class="bv-refs">${refHTML(s.ref)}</div>` : ""}<span>${esc(s.do)}</span></li>`).join("")}</ol>

@@ -4,11 +4,11 @@
 >
 > *Beneficial knowledge (**ʿIlm Yuntafaʿu Bihi**), dedicated to my mother **Amal Abdelrazek (أمل عبدالرازق)** — may Allah have mercy on her, forgive her, and grant her Paradise.*
 
-[![Version](https://img.shields.io/badge/version-v4.6.0-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
+[![Version](https://img.shields.io/badge/version-v4.7.0-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
 [![Live Atlas](https://img.shields.io/badge/live_atlas-GitHub_Pages-1baf7a)](https://fikri-20.github.io/ai-engineering-field-map/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-5b6472)](LICENSE)
 
-An interactive, self-contained **atlas** and field map of modern AI & AI engineering — mapping **131 topics** anchored in canonical textbooks and landmark papers, **717 papers** across **16 lineages**, **61 pioneers** (with portraits, verified social links & clickable research papers), and **717 curated resources** (**380 courses**, **170 books & tutorials** with **74 real covers**, and **167 guides & feeds**), read through **four lenses — Intuition · Rigor · Build · Applications** — plus a **Build** view of **84 exercises, 35 projects and 10 routes** for learning each mechanism by implementing it, in one searchable, offline-ready page.
+An interactive, self-contained **atlas** and field map of modern AI & AI engineering — mapping **131 topics** anchored in canonical textbooks and landmark papers, **717 papers** across **16 lineages**, **61 pioneers** (with portraits, verified social links & clickable research papers), and **717 curated resources** (**380 courses**, **170 books & tutorials** with **74 real covers**, and **167 guides & feeds**), read through **four lenses — Intuition · Rigor · Build · Applications** — plus a **Build** view of **84 exercises, 35 projects and 10 routes** for learning each mechanism by implementing it. Every resource and paper shows **hours to finish**: the recommended part and the whole thing. All of it is in one searchable, offline-ready page.
 
 **[Open the Live Interactive Atlas](https://fikri-20.github.io/ai-engineering-field-map/)** · **[Read as Markdown (`RESOURCE-MAP.md`)](RESOURCE-MAP.md)** · **[Releases & Changelog](CHANGELOG.md)**
 
@@ -151,6 +151,8 @@ ai-engineering-field-map/
     ├── lib_build.py        # The Build lens: pillar, lens moves, and the Build view's content
     ├── lib_build_data.py   # Build exercises, projects & routes (Dec 2026 research pass)
     ├── lib_build_sources.py # New from-scratch books, courses & guides (Dec 2026 research pass)
+    ├── lib_hours.py        # Hours to finish: conventions, rules for unmeasured items, paper & route totals
+    ├── hours_research.json # Researched lengths (page counts, lecture hours, platform durations) + arXiv page counts
     ├── lib_guides.py       # Videos, essays, blogs & feeds
     ├── lib_apps.py         # LLM application stack topics & resources
     └── lib_apps_v7.py      # Whole-field & 2026–2027 frontier extensions
