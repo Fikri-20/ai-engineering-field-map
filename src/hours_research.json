@@ -1,0 +1,3123 @@
+{
+ "note": "Hours-to-finish research, 2026-12-01. sources: researched per source id; paper_pages: arXiv-stated page counts.",
+ "sources": {
+  "3b1b": {
+   "full_h": 3.5,
+   "rec_h": 3.5,
+   "basis": "7 chapters total 138 min (playlist) x1.5",
+   "evidence": "https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+   "confidence": "measured"
+  },
+  "adv-rag-scratch": {
+   "full_h": 80.0,
+   "rec_h": 30.0,
+   "basis": "325 pp (8 ch) ÷ 4 pp/h; rec 3 ch ~122 pp ÷ 4",
+   "evidence": "https://www.manning.com/books/build-an-advanced-rag-application-from-scratch",
+   "confidence": "derived"
+  },
+  "agent-platforms": {
+   "full_h": 70.0,
+   "rec_h": 14.0,
+   "basis": "~500 pp ÷ 7 pp/h; rec 3 ch ~100 pp ÷ 7",
+   "evidence": "https://buildingaiagentplatforms.com/",
+   "confidence": "derived"
+  },
+  "agentbook": {
+   "full_h": 60.0,
+   "rec_h": 29.0,
+   "basis": "408-page English PDF ÷ 7 pp/h; rec 5 of 10 ch ~204 pp ÷ 7",
+   "evidence": "https://github.com/bojieli/ai-agent-book",
+   "confidence": "derived"
+  },
+  "agents-action-2e": {
+   "full_h": 55.0,
+   "rec_h": 13.0,
+   "basis": "392 pp (11 ch) ÷ 7 pp/h; rec 2-3 ch ~90 pp ÷ 7",
+   "evidence": "https://www.manning.com/books/ai-agents-in-action-second-edition",
+   "confidence": "derived"
+  },
+  "agentskills-guide": {
+   "full_h": 3.5,
+   "rec_h": 3.5,
+   "basis": "spec page ~3.8k words = 1.4 h + author one skill ~2 h (assumed)",
+   "evidence": "https://agentskills.io/specification",
+   "confidence": "derived"
+  },
+  "aima": {
+   "full_h": 160.0,
+   "rec_h": 14.0,
+   "basis": "1136 pp ÷ 7 pp/h; rec ch2,17,22 ~100 pp ÷ 7",
+   "evidence": "https://aima.cs.berkeley.edu/",
+   "confidence": "derived"
+  },
+  "aiops-shelf": {
+   "full_h": 12.0,
+   "rec_h": 5.0,
+   "basis": "rec = one fault-injection run (docker/k8s setup) + trace",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "aipsearch": {
+   "full_h": 75.0,
+   "rec_h": 36.0,
+   "basis": "520 pp (Manning) ÷ 7 pp/h; rec ~250 pp (assumed)",
+   "evidence": "https://www.manning.com/books/ai-powered-search",
+   "confidence": "derived"
+  },
+  "aisdk": {
+   "full_h": 15.0,
+   "rec_h": 3.0,
+   "basis": "75 docs pages (core, UI, agents) x0.2 h; rec = UI chat quickstart + tool approval",
+   "evidence": "https://ai-sdk.dev/llms.txt",
+   "confidence": "derived"
+  },
+  "alammar": {
+   "full_h": 12.0,
+   "rec_h": 3.0,
+   "basis": "26 posts, ~12 ML explainers x ~1 h; rec = 3 posts",
+   "evidence": "https://jalammar.github.io/",
+   "confidence": "derived"
+  },
+  "albada": {
+   "full_h": 50.0,
+   "rec_h": 8.5,
+   "basis": "354 pp ÷ 7 pp/h; rec 2 ch ~60 pp ÷ 7",
+   "evidence": "https://www.oreilly.com/library/view/building-applications-with/9781098176495/",
+   "confidence": "derived"
+  },
+  "alice": {
+   "full_h": 95.0,
+   "rec_h": 38.0,
+   "basis": "378 pp (vol. 1) ÷ 4 pp/h; rec Part I ~150 pp ÷ 4",
+   "evidence": "https://www.sscardapane.it/alice-book/",
+   "confidence": "derived"
+  },
+  "ananthaswamy": {
+   "full_h": 19.0,
+   "rec_h": 19.0,
+   "basis": "480 pp ÷ 25 pp/h; read whole",
+   "evidence": "https://openlibrary.org/search.json?q=why+machines+learn",
+   "confidence": "derived"
+  },
+  "ann-diff": {
+   "full_h": 4.0,
+   "rec_h": 4.0,
+   "basis": "5.2k words ÷ 2.8k/h = 1.9 h + run code ~2 h (assumed)",
+   "evidence": "https://huggingface.co/blog/annotated-diffusion",
+   "confidence": "derived"
+  },
+  "ann-s4": {
+   "full_h": 8.0,
+   "rec_h": 6.0,
+   "basis": "4.7k words prose (÷2.8k/h) + long code to run/read (assumed); rec Parts 1-2",
+   "evidence": "https://srush.github.io/annotated-s4/",
+   "confidence": "derived"
+  },
+  "annotated": {
+   "full_h": 5.0,
+   "rec_h": 5.0,
+   "basis": "read + run notebook alongside paper",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "anthropic-courses": {
+   "full_h": 50.0,
+   "rec_h": 10.0,
+   "basis": "5 courses, ~39 notebooks x ~1.3 h; rec = tutorial 13 notebooks x0.75 h",
+   "evidence": "https://github.com/anthropics/courses",
+   "confidence": "derived"
+  },
+  "appbuilder-shelf": {
+   "full_h": 6.0,
+   "rec_h": 3.0,
+   "basis": "rec = read prompt/artifact-parsing/preview loop",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "arabicspeech": {
+   "full_h": 3.5,
+   "rec_h": 2.0,
+   "basis": "51 KB README ~25 pp at 7 pp/h; rec = ASR, TTS, challenges sections",
+   "evidence": "https://github.com/h9-tec/Arabic-Speech-Handbook",
+   "confidence": "derived"
+  },
+  "arena": {
+   "full_h": 200.0,
+   "rec_h": 16.0,
+   "basis": "39 sections across 5 chapters x ~5 h; rec = sections 1.1 + 1.2 ~8 h each",
+   "evidence": "https://learn.arena.education/",
+   "confidence": "derived"
+  },
+  "arena-mechinterp": {
+   "full_h": 160.0,
+   "rec_h": 52.0,
+   "basis": "39 chapter sections (ch0-4: 7+13+9+5+5) × 4 h assumed; rec Ch.1 = 13",
+   "evidence": "https://github.com/callummcdougall/ARENA_3.0",
+   "confidence": "derived"
+  },
+  "atlas": {
+   "full_h": 110.0,
+   "rec_h": 19.0,
+   "basis": "8 chapters ~315k words ÷ 2.8k words/h (7 pp/h); evaluations ch ~53k words",
+   "evidence": "https://ai-safety-atlas.com/",
+   "confidence": "derived"
+  },
+  "audio3d-shelf": {
+   "full_h": 6.0,
+   "rec_h": 3.0,
+   "basis": "rec = one TRELLIS image-to-3D run incl. GPU setup",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "autodidact": {
+   "full_h": 10.0,
+   "rec_h": 8.0,
+   "basis": "10 .py (24 KB) + 2 notebooks; implement tracer + VJPs",
+   "evidence": "https://github.com/mattjj/autodidact",
+   "confidence": "derived"
+  },
+  "autodiff-puzzles": {
+   "full_h": 10.0,
+   "rec_h": 10.0,
+   "basis": "~20 problems in notebook × 0.5 h",
+   "evidence": "https://github.com/srush/Autodiff-Puzzles",
+   "confidence": "derived"
+  },
+  "avatar-shelf": {
+   "full_h": 6.0,
+   "rec_h": 3.0,
+   "basis": "rec = read inference pipeline + retargeting",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "awesome-llm-apps": {
+   "full_h": 15.0,
+   "rec_h": 3.0,
+   "basis": "222 app READMEs; run ~10 x1.5 h (open-ended); rec = browse + one starter",
+   "evidence": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+   "confidence": "derived"
+  },
+  "axler": {
+   "full_h": 100.0,
+   "rec_h": 70.0,
+   "basis": "390 pp ÷ 4 pp/h; rec ch1-3+5-7 ~273 pp ÷ 4",
+   "evidence": "https://linear.axler.net/",
+   "confidence": "measured"
+  },
+  "bbycroft": {
+   "full_h": 1.5,
+   "rec_h": 1.5,
+   "basis": "interactive nano-GPT walkthrough, start to finish",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "berkeley": {
+   "full_h": 45.0,
+   "rec_h": 12.0,
+   "basis": "12 lec x2h x1.5 + 12 quizzes + sharing task; rec ~4 lectures",
+   "evidence": "https://agenticai-learning.org/f25",
+   "confidence": "measured"
+  },
+  "berkeley-cs294-267": {
+   "full_h": 72.0,
+   "rec_h": 7.0,
+   "basis": "12 lectures x90 min x1.5 + lab 15 + project 30",
+   "evidence": "https://rdi.berkeley.edu/understanding_llms/s24",
+   "confidence": "measured"
+  },
+  "berkeley-data100": {
+   "full_h": 130.0,
+   "rec_h": 58.0,
+   "basis": "28 lectures x80 min x1.5 + 9 HW + 3 projects x6",
+   "evidence": "https://ds100.org/fa26/",
+   "confidence": "derived"
+  },
+  "berkeley-eecs127": {
+   "full_h": 190.0,
+   "rec_h": 84.0,
+   "basis": "~26 lectures x80 min x1.5 + 14 HW x10",
+   "evidence": "https://eecs127.github.io/",
+   "confidence": "derived"
+  },
+  "berryman": {
+   "full_h": 40.0,
+   "rec_h": 14.0,
+   "basis": "280 pp ÷ 7 pp/h; rec Part II ~100 pp ÷ 7",
+   "evidence": "https://www.oreilly.com/library/view/prompt-engineering-for/9781098156145/",
+   "confidence": "derived"
+  },
+  "bhagwat": {
+   "full_h": 10.0,
+   "rec_h": 10.0,
+   "basis": "~135-142 pp ÷ 14 pp/h (light book); rec = whole",
+   "evidence": "https://www.amazon.com/Principles-Building-Agents-Sam-Bhagwat/dp/B0DYH5GHDD",
+   "confidence": "measured"
+  },
+  "bio-shelf": {
+   "full_h": 8.0,
+   "rec_h": 1.5,
+   "basis": "rec = browse LAB-Bench categories",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "bishop": {
+   "full_h": 160.0,
+   "rec_h": 7.5,
+   "basis": "649 pp ÷ 4 pp/h; rec reference: one chapter ~30 pp ÷ 4",
+   "evidence": "https://www.bishopbook.com/",
+   "confidence": "derived"
+  },
+  "blitzstein": {
+   "full_h": 160.0,
+   "rec_h": 90.0,
+   "basis": "636 pp ÷ 4 pp/h; rec ch1-5,7,9 ~360 pp ÷ 4",
+   "evidence": "https://probabilitybook.net",
+   "confidence": "derived"
+  },
+  "bloem-transformers": {
+   "full_h": 7.0,
+   "rec_h": 6.5,
+   "basis": "7.0k words = 2.5 h + re-implement block + generator ~4 h (assumed)",
+   "evidence": "https://peterbloem.nl/blog/transformers",
+   "confidence": "derived"
+  },
+  "bluedot": {
+   "full_h": 170.0,
+   "rec_h": 42.0,
+   "basis": "4 cohort courses 25-40 h stated (mid 32.5) x1.3; rec = Technical AI Safety",
+   "evidence": "https://bluedot.org/",
+   "confidence": "measured"
+  },
+  "boyd": {
+   "full_h": 180.0,
+   "rec_h": 80.0,
+   "basis": "716 pp ÷ 4 pp/h; rec ch2-5+9 ~325 pp ÷ 4",
+   "evidence": "https://web.stanford.edu/~boyd/cvxbook/",
+   "confidence": "derived"
+  },
+  "browser-shelf": {
+   "full_h": 10.0,
+   "rec_h": 4.0,
+   "basis": "rec = compare Stagehand act/extract vs autonomous loops",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "build-agent-scratch": {
+   "full_h": 84.0,
+   "rec_h": 84.0,
+   "basis": "336 pp ÷ 4 pp/h (from scratch); rec = whole",
+   "evidence": "https://www.manning.com/books/build-an-ai-agent-from-scratch",
+   "confidence": "measured"
+  },
+  "build-deepseek": {
+   "full_h": 80.0,
+   "rec_h": 20.0,
+   "basis": "320 pp ÷ 4 pp/h; rec MLA+MoE 2 of 8 ch ~80 pp ÷ 4",
+   "evidence": "https://www.manning.com/books/build-a-deepseek-model-from-scratch",
+   "confidence": "derived"
+  },
+  "build-mas-scratch": {
+   "full_h": 80.0,
+   "rec_h": 24.0,
+   "basis": "~325 pp (10 ch) ÷ 4 pp/h; rec 3 ch ~98 pp ÷ 4",
+   "evidence": "https://www.manning.com/books/build-a-multi-agent-system-from-scratch",
+   "confidence": "derived"
+  },
+  "build-nanogpt": {
+   "full_h": 9.0,
+   "rec_h": 9.0,
+   "basis": "companion video 4.02 h (YouTube) ×2 type-along + ~1 h GPT-2 run",
+   "evidence": "https://www.youtube.com/watch?v=l8pRSuU81PU",
+   "confidence": "measured"
+  },
+  "burkov": {
+   "full_h": 23.0,
+   "rec_h": 23.0,
+   "basis": "158 pp ÷ 7 pp/h; rec = whole",
+   "evidence": "https://www.amazon.com/Hundred-Page-Language-Models-Book/dp/1778042740",
+   "confidence": "measured"
+  },
+  "burkov-ml": {
+   "full_h": 23.0,
+   "rec_h": 23.0,
+   "basis": "160 pp ÷ 7 pp/h; rec = whole",
+   "evidence": "https://themlbook.com/",
+   "confidence": "measured"
+  },
+  "caltech-cs156": {
+   "full_h": 110.0,
+   "rec_h": 29.0,
+   "basis": "18 lectures x70 min x1.5 + 8 HW sets x10",
+   "evidence": "https://work.caltech.edu/telecourse",
+   "confidence": "measured"
+  },
+  "cam-mackay": {
+   "full_h": 100.0,
+   "rec_h": 44.0,
+   "basis": "16 lectures x1 h x1.5 + ~300 pp book at 4 pp/h",
+   "evidence": "https://www.inference.org.uk/itprnn_lectures/",
+   "confidence": "derived"
+  },
+  "chollet": {
+   "full_h": 95.0,
+   "rec_h": 8.0,
+   "basis": "648 pp ÷ 7 pp/h; rec 2 ch ~55 pp ÷ 7",
+   "evidence": "https://www.manning.com/books/deep-learning-with-python-third-edition",
+   "confidence": "derived"
+  },
+  "christian": {
+   "full_h": 14.0,
+   "rec_h": 5.0,
+   "basis": "356 pp (OL median) ÷ 25 pp/h; Part II ~1/3 (assumed)",
+   "evidence": "https://openlibrary.org/search.json?q=the+alignment+problem",
+   "confidence": "derived"
+  },
+  "chroma-rot-guide": {
+   "full_h": 2.5,
+   "rec_h": 2.5,
+   "basis": "7.5k words ÷ 2.8k words/h (+ charts)",
+   "evidence": "https://www.trychroma.com/research/context-rot",
+   "confidence": "derived"
+  },
+  "circuits": {
+   "full_h": 30.0,
+   "rec_h": 8.0,
+   "basis": "57 entries; core ~6 papers x ~5 h; rec = framework + induction-heads papers",
+   "evidence": "https://transformer-circuits.pub/",
+   "confidence": "derived"
+  },
+  "claude-cookbooks": {
+   "full_h": 68.0,
+   "rec_h": 11.0,
+   "basis": "~45 core of 104 notebooks x1.5 h; rec = 6 multimodal + 1 cost_optimization",
+   "evidence": "https://github.com/anthropics/claude-cookbooks",
+   "confidence": "derived"
+  },
+  "cleanrl": {
+   "full_h": 30.0,
+   "rec_h": 14.0,
+   "basis": "41 algo files; rec dqn+ppo rewrite ~6 h each + ppo_atari",
+   "evidence": "https://github.com/vwxyzjn/cleanrl",
+   "confidence": "derived"
+  },
+  "cme295": {
+   "full_h": 24.0,
+   "rec_h": 8.0,
+   "basis": "9 lec x1h45 x1.5; rec = L3, L6, L7 (no assignments, exams only)",
+   "evidence": "https://cme295.stanford.edu/syllabus/",
+   "confidence": "measured"
+  },
+  "cme295cheat": {
+   "full_h": 1.5,
+   "rec_h": 1.0,
+   "basis": "6-page cheatsheet PDF at 4 pp/h; rec = keep open",
+   "evidence": "https://github.com/afshinea/stanford-cme-295-transformers-large-language-models",
+   "confidence": "derived"
+  },
+  "cme296": {
+   "full_h": 25.0,
+   "rec_h": 14.0,
+   "basis": "~9 lec x1h50 x1.5, no homework; rec ~5 diffusion lectures",
+   "evidence": "https://cme296.stanford.edu/",
+   "confidence": "derived"
+  },
+  "cmu-10202": {
+   "full_h": 95.0,
+   "rec_h": 95.0,
+   "basis": "24 sessions x80min x1.5 + 8 HW x6h; stop = whole course",
+   "evidence": "https://modernaicourse.org/",
+   "confidence": "measured"
+  },
+  "cmu-11-777": {
+   "full_h": 130.0,
+   "rec_h": 16.0,
+   "basis": "~27 lectures x80 min x1.5 + 3 assign x15 + project 30 (assumed)",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "cmu-11785": {
+   "full_h": 120.0,
+   "rec_h": 25.0,
+   "basis": "~26 lec x85min x1.5 + 4 HW x15h; rec ~5 lectures + HW1",
+   "evidence": "https://deeplearning.cs.cmu.edu/",
+   "confidence": "derived"
+  },
+  "cmu-agents": {
+   "full_h": 80.0,
+   "rec_h": 6.0,
+   "basis": "est ~25 lec x80min x1.5 + 3 assignments x10h; rec ~4 lecture slides",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "cmu-anlp": {
+   "full_h": 85.0,
+   "rec_h": 8.0,
+   "basis": "~22 lec x80min x1.5 + 4 assignments x10h; rec ~4 lectures",
+   "evidence": "https://cmu-anlp.org/",
+   "confidence": "derived"
+  },
+  "cmu-dlsys": {
+   "full_h": 120.0,
+   "rec_h": 70.0,
+   "basis": "~25 lec x75min x1.5 + 5 HW x15h; rec ~14 lectures + HW1-3",
+   "evidence": "https://dlsyscourse.org/",
+   "confidence": "derived"
+  },
+  "cmu-mlip": {
+   "full_h": 110.0,
+   "rec_h": 12.0,
+   "basis": "~25 lec x80min x1.5 + ~6 assignments x10h; rec ~6 lectures",
+   "evidence": "https://mlip-cmu.github.io/",
+   "confidence": "derived"
+  },
+  "codecrafters-byox": {
+   "full_h": 120.0,
+   "rec_h": 35.0,
+   "basis": "414 tutorials in 30 categories; core ~8 x15 h; rec = ~3 projects",
+   "evidence": "https://github.com/codecrafters-io/build-your-own-x",
+   "confidence": "derived"
+  },
+  "codecrafters-claude-code": {
+   "full_h": 12.0,
+   "rec_h": 8.0,
+   "basis": "18 stages ≈5.7–9.5 h stated ×1.3; rec core + Skills ext.",
+   "evidence": "https://app.codecrafters.io/courses/claude-code/overview",
+   "confidence": "measured"
+  },
+  "cohort-aihero": {
+   "full_h": 30.0,
+   "rec_h": 15.0,
+   "basis": "free tutorials + cohort, no stated size; assumed",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "cohort-evals": {
+   "full_h": 50.0,
+   "rec_h": 12.0,
+   "basis": "8 lectures + 3–5 h/wk + 1–2 h hw, 9 wks; rec L3–L4 + reader",
+   "evidence": "https://maven.com/parlance-labs/evals",
+   "confidence": "measured"
+  },
+  "cohort-fastai": {
+   "full_h": 80.0,
+   "rec_h": 50.0,
+   "basis": "Part 1 ≈13 h + Part 2 ≈25 h video ×2 code-along; rec L1–4 + diffusion",
+   "evidence": "https://course.fast.ai/",
+   "confidence": "derived"
+  },
+  "cohort-fsdl": {
+   "full_h": 11.0,
+   "rec_h": 4.5,
+   "basis": "~7 h of lecture ×1.5; rec 3 lectures",
+   "evidence": "https://fullstackdeeplearning.com/llm-bootcamp/",
+   "confidence": "derived"
+  },
+  "cohort-rag": {
+   "full_h": 35.0,
+   "rec_h": 22.0,
+   "basis": "6 lectures ≈9 h + 12 notebooks × 1.5 h + OH; rec 3 modules",
+   "evidence": "https://maven.com/applied-llms/rag-playbook",
+   "confidence": "derived"
+  },
+  "colah": {
+   "full_h": 12.0,
+   "rec_h": 3.0,
+   "basis": "12 blog-hosted articles x ~1 h; rec = LSTM, manifolds, backprop posts",
+   "evidence": "https://colah.github.io/",
+   "confidence": "derived"
+  },
+  "columbia-fpcv": {
+   "full_h": 29.0,
+   "rec_h": 16.0,
+   "basis": "145 short videos x~8 min x1.5 (length assumed)",
+   "evidence": "https://fpcv.cs.columbia.edu/",
+   "confidence": "derived"
+  },
+  "comfyui": {
+   "full_h": 20.0,
+   "rec_h": 8.0,
+   "basis": "102 doc pages; core ~40 x0.25 h + workflows; rec = 2 workflows + API call",
+   "evidence": "https://docs.comfy.org/llms.txt",
+   "confidence": "derived"
+  },
+  "cornell-5785": {
+   "full_h": 80.0,
+   "rec_h": 4.5,
+   "basis": "est ~25 notebooks x1.5h + 4 HW x10h; rec ~3 notebooks",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "course-dlai-rag": {
+   "full_h": 34.0,
+   "rec_h": 20.0,
+   "basis": "DLAI: 26h03m stated ×1.3; rec modules 2, 3, 5 ≈ 3/5 of course",
+   "evidence": "https://www.deeplearning.ai/courses/retrieval-augmented-generation",
+   "confidence": "measured"
+  },
+  "coursera-dls": {
+   "full_h": 170.0,
+   "rec_h": 90.0,
+   "basis": "Coursera: 25+24+7+36+37=129 h ×1.3; rec C1+C3+C5 69 h ×1.3",
+   "evidence": "https://www.coursera.org/specializations/deep-learning",
+   "confidence": "measured"
+  },
+  "coursera-genai-llm": {
+   "full_h": 22.0,
+   "rec_h": 14.0,
+   "basis": "Coursera: 6+5+6=17 h ×1.3; rec weeks 2–3 11 h ×1.3",
+   "evidence": "https://www.coursera.org/learn/generative-ai-with-llms",
+   "confidence": "measured"
+  },
+  "coursera-mls": {
+   "full_h": 120.0,
+   "rec_h": 85.0,
+   "basis": "Coursera: 33+34+28=95 h ×1.3; rec C1+C2 67 h ×1.3",
+   "evidence": "https://www.coursera.org/specializations/machine-learning-introduction",
+   "confidence": "measured"
+  },
+  "cs109": {
+   "full_h": 95.0,
+   "rec_h": 95.0,
+   "basis": "27 lec x80min x1.5 + 7 psets x6h; stop = whole course",
+   "evidence": "https://web.stanford.edu/class/cs109/",
+   "confidence": "measured"
+  },
+  "cs149": {
+   "full_h": 85.0,
+   "rec_h": 8.0,
+   "basis": "18 lec x80min x1.5 + 5 PAs x10h; rec ~4 GPU lectures",
+   "evidence": "https://gfxcourses.stanford.edu/cs149/",
+   "confidence": "measured"
+  },
+  "cs221": {
+   "full_h": 80.0,
+   "rec_h": 16.0,
+   "basis": "19 lec x80min x1.5 + 7 HW x6h; rec ~5 lectures + 1 HW",
+   "evidence": "https://stanford-cs221.github.io/autumn2026/",
+   "confidence": "measured"
+  },
+  "cs224n": {
+   "full_h": 75.0,
+   "rec_h": 14.0,
+   "basis": "19 lec x80min x1.5 + 4 assignments (6+3x10h); rec ~7 lectures",
+   "evidence": "https://web.stanford.edu/class/cs224n/",
+   "confidence": "measured"
+  },
+  "cs224r": {
+   "full_h": 85.0,
+   "rec_h": 11.0,
+   "basis": "17 lec x90min x1.5 + 3 HW x15h; rec ~5 lectures",
+   "evidence": "https://cs224r.stanford.edu/",
+   "confidence": "measured"
+  },
+  "cs229": {
+   "full_h": 80.0,
+   "rec_h": 8.0,
+   "basis": "~20 lec x75min x1.5 + 4 psets x10h; rec ~ the needed notes+lectures",
+   "evidence": "https://cs229.stanford.edu/",
+   "confidence": "derived"
+  },
+  "cs230": {
+   "full_h": 30.0,
+   "rec_h": 8.0,
+   "basis": "~10 lec x1h50 x1.5 (Coursera DL work extra); rec ~3 lectures",
+   "evidence": "https://cs230.stanford.edu/",
+   "confidence": "derived"
+  },
+  "cs231n": {
+   "full_h": 75.0,
+   "rec_h": 3.5,
+   "basis": "~18 lec x70min x1.5 + 3 assignments x15h; rec = 3 notes",
+   "evidence": "https://cs231n.github.io/",
+   "confidence": "derived"
+  },
+  "cs234": {
+   "full_h": 60.0,
+   "rec_h": 60.0,
+   "basis": "15 lec x80min x1.5 + 3 assignments x10h; stop = all if RL is your edge",
+   "evidence": "https://web.stanford.edu/class/cs234/",
+   "confidence": "measured"
+  },
+  "cs236": {
+   "full_h": 80.0,
+   "rec_h": 80.0,
+   "basis": "~18 lec x80min x1.5 + 3 HW x15h; stop implies whole course",
+   "evidence": "https://deepgenerativemodels.github.io/",
+   "confidence": "derived"
+  },
+  "cs25": {
+   "full_h": 18.0,
+   "rec_h": 2.0,
+   "basis": "9 talks x80min x1.5; rec = one talk",
+   "evidence": "https://web.stanford.edu/class/cs25/",
+   "confidence": "measured"
+  },
+  "cs2881": {
+   "full_h": 85.0,
+   "rec_h": 8.5,
+   "basis": "13 sessions x2h45 x1.5 + project ~30h; rec ~2 sessions",
+   "evidence": "https://boazbk.github.io/mltheoryseminar/",
+   "confidence": "measured"
+  },
+  "cs329a": {
+   "full_h": 80.0,
+   "rec_h": 14.0,
+   "basis": "17 lec x80min x1.5 + 3 HW x15h; rec ~7 lectures",
+   "evidence": "https://cs329a.stanford.edu/",
+   "confidence": "measured"
+  },
+  "cs329h": {
+   "full_h": 65.0,
+   "rec_h": 8.0,
+   "basis": "18 lec x80min x1.5 + project ~30h; rec ~4 lectures",
+   "evidence": "https://web.stanford.edu/class/cs329h/",
+   "confidence": "derived"
+  },
+  "cs329z": {
+   "full_h": 65.0,
+   "rec_h": 12.0,
+   "basis": "19 sessions x80min x1.5 + 2 HW x10h + paper video; rec ~6 lectures",
+   "evidence": "https://cs329z.stanford.edu/",
+   "confidence": "measured"
+  },
+  "cs336": {
+   "full_h": 190.0,
+   "rec_h": 80.0,
+   "basis": "19 lec x80min x1.5 + 5 assignments x30h; rec: A1-A2 + ~10 lectures",
+   "evidence": "https://cs336.stanford.edu/",
+   "confidence": "measured"
+  },
+  "cs336-repos": {
+   "full_h": 150.0,
+   "rec_h": 60.0,
+   "basis": "5 assignment repos confirmed × 30 h (brief CS336 figure); rec A1+A2",
+   "evidence": "https://github.com/stanford-cs336",
+   "confidence": "derived"
+  },
+  "cs388": {
+   "full_h": 80.0,
+   "rec_h": 15.0,
+   "basis": "98 short videos ~10 min x1.5 + 4 assign x10 + project 15",
+   "evidence": "https://www.cs.utexas.edu/~gdurrett/courses/online-course/materials.html",
+   "confidence": "derived"
+  },
+  "cs4780": {
+   "full_h": 100.0,
+   "rec_h": 8.0,
+   "basis": "est ~38 lec x55min x1.5 + 5 assignments x10h; rec ~6 lectures/notes",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "cs50ai": {
+   "full_h": 90.0,
+   "rec_h": 38.0,
+   "basis": "7 lec x1h45 x1.5 + 12 projects x6h; rec weeks 4-6 + 5 projects",
+   "evidence": "https://cs50.harvard.edu/ai/",
+   "confidence": "derived"
+  },
+  "cs685": {
+   "full_h": 90.0,
+   "rec_h": 6.0,
+   "basis": "~25 lectures x75 min x1.5 + 3 HW x10 + project 15 (counts assumed)",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "ctx-eng-manning": {
+   "full_h": 48.0,
+   "rec_h": 12.0,
+   "basis": "336 pp (12 ch) ÷ 7 pp/h; rec 3 ch ~84 pp ÷ 7",
+   "evidence": "https://www.manning.com/books/context-engineering",
+   "confidence": "derived"
+  },
+  "ctx-handbook": {
+   "full_h": 45.0,
+   "rec_h": 7.0,
+   "basis": "300 pp (O'Reilly early release) ÷ 7 pp/h; rec ch1+ch5 ~50 pp ÷ 7",
+   "evidence": "https://www.oreilly.com/library/view/the-context-engineering/0642572260705/",
+   "confidence": "derived"
+  },
+  "cuda-course-fcc": {
+   "full_h": 24.0,
+   "rec_h": 18.0,
+   "basis": "12 h video ×2 code-along; rec folders 01–05, matmul, project",
+   "evidence": "https://github.com/Infatoshi/cuda-course",
+   "confidence": "derived"
+  },
+  "cuda-llms": {
+   "full_h": 100.0,
+   "rec_h": 30.0,
+   "basis": "408 pp ÷ 4 pp/h; rec 3 kernel ch ~120 pp ÷ 4",
+   "evidence": "https://www.manning.com/books/cuda-for-llms",
+   "confidence": "derived"
+  },
+  "d2l": {
+   "full_h": 300.0,
+   "rec_h": 50.0,
+   "basis": "1185-page arXiv PDF ÷ 4 pp/h; rec chosen ch + LM part ~200 pp ÷ 4",
+   "evidence": "https://arxiv.org/abs/2106.11342",
+   "confidence": "derived"
+  },
+  "decodingai-coding-agent": {
+   "full_h": 10.0,
+   "rec_h": 8.0,
+   "basis": "8 lessons, page says 4–8 h incl. code, ×1.3; rec 6 lessons",
+   "evidence": "https://github.com/itsdecodingai/building-a-coding-agent-from-scratch-course",
+   "confidence": "measured"
+  },
+  "deep-ml": {
+   "full_h": 150.0,
+   "rec_h": 20.0,
+   "basis": "1,200+ problems; core ~300 x0.5 h; rec = 39 listed problems x0.5 h",
+   "evidence": "https://www.deep-ml.com/collections/Machine%20Learning",
+   "confidence": "derived"
+  },
+  "deepdive": {
+   "full_h": 5.5,
+   "rec_h": 5.5,
+   "basis": "3:31:23 x1.5; stop says watch twice (early and late), not counted again",
+   "evidence": "https://www.youtube.com/watch?v=7xTGNNLPyMI",
+   "confidence": "measured"
+  },
+  "degoede-search": {
+   "full_h": 3.5,
+   "rec_h": 3.5,
+   "basis": "2.4k words = 0.8 h + code along + BM25/boost extension (assumed)",
+   "evidence": "https://bart.degoe.de/building-a-full-text-search-engine-150-lines-of-code/",
+   "confidence": "derived"
+  },
+  "dibia": {
+   "full_h": 57.0,
+   "rec_h": 38.0,
+   "basis": "398 pp ÷ 7 pp/h; Part II ~150 pp code-along ÷ 4",
+   "evidence": "https://multiagentbook.com/",
+   "confidence": "measured"
+  },
+  "distill": {
+   "full_h": 32.0,
+   "rec_h": 2.5,
+   "basis": "32 articles x ~1 h; rec = Momentum + Circuits/Zoom In",
+   "evidence": "https://distill.pub/",
+   "confidence": "derived"
+  },
+  "dlai": {
+   "full_h": 30.0,
+   "rec_h": 3.0,
+   "basis": "110 short courses, typical 1.5 h stated x2; core 10 (open-ended); rec = 1 course",
+   "evidence": "https://www.deeplearning.ai/courses/",
+   "confidence": "derived"
+  },
+  "dlai-a2a": {
+   "full_h": 3.0,
+   "rec_h": 2.5,
+   "basis": "DLAI short: 1h27m stated ×2 (14 videos, 8 code examples)",
+   "evidence": "https://www.deeplearning.ai/short-courses/a2a-the-agent2agent-protocol/",
+   "confidence": "measured"
+  },
+  "dlai-agent-memory": {
+   "full_h": 4.0,
+   "rec_h": 3.0,
+   "basis": "DLAI short: 2h02m stated ×2 (7 videos, 4 code examples); rec schema lessons",
+   "evidence": "https://www.deeplearning.ai/short-courses/agent-memory-building-memory-aware-agents/",
+   "confidence": "measured"
+  },
+  "dlai-agent-skills": {
+   "full_h": 4.5,
+   "rec_h": 3.5,
+   "basis": "DLAI short: 2h19m stated ×2 (10 videos); rec skills + subagent lessons",
+   "evidence": "https://www.deeplearning.ai/short-courses/agent-skills-with-anthropic/",
+   "confidence": "measured"
+  },
+  "dlai-agentic-ai": {
+   "full_h": 13.0,
+   "rec_h": 13.0,
+   "basis": "DLAI: 9h55m stated (31 videos, 8 labs, 3 graded labs) ×1.3; all 5 modules",
+   "evidence": "https://www.deeplearning.ai/courses/agentic-ai",
+   "confidence": "measured"
+  },
+  "dlai-agentic-rag": {
+   "full_h": 2.0,
+   "rec_h": 2.0,
+   "basis": "DLAI short: 54m stated ×2 (6 videos, 4 code examples); rec = all",
+   "evidence": "https://www.deeplearning.ai/short-courses/building-agentic-rag-with-llamaindex/",
+   "confidence": "measured"
+  },
+  "dlai-browser-agents": {
+   "full_h": 2.0,
+   "rec_h": 2.0,
+   "basis": "DLAI short: 1h05m stated ×2 (8 videos, 3 code examples); rec = all",
+   "evidence": "https://www.deeplearning.ai/short-courses/building-ai-browser-agents/",
+   "confidence": "measured"
+  },
+  "dlai-claude-code": {
+   "full_h": 4.0,
+   "rec_h": 3.0,
+   "basis": "DLAI short: 2h stated ×2 (10 videos); rec CLAUDE.md, MCP, worktree lessons",
+   "evidence": "https://www.deeplearning.ai/short-courses/claude-code-a-highly-agentic-coding-assistant/",
+   "confidence": "measured"
+  },
+  "dlai-computer-use": {
+   "full_h": 3.5,
+   "rec_h": 2.5,
+   "basis": "DLAI short: 1h47m stated ×2 (9 videos, 5 code examples); rec action loop",
+   "evidence": "https://www.deeplearning.ai/short-courses/building-toward-computer-use-with-anthropic/",
+   "confidence": "measured"
+  },
+  "dlai-context-eng": {
+   "full_h": 26.0,
+   "rec_h": 20.0,
+   "basis": "DLAI: 19h56m stated ×1.3; rec modules 2–4 (27 of 37 videos)",
+   "evidence": "https://www.deeplearning.ai/courses/context-engineering",
+   "confidence": "measured"
+  },
+  "dlai-crewai": {
+   "full_h": 6.0,
+   "rec_h": 4.0,
+   "basis": "DLAI short: 3h06m stated ×2 (18 videos, 7 code examples); rec core patterns",
+   "evidence": "https://www.deeplearning.ai/short-courses/multi-ai-agent-systems-with-crewai/",
+   "confidence": "measured"
+  },
+  "dlai-dspy": {
+   "full_h": 2.0,
+   "rec_h": 2.0,
+   "basis": "DLAI short: 59m stated ×2 (6 videos, 3 code examples); rec = all",
+   "evidence": "https://www.deeplearning.ai/courses/dspy-build-optimize-agentic-apps",
+   "confidence": "measured"
+  },
+  "dlai-e2b-coding": {
+   "full_h": 3.0,
+   "rec_h": 2.5,
+   "basis": "DLAI short: 1h21m stated ×2 (9 videos, 5 code examples)",
+   "evidence": "https://www.deeplearning.ai/short-courses/building-coding-agents-with-tool-execution/",
+   "confidence": "measured"
+  },
+  "dlai-efficient-serving": {
+   "full_h": 4.5,
+   "rec_h": 4.0,
+   "basis": "DLAI short: 2h09m stated ×2 (8 videos, 6 notebooks); rec to Multi-LoRA",
+   "evidence": "https://www.deeplearning.ai/short-courses/efficiently-serving-llms/",
+   "confidence": "measured"
+  },
+  "dlai-eval-agents": {
+   "full_h": 20.0,
+   "rec_h": 8.0,
+   "basis": "DLAI: 15h07m stated ×1.3; rec modules 2–3 trace + judge labs ≈ 2/5",
+   "evidence": "https://www.deeplearning.ai/courses/evaluating-and-improving-agentic-applications",
+   "confidence": "measured"
+  },
+  "dlai-grpo": {
+   "full_h": 4.0,
+   "rec_h": 3.0,
+   "basis": "DLAI short: 1h53m stated ×2 (10 videos, 1 notebook); rec reward + GRPO parts",
+   "evidence": "https://www.deeplearning.ai/courses/reinforcement-fine-tuning-llms-grpo",
+   "confidence": "measured"
+  },
+  "dlai-guardrails": {
+   "full_h": 3.5,
+   "rec_h": 2.5,
+   "basis": "DLAI short: 1h42m stated ×2 (10 videos, 7 code examples)",
+   "evidence": "https://www.deeplearning.ai/short-courses/safe-and-reliable-ai-via-guardrails/",
+   "confidence": "measured"
+  },
+  "dlai-langgraph": {
+   "full_h": 3.5,
+   "rec_h": 2.5,
+   "basis": "DLAI short: 1h47m stated ×2; rec lessons through HITL ≈ 65 of 89 video min",
+   "evidence": "https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/",
+   "confidence": "measured"
+  },
+  "dlai-langmem": {
+   "full_h": 3.0,
+   "rec_h": 3.0,
+   "basis": "DLAI short: 1h24m stated ×2 (7 videos, 5 code examples); rec = all",
+   "evidence": "https://www.deeplearning.ai/short-courses/long-term-agentic-memory-with-langgraph/",
+   "confidence": "measured"
+  },
+  "dlai-loop-eng": {
+   "full_h": 2.5,
+   "rec_h": 2.0,
+   "basis": "DLAI short: 1h16m stated ×2 (8 videos, 4 code examples)",
+   "evidence": "https://www.deeplearning.ai/courses/loop-engineering-with-langchain-deep-agents",
+   "confidence": "measured"
+  },
+  "dlai-mcp": {
+   "full_h": 4.0,
+   "rec_h": 4.0,
+   "basis": "DLAI short: 1h58m stated ×2 (11 videos, 6 code examples); rec = all",
+   "evidence": "https://www.deeplearning.ai/short-courses/mcp-build-rich-context-ai-apps-with-anthropic/",
+   "confidence": "measured"
+  },
+  "dlai-multimodal-llama": {
+   "full_h": 3.5,
+   "rec_h": 2.0,
+   "basis": "DLAI short: 1h39m stated ×2 (9 videos); rec visual QA + edge lessons",
+   "evidence": "https://www.deeplearning.ai/short-courses/introducing-multimodal-llama-3-2/",
+   "confidence": "measured"
+  },
+  "dlai-posttrain": {
+   "full_h": 17.0,
+   "rec_h": 11.0,
+   "basis": "DLAI: 13h19m stated ×1.3; rec modules 2–4 ≈ 8h20m ×1.3",
+   "evidence": "https://www.deeplearning.ai/courses/fine-tuning-and-reinforcement-learning-for-llms-intro-to-post-training",
+   "confidence": "measured"
+  },
+  "dlai-posttrain-uw": {
+   "full_h": 3.0,
+   "rec_h": 2.0,
+   "basis": "DLAI short: 1h26m stated ×2; rec SFT/DPO/online-RL notebooks",
+   "evidence": "https://www.deeplearning.ai/short-courses/post-training-of-llms/",
+   "confidence": "measured"
+  },
+  "dlai-quant-depth": {
+   "full_h": 4.5,
+   "rec_h": 4.5,
+   "basis": "DLAI short: 2h20m stated ×2 (18 videos, 13 code lessons); rec = all",
+   "evidence": "https://www.deeplearning.ai/short-courses/quantization-in-depth/",
+   "confidence": "measured"
+  },
+  "dlai-rag": {
+   "full_h": 34.0,
+   "rec_h": 20.0,
+   "basis": "26h03m stated x1.3; rec = modules 2, 3, 5 of 5",
+   "evidence": "https://www.deeplearning.ai/courses/retrieval-augmented-generation/",
+   "confidence": "measured"
+  },
+  "dlai-spec-dev": {
+   "full_h": 3.0,
+   "rec_h": 3.0,
+   "basis": "DLAI short: 1h26m stated ×2 (15 videos); rec = whole workflow",
+   "evidence": "https://www.deeplearning.ai/short-courses/spec-driven-development-with-coding-agents/",
+   "confidence": "measured"
+  },
+  "dlai-vibe-replit": {
+   "full_h": 3.0,
+   "rec_h": 3.0,
+   "basis": "DLAI short: 1h34m stated ×2 (7 videos, build-along); rec = all",
+   "evidence": "https://www.deeplearning.ai/short-courses/vibe-coding-101-with-replit/",
+   "confidence": "measured"
+  },
+  "dlai-voice": {
+   "full_h": 4.0,
+   "rec_h": 2.5,
+   "basis": "2 courses ~1 h stated x2 each; rec = LiveKit course + evals lesson",
+   "evidence": "https://www.deeplearning.ai/courses/building-ai-voice-agents-for-production",
+   "confidence": "measured"
+  },
+  "dlai-voice-livekit": {
+   "full_h": 2.0,
+   "rec_h": 2.0,
+   "basis": "DLAI short: 1h stated ×2 (7 videos, 2 code examples); rec = all",
+   "evidence": "https://www.deeplearning.ai/short-courses/building-ai-voice-agents-for-production/",
+   "confidence": "measured"
+  },
+  "dm-rl": {
+   "full_h": 29.0,
+   "rec_h": 20.0,
+   "basis": "13 lectures x~90 min x1.5; no public assignments",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "ds-shelf": {
+   "full_h": 8.0,
+   "rec_h": 3.0,
+   "basis": "rec = grading harness + anti-leakage rules",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "dsfs": {
+   "full_h": 100.0,
+   "rec_h": 50.0,
+   "basis": "406 pp (2nd ed) code-along ÷ 4; 14 of 27 chapters ~200 pp",
+   "evidence": "https://openlibrary.org/isbn/9781492041139.json",
+   "confidence": "derived"
+  },
+  "dspy-manning": {
+   "full_h": 42.0,
+   "rec_h": 14.0,
+   "basis": "296 pp (9 ch) ÷ 7 pp/h; rec 3 ch ~99 pp ÷ 7",
+   "evidence": "https://www.manning.com/books/building-llm-applications-with-dspy",
+   "confidence": "derived"
+  },
+  "dspy-official-tut": {
+   "full_h": 40.0,
+   "rec_h": 6.0,
+   "basis": "~39 tutorial pages in docs/tutorials × ~1 h; rec 3 × 2 h",
+   "evidence": "https://github.com/stanfordnlp/dspy/tree/main/docs/docs/tutorials",
+   "confidence": "derived"
+  },
+  "dspy-oreilly": {
+   "full_h": 50.0,
+   "rec_h": 11.0,
+   "basis": "344 pp ÷ 7 pp/h; rec ch2,8,11 ~80 pp ÷ 7",
+   "evidence": "https://www.oreilly.com/library/view/context-engineering-with/0642572261603/",
+   "confidence": "derived"
+  },
+  "ee364a": {
+   "full_h": 150.0,
+   "rec_h": 36.0,
+   "basis": "~18 lec x75min x1.5 + 8 HW x15h; rec 6 lec + book ch2-5 (~100pp/4)",
+   "evidence": "http://web.stanford.edu/class/ee364a",
+   "confidence": "derived"
+  },
+  "eecs498": {
+   "full_h": 130.0,
+   "rec_h": 13.0,
+   "basis": "est ~22 lec x75min x1.5 + 6 assignments x15h; rec ~7 lectures",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "enterprise-bench": {
+   "full_h": 10.0,
+   "rec_h": 3.0,
+   "basis": "tau-bench + TheAgentCompany; rec = pass^k metric + failure examples",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "epfl-cs433": {
+   "full_h": 110.0,
+   "rec_h": 15.0,
+   "basis": "~28 h lectures x1.5 + 12 labs x3 + 2 projects x15 (assumed)",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "epfl-cs552": {
+   "full_h": 100.0,
+   "rec_h": 24.0,
+   "basis": "~27 h lectures x1.5 + 7 exercises x6 + project 15",
+   "evidence": "https://nlp.epfl.ch/cs-552-modern-nlp/",
+   "confidence": "derived"
+  },
+  "esl": {
+   "full_h": 190.0,
+   "rec_h": 28.0,
+   "basis": "745 pp ÷ 4 pp/h; rec ch7,10,15 ~110 pp ÷ 4",
+   "evidence": "https://hastie.su.domains/ElemStatLearn/",
+   "confidence": "derived"
+  },
+  "essential-graphrag": {
+   "full_h": 26.0,
+   "rec_h": 11.0,
+   "basis": "180 pp ÷ 7 pp/h; rec 3 chapters ~80 pp ÷ 7",
+   "evidence": "https://www.manning.com/books/essential-graphrag",
+   "confidence": "derived"
+  },
+  "evalsbook": {
+   "full_h": 34.0,
+   "rec_h": 8.5,
+   "basis": "236 pp ÷ 7 pp/h; rec error-analysis ch ~60 pp ÷ 7",
+   "evidence": "https://www.oreilly.com/library/view/evals-for-ai/9798341660717/",
+   "confidence": "derived"
+  },
+  "fastai": {
+   "full_h": 90.0,
+   "rec_h": 27.0,
+   "basis": "Part 1: 9 x 90 min x2; Part 2 >30 h x2; rec = Part 1",
+   "evidence": "https://course.fast.ai/",
+   "confidence": "measured"
+  },
+  "fastai-numla": {
+   "full_h": 35.0,
+   "rec_h": 20.0,
+   "basis": "10 videos ≈15 h ×1.5 + 9 notebooks × 1.5 h; rec nb 2,3,7,8",
+   "evidence": "https://github.com/fastai/numerical-linear-algebra",
+   "confidence": "derived"
+  },
+  "fastbook": {
+   "full_h": 90.0,
+   "rec_h": 90.0,
+   "basis": "624 pp ÷ 7 pp/h; rec = whole",
+   "evidence": "https://github.com/fastai/fastbook",
+   "confidence": "derived"
+  },
+  "flash-attn-minimal": {
+   "full_h": 4.0,
+   "rec_h": 4.0,
+   "basis": "flash.cu + main.cpp + bench.py (5 KB total)",
+   "evidence": "https://github.com/tspeterkim/flash-attention-minimal",
+   "confidence": "derived"
+  },
+  "fleuret-dlc": {
+   "full_h": 91.0,
+   "rec_h": 30.0,
+   "basis": "20.6 h video x1.5 + 6 practicals x10",
+   "evidence": "https://fleuret.org/dlc/",
+   "confidence": "measured"
+  },
+  "fmdm": {
+   "full_h": 21.0,
+   "rec_h": 21.0,
+   "basis": "84-page PDF ÷ 4 pp/h (maths-heavy); rec = whole",
+   "evidence": "https://arxiv.org/abs/2506.02070",
+   "confidence": "measured"
+  },
+  "focv": {
+   "full_h": 130.0,
+   "rec_h": 14.0,
+   "basis": "880 pp ÷ 7 pp/h; rec 2 parts ~100 pp ÷ 7",
+   "evidence": "https://visionbook.mit.edu/",
+   "confidence": "derived"
+  },
+  "formal-shelf": {
+   "full_h": 20.0,
+   "rec_h": 2.5,
+   "basis": "Lean 4 + prover paper core; rec = one small proof walkthrough",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "foster": {
+   "full_h": 65.0,
+   "rec_h": 36.0,
+   "basis": "456 pp ÷ 7 pp/h; rec Part II ~250 pp ÷ 7",
+   "evidence": "https://github.com/davidADSP/Generative_Deep_Learning_2nd_Edition",
+   "confidence": "derived"
+  },
+  "fregly": {
+   "full_h": 150.0,
+   "rec_h": 14.0,
+   "basis": "1062 pp ÷ 7 pp/h; rec profiling ch ~100 pp ÷ 7",
+   "evidence": "https://www.oreilly.com/library/view/ai-systems-performance/9798341627772/",
+   "confidence": "derived"
+  },
+  "fsdl": {
+   "full_h": 12.0,
+   "rec_h": 2.5,
+   "basis": "11 sessions x ~0.75 h x1.5 (length not stated); rec = LLMOps + UX",
+   "evidence": "https://fullstackdeeplearning.com/llm-bootcamp/",
+   "confidence": "derived"
+  },
+  "gemini-cookbook": {
+   "full_h": 80.0,
+   "rec_h": 6.0,
+   "basis": "54 quickstart notebooks x1.5 h (157 notebooks in repo); rec = ~4 notebooks",
+   "evidence": "https://github.com/google-gemini/cookbook",
+   "confidence": "derived"
+  },
+  "genai-agents-repo": {
+   "full_h": 95.0,
+   "rec_h": 6.0,
+   "basis": "64 notebooks (65 .ipynb in repo) × 1.5 h; rec 4",
+   "evidence": "https://github.com/NirDiamant/GenAI_Agents",
+   "confidence": "measured"
+  },
+  "geron": {
+   "full_h": 130.0,
+   "rec_h": 37.0,
+   "basis": "878 pp ÷ 7 pp/h; rec Part I ~258 pp (to p.283) ÷ 7",
+   "evidence": "https://www.oreilly.com/library/view/hands-on-machine-learning/9798341607972/",
+   "confidence": "derived"
+  },
+  "goodfellow": {
+   "full_h": 200.0,
+   "rec_h": 75.0,
+   "basis": "800 pp ÷ 4 pp/h; rec Part I + ch6-8 ~300 pp ÷ 4",
+   "evidence": "https://www.deeplearningbook.org/",
+   "confidence": "derived"
+  },
+  "gpt-fast": {
+   "full_h": 12.0,
+   "rec_h": 10.0,
+   "basis": "16 .py (136 KB incl mixtral) + blog; KV cache, int8, tp.py re-implemented",
+   "evidence": "https://github.com/meta-pytorch/gpt-fast",
+   "confidence": "derived"
+  },
+  "gpu-puzzles": {
+   "full_h": 7.0,
+   "rec_h": 7.0,
+   "basis": "14 puzzles × 0.5 h",
+   "evidence": "https://github.com/srush/GPU-Puzzles",
+   "confidence": "derived"
+  },
+  "gpumode": {
+   "full_h": 110.0,
+   "rec_h": 7.5,
+   "basis": "59 lectures x ~1.25 h x1.5; rec = 4 (FlashAttn, Triton x2, FA3)",
+   "evidence": "https://github.com/gpu-mode/lectures",
+   "confidence": "derived"
+  },
+  "gpumode-reference-kernels": {
+   "full_h": 80.0,
+   "rec_h": 24.0,
+   "basis": "50 problems in repo; core ~20 x4 h; rec = 8 pmpp_v2 problems x3 h",
+   "evidence": "https://github.com/gpu-mode/reference-kernels",
+   "confidence": "derived"
+  },
+  "grootendorst": {
+   "full_h": 12.0,
+   "rec_h": 1.5,
+   "basis": "10 Visual Guides x ~1.2 h; rec = one guide",
+   "evidence": "https://newsletter.maartengrootendorst.com/archive",
+   "confidence": "derived"
+  },
+  "grpo-zero": {
+   "full_h": 5.0,
+   "rec_h": 4.0,
+   "basis": "7 .py (40 KB, ~500 lines); read + run training",
+   "evidence": "https://github.com/policy-gradient/GRPO-Zero",
+   "confidence": "derived"
+  },
+  "gulli": {
+   "full_h": 60.0,
+   "rec_h": 8.5,
+   "basis": "427 pp ÷ 7 pp/h; rec catalogue ~60 pp ÷ 7",
+   "evidence": "https://link.springer.com/book/10.1007/978-3-032-01402-3",
+   "confidence": "derived"
+  },
+  "handson": {
+   "full_h": 60.0,
+   "rec_h": 4.5,
+   "basis": "425 pp ÷ 7 pp/h; rec one chapter ~30 pp ÷ 7",
+   "evidence": "https://www.llm-book.com/",
+   "confidence": "derived"
+  },
+  "hendrycks": {
+   "full_h": 80.0,
+   "rec_h": 10.0,
+   "basis": "562 pp ÷ 7 pp/h; 1 of 8 chapters ~70 pp (assumed)",
+   "evidence": "https://openlibrary.org/search.json?q=hendrycks+ai+safety",
+   "confidence": "derived"
+  },
+  "hf-agents-tut": {
+   "full_h": 32.0,
+   "rec_h": 14.0,
+   "basis": "stated 3-4 h/unit ×1.3: units 1-4 + 3 bonus; rec Units 1,2,4",
+   "evidence": "https://github.com/huggingface/agents-course/blob/main/units/en/unit0/introduction.mdx",
+   "confidence": "derived"
+  },
+  "hf-audio-course": {
+   "full_h": 28.0,
+   "rec_h": 16.0,
+   "basis": "7 units × ~4 h assumed (no stated time); rec units 1,5,6,7",
+   "evidence": "https://huggingface.co/learn/audio-course/",
+   "confidence": "derived"
+  },
+  "hf-cookbook": {
+   "full_h": 110.0,
+   "rec_h": 2.0,
+   "basis": "72 notebooks x1.5 h; rec = one notebook",
+   "evidence": "https://huggingface.co/learn/cookbook/index",
+   "confidence": "derived"
+  },
+  "hf-cv-course": {
+   "full_h": 50.0,
+   "rec_h": 12.0,
+   "basis": "13 units × ~4 h assumed (no stated time); rec ViT, multimodal, detection",
+   "evidence": "https://huggingface.co/learn/computer-vision-course/",
+   "confidence": "derived"
+  },
+  "hf-deep-rl": {
+   "full_h": 36.0,
+   "rec_h": 23.0,
+   "basis": "8 units × 3.5 h/wk stated ×1.3; rec units 1–4+8 = 5 units",
+   "evidence": "https://huggingface.co/learn/deep-rl-course/",
+   "confidence": "measured"
+  },
+  "hf-diff-tut": {
+   "full_h": 14.0,
+   "rec_h": 14.0,
+   "basis": "4 units, 8 notebooks × 1.5 + reading; rec = all",
+   "evidence": "https://github.com/huggingface/diffusion-models-class",
+   "confidence": "derived"
+  },
+  "hf-diffusion": {
+   "full_h": 36.0,
+   "rec_h": 27.0,
+   "basis": "4 units × 7 h/wk stated ×1.3; rec units 1–3",
+   "evidence": "https://huggingface.co/learn/diffusion-course/",
+   "confidence": "measured"
+  },
+  "hf-mcp-tut": {
+   "full_h": 18.0,
+   "rec_h": 14.0,
+   "basis": "stated 3-4 h/unit ×1.3: 4 units full, Units 1-3 rec",
+   "evidence": "https://github.com/huggingface/mcp-course/blob/main/units/en/unit0/introduction.mdx",
+   "confidence": "derived"
+  },
+  "hf-robotics": {
+   "full_h": 6.5,
+   "rec_h": 3.0,
+   "basis": "8 units × 30–45 min stated ×1.3; rec units 5–7",
+   "evidence": "https://huggingface.co/learn/robotics-course/",
+   "confidence": "measured"
+  },
+  "hf-s2s": {
+   "full_h": 8.5,
+   "rec_h": 2.5,
+   "basis": "59 KB README (~4 h) + code read; rec = one offline run",
+   "evidence": "https://github.com/huggingface/speech-to-speech",
+   "confidence": "derived"
+  },
+  "hf-smol-course": {
+   "full_h": 27.0,
+   "rec_h": 18.0,
+   "basis": "HF: 6 units × 3–4 h/wk stated ×1.3; rec units 1–4",
+   "evidence": "https://huggingface.co/learn/smol-course/unit0/1",
+   "confidence": "derived"
+  },
+  "hf-smol-tut": {
+   "full_h": 22.0,
+   "rec_h": 22.0,
+   "basis": "Units 1-3 = 15 pages + exercises ×1.5 h; Unit 4 is \"coming soon\"",
+   "evidence": "https://github.com/huggingface/smol-course/blob/main/units/en/_toctree.yml",
+   "confidence": "derived"
+  },
+  "hf-tiny-agents": {
+   "full_h": 6.0,
+   "rec_h": 5.5,
+   "basis": "TS post ~9 min read; Python rebuild vs 2 MCP servers ~5 h",
+   "evidence": "https://huggingface.co/blog/tiny-agents",
+   "confidence": "derived"
+  },
+  "hfaudio": {
+   "full_h": 25.0,
+   "rec_h": 7.0,
+   "basis": "7 units x ~3.5 h (no times stated); rec = units 5-6",
+   "evidence": "https://huggingface.co/learn/audio-course/",
+   "confidence": "derived"
+  },
+  "hfcourse": {
+   "full_h": 200.0,
+   "rec_h": 31.0,
+   "basis": "12 courses; Agents 5 units x3.5 h x1.3 = 23 + fine-tune units ~8 h",
+   "evidence": "https://huggingface.co/learn/agents-course/unit0/introduction",
+   "confidence": "derived"
+  },
+  "hogai": {
+   "full_h": 60.0,
+   "rec_h": 17.0,
+   "basis": "412 pp ÷ 7 pp/h; rec diffusion+FT ch ~120 pp ÷ 7",
+   "evidence": "https://github.com/genaibook/genaibook",
+   "confidence": "derived"
+  },
+  "huntley-agent-workshop": {
+   "full_h": 5.0,
+   "rec_h": 4.0,
+   "basis": "6 Go files (chat..code_search) typed along ×2 h + Python port",
+   "evidence": "https://github.com/ghuntley/how-to-build-a-coding-agent",
+   "confidence": "derived"
+  },
+  "huyen-aie": {
+   "full_h": 75.0,
+   "rec_h": 19.0,
+   "basis": "532 pp ÷ 7 pp/h; rec 2 eval ch + 1 ch ~130 pp ÷ 7",
+   "evidence": "https://github.com/chiphuyen/aie-book",
+   "confidence": "derived"
+  },
+  "huyen-dmls": {
+   "full_h": 55.0,
+   "rec_h": 10.0,
+   "basis": "386 pp ÷ 7 pp/h; rec ch8-9 ~70 pp ÷ 7",
+   "evidence": "https://github.com/chiphuyen/dmls-book",
+   "confidence": "derived"
+  },
+  "illustratedagents": {
+   "full_h": 30.0,
+   "rec_h": 9.0,
+   "basis": "450 pp illustrated ÷ 15 pp/h (assumed); 3 chapters ~135 pp",
+   "evidence": "https://openlibrary.org/search.json?q=illustrated+guide+to+ai+agents",
+   "confidence": "derived"
+  },
+  "imperial-mml": {
+   "full_h": 75.0,
+   "rec_h": 65.0,
+   "basis": "Coursera: 19+18+21=58 h ×1.3; rec LA+Calc+PCA assignments ~50 h ×1.3",
+   "evidence": "https://www.coursera.org/specializations/mathematics-machine-learning",
+   "confidence": "measured"
+  },
+  "inferenceeng": {
+   "full_h": 37.0,
+   "rec_h": 37.0,
+   "basis": "256 pp (46k words) ÷ 7 pp/h; rec = whole",
+   "evidence": "https://www.baseten.co/inference-engineering/",
+   "confidence": "measured"
+  },
+  "inspect-tutorial": {
+   "full_h": 22.0,
+   "rec_h": 16.0,
+   "basis": "9 sections x1.5 h + port a benchmark ~8 h; rec = 5 listed sections + port",
+   "evidence": "https://inspect.aisi.org.uk/tutorial.html",
+   "confidence": "derived"
+  },
+  "irbook": {
+   "full_h": 70.0,
+   "rec_h": 14.0,
+   "basis": "482 pp ÷ 7 pp/h; rec ch6-8 + ranking ~100 pp ÷ 7",
+   "evidence": "https://nlp.stanford.edu/IR-book/",
+   "confidence": "derived"
+  },
+  "islr": {
+   "full_h": 85.0,
+   "rec_h": 39.0,
+   "basis": "607 pp ÷ 7 pp/h; rec ch2-5,8 ~270 pp ÷ 7",
+   "evidence": "https://www.statlearning.com/",
+   "confidence": "derived"
+  },
+  "jhu-471": {
+   "full_h": 55.0,
+   "rec_h": 7.5,
+   "basis": "22 recordings x75 min x1.5 + final project 15; no homework",
+   "evidence": "https://self-supervised.cs.jhu.edu/fa2026/",
+   "confidence": "measured"
+  },
+  "kaestner": {
+   "full_h": 90.0,
+   "rec_h": 21.0,
+   "basis": "616 pp ÷ 7 pp/h; rec QA + ops parts ~150 pp ÷ 7",
+   "evidence": "https://www.amazon.com/Machine-Learning-Production-Models-Products/dp/0262049724",
+   "confidence": "derived"
+  },
+  "kaggle-comps": {
+   "full_h": 80.0,
+   "rec_h": 30.0,
+   "basis": "open-ended; baseline week + rebuild a winner write-up",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "kaggle-cv": {
+   "full_h": 5.0,
+   "rec_h": 3.0,
+   "basis": "Kaggle ~4 h ×1.3; rec 3 of 6 lessons",
+   "evidence": "https://www.kaggle.com/learn/computer-vision",
+   "confidence": "measured"
+  },
+  "kaggle-explain": {
+   "full_h": 5.0,
+   "rec_h": 3.0,
+   "basis": "Kaggle ~4 h ×1.3; rec 2 of 5 lessons",
+   "evidence": "https://www.kaggle.com/learn/machine-learning-explainability",
+   "confidence": "measured"
+  },
+  "kaggle-fe": {
+   "full_h": 6.5,
+   "rec_h": 3.5,
+   "basis": "Kaggle ~5 h ×1.3; rec 3 of 6 lessons",
+   "evidence": "https://www.kaggle.com/learn/feature-engineering",
+   "confidence": "measured"
+  },
+  "kaggle-game-rl": {
+   "full_h": 5.0,
+   "rec_h": 3.0,
+   "basis": "Kaggle ~4 h ×1.3; rec minimax + deep RL lessons",
+   "evidence": "https://www.kaggle.com/learn/intro-to-game-ai-and-reinforcement-learning",
+   "confidence": "measured"
+  },
+  "kaggle-genai-5day": {
+   "full_h": 25.0,
+   "rec_h": 15.0,
+   "basis": "5 days × ~5 h; rec days 1, 2, 5",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "kaggle-inter-ml": {
+   "full_h": 5.0,
+   "rec_h": 3.0,
+   "basis": "Kaggle ~4 h ×1.3; rec 3 of 7 lessons",
+   "evidence": "https://www.kaggle.com/learn/intermediate-machine-learning",
+   "confidence": "measured"
+  },
+  "kaggle-intro-dl": {
+   "full_h": 5.0,
+   "rec_h": 3.0,
+   "basis": "Kaggle ~4 h ×1.3; rec 3 of 6 lessons",
+   "evidence": "https://www.kaggle.com/learn/intro-to-deep-learning",
+   "confidence": "measured"
+  },
+  "kaggle-intro-ml": {
+   "full_h": 4.0,
+   "rec_h": 4.0,
+   "basis": "Kaggle states ~3 h ×1.3; rec = all 7 lessons",
+   "evidence": "https://www.kaggle.com/learn/intro-to-machine-learning",
+   "confidence": "measured"
+  },
+  "kaggle-timeseries": {
+   "full_h": 6.5,
+   "rec_h": 3.0,
+   "basis": "Kaggle ~5 h ×1.3; rec 2–3 of 6 lessons",
+   "evidence": "https://www.kaggle.com/learn/time-series",
+   "confidence": "measured"
+  },
+  "kaggle-vibe-coding": {
+   "full_h": 3.0,
+   "rec_h": 3.0,
+   "basis": "short self-paced Kaggle guide, ~3 h assumed",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "kaggle5day": {
+   "full_h": 25.0,
+   "rec_h": 10.0,
+   "basis": "5 days x ~5 h (whitepaper, codelabs); rec = 2 days",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "kalman-filters-python": {
+   "full_h": 60.0,
+   "rec_h": 27.0,
+   "basis": "~15 long chapter notebooks × 3-4 h; rec 01-08 + 12",
+   "evidence": "https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python",
+   "confidence": "derived"
+  },
+  "karpathy-sw3": {
+   "full_h": 1.0,
+   "rec_h": 1.0,
+   "basis": "39:31 x1.5",
+   "evidence": "https://www.youtube.com/watch?v=LCEmiRjPEtQ",
+   "confidence": "measured"
+  },
+  "kernelbench": {
+   "full_h": 30.0,
+   "rec_h": 22.0,
+   "basis": "Levels 100/100/50 problems; rec = 15 problems x1.5 h; full adds ~5 Level-3",
+   "evidence": "https://github.com/ScalingIntelligence/KernelBench",
+   "confidence": "derived"
+  },
+  "kg-llms": {
+   "full_h": 65.0,
+   "rec_h": 11.0,
+   "basis": "472 pp ÷ 7 pp/h; rec 2 ch ~80 pp ÷ 7",
+   "evidence": "https://www.manning.com/books/knowledge-graphs-and-llms-in-action",
+   "confidence": "derived"
+  },
+  "kimothi": {
+   "full_h": 36.0,
+   "rec_h": 14.0,
+   "basis": "256 pp (Manning) ÷ 7 pp/h; rec ~100 pp (assumed)",
+   "evidence": "https://www.manning.com/books/a-simple-guide-to-retrieval-augmented-generation",
+   "confidence": "derived"
+  },
+  "kimyegge": {
+   "full_h": 13.0,
+   "rec_h": 8.0,
+   "basis": "320 pp ÷ 25 pp/h (popular); rec Parts 2-3 ~200 pp ÷ 25",
+   "evidence": "https://itrevolution.com/product/vibe-coding-book/",
+   "confidence": "derived"
+  },
+  "koenigstein-agents": {
+   "full_h": 55.0,
+   "rec_h": 14.0,
+   "basis": "378 pp (12 ch) ÷ 7 pp/h; rec ch1,8,10 ~95 pp ÷ 7",
+   "evidence": "https://www.oreilly.com/library/view/ai-agents-the/0642572247775/",
+   "confidence": "derived"
+  },
+  "kyutai": {
+   "full_h": 15.0,
+   "rec_h": 5.0,
+   "basis": "site + papers; rec = run Pocket TTS ~1.5 h + paper ~4 h",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "lab-anthropic": {
+   "full_h": 30.0,
+   "rec_h": 13.0,
+   "basis": "20+ courses; rec API ~8 h + Code in Action ~1 h + MCP ~1 h ×1.3",
+   "evidence": "https://anthropic.skilljar.com/",
+   "confidence": "estimate"
+  },
+  "lab-hf-agents": {
+   "full_h": 30.0,
+   "rec_h": 15.0,
+   "basis": "HF: 4 main units + 3 bonus × 3–4 h/wk stated ×1.3; rec units 1, 2, 4",
+   "evidence": "https://huggingface.co/learn/agents-course/unit0/introduction",
+   "confidence": "derived"
+  },
+  "lab-hf-llm": {
+   "full_h": 110.0,
+   "rec_h": 45.0,
+   "basis": "HF: 12 chapters × 6–8 h/wk stated ×1.3; rec ch. 2–3 + post-training (~5 ch.)",
+   "evidence": "https://huggingface.co/learn/llm-course/chapter1/1",
+   "confidence": "derived"
+  },
+  "lab-hf-mcp": {
+   "full_h": 18.0,
+   "rec_h": 14.0,
+   "basis": "HF: 4 units × 3–4 h/wk stated ×1.3; rec units 1–3",
+   "evidence": "https://huggingface.co/learn/mcp-course/unit0/introduction",
+   "confidence": "derived"
+  },
+  "lab-kaggle-agents": {
+   "full_h": 25.0,
+   "rec_h": 25.0,
+   "basis": "5 days × ~5 h (whitepaper, codelabs, livestream); rec = all",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "lab-nvidia-dli": {
+   "full_h": 200.0,
+   "rec_h": 21.0,
+   "basis": "large catalogue; rec CUDA (8 h) + LLM inference (~8 h) ×1.3",
+   "evidence": "https://www.nvidia.com/en-us/training/self-paced-courses/",
+   "confidence": "estimate"
+  },
+  "lab-openai": {
+   "full_h": 25.0,
+   "rec_h": 8.0,
+   "basis": "pathway catalogue, no stated hours; rec Build with AI pathway",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "labml-ann": {
+   "full_h": 95.0,
+   "rec_h": 8.0,
+   "basis": "64 index pages × 1.5 h; rec 4 × 2 h",
+   "evidence": "https://nn.labml.ai/",
+   "confidence": "derived"
+  },
+  "labonne-weight-quant": {
+   "full_h": 5.0,
+   "rec_h": 4.0,
+   "basis": "2.5k + 2.0k words = 1.6 h + implement/run notebooks ~3 h (assumed)",
+   "evidence": "https://mlabonne.github.io/blog/posts/Introduction_to_Weight_Quantization.html",
+   "confidence": "derived"
+  },
+  "lakshmanan": {
+   "full_h": 72.0,
+   "rec_h": 14.0,
+   "basis": "506 pp ÷ 7 pp/h; rec ~100 pp agent+composition (assumed)",
+   "evidence": "https://openlibrary.org/search.json?q=generative+ai+design+patterns",
+   "confidence": "derived"
+  },
+  "langchainacademy": {
+   "full_h": 40.0,
+   "rec_h": 14.0,
+   "basis": "Intro LangGraph 6 h video x2 + Deep Agents 0.5 h video + labs; full adds other courses",
+   "evidence": "https://academy.langchain.com/courses/intro-to-langgraph",
+   "confidence": "derived"
+  },
+  "lbdl": {
+   "full_h": 13.0,
+   "rec_h": 13.0,
+   "basis": "185 pp ÷ 14 pp/h (phone-format pages)",
+   "evidence": "https://fleuret.org/public/lbdl.pdf",
+   "confidence": "measured"
+  },
+  "learn-claude-code": {
+   "full_h": 30.0,
+   "rec_h": 16.0,
+   "basis": "17 sessions s01-s17 × ~1.75 h; rec s01-s08,s14,s17",
+   "evidence": "https://github.com/shareAI-lab/learn-claude-code",
+   "confidence": "derived"
+  },
+  "leetgpu": {
+   "full_h": 110.0,
+   "rec_h": 12.0,
+   "basis": "~147 challenges (20 Easy, ~92 Med); full = Easy+Med x1 h; rec = 9 listed, 2 harder",
+   "evidence": "https://github.com/pavelsimo/leetgpu",
+   "confidence": "derived"
+  },
+  "legal-shelf": {
+   "full_h": 6.0,
+   "rec_h": 2.0,
+   "basis": "rec = browse contract/rule task slices",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "lena": {
+   "full_h": 20.0,
+   "rec_h": 4.0,
+   "basis": "5 chapters x ~4 h (no times stated); rec = seq2seq & attention chapter",
+   "evidence": "https://lena-voita.github.io/nlp_course.html",
+   "confidence": "derived"
+  },
+  "lerobot-repo": {
+   "full_h": 25.0,
+   "rec_h": 6.0,
+   "basis": "750 src files, 69 example files; rec 1 tutorial + VLA script",
+   "evidence": "https://github.com/huggingface/lerobot",
+   "confidence": "derived"
+  },
+  "livekit": {
+   "full_h": 25.0,
+   "rec_h": 3.0,
+   "basis": "Agents docs 234 pages, core ~80 x0.3 h; rec = turns page + quickstart",
+   "evidence": "https://docs.livekit.io/llms.txt",
+   "confidence": "derived"
+  },
+  "llama3-scratch": {
+   "full_h": 4.0,
+   "rec_h": 4.0,
+   "basis": "1 notebook + 39 diagrams; step every cell (~4 h)",
+   "evidence": "https://github.com/naklecha/llama3-from-scratch",
+   "confidence": "derived"
+  },
+  "llm-training-puzzles": {
+   "full_h": 6.0,
+   "rec_h": 6.0,
+   "basis": "8 puzzles (0-7) × 0.75 h",
+   "evidence": "https://github.com/srush/LLM-Training-Puzzles",
+   "confidence": "derived"
+  },
+  "llmc-repo": {
+   "full_h": 40.0,
+   "rec_h": 20.0,
+   "basis": "28 .cu + 14 .py, dev/ 48 files; rec C ref + CUDA kernels",
+   "evidence": "https://github.com/karpathy/llm.c",
+   "confidence": "derived"
+  },
+  "llmhandbook": {
+   "full_h": 130.0,
+   "rec_h": 110.0,
+   "basis": "522 pp ÷ 4 pp/h; rec ~80% after skipping tooling ÷ 4",
+   "evidence": "https://github.com/PacktPublishing/LLM-Engineers-Handbook",
+   "confidence": "derived"
+  },
+  "llmsprod": {
+   "full_h": 65.0,
+   "rec_h": 11.0,
+   "basis": "456 pp ÷ 7 pp/h; rec 2 chapters ~80 pp ÷ 7",
+   "evidence": "https://www.manning.com/books/llms-in-production",
+   "confidence": "derived"
+  },
+  "llmzoomcamp": {
+   "full_h": 50.0,
+   "rec_h": 10.0,
+   "basis": "7 modules over 10 weeks (~5 h/week); rec = evaluation + monitoring modules",
+   "evidence": "https://github.com/DataTalksClub/llm-zoomcamp",
+   "confidence": "derived"
+  },
+  "mackay": {
+   "full_h": 160.0,
+   "rec_h": 80.0,
+   "basis": "628 pp ÷ 4 pp/h; rec ch1-6 + Part IV ~310 pp ÷ 4",
+   "evidence": "http://www.inference.org.uk/mackay/itila/",
+   "confidence": "derived"
+  },
+  "made-with-ml": {
+   "full_h": 65.0,
+   "rec_h": 30.0,
+   "basis": "~42 lessons × 1.5 h; rec ~20 lessons",
+   "evidence": "https://madewithml.com/",
+   "confidence": "derived"
+  },
+  "makemoe": {
+   "full_h": 7.0,
+   "rec_h": 7.0,
+   "basis": "3 notebooks + makeMoE.py (10 KB); blog parts + run",
+   "evidence": "https://github.com/AviSoori1x/makeMoE",
+   "confidence": "derived"
+  },
+  "mamba-minimal": {
+   "full_h": 6.0,
+   "rec_h": 6.0,
+   "basis": "single model.py (12 KB) + demo notebook",
+   "evidence": "https://github.com/johnma2006/mamba-minimal",
+   "confidence": "derived"
+  },
+  "mastering-llms": {
+   "full_h": 40.0,
+   "rec_h": 3.0,
+   "basis": "27 talks x ~1 h x1.5 (length not stated); rec = 2 talks",
+   "evidence": "https://parlance-labs.com/education/",
+   "confidence": "derived"
+  },
+  "mcp-build-tutorials": {
+   "full_h": 8.0,
+   "rec_h": 8.0,
+   "basis": "server + inspector + client ~5 h + raw JSON-RPC rewrite ~3 h",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "meta-flow-matching": {
+   "full_h": 33.0,
+   "rec_h": 10.0,
+   "basis": "guide 83 pp ÷ 4 pp/h + 8 notebooks × 1.5; §2-4 = pp 4-35 + 1 notebook",
+   "evidence": "https://arxiv.org/pdf/2412.06264",
+   "confidence": "derived"
+  },
+  "microgpt": {
+   "full_h": 3.5,
+   "rec_h": 3.5,
+   "basis": "4.2k words = 1.5 h + retype ~200 lines ~2 h (assumed)",
+   "evidence": "https://karpathy.github.io/2026/02/12/microgpt/",
+   "confidence": "derived"
+  },
+  "micrograd": {
+   "full_h": 6.0,
+   "rec_h": 5.0,
+   "basis": "3 files ~100 lines + demo notebook; rewrite engine.py",
+   "evidence": "https://github.com/karpathy/micrograd",
+   "confidence": "derived"
+  },
+  "mila-ift6135": {
+   "full_h": 100.0,
+   "rec_h": 29.0,
+   "basis": "~25 lectures x90 min x1.5 + 3 assign x15 (lecture count assumed)",
+   "evidence": "https://sites.google.com/view/ift6135b-h2026/course-description",
+   "confidence": "derived"
+  },
+  "minbpe-repo": {
+   "full_h": 6.0,
+   "rec_h": 6.0,
+   "basis": "8 .py (29 KB), exercise.md 4 exercises + lecture.md",
+   "evidence": "https://github.com/karpathy/minbpe",
+   "confidence": "derived"
+  },
+  "mini-sglang": {
+   "full_h": 25.0,
+   "rec_h": 18.0,
+   "basis": "101 .py files (308 KB), ~5k lines; scheduler + radix cache re-impl",
+   "evidence": "https://github.com/sgl-project/mini-sglang",
+   "confidence": "derived"
+  },
+  "mini-swe-agent": {
+   "full_h": 6.0,
+   "rec_h": 5.0,
+   "basis": "74 src files; 56-line agent tutorial + default.py",
+   "evidence": "https://github.com/SWE-agent/mini-swe-agent",
+   "confidence": "derived"
+  },
+  "minimind": {
+   "full_h": 30.0,
+   "rec_h": 12.0,
+   "basis": "22 .py (11 trainers, 263 KB); rec = 3 stages + GPU runs",
+   "evidence": "https://github.com/jingyaogong/minimind",
+   "confidence": "derived"
+  },
+  "minitorch": {
+   "full_h": 50.0,
+   "rec_h": 35.0,
+   "basis": "5 modules at 6/10/10/15/10 h (no stated time); rec M0–2 + M4",
+   "evidence": "https://minitorch.github.io/",
+   "confidence": "derived"
+  },
+  "minsearch-workshop": {
+   "full_h": 4.0,
+   "rec_h": 4.0,
+   "basis": "1 notebook, stated ~2 h + BM25/RRF extension",
+   "evidence": "https://github.com/alexeygrigorev/build-your-own-search-engine",
+   "confidence": "derived"
+  },
+  "mit-18-s096": {
+   "full_h": 45.0,
+   "rec_h": 16.0,
+   "basis": "8 lectures (17 videos) x~75 min x1.5 + ~3 psets x10 (assumed)",
+   "evidence": "https://ocw.mit.edu/courses/18-s096-matrix-calculus-for-machine-learning-and-beyond-january-iap-2023/video_galleries/lecture-videos/",
+   "confidence": "derived"
+  },
+  "mit-1806": {
+   "full_h": 95.0,
+   "rec_h": 23.0,
+   "basis": "~34 lec x42min x1.5 + ~10 psets x6h; rec = 22 lectures",
+   "evidence": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/",
+   "confidence": "derived"
+  },
+  "mit-18065": {
+   "full_h": 100.0,
+   "rec_h": 10.0,
+   "basis": "~35 lec x50min x1.5 + ~6 psets x10h; rec ~8 lectures",
+   "evidence": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/",
+   "confidence": "derived"
+  },
+  "mit-6-034": {
+   "full_h": 59.0,
+   "rec_h": 13.0,
+   "basis": "23 videos x~50 min x1.5 + 5 labs x6",
+   "evidence": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/video_galleries/lecture-videos/",
+   "confidence": "derived"
+  },
+  "mit-6-4210": {
+   "full_h": 120.0,
+   "rec_h": 24.0,
+   "basis": "~26 lectures x80 min x1.5 + 11 chapter psets x6",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "mit-6041": {
+   "full_h": 90.0,
+   "rec_h": 24.0,
+   "basis": "25 lec x50min x1.5 + ~10 psets x6h; rec = 19 lectures (units 1-2, 4)",
+   "evidence": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+   "confidence": "derived"
+  },
+  "mit-67960": {
+   "full_h": 130.0,
+   "rec_h": 11.0,
+   "basis": "~22 lec x75min x1.5 + 6 psets x15h; rec ~6 lectures",
+   "evidence": "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/",
+   "confidence": "derived"
+  },
+  "mit-6s184": {
+   "full_h": 38.0,
+   "rec_h": 38.0,
+   "basis": "6 lec x1.5h x1.5 + 3 labs x8h; stop = all",
+   "evidence": "https://diffusion.csail.mit.edu/",
+   "confidence": "derived"
+  },
+  "mit-6s191": {
+   "full_h": 26.0,
+   "rec_h": 12.0,
+   "basis": "9 lec x~1h x1.5 + 3 labs x4h; rec ~5 lectures + lab 1",
+   "evidence": "https://introtodeeplearning.com/",
+   "confidence": "derived"
+  },
+  "mit-eff": {
+   "full_h": 120.0,
+   "rec_h": 14.0,
+   "basis": "22 lec x90min x1.5 + 5 labs x15h; rec ~6 lectures",
+   "evidence": "https://hanlab.mit.edu/courses/2026-fall-65940",
+   "confidence": "measured"
+  },
+  "mit-mm": {
+   "full_h": 95.0,
+   "rec_h": 14.0,
+   "basis": "~24 lec x90min x1.5 + ~4 assignments x10h; rec ~6 lectures",
+   "evidence": "https://mit-mi.github.io/mmai-course/spring2026/",
+   "confidence": "derived"
+  },
+  "mitchell-ai": {
+   "full_h": 13.5,
+   "rec_h": 4.0,
+   "basis": "336 pp ÷ 25 pp/h; 3 chapters ~100 pp (assumed)",
+   "evidence": "https://openlibrary.org/search.json?q=artificial+intelligence+guide+thinking+humans",
+   "confidence": "derived"
+  },
+  "ml-from-scratch": {
+   "full_h": 30.0,
+   "rec_h": 15.0,
+   "basis": "82 .py modules; rec 7 algos re-implemented × ~2 h",
+   "evidence": "https://github.com/eriklindernoren/ML-From-Scratch",
+   "confidence": "derived"
+  },
+  "mlabonne": {
+   "full_h": 4.0,
+   "rec_h": 1.0,
+   "basis": "56 KB README ~28 pp at 7 pp/h; rec = scan as checklist",
+   "evidence": "https://github.com/mlabonne/llm-course",
+   "confidence": "derived"
+  },
+  "mlc-course": {
+   "full_h": 50.0,
+   "rec_h": 25.0,
+   "basis": "~10 lectures ×1.3 h ×1.5 + 3 assignments × 10 h; rec Ep2–5,7–8 + A1",
+   "evidence": "https://mlc.ai/summer22/",
+   "confidence": "estimate"
+  },
+  "mlengbook": {
+   "full_h": 85.0,
+   "rec_h": 21.0,
+   "basis": "586-page PDF ÷ 7 pp/h; rec debug+hardware ~150 pp ÷ 7",
+   "evidence": "https://huggingface.co/stas/ml-engineering-book/tree/main",
+   "confidence": "derived"
+  },
+  "mlrc": {
+   "full_h": 120.0,
+   "rec_h": 80.0,
+   "basis": "one paper reproduction + extension ~80 h; full = report + polish",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "mlrefined": {
+   "full_h": 140.0,
+   "rec_h": 90.0,
+   "basis": "544 pp (2nd ed ISBN) ÷ 4; rec ch.2-8 of 14 ~270 pp, +30%",
+   "evidence": "https://openlibrary.org/isbn/9781108480727.json",
+   "confidence": "derived"
+  },
+  "mlsys": {
+   "full_h": 140.0,
+   "rec_h": 17.0,
+   "basis": "Vol. I 1004 pp ÷ 7 pp/h; rec 2 chapters ~120 pp ÷ 7",
+   "evidence": "https://mitpress.mit.edu/9780262058889/introduction-to-machine-learning-systems/",
+   "confidence": "derived"
+  },
+  "mlx-lm-repo": {
+   "full_h": 8.0,
+   "rec_h": 4.0,
+   "basis": "742 .py, README tutorials; rec quant + serve + LoRA",
+   "evidence": "https://github.com/ml-explore/mlx-lm",
+   "confidence": "derived"
+  },
+  "mml": {
+   "full_h": 100.0,
+   "rec_h": 60.0,
+   "basis": "398 pp ÷ 4 pp/h; rec Part I ch2-7 ~234 pp ÷ 4",
+   "evidence": "https://www.cambridge.org/highereducation/books/mathematics-for-machine-learning/5EE57FD1CFB23E6EB11E130309C7EF98",
+   "confidence": "measured"
+  },
+  "modal-gpu-gloss": {
+   "full_h": 9.0,
+   "rec_h": 4.5,
+   "basis": "87 glossary pages in sitemap × ~6 min; rec ~half (assumed)",
+   "evidence": "https://modal.com/gpu-glossary",
+   "confidence": "derived"
+  },
+  "modded-nanogpt": {
+   "full_h": 30.0,
+   "rec_h": 20.0,
+   "basis": "~112 README records (121 record dirs, 3 tracks); read changelog + run",
+   "evidence": "https://github.com/KellerJordan/modded-nanogpt",
+   "confidence": "derived"
+  },
+  "molnar": {
+   "full_h": 55.0,
+   "rec_h": 7.0,
+   "basis": "392 pp (3rd ed) ÷ 7 pp/h; rec SHAP+importance ~50 pp ÷ 7",
+   "evidence": "https://www.amazon.de/Interpretable-Machine-Learning-Making-Explainable/dp/3911578032",
+   "confidence": "derived"
+  },
+  "msbeginners": {
+   "full_h": 32.0,
+   "rec_h": 5.0,
+   "basis": "21 lessons x1.5 h; rec = ~3 agentic design-pattern lessons",
+   "evidence": "https://github.com/microsoft/generative-ai-for-beginners",
+   "confidence": "derived"
+  },
+  "murphy-rl": {
+   "full_h": 50.0,
+   "rec_h": 14.5,
+   "basis": "arXiv PDF 253 pp (body ~200 pp) ÷ 4; Ch3 32 pp + Ch6 26 pp",
+   "evidence": "https://arxiv.org/pdf/2412.05265",
+   "confidence": "derived"
+  },
+  "nanda": {
+   "full_h": 40.0,
+   "rec_h": 5.5,
+   "basis": "66-min guide (read x1.5 ~1.7 h) + ~3 annotated papers x1.5 h; full adds ~25 papers",
+   "evidence": "https://www.alignmentforum.org/posts/jP9KDyMkchuv6tHwm/how-to-become-a-mechanistic-interpretability-researcher",
+   "confidence": "derived"
+  },
+  "nanda-200-cop": {
+   "full_h": 60.0,
+   "rec_h": 22.0,
+   "basis": "core ~3 problems; rec = intro post + one A-problem weekend",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "nano-aha-moment": {
+   "full_h": 8.0,
+   "rec_h": 8.0,
+   "basis": "nano_r1_script.py + 2 notebooks (65 KB); 1 GPU run",
+   "evidence": "https://github.com/McGill-NLP/nano-aha-moment",
+   "confidence": "derived"
+  },
+  "nano-vllm": {
+   "full_h": 6.0,
+   "rec_h": 4.0,
+   "basis": "21 .py files, 51 KB (~1.2k lines); read 3 files + run bench",
+   "evidence": "https://github.com/GeeeekExplorer/nano-vllm",
+   "confidence": "derived"
+  },
+  "nanochat": {
+   "full_h": 20.0,
+   "rec_h": 12.0,
+   "basis": "speedrun ~1.5-2 h GPU + code reading ~8 h + one change; full adds autoresearch",
+   "evidence": "https://github.com/karpathy/nanochat",
+   "confidence": "derived"
+  },
+  "nanovlm": {
+   "full_h": 8.0,
+   "rec_h": 8.0,
+   "basis": "28 .py (238 KB); blog + re-implement ViT/projector",
+   "evidence": "https://github.com/huggingface/nanoVLM",
+   "confidence": "derived"
+  },
+  "ng-agentic": {
+   "full_h": 13.0,
+   "rec_h": 7.0,
+   "basis": "9h55m stated x1.3; rec modules 2-4 ~5.4 h x1.3",
+   "evidence": "https://www.deeplearning.ai/courses/agentic-ai/",
+   "confidence": "measured"
+  },
+  "ngspecs": {
+   "full_h": 120.0,
+   "rec_h": 120.0,
+   "basis": "94h58m stated x1.3; rec = all (for newcomers)",
+   "evidence": "https://www.deeplearning.ai/courses/machine-learning-specialization/",
+   "confidence": "measured"
+  },
+  "nielsen": {
+   "full_h": 32.0,
+   "rec_h": 19.0,
+   "basis": "224 pp ÷ 7 pp/h; rec ch1-3 ~130 pp ÷ 7",
+   "evidence": "http://neuralnetworksanddeeplearning.com/",
+   "confidence": "derived"
+  },
+  "nlpt": {
+   "full_h": 60.0,
+   "rec_h": 23.0,
+   "basis": "406 pp ÷ 7 pp/h; rec ch1-4,8 ~160 pp ÷ 7",
+   "evidence": "https://github.com/nlp-with-transformers/notebooks",
+   "confidence": "derived"
+  },
+  "ntu-dlhlp": {
+   "full_h": 87.0,
+   "rec_h": 42.0,
+   "basis": "37 videos x~40 min x1.5 + 5 HW x10 + HW videos",
+   "evidence": "https://speech.ee.ntu.edu.tw/~hylee/dlhlp/2020-spring.php",
+   "confidence": "derived"
+  },
+  "ntu-genai": {
+   "full_h": 90.0,
+   "rec_h": 11.0,
+   "basis": "21 videos x~50 min x1.5 + 10 HW x6 + HW videos",
+   "evidence": "https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php",
+   "confidence": "derived"
+  },
+  "ntu-hylee": {
+   "full_h": 90.0,
+   "rec_h": 16.0,
+   "basis": "12 videos x~80 min x1.5 + 10 HW x6 + HW videos (Mandarin)",
+   "evidence": "https://speech.ee.ntu.edu.tw/~hylee/ml/2026-spring.php",
+   "confidence": "derived"
+  },
+  "nyu-dl": {
+   "full_h": 100.0,
+   "rec_h": 10.0,
+   "basis": "~18 lec x1.5h x1.5 + 16 practica x1h x2 + 3 HW x10h; rec ~5 videos",
+   "evidence": "https://atcold.github.io/NYU-DLSP21/",
+   "confidence": "derived"
+  },
+  "open-r1-repo": {
+   "full_h": 20.0,
+   "rec_h": 6.0,
+   "basis": "39 .py, 15 recipe yamls; rec = grpo.py + configs",
+   "evidence": "https://github.com/huggingface/open-r1",
+   "confidence": "derived"
+  },
+  "openai-clip-simple": {
+   "full_h": 5.0,
+   "rec_h": 5.0,
+   "basis": "7 .py/2 notebooks (13 KB); write heads + loss",
+   "evidence": "https://github.com/moein-shariatnia/OpenAI-CLIP",
+   "confidence": "derived"
+  },
+  "openai-cookbook": {
+   "full_h": 60.0,
+   "rec_h": 1.5,
+   "basis": "325 entries; core ~40 recipes x1.5 h (open-ended); rec = one recipe",
+   "evidence": "https://github.com/openai/openai-cookbook",
+   "confidence": "derived"
+  },
+  "orca-ade": {
+   "full_h": 3.0,
+   "rec_h": 2.0,
+   "basis": "63 docs pages, core ~20 x0.15 h + setup; rec = one worktree-per-issue flow",
+   "evidence": "https://github.com/stablyai/orca",
+   "confidence": "derived"
+  },
+  "osmani": {
+   "full_h": 36.0,
+   "rec_h": 8.5,
+   "basis": "254 pp ÷ 7 pp/h; rec 2 ch ~60 pp ÷ 7",
+   "evidence": "https://www.oreilly.com/library/view/beyond-vibe-coding/9798341634749/colophon01.html",
+   "confidence": "derived"
+  },
+  "oxford-deepnlp": {
+   "full_h": 62.0,
+   "rec_h": 19.0,
+   "basis": "15 lecture videos x~1 h x1.5 + 4 practicals x10",
+   "evidence": "https://github.com/oxford-cs-deepnlp-2017/lectures",
+   "confidence": "derived"
+  },
+  "pai": {
+   "full_h": 50.0,
+   "rec_h": 14.0,
+   "basis": "366 pp ÷ 7 pp/h; rec adaptation+RAG ~100 pp ÷ 7",
+   "evidence": "https://www.oreilly.com/library/view/designing-large-language/9781098150495/",
+   "confidence": "derived"
+  },
+  "pdlt": {
+   "full_h": 120.0,
+   "rec_h": 25.0,
+   "basis": "472 pp ÷ 4 pp/h; rec intro+criticality ~100 pp ÷ 4",
+   "evidence": "https://arxiv.org/abs/2106.10165",
+   "confidence": "derived"
+  },
+  "pearl-why": {
+   "full_h": 17.0,
+   "rec_h": 7.0,
+   "basis": "425 pp ÷ 25 pp/h; rec Ch.1,3,4,8 ~170 pp (assumed)",
+   "evidence": "https://openlibrary.org/search.json?q=the+book+of+why",
+   "confidence": "derived"
+  },
+  "personal-shelf": {
+   "full_h": 8.0,
+   "rec_h": 3.0,
+   "basis": "rec = review task verification code",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "picogpt": {
+   "full_h": 3.5,
+   "rec_h": 3.5,
+   "basis": "6.5k words = 2.3 h + typing 60 lines of code ~1 h",
+   "evidence": "https://jaykmody.com/blog/gpt-from-scratch/",
+   "confidence": "derived"
+  },
+  "picotron-tutorial": {
+   "full_h": 25.0,
+   "rec_h": 25.0,
+   "basis": "8 step folders × ~3 h with playlist",
+   "evidence": "https://github.com/huggingface/picotron_tutorial",
+   "confidence": "derived"
+  },
+  "pipecat": {
+   "full_h": 20.0,
+   "rec_h": 8.5,
+   "basis": "17 Learn-guide pages x0.3 h + other docs; rec = Learn 5 h + quickstart + one agent 3 h",
+   "evidence": "https://docs.pipecat.ai/llms.txt",
+   "confidence": "derived"
+  },
+  "pml1": {
+   "full_h": 220.0,
+   "rec_h": 9.0,
+   "basis": "864 pp ÷ 4 pp/h; rec one chapter ~35 pp ÷ 4",
+   "evidence": "https://probml.github.io/pml-book/book1.html",
+   "confidence": "derived"
+  },
+  "pml2": {
+   "full_h": 340.0,
+   "rec_h": 75.0,
+   "basis": "1352 pp ÷ 4 pp/h; rec Part IV ~300 pp ÷ 4",
+   "evidence": "https://probml.github.io/pml-book/book2.html",
+   "confidence": "derived"
+  },
+  "pmpp": {
+   "full_h": 95.0,
+   "rec_h": 24.0,
+   "basis": "680 pp (5th ed) ÷ 7 pp/h; rec ch1-6 + 1 pattern ~170 pp ÷ 7",
+   "evidence": "https://shop.elsevier.com/books/programming-massively-parallel-processors/hwu/978-0-443-43900-1",
+   "confidence": "derived"
+  },
+  "podm": {
+   "full_h": 120.0,
+   "rec_h": 50.0,
+   "basis": "488 pp ÷ 4 pp/h; rec Parts A-B ~200 pp ÷ 4",
+   "evidence": "https://arxiv.org/abs/2510.21890",
+   "confidence": "derived"
+  },
+  "ppa": {
+   "full_h": 80.0,
+   "rec_h": 13.0,
+   "basis": "320 pp ÷ 4 pp/h; rec 2 chapters ~50 pp ÷ 4",
+   "evidence": "https://mlstory.org/",
+   "confidence": "derived"
+  },
+  "ppo-37-details": {
+   "full_h": 18.0,
+   "rec_h": 14.0,
+   "basis": "10.6k words = 3.8 h + implement PPO (assumed ~10 h); rec 13 core + 9 Atari",
+   "evidence": "https://iclr-blog-track.github.io/2022/03/25/ppo-implementation-details/",
+   "confidence": "derived"
+  },
+  "practical-rl": {
+   "full_h": 55.0,
+   "rec_h": 25.0,
+   "basis": "~10 weeks ≈ 25 notebooks × 1.5 h + DQN hw; rec ~11 notebooks + hw",
+   "evidence": "https://github.com/yandexdataschool/Practical_RL",
+   "confidence": "estimate"
+  },
+  "princeton-cos-302": {
+   "full_h": 52.0,
+   "rec_h": 10.0,
+   "basis": "31 videos 6.75 h x1.5 + 7 problem sets x6",
+   "evidence": "https://www.cs.princeton.edu/courses/archive/fall26/cos302/",
+   "confidence": "measured"
+  },
+  "princeton-ece-524": {
+   "full_h": 120.0,
+   "rec_h": 54.0,
+   "basis": "~24 lectures x80 min x1.5 + 5 problem sets x15",
+   "evidence": "https://sites.google.com/view/cjin/teaching/ece524",
+   "confidence": "derived"
+  },
+  "privacy-shelf": {
+   "full_h": 6.0,
+   "rec_h": 2.0,
+   "basis": "rec = run Presidio on sample logs",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "prml": {
+   "full_h": 180.0,
+   "rec_h": 55.0,
+   "basis": "738 pp ÷ 4 pp/h; rec ch1-4 ~220 pp ÷ 4",
+   "evidence": "https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/",
+   "confidence": "derived"
+  },
+  "pyannote": {
+   "full_h": 3.0,
+   "rec_h": 2.0,
+   "basis": "model card + run on one call",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "qdrant-essentials": {
+   "full_h": 14.0,
+   "rec_h": 7.0,
+   "basis": "9-12 h stated (~11) x1.3; rec = days 2-4 of 6 core days",
+   "evidence": "https://qdrant.tech/course/essentials/",
+   "confidence": "measured"
+  },
+  "quant-fast-inf": {
+   "full_h": 50.0,
+   "rec_h": 14.0,
+   "basis": "339 pp ÷ 7 pp/h; rec 3 ch ~100 pp ÷ 7",
+   "evidence": "https://www.manning.com/books/quantization-and-fast-inference",
+   "confidence": "derived"
+  },
+  "rag-from-scratch": {
+   "full_h": 9.0,
+   "rec_h": 4.5,
+   "basis": "18 parts in 5 notebooks, ~0.5 h per part; rec = parts 5-9 + 15-18",
+   "evidence": "https://github.com/langchain-ai/rag-from-scratch",
+   "confidence": "derived"
+  },
+  "rag-techniques": {
+   "full_h": 63.0,
+   "rec_h": 6.0,
+   "basis": "42 notebooks x1.5 h; rec = ~4 notebooks (evals + one technique)",
+   "evidence": "https://github.com/NirDiamant/RAG_Techniques",
+   "confidence": "derived"
+  },
+  "raschka-arch-comp": {
+   "full_h": 5.0,
+   "rec_h": 5.0,
+   "basis": "14.2k words ÷ 2.8k words/h (7 pp/h equivalent)",
+   "evidence": "https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison",
+   "confidence": "derived"
+  },
+  "raschka-llm": {
+   "full_h": 90.0,
+   "rec_h": 65.0,
+   "basis": "368 pp ÷ 4 pp/h; rec 7 chapters ~250 pp ÷ 4",
+   "evidence": "https://github.com/rasbt/LLMs-from-scratch",
+   "confidence": "derived"
+  },
+  "raschka-ml": {
+   "full_h": 110.0,
+   "rec_h": 45.0,
+   "basis": "774 pp ÷ 7 pp/h; rec ch2-7+11-13 ~300 pp ÷ 7",
+   "evidence": "https://github.com/rasbt/machine-learning-book",
+   "confidence": "derived"
+  },
+  "raschka-reason": {
+   "full_h": 110.0,
+   "rec_h": 38.0,
+   "basis": "440 pp (8 ch + appendices) ÷ 4 pp/h; rec inference-scaling ch ~150 pp ÷ 4",
+   "evidence": "https://www.manning.com/books/build-a-reasoning-model-from-scratch",
+   "confidence": "derived"
+  },
+  "raschka-reason-tut": {
+   "full_h": 1.5,
+   "rec_h": 1.5,
+   "basis": "4.4k words ÷ 2.8k words/h",
+   "evidence": "https://magazine.sebastianraschka.com/p/understanding-reasoning-llms",
+   "confidence": "derived"
+  },
+  "rlhfbook": {
+   "full_h": 36.0,
+   "rec_h": 2.0,
+   "basis": "249-page arXiv PDF ÷ 7 pp/h; rec one ch ~15 pp ÷ 7",
+   "evidence": "https://arxiv.org/abs/2504.12501",
+   "confidence": "derived"
+  },
+  "roadmapsh": {
+   "full_h": 3.5,
+   "rec_h": 1.5,
+   "basis": "199 roadmap nodes, ~1 min skim each; rec = tick off against map",
+   "evidence": "https://roadmap.sh/ai-engineer",
+   "confidence": "derived"
+  },
+  "robotics-shelf": {
+   "full_h": 12.0,
+   "rec_h": 3.0,
+   "basis": "rec = LeRobot quickstart",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "russell-hc": {
+   "full_h": 14.0,
+   "rec_h": 4.0,
+   "basis": "349 pp ÷ 25 pp/h; Ch.5-7 ~105 pp (assumed)",
+   "evidence": "https://openlibrary.org/search.json?q=human+compatible",
+   "confidence": "derived"
+  },
+  "scalingbook": {
+   "full_h": 50.0,
+   "rec_h": 10.0,
+   "basis": "12 chapters × ~4 h (pencil problems); rec ch1+ch4 ~5 h each",
+   "evidence": "https://jax-ml.github.io/scaling-book/",
+   "confidence": "derived"
+  },
+  "secops-shelf": {
+   "full_h": 8.0,
+   "rec_h": 4.0,
+   "basis": "rec = sandbox runner + subtask scoring",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "siboehm-sgemm": {
+   "full_h": 14.0,
+   "rec_h": 12.0,
+   "basis": "10 kernels (blog) , 15 files in repo src; rec kernels 1-6 × ~2 h",
+   "evidence": "https://github.com/siboehm/SGEMM_CUDA",
+   "confidence": "derived"
+  },
+  "silver-rl": {
+   "full_h": 34.0,
+   "rec_h": 27.0,
+   "basis": "10 lectures x~95 min x1.5 + Easy21 assignment 10",
+   "evidence": "https://davidstarsilver.wordpress.com/teaching/",
+   "confidence": "derived"
+  },
+  "sim-shelf": {
+   "full_h": 12.0,
+   "rec_h": 3.0,
+   "basis": "core docs; rec = evaluation concepts only",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "slp3": {
+   "full_h": 90.0,
+   "rec_h": 7.5,
+   "basis": "646-page PDF ÷ 7 pp/h; rec ch3+ch5 = 53 pp ÷ 7",
+   "evidence": "https://web.stanford.edu/~jurafsky/slp3/ed3book_aug26.pdf",
+   "confidence": "measured"
+  },
+  "smolplaybook": {
+   "full_h": 29.0,
+   "rec_h": 29.0,
+   "basis": "~200+ pp (PDF) ÷ 7 pp/h; rec = whole",
+   "evidence": "https://www.bigdatanewsweekly.com/p/hugging-face-s-200-page-guide-to-train-your-own-models",
+   "confidence": "derived"
+  },
+  "snakeoil": {
+   "full_h": 15.5,
+   "rec_h": 4.0,
+   "basis": "384 pp ÷ 25 pp/h; rec 2 chapters ~100 pp (assumed)",
+   "evidence": "https://openlibrary.org/search.json?q=ai+snake+oil",
+   "confidence": "derived"
+  },
+  "spinningup": {
+   "full_h": 20.0,
+   "rec_h": 5.0,
+   "basis": "3 intro parts + 6 algo pages + 2 exercise sets; rec = Intro 1-3 + PPO page",
+   "evidence": "https://spinningup.openai.com/en/latest/",
+   "confidence": "derived"
+  },
+  "stanford-cs224u": {
+   "full_h": 110.0,
+   "rec_h": 27.0,
+   "basis": "19 lectures x80 min x1.5 + 3 assign x15 + project 30",
+   "evidence": "https://web.stanford.edu/class/cs224u/",
+   "confidence": "measured"
+  },
+  "stanford-cs224w": {
+   "full_h": 130.0,
+   "rec_h": 55.0,
+   "basis": "19 lectures x80 min x1.5 + 3 HW x15 + 6 colabs + project 30",
+   "evidence": "https://web.stanford.edu/class/cs224w/",
+   "confidence": "measured"
+  },
+  "stanford-cs246": {
+   "full_h": 100.0,
+   "rec_h": 32.0,
+   "basis": "20 lectures x80 min x1.5 + 4 HW x10 + 10 colabs x2",
+   "evidence": "https://web.stanford.edu/class/cs246/",
+   "confidence": "derived"
+  },
+  "stanford-cs321m": {
+   "full_h": 100.0,
+   "rec_h": 33.0,
+   "basis": "19 lectures x80 min x1.5 + 2 assign x15 + project 30 + 4 notebooks",
+   "evidence": "https://web.stanford.edu/class/cs321m/",
+   "confidence": "measured"
+  },
+  "stanford-cs330": {
+   "full_h": 120.0,
+   "rec_h": 23.0,
+   "basis": "17 lectures x80 min x1.5 + HW0 6 + 3 HW x15 + project 30",
+   "evidence": "https://cs330.stanford.edu/",
+   "confidence": "measured"
+  },
+  "stanford-cs520": {
+   "full_h": 50.0,
+   "rec_h": 16.0,
+   "basis": "20 recorded sessions x80 min x1.5 + 10 quizzes x1",
+   "evidence": "https://web.stanford.edu/class/cs520/",
+   "confidence": "measured"
+  },
+  "stat110": {
+   "full_h": 100.0,
+   "rec_h": 24.0,
+   "basis": "35 lec x48min x1.5 + ~10 psets x6h; rec = lectures 1-20 only",
+   "evidence": "https://www.youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo",
+   "confidence": "derived"
+  },
+  "statquest": {
+   "full_h": 80.0,
+   "rec_h": 0.5,
+   "basis": "213 indexed videos x ~15 min x1.5 (length assumed); rec = one video",
+   "evidence": "https://statquest.org/video_index.html",
+   "confidence": "derived"
+  },
+  "strang": {
+   "full_h": 110.0,
+   "rec_h": 75.0,
+   "basis": "440 pp ÷ 4 pp/h; rec ch1-7 ~300 pp ÷ 4",
+   "evidence": "https://math.mit.edu/~gs/linearalgebra/ila6/indexila6.html",
+   "confidence": "derived"
+  },
+  "superstudy": {
+   "full_h": 35.0,
+   "rec_h": 35.0,
+   "basis": "247 pp ÷ 7 pp/h; rec = whole",
+   "evidence": "https://www.amazon.com/Super-Study-Guide-Transformers-Language/dp/B0DC4NYLTN",
+   "confidence": "measured"
+  },
+  "sutton-barto-python": {
+   "full_h": 50.0,
+   "rec_h": 30.0,
+   "basis": "26 .py scripts across chapter02-13; 13 chapters × ~4 h (read+repro)",
+   "evidence": "https://github.com/ShangtongZhang/reinforcement-learning-an-introduction",
+   "confidence": "derived"
+  },
+  "suttonbarto": {
+   "full_h": 140.0,
+   "rec_h": 11.0,
+   "basis": "548 pp ÷ 4 pp/h; rec ch3+13 ~45 pp ÷ 4",
+   "evidence": "http://incompleteideas.net/book/the-book-2nd.html",
+   "confidence": "derived"
+  },
+  "tanstack-ai": {
+   "full_h": 6.0,
+   "rec_h": 2.0,
+   "basis": "docs + examples; rec = Code Mode + plugin",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "tensara": {
+   "full_h": 60.0,
+   "rec_h": 15.0,
+   "basis": "core ~60 x1 h; rec = 4 kernels + FP quantize + GEMM tuning ~8 h",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "tensor-puzzles": {
+   "full_h": 11.0,
+   "rec_h": 11.0,
+   "basis": "21 puzzles × 0.5 h",
+   "evidence": "https://github.com/srush/Tensor-Puzzles",
+   "confidence": "derived"
+  },
+  "tensortonic": {
+   "full_h": 210.0,
+   "rec_h": 110.0,
+   "basis": "~850 problems; full = 5 core tracks ~420 x0.5; rec = Easy/Medium ~220 x0.5",
+   "evidence": "https://www.tensortonic.com/problems",
+   "confidence": "derived"
+  },
+  "thinkbayes2": {
+   "full_h": 85.0,
+   "rec_h": 38.0,
+   "basis": "338 pp code-along ÷ 4 pp/h; ch.1-9 ~150 pp (assumed)",
+   "evidence": "https://openlibrary.org/isbn/9781492089469.json",
+   "confidence": "derived"
+  },
+  "thinking-machines-tut": {
+   "full_h": 14.0,
+   "rec_h": 4.5,
+   "basis": "9 posts on /blog/ × 1.5 h; rec 3 essays",
+   "evidence": "https://thinkingmachines.ai/blog/",
+   "confidence": "derived"
+  },
+  "tiny-diffusion": {
+   "full_h": 6.0,
+   "rec_h": 6.0,
+   "basis": "3 .py (13 KB) + vis notebook; re-implement + ablations",
+   "evidence": "https://github.com/tanelp/tiny-diffusion",
+   "confidence": "derived"
+  },
+  "torchleet": {
+   "full_h": 83.0,
+   "rec_h": 35.0,
+   "basis": "Basics 24x0.5 + LLM 23x1 + Advanced 48x1 h; rec = Basics + LLM path",
+   "evidence": "https://github.com/Exorust/TorchLeet",
+   "confidence": "derived"
+  },
+  "torchtitan-repo": {
+   "full_h": 25.0,
+   "rec_h": 5.0,
+   "basis": "650 pkg files; rec = trace parallelize_llama.py only",
+   "evidence": "https://github.com/pytorch/torchtitan",
+   "confidence": "derived"
+  },
+  "triton-book": {
+   "full_h": 110.0,
+   "rec_h": 29.0,
+   "basis": "~425 pp (11 ch) ÷ 4 pp/h; rec 3 ch ~116 pp ÷ 4",
+   "evidence": "https://www.manning.com/books/gpu-programming-with-triton",
+   "confidence": "derived"
+  },
+  "triton-official-tut": {
+   "full_h": 17.0,
+   "rec_h": 9.0,
+   "basis": "11 tutorial .py files × 1.5 h; rec 01-06",
+   "evidence": "https://github.com/triton-lang/triton/tree/main/python/tutorials",
+   "confidence": "derived"
+  },
+  "triton-puzzles": {
+   "full_h": 6.0,
+   "rec_h": 6.0,
+   "basis": "12 puzzles × 0.5 h",
+   "evidence": "https://github.com/gpu-mode/Triton-Puzzles",
+   "confidence": "derived"
+  },
+  "tsinghua-dl": {
+   "full_h": 110.0,
+   "rec_h": 30.0,
+   "basis": "~14 slide decks x2 h + ~8 assignments x10 (slides, no videos)",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "ttt-shelf": {
+   "full_h": 8.0,
+   "rec_h": 4.0,
+   "basis": "rec = read inner update loop vs attention",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "tue-dl": {
+   "full_h": 90.0,
+   "rec_h": 18.0,
+   "basis": "~22 lectures x75 min x1.5 + 5 exercises x10 (assumed)",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "tue-mathml": {
+   "full_h": 120.0,
+   "rec_h": 58.0,
+   "basis": "~28 lectures x80 min x1.5 + ~10 problem sheets x6 (assumed)",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "tue-pml": {
+   "full_h": 130.0,
+   "rec_h": 34.0,
+   "basis": "~25 lectures x90 min x1.5 + ~12 problem sheets x6 (assumed)",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "tue-safety": {
+   "full_h": 99.0,
+   "rec_h": 19.0,
+   "basis": "13 lectures x90 min x1.5 + 4 mini-projects x10 + final project 30",
+   "evidence": "https://github.com/aisa-group/tue-ai-safety-course",
+   "confidence": "measured"
+  },
+  "tum-adl4cv": {
+   "full_h": 59.0,
+   "rec_h": 11.0,
+   "basis": "11 lectures x105 min x1.5 + team project 30",
+   "evidence": "https://niessner.github.io/ADL4CV/",
+   "confidence": "derived"
+  },
+  "tum-i2dl": {
+   "full_h": 94.0,
+   "rec_h": 19.0,
+   "basis": "13 lectures x90 min x1.5 + 7 tutorials + ~10 exercises x6",
+   "evidence": "https://www.3dunderstanding.org/i2dl-w26/",
+   "confidence": "derived"
+  },
+  "tum-mvg": {
+   "full_h": 32.0,
+   "rec_h": 14.0,
+   "basis": "~14 lectures x90 min x1.5 (lecture count assumed)",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "tuning": {
+   "full_h": 6.0,
+   "rec_h": 6.0,
+   "basis": "~126k chars ≈ 21k words ÷ 3.5k words/h; rec = whole",
+   "evidence": "https://github.com/google-research/tuning_playbook",
+   "confidence": "derived"
+  },
+  "txexplainer": {
+   "full_h": 1.0,
+   "rec_h": 0.5,
+   "basis": "10 min with sliders; full adds reading the explainer text",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "ucb-cs188": {
+   "full_h": 85.0,
+   "rec_h": 16.0,
+   "basis": "~25 lec x80min x1.5 + 6 projects x6h; rec ~5 lectures + project 3",
+   "evidence": "https://inst.eecs.berkeley.edu/~cs188/",
+   "confidence": "derived"
+  },
+  "ucb-cs285": {
+   "full_h": 130.0,
+   "rec_h": 22.0,
+   "basis": "25 lec x90min x1.5 + 5 HW x15h; rec ~3 lectures + HW2",
+   "evidence": "https://rail.eecs.berkeley.edu/deeprlcourse/",
+   "confidence": "measured"
+  },
+  "ucb-cs294-158": {
+   "full_h": 120.0,
+   "rec_h": 16.0,
+   "basis": "13 sessions x3h x1.5 + 4 HW x15h; rec ~3-4 sessions",
+   "evidence": "https://sites.google.com/view/berkeley-cs294-158-sp24/home",
+   "confidence": "measured"
+  },
+  "udemy-agentic": {
+   "full_h": 23.0,
+   "rec_h": 10.0,
+   "basis": "~18 h Udemy (page blocked, from memory) ×1.3; rec MCP + LangGraph",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "udemy-langchain": {
+   "full_h": 21.0,
+   "rec_h": 8.0,
+   "basis": "~16 h Udemy (page blocked, from memory) ×1.3; rec LangGraph + RAG",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "udemy-llm-eng": {
+   "full_h": 27.0,
+   "rec_h": 15.0,
+   "basis": "~21 h Udemy (page blocked, from memory) ×1.3; rec weeks 5–8",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "udemy-pytorch": {
+   "full_h": 33.0,
+   "rec_h": 11.0,
+   "basis": "25 h stated ×1.3; rec custom loop + ViT modules",
+   "evidence": "",
+   "confidence": "derived"
+  },
+  "udl": {
+   "full_h": 140.0,
+   "rec_h": 6.0,
+   "basis": "541 pp ÷ 4 pp/h; rec one chapter ~25 pp ÷ 4",
+   "evidence": "https://udlbook.github.io/udlbook/",
+   "confidence": "derived"
+  },
+  "ultrascale": {
+   "full_h": 35.0,
+   "rec_h": 11.0,
+   "basis": "246 pp (ebook) ÷ 7 pp/h; rec DP+TP parts ~80 pp ÷ 7",
+   "evidence": "https://www.goodreads.com/work/editions/259386148-the-ultra-scale-playbook-training-llms-on-gpu-clusters",
+   "confidence": "derived"
+  },
+  "umarjamil": {
+   "full_h": 110.0,
+   "rec_h": 6.0,
+   "basis": "25 videos 60.9 h x ~1.75 (mix of lecture/type-along); rec = LLaMA 2 3:04 x2",
+   "evidence": "https://www.youtube.com/@umarjamilai/videos",
+   "confidence": "measured"
+  },
+  "uml": {
+   "full_h": 100.0,
+   "rec_h": 23.0,
+   "basis": "410 pp ÷ 4 pp/h; rec Part I ~90 pp ÷ 4",
+   "evidence": "https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/",
+   "confidence": "derived"
+  },
+  "unsloth-docs": {
+   "full_h": 17.0,
+   "rec_h": 8.0,
+   "basis": "36 get-started + 47 basics pages x0.2 h; rec = FT guide 2 h + one QLoRA run 6 h",
+   "evidence": "https://unsloth.ai/docs/llms.txt",
+   "confidence": "derived"
+  },
+  "unsloth-rl-guide": {
+   "full_h": 6.0,
+   "rec_h": 4.0,
+   "basis": "3.6k words = 1.3 h + run GRPO notebook(s) ~3 h (assumed)",
+   "evidence": "https://unsloth.ai/docs/get-started/reinforcement-learning-rl-guide",
+   "confidence": "derived"
+  },
+  "uva-dl": {
+   "full_h": 50.0,
+   "rec_h": 6.0,
+   "basis": "33 notebooks (15 DL1 + 18 DL2) x1.5 h",
+   "evidence": "https://uvadlc-notebooks.readthedocs.io/",
+   "confidence": "measured"
+  },
+  "uw-cse599j1": {
+   "full_h": 90.0,
+   "rec_h": 12.0,
+   "basis": "19 sessions x80 min x1.5 + 9 reflections x2 + project 30",
+   "evidence": "https://courses.cs.washington.edu/courses/cse599j1/25au/",
+   "confidence": "derived"
+  },
+  "vectordb-scratch": {
+   "full_h": 24.0,
+   "rec_h": 16.0,
+   "basis": "6 days × ~4 h assumed (no stated time); rec days 2–5",
+   "evidence": "https://skyzh.github.io/vector-db-from-scratch/",
+   "confidence": "derived"
+  },
+  "verl-repo": {
+   "full_h": 40.0,
+   "rec_h": 10.0,
+   "basis": "712 .py, 180 example files; rec 1 example + tutorials",
+   "evidence": "https://github.com/verl-project/verl",
+   "confidence": "derived"
+  },
+  "vlmbook": {
+   "full_h": 60.0,
+   "rec_h": 11.0,
+   "basis": "408 pp ÷ 7 pp/h; rec 2 ch ~80 pp ÷ 7",
+   "evidence": "https://www.oreilly.com/library/view/vision-language-models/9798341624030/",
+   "confidence": "derived"
+  },
+  "vmls": {
+   "full_h": 120.0,
+   "rec_h": 36.0,
+   "basis": "474 pp ÷ 4 pp/h; rec ch.4,5,12-14 ~110 pp +30% (assumed)",
+   "evidence": "https://openlibrary.org/search.json?q=applied+linear+algebra+boyd",
+   "confidence": "derived"
+  },
+  "waterloo-cs886": {
+   "full_h": 70.0,
+   "rec_h": 10.0,
+   "basis": "19 recorded sessions x80 min x1.5 + project 30",
+   "evidence": "https://cs.uwaterloo.ca/~wenhuche/teaching/cs886/",
+   "confidence": "measured"
+  },
+  "welchlabs": {
+   "full_h": 6.0,
+   "rec_h": 1.5,
+   "basis": "8 core videos 234 min x1.5; rec = AlexNet 17:38 + Double Descent 34:06 x1.5",
+   "evidence": "https://www.youtube.com/results?search_query=Welch+Labs+AlexNet",
+   "confidence": "measured"
+  },
+  "wilson": {
+   "full_h": 29.0,
+   "rec_h": 4.5,
+   "basis": "200 pp ÷ 7 pp/h; rec 2 chapters ~30 pp ÷ 7",
+   "evidence": "https://www.oreilly.com/library/view/the-developers-playbook/9781098162191/",
+   "confidence": "derived"
+  },
+  "wolfe-deepfocus": {
+   "full_h": 350.0,
+   "rec_h": 10.0,
+   "basis": "~117 long posts in sitemap × ~3 h; rec ~3 posts of one cluster",
+   "evidence": "https://cameronrwolfe.substack.com/sitemap.xml",
+   "confidence": "derived"
+  },
+  "xiao": {
+   "full_h": 45.0,
+   "rec_h": 45.0,
+   "basis": "315-page PDF ÷ 7 pp/h; rec = whole",
+   "evidence": "https://arxiv.org/abs/2501.09223",
+   "confidence": "measured"
+  },
+  "yannic": {
+   "full_h": 20.0,
+   "rec_h": 1.0,
+   "basis": "467 videos, median 33 min; core ~25 papers x33 min x1.5; rec = one video",
+   "evidence": "https://www.youtube.com/@YannicKilcher/videos",
+   "confidence": "measured"
+  },
+  "yt-3b1b-dl": {
+   "full_h": 8.5,
+   "rec_h": 6.5,
+   "basis": "LA ≈3.3 h + DL series ≈2.3 h ×1.5; rec LA ch1–10 + DL",
+   "evidence": "https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+   "confidence": "derived"
+  },
+  "yt-aladdin-pytorch": {
+   "full_h": 100.0,
+   "rec_h": 4.0,
+   "basis": "~130 videos × 25 min ×2 type-along; rec one architecture",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "yt-aleksa-gordic": {
+   "full_h": 60.0,
+   "rec_h": 10.0,
+   "basis": "~60 h of videos ×1 (mix); rec GNN/transformer walkthroughs ×2",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "yt-bourke-pytorch": {
+   "full_h": 50.0,
+   "rec_h": 40.0,
+   "basis": "25 h video ×2 type-along; rec Modules 0–3 ≈ first 20 h ×2",
+   "evidence": "https://www.youtube.com/watch?v=V_xro1bcAuA",
+   "confidence": "derived"
+  },
+  "yt-gpu-mode": {
+   "full_h": 140.0,
+   "rec_h": 14.0,
+   "basis": "60+ lectures × ~1.5 h ×1.5; rec ~9 h lectures ×1.5",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "yt-karpathy-llm": {
+   "full_h": 8.5,
+   "rec_h": 5.5,
+   "basis": "3.5 h deep dive + 2.2 h how-I-use ×1.5; rec deep dive",
+   "evidence": "https://www.youtube.com/watch?v=7xTGNNLPyMI",
+   "confidence": "derived"
+  },
+  "yt-karpathy-z2h": {
+   "full_h": 35.0,
+   "rec_h": 21.0,
+   "basis": "8 videos ≈17.6 h ×2 type-along; rec 4 videos ≈10.5 h ×2",
+   "evidence": "https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ",
+   "confidence": "derived"
+  },
+  "yt-raschka-llm": {
+   "full_h": 75.0,
+   "rec_h": 70.0,
+   "basis": "STAT 453 ≈35 h + LLM walkthroughs ≈15 h ×1.5; rec nearly all",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "yt-statquest": {
+   "full_h": 100.0,
+   "rec_h": 18.0,
+   "basis": "~270 videos × 15 min ×1.5; rec 3 playlists ≈12 h ×1.5",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "yt-umar-jamil": {
+   "full_h": 80.0,
+   "rec_h": 8.0,
+   "basis": "~15 videos × ~2.7 h ×2 type-along; rec one 3–4 h video ×2",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "yt-welch-labs": {
+   "full_h": 15.0,
+   "rec_h": 2.0,
+   "basis": "~40 videos × ~15 min ×1.5; rec 3 episodes",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "yt-yannic": {
+   "full_h": 200.0,
+   "rec_h": 5.0,
+   "basis": "200+ paper videos × ~40 min ×1.5; rec 2–3 on-demand videos",
+   "evidence": "",
+   "confidence": "estimate"
+  },
+  "z2h": {
+   "full_h": 29.0,
+   "rec_h": 20.0,
+   "basis": "8 lectures 14.5 h x2 type-along; rec = micrograd, mm1-2, GPT, tokenizer 9.8 h x2",
+   "evidence": "https://karpathy.ai/zero-to-hero.html",
+   "confidence": "measured"
+  },
+  "zhao-rl": {
+   "full_h": 58.0,
+   "rec_h": 20.0,
+   "basis": "10 chapter PDFs total 232 pp ÷ 4 pp/h; Ch.1-3,9 = 78 pp",
+   "evidence": "https://github.com/MathFoundationRL/Book-Mathematical-Foundation-of-Reinforcement-Learning",
+   "confidence": "measured"
+  }
+ },
+ "paper_pages": {
+  "ace-2025": 32,
+  "agenticscientist-2026": 88,
+  "agentsurvey-2023": 35,
+  "agentworkflow-2025": 12,
+  "amie-2024": 46,
+  "annoterr-2026": 18,
+  "arctic-t2s-2025": 22,
+  "atom-2026": 23,
+  "attention-2017": 15,
+  "autogen-2023": 43,
+  "bagel-2025": 37,
+  "beyondivr-2026": 17,
+  "blocksparsefa-2025": 16,
+  "bright-2024": 51,
+  "coala-2023": 19,
+  "coscientist-2025": 157,
+  "ctxsurvey-2025": 166,
+  "cvebench-2025": 15,
+  "deepresearchbench-2025": 31,
+  "digirl-2024": 11,
+  "distilbert-2019": 5,
+  "dml-2018": 71,
+  "e5-2022": 17,
+  "egstalker-2025": 6,
+  "embgemma-2025": 18,
+  "emergentmis-2025": 41,
+  "errorbars-2024": 14,
+  "externalization-2026": 54,
+  "f5tts-2024": 17,
+  "fdsurvey2-2026": 34,
+  "flamingo-2022": 54,
+  "flashcp-2026": 10,
+  "freshstack-2025": 21,
+  "gat-2018": 12,
+  "geminiembed-2025": 19,
+  "gemma4-2026": 17,
+  "gemmascope-2024": 14,
+  "geomdl-2021": 156,
+  "gpqa-2023": 28,
+  "gpt3-2020": 32,
+  "gpt4-2023": 100,
+  "hallo-2024": 20,
+  "harnessstudy-2026": 10,
+  "hle-2025": 29,
+  "hnsw-2016": 13,
+  "jinav3-2024": 20,
+  "labbench-2024": 40,
+  "latechunk-2024": 11,
+  "lc-vs-rag-2025": 14,
+  "leaderboardillusion-2025": 68,
+  "legalbench-2023": 143,
+  "linucb-2010": 10,
+  "llmrecsurvey-2023": 34,
+  "locomo-2024": 19,
+  "loopeng-2026": 11,
+  "lost-middle-2023": 18,
+  "mcpatlas-2026": 25,
+  "mercury-2025": 15,
+  "metrrct-2025": 51,
+  "mint-2026": 30,
+  "mlebench-2024": 10,
+  "mooncake-2024": 23,
+  "mpnn-2017": 14,
+  "msa-2026": 30,
+  "mteb-2022": 24,
+  "nuts-2014": 30,
+  "nvfp4-2026": 10,
+  "obfatlas-2026": 30,
+  "opd-2026": 30,
+  "opro-2023": 42,
+  "osworld-2024": 51,
+  "osworld2-2026": 68,
+  "paperbench-2025": 30,
+  "phi-2023": 26,
+  "planningsurvey-2024": 9,
+  "prospectivemem-2026": 17,
+  "qwen3vl-2025": 42,
+  "ragfusion-2024": 8,
+  "risepotential-2023": 86,
+  "rlm-2025": 9,
+  "rpreact-2025": 11,
+  "s1-2025": 46,
+  "saes-2023": 20,
+  "scaling-2020": 19,
+  "searchr1-2025": 31,
+  "self-instruct-2022": 23,
+  "selfevolving-2026": 18,
+  "selfrag-2023": 30,
+  "seq2seq-2014": 9,
+  "shinka-2025": 52,
+  "splade-2021": 5,
+  "storm-2024": 27,
+  "swelancer-2025": 9,
+  "textgrad-2024": 41,
+  "thoughtology-2025": 135,
+  "tidesand-2026": 16,
+  "transect-2026": 27,
+  "trpo-2015": 16,
+  "validators-2024": 16,
+  "vibecoding-2025": 16,
+  "vjepa2-2025": 48,
+  "voxtral-2025": 17,
+  "wan-2025": 60,
+  "workarena-2024": 21,
+  "xgrammar2-2026": 9,
+  "zep-2025": 12
+ }
+}

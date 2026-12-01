@@ -6,6 +6,19 @@ This project uses `v4.x` [Semantic Versioning](https://semver.org/) (staying on 
 - **MINOR** (`4.Y.0` — e.g. `v4.1.0`, `v4.2.0`, `v4.3.0`) — new views, interactive canvas/UI features, topics, lineages, or batches of books/papers/resources
 - **PATCH** (`4.y.Z` — e.g. `v4.1.1`, `v4.1.2`) — bug fixes, link fixes, metadata updates, UI/CSS fixes, and wording improvements
 
+## [4.7.0] - 2026-12-01
+
+### Added
+- **Hours to finish on every resource, paper and build (`src/lib_hours.py`, `src/hours_research.json`, `src/build_map.py`, `src/template.html`):**
+  - Every course, book and guide shows two numbers: hours for the recommended part (its "where to stop" note) and hours for the whole resource. Cards show `⏱ 80 h / 190 h`; book covers show the recommended part; the detail panel spells both out with the arithmetic and a link to where the length was found.
+  - **430 resources were researched** for their real length on 2026-12-01: page counts, lecture counts and lengths, platform-stated durations, notebook and problem counts. 106 are measured, 262 derived (size found, recommended share assumed), 62 estimates where no size was published.
+  - The other 268 (university courses without public videos, essays) use stated rules and are marked **est.**; the 19 feeds and trackers are marked **ongoing**.
+  - Papers show a core read (main body, up to 10 pages) and a full read at 3 pages an hour, using the arXiv page count where the record states one (106 papers) and a 14-page assumption otherwise.
+  - Routes show their total (weeks × hours a week, e.g. ≈ 80–140 h); exercises and projects keep their minute and hour ranges.
+  - New **Time** filter in Courses, Books and Guides: under 5 h, 5–20 h, 20–60 h, 60 h + (by the recommended part).
+  - `RESOURCE-MAP.md` gains a **Time** column in the course, book and guide tables, and route totals.
+- `build_map.py` rejects research for unknown ids, a recommended time above the full time, and builds whose time range cannot be read.
+
 ## [4.6.0] - 2026-12-01
 
 ### Added
