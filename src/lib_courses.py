@@ -60,6 +60,14 @@ PROVIDERS = [
      "Hands-on, project-heavy engineering courses (paid, frequent discounts; public companion GitHub repos noted where available)."),
 ]
 
+from lib_courses_nonuni import (  # noqa: E402
+    NON_UNI_TAXONOMY,
+    EXTRA_PROVIDERS,
+    EXISTING_NON_UNI_CAT,
+    EXTRA_NON_UNI_COURSES,
+)
+PROVIDERS = PROVIDERS + list(EXTRA_PROVIDERS)
+
 
 def C(id, uni, code, title, by, when, url, what, stop, covers=(), level=2, video=False, pick=False, new=False, units=()):
     short = UNIS[uni][1]
@@ -956,3 +964,8 @@ COURSES = [
       [("autograd", "PyTorch tensors, autograd & training loops", "Muscle memory for writing clean PyTorch"),
        ("dlarchs", "CNNs, transfer learning & ViT paper replication", "Replicating a real architecture paper in PyTorch")], level=1, video=True, free=False),
 ]
+
+for _c in COURSES:
+    if _c.get("kind") == "thirdparty" and _c["id"] in EXISTING_NON_UNI_CAT:
+        _c["cat"] = EXISTING_NON_UNI_CAT[_c["id"]]
+COURSES.extend(EXTRA_NON_UNI_COURSES)

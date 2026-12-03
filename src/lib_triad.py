@@ -1,4 +1,4 @@
-"""Unified Three-Lens Triad (Intuition · Rigor · Applications) across AI Atlas.
+"""Unified Three-Lens Triad (Foundations & Theory · Systems & Models · Agentic Production & Craft) across AI Atlas.
 
 Extends the Book Philosophy & Reading Lenses framework to every major section of
 AI Atlas:
@@ -13,10 +13,34 @@ source IDs.
 """
 
 PILLAR_COLORS = {
-    "intuition": "#f59e0b",
-    "rigor": "#2a78d6",
-    "applications": "#1baf7a",
+    "foundations": "#f59e0b",
+    "systems": "#2a78d6",
+    "production": "#1baf7a",
 }
+
+PILLARS = [
+    {
+        "id": "foundations",
+        "name": "Foundations & Theory",
+        "short": "Math, science, causality & mental models",
+        "desc": "Linear algebra, probability, statistical learning, causality, interpretability, alignment science, and conceptual mental models.",
+        "color": PILLAR_COLORS["foundations"],
+    },
+    {
+        "id": "systems",
+        "name": "Systems & Models",
+        "short": "Architectures, post-training, RLVR & GPU physics",
+        "desc": "Transformers, MoE, hybrid SSMs, scaling laws, RLHF/GRPO/RLVR, GPU kernels, distributed training, quantization & vLLM/SGLang serving.",
+        "color": PILLAR_COLORS["systems"],
+    },
+    {
+        "id": "production",
+        "name": "Agentic Production & Craft",
+        "short": "RAG, harnesses, MCP, evals & solo-founder shipping",
+        "desc": "Context & harness engineering, agent loops, MCP tool contracts, golden evals, prompt-injection security, FinOps & 0->1 AI product craft.",
+        "color": PILLAR_COLORS["production"],
+    },
+]
 
 # Shared 7-stage conceptual spine (identical progression to Books Philosophy)
 STAGE_META = [
@@ -88,77 +112,77 @@ def _make_stages(triads_by_stage):
 COURSES_PHILOSOPHY = {
     "intro": {
         "title": "Courses through Three Lenses",
-        "subtitle": "Navigate university lectures, lab academies, and practitioner cohorts along the same seven-stage spine — choosing conceptual lectures (Intuition), mathematical graduate depth (Rigor), or code-first engineering builds (Applications).",
+        "subtitle": "Navigate university lectures, lab academies, and practitioner cohorts along the same seven-stage spine — choosing conceptual lectures (Foundations & Theory), mathematical graduate depth (Systems & Models), or code-first engineering builds (Agentic Production & Craft).",
         "quote": "Pair one intuitive lecture series with one rigorous university syllabus and one hands-on lab track — each lens reinforces the other two.",
     },
     "pillars": [
         {
-            "id": "intuition",
-            "name": "Intuition",
+            "id": "foundations",
+            "name": "Foundations & Theory",
             "short": "Lectures, seminars & mental models",
             "desc": "Accessible first courses, visual explanations, guest seminars, and top-down syllabi that build the big picture fast.",
-            "color": PILLAR_COLORS["intuition"],
+            "color": PILLAR_COLORS["foundations"],
         },
         {
-            "id": "rigor",
-            "name": "Rigor",
+            "id": "systems",
+            "name": "Systems & Models",
             "short": "University proofs & grad theory",
             "desc": "Full Stanford, MIT, Berkeley, CMU, ETH, Oxford, and Harvard sequences with mathematical derivations and problem sets.",
-            "color": PILLAR_COLORS["rigor"],
+            "color": PILLAR_COLORS["systems"],
         },
         {
-            "id": "applications",
-            "name": "Applications",
+            "id": "production",
+            "name": "Agentic Production & Craft",
             "short": "Labs, systems & production stacks",
             "desc": "Project-driven engineering bootcamps, lab academies, GPU/systems implementation courses, and production agent cohorts.",
-            "color": PILLAR_COLORS["applications"],
+            "color": PILLAR_COLORS["production"],
         },
     ],
     "stages": _make_stages({
         "philosophy": {
-            "intuition": [
+            "foundations": [
                 {"id": "cs120", "note": "Stanford's accessible technical first course mapping reliability, interpretability, alignment, and AI governance."},
                 {"id": "cs50ai", "note": "Harvard's gentlest complete AI introduction: search, uncertainty, optimization, neural nets, and language."},
                 {"id": "cs221", "note": "Stanford's classic AI survey framing intelligence through search, MDPs, Bayes nets, and logic."},
                 {"id": "tue-safety", "note": "Tübingen's open course laying out LLM and agent safety failure modes with public GitHub materials."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "cs2881", "note": "Harvard graduate AI Safety seminar digging rigorously into alignment, scheming, robustness, and evals."},
                 {"id": "cs221m", "note": "Stanford's mechanistic interpretability course framing internal circuits through formal causal abstraction."},
                 {"id": "caltech-cs156", "note": "Eighteen rigorous lectures answering the foundational question: why can a machine learn from data at all?"},
             ],
-            "applications": [
+            "production": [
                 {"id": "cohort-evals", "note": "Turns abstract evaluation and reliability principles into axial error coding, binary assertions, and calibrated judges."},
                 {"id": "dlai-eval-agents", "note": "Hands-on production trace analysis turning real agent failures into automated golden evaluation suites."},
             ],
         },
         "math": {
-            "intuition": [
+            "foundations": [
                 {"id": "mit-1806", "note": "Gilbert Strang's legendary geometric linear algebra lectures — builds permanent visual intuition for matrices and SVD."},
                 {"id": "yt-3b1b-dl", "note": "3Blue1Brown's iconic geometric animations of linear algebra, backpropagation, and Transformer attention."},
                 {"id": "yt-statquest", "note": "Josh Starmer's step-by-step visual explanations of statistics, distributions, trees, and XGBoost."},
                 {"id": "stat110", "note": "Joe Blitzstein's Harvard probability lectures teaching conditioning, expectation, and Bayes via memorable stories."},
                 {"id": "cs109", "note": "Stanford's programmer-friendly probability course bridging distributions straight to MLE and logistic regression."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "mit-18065", "note": "Strang's ML sequel connecting SVD, matrix calculus, and eigenvalues directly to gradient descent and deep nets."},
                 {"id": "mit-6041", "note": "MIT's rigorous probabilistic systems analysis with full recitations and solved theoretical problem sets."},
                 {"id": "ee364a", "note": "Stephen Boyd's definitive convex optimization lectures — duality, KKT conditions, and descent guarantees."},
                 {"id": "cam-mackay", "note": "David MacKay lecturing his own classic on entropy, coding theory, and Bayesian inference."},
                 {"id": "tue-mathml", "note": "Tübingen's complete mathematical sequence covering linear algebra, vector calculus, and statistics for ML."},
             ],
-            "applications": [
+            "production": [
                 {"id": "cmu-dlsys", "note": "Turns vector calculus and matrix ops into a working automatic differentiation and NDArray engine from scratch."},
             ],
         },
         "ml-rl": {
-            "intuition": [
+            "foundations": [
                 {"id": "coursera-mls", "note": "Andrew Ng's classic 3-course Python ML specialization — unmatched conceptual clarity for supervised learning and trees."},
                 {"id": "ucb-cs188", "note": "Berkeley's famous Pacman course making search, MDPs, RL, and Bayes nets intuitive through game projects."},
                 {"id": "silver-rl", "note": "David Silver's iconic 10 UCL lectures that gave an entire generation its mental model of reinforcement learning."},
                 {"id": "mit-6390", "note": "MIT's modern first ML course linking classical regression smoothly to neural networks and RL."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "cs229", "note": "Stanford's flagship mathematical ML course: GLMs, SVMs, kernels, bias–variance, EM, and statistical theory."},
                 {"id": "ucb-cs189", "note": "Berkeley's mathematically demanding ML sequence rebuilt around Bishop & Bishop through post-training."},
                 {"id": "cmu-10601", "note": "CMU's rigorous core ML curriculum with full derivations from decision trees to deep learning and RL."},
@@ -168,7 +192,7 @@ COURSES_PHILOSOPHY = {
                 {"id": "ucb-cs285", "note": "Sergey Levine's reference graduate Deep RL course covering actor-critic, offline RL, and model-based control."},
                 {"id": "dm-rl", "note": "DeepMind × UCL's modern 13-lecture theoretical and algorithmic successor to David Silver's RL series."},
             ],
-            "applications": [
+            "production": [
                 {"id": "cornell-5785", "note": "Applied ML where every single lecture is delivered as a runnable, real-data Jupyter notebook."},
                 {"id": "kaggle-intro-ml", "note": "Zero-friction browser-graded notebooks building decision trees, Random Forests, and validation habits."},
                 {"id": "kaggle-inter-ml", "note": "Hands-on tabular ML craft covering XGBoost, scikit-learn pipelines, and catching silent data leakage."},
@@ -177,7 +201,7 @@ COURSES_PHILOSOPHY = {
             ],
         },
         "dl-gen": {
-            "intuition": [
+            "foundations": [
                 {"id": "coursera-dls", "note": "The 5-course deep-learning standard building clean intuition for neural nets, CNNs, RNNs, and training strategy."},
                 {"id": "mit-6s191", "note": "Fast-paced, annually refreshed MIT intro lectures covering modern deep architectures and generative AI."},
                 {"id": "eecs498", "note": "Justin Johnson's lucid Michigan vision lectures explaining backprop, CNNs, attention, and generation step by step."},
@@ -186,7 +210,7 @@ COURSES_PHILOSOPHY = {
                 {"id": "yt-welch-labs", "note": "Cinematic visual documentaries clarifying AlexNet, double descent, grokking, and sparse autoencoders."},
                 {"id": "ntu-hylee", "note": "Hung-yi Lee's widely loved intuitive lectures continuously updated for generative AI and agents."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "cs231n", "note": "Stanford's gold-standard written notes and lectures on backprop, optimization, CNNs, and vision Transformers."},
                 {"id": "mit-6s184", "note": "Derives flow matching and diffusion cleanly from ODEs and SDEs before implementing image synthesis."},
                 {"id": "cs236", "note": "Stefano Ermon's graduate deep generative models course covering VAEs, flows, EBMs, and score-based diffusion."},
@@ -199,7 +223,7 @@ COURSES_PHILOSOPHY = {
                 {"id": "mit-67960", "note": "MIT's graduate deep learning theory and representation course with OpenCourseWare video."},
                 {"id": "nyu-dl", "note": "Yann LeCun's energy-based framing of deep and self-supervised learning paired with Alfredo Canziani's practicals."},
             ],
-            "applications": [
+            "production": [
                 {"id": "yt-karpathy-z2h", "note": "Andrej Karpathy's iconic YouTube coding series: micrograd, makemore, GPT from scratch, BPE, and GPT-2."},
                 {"id": "yt-umar-jamil", "note": "Equation-by-equation PyTorch builds from empty files: Transformer, LLaMA, PaliGemma VLM, and Stable Diffusion."},
                 {"id": "cohort-fastai", "note": "Top-down code-first mastery: ship working models in lesson 1, then rebuild PyTorch and Stable Diffusion from scratch."},
@@ -215,7 +239,7 @@ COURSES_PHILOSOPHY = {
             ],
         },
         "llm-reason": {
-            "intuition": [
+            "foundations": [
                 {"id": "yt-karpathy-llm", "note": "Karpathy's 3.5-hour code-free YouTube masterclass explaining pretraining, SFT, hallucinations, and RLVR reasoning."},
                 {"id": "cme295", "note": "Nine-lecture conceptual vocabulary layer spanning Transformer architecture, RL, systems, agents, and diffusion."},
                 {"id": "cs25", "note": "Stanford Transformers United — guest seminars directly from the researchers who invented the field's breakthroughs."},
@@ -223,7 +247,7 @@ COURSES_PHILOSOPHY = {
                 {"id": "cs324", "note": "Stanford's foundational conceptual map of LLM capabilities, data, scaling, adaptation, and societal risks."},
                 {"id": "waterloo-cs886", "note": "Broad recorded seminar connecting Transformers, LLMs, vision-language models, and diffusion."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "cs224n", "note": "Stanford's canonical academic NLP sequence from word vectors and seq2seq to Transformers and LLM pretraining."},
                 {"id": "eth-llm", "note": "ETH Zurich's formally rigorous LLM course defining language models mathematically before architectures and security."},
                 {"id": "cs329h", "note": "Stanford's graduate preference-alignment course deriving choice models, RLHF, and DPO with a free textbook."},
@@ -233,7 +257,7 @@ COURSES_PHILOSOPHY = {
                 {"id": "cs276", "note": "Stanford's rigorous Information Retrieval course (indexing, BM25, learning-to-rank) underpinning modern RAG."},
                 {"id": "cs685", "note": "UMass LLM-era NLP lectures covering fine-tuning, prompting, evaluation, and interpretability."},
             ],
-            "applications": [
+            "production": [
                 {"id": "cs336", "note": "The ultimate build-from-scratch LLM spine: code BPE, Transformer, Triton kernels, parallelism, and alignment."},
                 {"id": "lab-hf-llm", "note": "Hugging Face's open hands-on LLM course covering tokenizers, PEFT/LoRA, DPO, and GRPO with runnable code."},
                 {"id": "hf-smol-course", "note": "Hugging Face's focused single-GPU post-training course implementing SFT, DPO, ORPO, and synthetic data pipelines."},
@@ -245,16 +269,16 @@ COURSES_PHILOSOPHY = {
             ],
         },
         "systems": {
-            "intuition": [
+            "foundations": [
                 {"id": "cs149", "note": "Builds mental models of SIMD, GPU warps, caches, and memory hierarchy before writing custom kernels."},
                 {"id": "cs329s", "note": "Chip Huyen's systems-thinking course on data pipelines, deployment, monitoring, and distribution shift."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "mit-eff", "note": "Song Han's MIT 6.5940 systematically analyzing pruning, quantization, distillation, and efficient LLM serving."},
                 {"id": "cmu-sys", "note": "CMU 11-868 graduate LLM systems: distributed training, GPU memory, serving schedulers, and quantization."},
                 {"id": "uw-599k", "note": "UW systems seminar dissecting KV-cache management, continuous batching, speculative decoding, and disaggregation."},
             ],
-            "applications": [
+            "production": [
                 {"id": "yt-gpu-mode", "note": "60+ free YouTube lectures by PyTorch, NVIDIA, and frontier kernel engineers covering CUDA, Triton, and FlashAttention."},
                 {"id": "cs249r", "note": "Harvard's open 4-volume ML & Agentic Systems course with TinyTorch and hardware deployment labs."},
                 {"id": "lab-nvidia-dli", "note": "NVIDIA's cloud-GPU hands-on labs for CUDA C++, multi-GPU distributed training, and TensorRT-LLM serving."},
@@ -262,19 +286,19 @@ COURSES_PHILOSOPHY = {
             ],
         },
         "aie-agents": {
-            "intuition": [
+            "foundations": [
                 {"id": "berkeley", "note": "Three public Berkeley MOOCs of guest talks from lab builders mapping agent reasoning, planning, tools, and safety."},
                 {"id": "cs329z", "note": "Stanford's structured overview of compound AI systems: RAG, memory, tool harnesses, coding agents, and evals."},
                 {"id": "cs146s", "note": "Stanford's course on the modern AI-assisted software developer: context, MCP, agent workflows, and code review."},
                 {"id": "kaggle-genai-5day", "note": "Google × Kaggle 5-day foundation whitepapers and codelabs mapping prompting, embeddings, agents, and GenAI MLOps."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "cs329a", "note": "Stanford graduate seminar on self-improving agents: test-time compute, evolutionary loops, and open-ended search."},
                 {"id": "cmu-agents", "note": "CMU 11-768 from the OpenHands/WebArena team studying tool use, coding/web agents, and benchmark rigor."},
                 {"id": "cs224v", "note": "Stanford graduate course on knowledge-grounded conversational agents that minimize hallucination."},
                 {"id": "dlai-dspy", "note": "Omar Khattab's DeepLearning.AI course replacing hand-tuned prompts with programmatic DSPy signatures and optimizers."},
             ],
-            "applications": [
+            "production": [
                 {"id": "dlai-agentic-ai", "note": "Andrew Ng's pure-Python agent course implementing Reflection, Tool Use, Planning, and Multi-Agent workflows."},
                 {"id": "course-dlai-rag", "note": "Full production RAG engineering course: hybrid BM25+dense retrieval, chunking, reranking, and evals."},
                 {"id": "dlai-context-eng", "note": "2026 hands-on course fighting Context Rot by building custom Python agent harnesses, pruning, and search."},
@@ -301,40 +325,40 @@ COURSES_PHILOSOPHY = {
 
 # Explicit lens overrides for remaining courses not listed in the 7-stage curated highlight
 COURSE_LENS_EXTRA = {
-    "cos484": "rigor",
-    "cos597g": "rigor",
-    "cs388": "rigor",
-    "jhu-471": "rigor",
-    "penn-cis7000": "rigor",
-    "cmu-11667": "intuition",
-    "epfl-cs552": "rigor",
-    "tum-i2dl": "intuition",
-    "udemy-agentic": "applications",
-    "udemy-langchain": "applications",
-    "dlai-a2a": "applications",
-    "dlai-langmem": "applications",
-    "dlai-crewai": "applications",
-    "dlai-voice-livekit": "applications",
-    "dlai-browser-agents": "applications",
-    "dlai-computer-use": "applications",
-    "dlai-vibe-replit": "applications",
-    "dlai-guardrails": "rigor",
-    "dlai-agentic-rag": "applications",
-    "dlai-agent-memory": "applications",
-    "dlai-multimodal-llama": "applications",
-    "hf-audio-course": "applications",
-    "hf-cv-course": "applications",
-    "kaggle-vibe-coding": "intuition",
-    "kaggle-fe": "applications",
-    "kaggle-explain": "intuition",
-    "kaggle-intro-dl": "intuition",
-    "kaggle-cv": "applications",
-    "kaggle-timeseries": "applications",
-    "kaggle-game-rl": "intuition",
-    "yt-raschka-llm": "applications",
-    "yt-aladdin-pytorch": "applications",
-    "yt-yannic": "rigor",
-    "yt-aleksa-gordic": "intuition",
+    "cos484": "systems",
+    "cos597g": "systems",
+    "cs388": "systems",
+    "jhu-471": "systems",
+    "penn-cis7000": "systems",
+    "cmu-11667": "foundations",
+    "epfl-cs552": "systems",
+    "tum-i2dl": "foundations",
+    "udemy-agentic": "production",
+    "udemy-langchain": "production",
+    "dlai-a2a": "production",
+    "dlai-langmem": "production",
+    "dlai-crewai": "production",
+    "dlai-voice-livekit": "production",
+    "dlai-browser-agents": "production",
+    "dlai-computer-use": "production",
+    "dlai-vibe-replit": "production",
+    "dlai-guardrails": "systems",
+    "dlai-agentic-rag": "production",
+    "dlai-agent-memory": "production",
+    "dlai-multimodal-llama": "production",
+    "hf-audio-course": "production",
+    "hf-cv-course": "production",
+    "kaggle-vibe-coding": "foundations",
+    "kaggle-fe": "production",
+    "kaggle-explain": "foundations",
+    "kaggle-intro-dl": "foundations",
+    "kaggle-cv": "production",
+    "kaggle-timeseries": "production",
+    "kaggle-game-rl": "foundations",
+    "yt-raschka-llm": "production",
+    "yt-aladdin-pytorch": "production",
+    "yt-yannic": "systems",
+    "yt-aleksa-gordic": "foundations",
 }
 
 
@@ -349,36 +373,36 @@ GUIDES_PHILOSOPHY = {
     },
     "pillars": [
         {
-            "id": "intuition",
-            "name": "Intuition",
+            "id": "foundations",
+            "name": "Foundations & Theory",
             "short": "Visuals, animations & framing",
             "desc": "Animated videos, 3D Transformer walkthroughs, Distill essays, podcasts, and framing talks that make complex ideas click.",
-            "color": PILLAR_COLORS["intuition"],
+            "color": PILLAR_COLORS["foundations"],
         },
         {
-            "id": "rigor",
-            "name": "Rigor",
+            "id": "systems",
+            "name": "Systems & Models",
             "short": "Surveys, benchmarks & analysis",
             "desc": "Dense research blogs, interpretability circuits, empirical reports, leaderboards, and evaluation/governance frameworks.",
-            "color": PILLAR_COLORS["rigor"],
+            "color": PILLAR_COLORS["systems"],
         },
         {
-            "id": "applications",
-            "name": "Applications",
+            "id": "production",
+            "name": "Agentic Production & Craft",
             "short": "Cookbooks, SDKs & harnesses",
             "desc": "Runnable code notebooks, framework docs, voice/RAG/agent shelves, sandboxes, and production engineering playbooks.",
-            "color": PILLAR_COLORS["applications"],
+            "color": PILLAR_COLORS["production"],
         },
     ],
     "stages": _make_stages({
         "philosophy": {
-            "intuition": [
+            "foundations": [
                 {"id": "karpathy-sw3", "note": "Frames LLMs as Software 3.0 — a new programmable computer demanding partial-autonomy interfaces."},
                 {"id": "dwarkesh", "note": "Long-form prepared interviews with frontier researchers and lab leaders debating scaling, agency, and timelines."},
                 {"id": "swyx-rise", "note": "The defining essay naming AI Engineering as a distinct software discipline built on foundation models."},
                 {"id": "pair-guidebook", "note": "Google PAIR's mental-model worksheets for human-AI trust, explainability, and graceful failure."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "circuits", "note": "Anthropic's interpretability publication unpacking induction heads, superposition, and sparse autoencoder features."},
                 {"id": "bluedot", "note": "Technical AI safety reading syllabus mapping alignment, oversight, and threat models systematically."},
                 {"id": "epoch", "note": "Rigorous empirical datasets tracking training compute, hardware FLOPs, inference prices, and scaling trends."},
@@ -387,7 +411,7 @@ GUIDES_PHILOSOPHY = {
                 {"id": "euart50", "note": "EU AI Act Article 50 provenance and synthetic media disclosure obligations taking effect in 2026."},
                 {"id": "euprov", "note": "C2PA cryptographic provenance standards and the EU transparency Code of Practice."},
             ],
-            "applications": [
+            "production": [
                 {"id": "arena", "note": "Test-driven hands-on curriculum where you code Transformers, locate circuits, and train sparse autoencoders."},
                 {"id": "nanda", "note": "TransformerLens walkthroughs, mechanistic interpretability glossary, and starter projects."},
                 {"id": "security", "note": "OWASP LLM Top 10 and Simon Willison's practical threat guides for defending against prompt injection."},
@@ -396,48 +420,48 @@ GUIDES_PHILOSOPHY = {
             ],
         },
         "math": {
-            "intuition": [
+            "foundations": [
                 {"id": "3b1b", "note": "Grant Sanderson's visual animations of linear algebra, gradients, backpropagation, and Transformer attention."},
                 {"id": "colah", "note": "Timeless visual posts explaining information theory, cross-entropy, computational graphs, and LSTMs in pictures."},
                 {"id": "statquest", "note": "Josh Starmer breaking down probability, statistics, and every equation one friendly concrete step at a time."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "cme295cheat", "note": "Dense single-page mathematical and architectural reference sheets distilling core formulas cleanly."},
                 {"id": "formal-shelf", "note": "Lean 4 proof assistant paired with DeepSeek-Prover-V2 for machine-checked mathematical reasoning."},
             ],
-            "applications": [
+            "production": [
                 {"id": "z2h", "note": "Andrej Karpathy coding micrograd's scalar autograd engine and backprop from scratch before building GPT."},
             ],
         },
         "ml-rl": {
-            "intuition": [
+            "foundations": [
                 {"id": "ngspecs", "note": "Andrew Ng's gentle, universally shared conceptual vocabulary and notation for classical ML and deep learning."},
                 {"id": "welchlabs", "note": "Carefully animated visual essays showing why double descent, scaling laws, and deep nets behave as they do."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "weng", "note": "Lilian Weng's exhaustive technical surveys on RL, reward hacking, diffusion, agents, and inference math."},
                 {"id": "sim-shelf", "note": "DeepMind's OpenSpiel suite for formal multi-agent game theory, negotiation, and strategic RL evaluation."},
             ],
-            "applications": [
+            "production": [
                 {"id": "spinningup", "note": "OpenAI's concise deep RL guide paired with clean reference PyTorch implementations of PPO and policy gradients."},
                 {"id": "robotics-shelf", "note": "Hugging Face LeRobot & OpenVLA bringing real-world imitation learning and robot policies into PyTorch."},
                 {"id": "ds-shelf", "note": "OpenAI MLE-bench packaging 75 real Kaggle ML competitions into a local grading harness."},
             ],
         },
         "dl-gen": {
-            "intuition": [
+            "foundations": [
                 {"id": "distill", "note": "Interactive visual essays setting the gold standard for explaining neural features, attention, and optimization."},
                 {"id": "alammar", "note": "Jay Alammar's iconic illustrated guides to word2vec, the Transformer, BERT, GPT-2, and DeepSeek-R1."},
                 {"id": "bbycroft", "note": "Interactive 3D walk-through of a live GPT showing every tensor shape and matrix multiply step by step."},
                 {"id": "txexplainer", "note": "GPT-2 running live inside your browser so you can inspect attention heads and token probabilities directly."},
                 {"id": "lena", "note": "Lena Voita's illustrated NLP lectures pairing visual intuition with research-thinking exercises."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "karpathy-recipe", "note": "The canonical empirical debugging protocol: inspect data, overfit one batch, then regularize systematically."},
                 {"id": "yannic", "note": "Deep critical paper walkthroughs interrogating architectural claims, math, and ablations across landmark papers."},
                 {"id": "worlds-shelf", "note": "DeepMind Genie 2 documenting interactive playable 3D world models with action control and physics."},
             ],
-            "applications": [
+            "production": [
                 {"id": "annotated", "note": "Sasha Rush's line-by-line PyTorch implementation sitting right in the margins of the Transformer paper."},
                 {"id": "umarjamil", "note": "Whiteboard derivations immediately coded from an empty file: Transformer, LLaMA, LoRA, and diffusion."},
                 {"id": "fastai", "note": "Jeremy Howard's top-down practical deep learning: train strong models immediately, unpack internals after."},
@@ -447,13 +471,13 @@ GUIDES_PHILOSOPHY = {
             ],
         },
         "llm-reason": {
-            "intuition": [
+            "foundations": [
                 {"id": "deepdive", "note": "Karpathy's 3.5-hour code-free masterclass explaining pretraining, SFT, RLHF, hallucinations, and tool use."},
                 {"id": "grootendorst", "note": "Crystal-clear illustrated visual guides to quantization, MoE routing, Mamba, and reasoning LLMs."},
                 {"id": "thebatch", "note": "Andrew Ng's weekly digest and foundational letters that popularized modern agentic design patterns."},
                 {"id": "latentspace", "note": "Newsletter and podcast synthesizing frontier LLM shifts and naming the modern AI engineering vocabulary."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "rasbtmag", "note": "Sebastian Raschka's Ahead of AI: half-year paper syntheses and rigorous open-weight architecture comparisons."},
                 {"id": "interconnects", "note": "Nathan Lambert's insider technical analysis of post-training, RLHF, RLVR, and open frontier models."},
                 {"id": "hfpapers", "note": "Daily trending research papers linked directly to open weights, datasets, and community critique."},
@@ -462,7 +486,7 @@ GUIDES_PHILOSOPHY = {
                 {"id": "tinker", "note": "John Schulman & Thinking Machines Lab analyzing exactly when LoRA matches full fine-tuning without regret."},
                 {"id": "ttt-shelf", "note": "Yu Sun et al.'s reference PyTorch implementation of Test-Time Training sequence layers."},
             ],
-            "applications": [
+            "production": [
                 {"id": "mlabonne", "note": "Hands-on open LLM roadmap with runnable Colab notebooks from LLM fundamentals to scientist and engineer."},
                 {"id": "hfcourse", "note": "Free interactive Hugging Face courses covering Transformers, fine-tuning, RL, and agents."},
                 {"id": "unsloth-docs", "note": "Fast single-GPU fine-tuning docs for LoRA, QLoRA, DPO, GRPO, and GGUF export across 500+ models."},
@@ -471,17 +495,17 @@ GUIDES_PHILOSOPHY = {
             ],
         },
         "systems": {
-            "intuition": [
+            "foundations": [
                 {"id": "perf", "note": "Horace He's Making Deep Learning Go Brrrr & Kipply's transformer math making compute vs bandwidth click."},
                 {"id": "osman", "note": "Crisp practical breakdowns of VRAM math, bandwidth-bound decoding, and hardware sizing."},
                 {"id": "openrouter-data", "note": "Real-world routing telemetry revealing token volumes, agentic share, and open-weight adoption."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "serving", "note": "vLLM, SGLang, and TensorRT-LLM architecture docs detailing PagedAttention, continuous batching, and speculation."},
                 {"id": "ocr-shelf", "note": "OmniDocBench systematic PDF-parsing benchmarks comparing compact document-OCR VLMs."},
                 {"id": "speechboards", "note": "Open ASR and Artificial Analysis speech leaderboards tracking WER, latency, and streaming quality."},
             ],
-            "applications": [
+            "production": [
                 {"id": "gpumode", "note": "The community curriculum for writing custom CUDA and Triton GPU kernels plus an interactive GPU glossary."},
                 {"id": "local-shelf", "note": "llama.cpp, Ollama, and LM Studio playbooks for running quantized GGUF models locally."},
                 {"id": "browser-ai", "note": "Transformers.js v4 and WebLLM running models directly in the browser on WebGPU."},
@@ -491,7 +515,7 @@ GUIDES_PHILOSOPHY = {
             ],
         },
         "aie-agents": {
-            "intuition": [
+            "foundations": [
                 {"id": "simonw", "note": "Real-time field notes testing every new model on launch day alongside the clearest writing on LLM tooling."},
                 {"id": "huyenblog", "note": "Long-form systems essays framing the modern generative AI platform, sampling, and agent architecture."},
                 {"id": "huyen-platform", "note": "Five-layer architectural blueprint for context, guardrails, routing, caching, and write actions."},
@@ -499,7 +523,7 @@ GUIDES_PHILOSOPHY = {
                 {"id": "latentspace-rag", "note": "Builders comparing agentic code search vs vector indexes in real production deployments."},
                 {"id": "roadmapsh", "note": "Clear visual role map laying out every skill expected of a modern AI Engineer."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "hamel", "note": "Hamel Husain & Shreya Shankar's empirical eval methodology: look at traces, write binary checks, calibrate judges."},
                 {"id": "chroma-research", "note": "Empirical research reports on Context Rot, chunking metrics, and golden retrieval benchmarking."},
                 {"id": "hamel-rag", "note": "Seven deep talks dissecting modern IR evals, hybrid retrieval, and why naive dense-vector RAG failed."},
@@ -511,7 +535,7 @@ GUIDES_PHILOSOPHY = {
                 {"id": "secops-shelf", "note": "Cybench's subtask-graded CTF evaluation suite for autonomous cybersecurity agents."},
                 {"id": "bio-shelf", "note": "AlphaFold 3 open inference paired with FutureHouse's LAB-Bench for scientific biology evaluation."},
             ],
-            "applications": [
+            "production": [
                 {"id": "anthropic", "note": "Anthropic Engineering's canonical posts on effective agents, tool design, contextual retrieval, and skills."},
                 {"id": "applied-llms", "note": "Six veteran practitioners distilling tactical, operational, and strategic lessons for shipping LLMs."},
                 {"id": "contextshelf", "note": "Playbooks on selecting, compressing, isolating, and persisting agent context windows."},
@@ -539,52 +563,52 @@ GUIDES_PHILOSOPHY = {
 
 # Explicit lens overrides for remaining guides not listed in the 7-stage curated highlight
 GUIDE_LENS_EXTRA = {
-    "promptshelf": "applications",
-    "loopshelf": "applications",
-    "graphshelf": "applications",
-    "eugeneyan": "applications",
-    "agentprac": "applications",
-    "hf": "applications",
-    "dlai": "applications",
-    "anthropic-courses": "applications",
-    "kaggle5day": "applications",
-    "llmzoomcamp": "applications",
-    "msbeginners": "applications",
-    "fsdl": "applications",
-    "langchainacademy": "applications",
-    "openai-practical": "intuition",
-    "fwshelf": "applications",
-    "durableshelf": "applications",
-    "toolshelf": "applications",
-    "memshelf": "applications",
-    "protoshelf": "applications",
-    "dlai-voice": "applications",
-    "oai-realtime": "applications",
-    "gemini-live": "applications",
-    "turntools": "applications",
-    "sesame": "rigor",
-    "kyutai": "applications",
-    "hf-s2s": "applications",
-    "hfaudio": "applications",
-    "pyannote": "applications",
-    "arabicspeech": "rigor",
-    "qdrant-essentials": "applications",
-    "dlai-rag": "applications",
-    "pinecone-learn": "intuition",
-    "rag-techniques": "applications",
-    "vectordb-docs": "applications",
-    "text2sql-prac": "applications",
-    "ft-apis": "applications",
-    "mastering-llms": "applications",
-    "genuishelf": "applications",
-    "latentspace-list": "intuition",
-    "google-promptwp": "intuition",
-    "gemini-cookbook": "applications",
-    "awesome-llm-apps": "applications",
-    "appbuilder-shelf": "applications",
-    "aiops-shelf": "rigor",
-    "personal-shelf": "rigor",
-    "edu-shelf": "intuition",
+    "promptshelf": "production",
+    "loopshelf": "production",
+    "graphshelf": "production",
+    "eugeneyan": "production",
+    "agentprac": "production",
+    "hf": "production",
+    "dlai": "production",
+    "anthropic-courses": "production",
+    "kaggle5day": "production",
+    "llmzoomcamp": "production",
+    "msbeginners": "production",
+    "fsdl": "production",
+    "langchainacademy": "production",
+    "openai-practical": "foundations",
+    "fwshelf": "production",
+    "durableshelf": "production",
+    "toolshelf": "production",
+    "memshelf": "production",
+    "protoshelf": "production",
+    "dlai-voice": "production",
+    "oai-realtime": "production",
+    "gemini-live": "production",
+    "turntools": "production",
+    "sesame": "systems",
+    "kyutai": "production",
+    "hf-s2s": "production",
+    "hfaudio": "production",
+    "pyannote": "production",
+    "arabicspeech": "systems",
+    "qdrant-essentials": "production",
+    "dlai-rag": "production",
+    "pinecone-learn": "foundations",
+    "rag-techniques": "production",
+    "vectordb-docs": "production",
+    "text2sql-prac": "production",
+    "ft-apis": "production",
+    "mastering-llms": "production",
+    "genuishelf": "production",
+    "latentspace-list": "foundations",
+    "google-promptwp": "foundations",
+    "gemini-cookbook": "production",
+    "awesome-llm-apps": "production",
+    "appbuilder-shelf": "production",
+    "aiops-shelf": "systems",
+    "personal-shelf": "systems",
+    "edu-shelf": "foundations",
 }
 
 
@@ -594,35 +618,35 @@ GUIDE_LENS_EXTRA = {
 PAPERS_PHILOSOPHY = {
     "intro": {
         "title": "Research Papers through Three Lenses",
-        "subtitle": "Read the 78-year literature with intent: conceptual breakthroughs and phenomena (Intuition), mathematical theorems and scaling laws (Rigor), and landmark architectures, kernels, and benchmarks (Applications).",
+        "subtitle": "Read the 78-year literature with intent: conceptual breakthroughs and phenomena (Foundations & Theory), mathematical theorems and scaling laws (Systems & Models), and landmark architectures, kernels, and benchmarks (Agentic Production & Craft).",
         "quote": "A field's canon has three kinds of papers: those that change how you think, those that prove why it works, and those that make it run at scale.",
     },
     "pillars": [
         {
-            "id": "intuition",
-            "name": "Intuition",
+            "id": "foundations",
+            "name": "Foundations & Theory",
             "short": "Concepts, phenomena & surveys",
             "desc": "Paradigm-shifting ideas, mechanistic discoveries, empirical surprises, and unifying surveys that reshape mental models.",
-            "color": PILLAR_COLORS["intuition"],
+            "color": PILLAR_COLORS["foundations"],
         },
         {
-            "id": "rigor",
-            "name": "Rigor",
+            "id": "systems",
+            "name": "Systems & Models",
             "short": "Theory, proofs & scaling laws",
             "desc": "Information theory, statistical learning bounds, optimization derivations, SDE/flow theory, alignment math, and eval methodology.",
-            "color": PILLAR_COLORS["rigor"],
+            "color": PILLAR_COLORS["systems"],
         },
         {
-            "id": "applications",
-            "name": "Applications",
+            "id": "production",
+            "name": "Agentic Production & Craft",
             "short": "Architectures, kernels & systems",
             "desc": "Breakthrough models, GPU kernels, serving engines, agent harnesses, and real-world benchmarks that moved the frontier.",
-            "color": PILLAR_COLORS["applications"],
+            "color": PILLAR_COLORS["production"],
         },
     ],
     "stages": _make_stages({
         "philosophy": {
-            "intuition": [
+            "foundations": [
                 {"id": "turing-1950", "note": "Framed machine intelligence as an operational behavioral question before digital computers even matured."},
                 {"id": "breiman-2001", "note": "Contrast of data modeling vs algorithmic prediction — the cultural debate behind modern machine learning."},
                 {"id": "hidden-debt-2015", "note": "Revealed that real ML risk hides in data glue, feedback loops, and entanglement rather than model code."},
@@ -630,7 +654,7 @@ PAPERS_PHILOSOPHY = {
                 {"id": "biology-2025", "note": "Traces complete multi-step reasoning circuits inside a live frontier LLM, making internals legible."},
                 {"id": "superposition-2022", "note": "Explained why neural networks pack more conceptual features than neurons via nearly orthogonal directions."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "pearl-causal-1995", "note": "Formalized causal DAGs and do-calculus to prove when observational data can identify interventional effects."},
                 {"id": "circuits-2021", "note": "Established the mathematical framework decomposing Transformers into residual streams and compositional circuits."},
                 {"id": "helm-2022", "note": "Formalized holistic multi-metric LLM evaluation across accuracy, calibration, robustness, fairness, and bias."},
@@ -639,7 +663,7 @@ PAPERS_PHILOSOPHY = {
                 {"id": "foundationsafety-2024", "note": "Cataloged 18 open scientific and assurance challenges required to make frontier AI safety verifiable."},
                 {"id": "saltzer-1975", "note": "Classic computer-security design principles (least privilege, mediation) still governing agent sandboxing."},
             ],
-            "applications": [
+            "production": [
                 {"id": "monosemanticity-2023", "note": "Applied sparse autoencoders to extract interpretable, steerable monosemantic features from language models."},
                 {"id": "circuittracing-2025", "note": "Built attribution graphs that trace concrete prompt-to-output computational paths in frontier models."},
                 {"id": "camel-2025", "note": "Defeated prompt injection architecturally via capability separation and control-flow isolation."},
@@ -649,12 +673,12 @@ PAPERS_PHILOSOPHY = {
             ],
         },
         "math": {
-            "intuition": [
+            "foundations": [
                 {"id": "tsne-2008", "note": "Turned high-dimensional representation spaces into visual neighborhood clusters humans can inspect."},
                 {"id": "shap-2017", "note": "Unified feature attribution through game-theoretic Shapley values so model predictions make additive sense."},
                 {"id": "doubledescent-2019", "note": "Broke the textbook U-shaped bias-variance curve by showing test error falls a second time past interpolation."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "shannon-1948", "note": "Founded information theory — defining entropy and cross-entropy bits that every neural loss optimizes."},
                 {"id": "kalman-1960", "note": "Derived recursive optimal Bayesian state estimation, an ancestor to modern state-space sequence models."},
                 {"id": "em-1977", "note": "Formalized Expectation–Maximization for maximum-likelihood estimation with latent variables."},
@@ -663,25 +687,25 @@ PAPERS_PHILOSOPHY = {
                 {"id": "vi-review-2017", "note": "Clarified turning intractable Bayesian posteriors into tractable ELBO optimization problems."},
                 {"id": "calibration-2017", "note": "Demonstrated modern deep nets are systematically overconfident and introduced temperature scaling."},
             ],
-            "applications": [
+            "production": [
                 {"id": "nuts-2014", "note": "Eliminated manual step-length tuning in Hamiltonian Monte Carlo, powering Stan and PyMC in practice."},
                 {"id": "umap-2018", "note": "Fast Riemannian manifold projection scaling high-dimensional visualization to massive embedding datasets."},
                 {"id": "dml-2018", "note": "Combined cross-fitting and orthogonal scores so black-box ML estimators produce valid causal estimates."},
             ],
         },
         "ml-rl": {
-            "intuition": [
+            "foundations": [
                 {"id": "rf-2001", "note": "Showed that averaging randomized decision trees crushes variance while staying remarkably hard to overfit."},
                 {"id": "lime-2016", "note": "Explained arbitrary black-box predictions by fitting simple interpretable local surrogates."},
                 {"id": "ucb-2002", "note": "Crystallized optimism in the face of uncertainty as a clean principle balancing exploration and exploitation."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "reinforce-1992", "note": "Derived the score-function policy gradient estimator underlying PPO, RLHF, and GRPO."},
                 {"id": "svm-1995", "note": "Formulated maximum-margin hyperplanes and the kernel trick for convex nonlinear classification."},
                 {"id": "gpml-2006", "note": "Unified nonparametric Bayesian function spaces and kernel uncertainty estimation."},
                 {"id": "ppo-2017", "note": "Simplified trust-region policy optimization into a clipped surrogate objective powering modern RL."},
             ],
-            "applications": [
+            "production": [
                 {"id": "xgboost-2016", "note": "Engineered regularized, cache-aware gradient-boosted trees that still dominate tabular benchmarks."},
                 {"id": "dqn-2013", "note": "Paired deep CNNs with replay buffers to learn Atari policies directly from raw pixels."},
                 {"id": "alphago-2016", "note": "Combined policy/value neural networks with Monte Carlo tree search — the blueprint for test-time search."},
@@ -689,14 +713,14 @@ PAPERS_PHILOSOPHY = {
             ],
         },
         "dl-gen": {
-            "intuition": [
+            "foundations": [
                 {"id": "word2vec-2013", "note": "Demonstrated that distributed neural embeddings encode semantic analogies as vector geometry."},
                 {"id": "bahdanau-2015", "note": "Introduced soft content-based attention, freeing sequence models from fixed-length bottleneck vectors."},
                 {"id": "jepa-2022", "note": "Argued for predicting abstract latent representations rather than wasting capacity on unpredictable pixels."},
                 {"id": "simclr-2020", "note": "Showed simple contrastive augmentations alone rival supervised ImageNet representation learning."},
                 {"id": "mae-2021", "note": "Revealed that reconstructing 75% masked image patches yields remarkably scalable visual learners."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "backprop-1986", "note": "Popularized reverse-mode chain rule credit assignment, making multi-layer neural networks trainable."},
                 {"id": "vae-2013", "note": "Introduced the reparameterization trick to backpropagate through continuous stochastic latent variables."},
                 {"id": "adam-2014", "note": "Derived adaptive first- and second-moment gradient scaling — the default deep learning optimizer."},
@@ -707,7 +731,7 @@ PAPERS_PHILOSOPHY = {
                 {"id": "geomdl-2021", "note": "Derived CNNs, GNNs, and Transformers from a single symmetry-and-equivariance Erlangen blueprint."},
                 {"id": "muon-2025", "note": "Orthogonalized matrix-momentum updates delivering major pretraining speedups over AdamW."},
             ],
-            "applications": [
+            "production": [
                 {"id": "alexnet-2012", "note": "GPU-trained deep CNN that shattered ImageNet error rates and ignited the modern deep learning era."},
                 {"id": "resnet-2015", "note": "Identity skip connections unlocking hundreds of layers — the residual backbone inside every Transformer."},
                 {"id": "lstm-1997", "note": "Gated memory cells solving vanishing gradients across long sequential dependencies."},
@@ -720,7 +744,7 @@ PAPERS_PHILOSOPHY = {
             ],
         },
         "llm-reason": {
-            "intuition": [
+            "foundations": [
                 {"id": "bengio-2003", "note": "First neural probabilistic language model proving learned embeddings beat n-gram curse of dimensionality."},
                 {"id": "gpt3-2020", "note": "Revealed in-context few-shot learning at scale — transforming language models into general APIs."},
                 {"id": "emergent-2022", "note": "Documented sharp capability jumps with scale that reframed how researchers think about model size."},
@@ -731,7 +755,7 @@ PAPERS_PHILOSOPHY = {
                 {"id": "lost-middle-2023", "note": "Demonstrated that long-context LLMs systematically under-attend to information buried in the middle."},
                 {"id": "contextrot-2025", "note": "Measured how growing context windows degrade reasoning precision well before hitting the nominal token limit."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "scaling-2020", "note": "Empirical power-law scaling relationships linking loss predictably to parameters, tokens, and compute."},
                 {"id": "chinchilla-2022", "note": "Derived compute-optimal token-to-parameter ratios, reshaping every frontier pretraining budget."},
                 {"id": "rope-2021", "note": "Encoded relative token offsets via complex rotations, becoming the standard long-context positional scheme."},
@@ -742,7 +766,7 @@ PAPERS_PHILOSOPHY = {
                 {"id": "distill-2015", "note": "Formalized transferring dark knowledge from teacher logit distributions into compact student models."},
                 {"id": "gkd-2023", "note": "Fixed train-inference mismatch in distillation by training students on their own on-policy rollouts."},
             ],
-            "applications": [
+            "production": [
                 {"id": "attention-2017", "note": "Replaced recurrence with parallel multi-head self-attention — the foundational architecture of modern AI."},
                 {"id": "bpe-2016", "note": "Subword byte-pair encoding that became the universal vocabulary layer of modern LLMs."},
                 {"id": "bert-2018", "note": "Bidirectional masked pretraining establishing the encoder backbone for embeddings and search."},
@@ -758,19 +782,19 @@ PAPERS_PHILOSOPHY = {
             ],
         },
         "systems": {
-            "intuition": [
+            "foundations": [
                 {"id": "roofline-2009", "note": "Gave engineers the visual compute-vs-bandwidth ceiling model explaining why decoding is memory-bound."},
                 {"id": "scaling-inference-2022", "note": "Clarified prefill vs decode arithmetic, batch-size regimes, and multi-chip inference partitioning."},
                 {"id": "bf16death-2024", "note": "Large-scale empirical audit proving where FP8 and INT4 quantization preserve quality vs degrade reasoning."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "zeros-2019", "note": "Analyzed memory redundancy across data-parallel replicas and derived optimizer/gradient/weight sharding."},
                 {"id": "llmint8-2022", "note": "Discovered emergent large-magnitude activation outliers and solved them via mixed-precision decomposition."},
                 {"id": "gptq-2022", "note": "Applied second-order Hessian compensation to make 4-bit post-training LLM quantization accurate."},
                 {"id": "speculative-2022", "note": "Proved draft-then-verify rejection sampling accelerates decoding with mathematically identical output distributions."},
                 {"id": "gqa-2023", "note": "Quantified the quality-vs-KV-cache Pareto frontier by sharing key/value heads across query groups."},
             ],
-            "applications": [
+            "production": [
                 {"id": "flashattention-2022", "note": "Tiled exact attention in GPU SRAM to eliminate HBM bottlenecks and unlock long-context scaling."},
                 {"id": "fa4-2026", "note": "Hardware-co-designed fourth-generation attention kernels pushing Blackwell tensor-core utilization."},
                 {"id": "pagedattention-2023", "note": "Virtual-memory KV cache paging eliminating fragmentation and launching vLLM high-throughput serving."},
@@ -782,7 +806,7 @@ PAPERS_PHILOSOPHY = {
             ],
         },
         "aie-agents": {
-            "intuition": [
+            "foundations": [
                 {"id": "react-2022", "note": "Unified reasoning traces and tool actions into the Thought → Action → Observation agent loop."},
                 {"id": "memgpt-2023", "note": "Reframed LLM context windows as an OS virtual-memory hierarchy paging state in and out."},
                 {"id": "ovadia-2023", "note": "Empirical rule of thumb: use retrieval to inject new knowledge and fine-tuning to change behavior."},
@@ -792,7 +816,7 @@ PAPERS_PHILOSOPHY = {
                 {"id": "harnesscar-2026", "note": "Named the three structural responsibilities of an agent harness: control, agency, and runtime."},
                 {"id": "rlm-2025", "note": "Recursive Language Models letting a model inspect and decompose arbitrary-length context programmatically."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "bm25-2009", "note": "Probabilistic lexical relevance ranking that still beats dense embeddings on exact identifiers and code."},
                 {"id": "ragas-2023", "note": "Decomposed RAG quality into faithfulness, answer relevance, and context precision metrics."},
                 {"id": "ares-2023", "note": "Applied prediction-powered inference to give statistically valid confidence intervals on RAG judges."},
@@ -801,7 +825,7 @@ PAPERS_PHILOSOPHY = {
                 {"id": "annoterr-2026", "note": "Audited leading Text-to-SQL benchmarks showing annotation errors frequently reshuffle leaderboard winners."},
                 {"id": "healthbench-2025", "note": "Physician-authored 48,562-rubric clinical evaluation setting the gold standard for domain-expert evals."},
             ],
-            "applications": [
+            "production": [
                 {"id": "rag-2020", "note": "Defined retrieval-augmented generation pairing nonparametric search indexes with generative models."},
                 {"id": "dpr-2020", "note": "Dual-encoder dense passage retrieval launching modern vector search for QA and RAG."},
                 {"id": "hnsw-2016", "note": "Hierarchical Navigable Small World graph index powering nearly every modern vector database."},
@@ -828,41 +852,41 @@ PAPERS_PHILOSOPHY = {
 TOPICS_PHILOSOPHY = {
     "intro": {
         "title": "The AI Atlas Map through Three Lenses",
-        "subtitle": "View all 128 topics across the field not just by domain, but by mode of understanding: conceptual mental models (Intuition), mathematical & analytical foundations (Rigor), and runnable architectures & production systems (Applications).",
+        "subtitle": "View all 128 topics across the field not just by domain, but by mode of understanding: conceptual mental models (Foundations & Theory), mathematical & analytical foundations (Systems & Models), and runnable architectures & production systems (Agentic Production & Craft).",
         "quote": "Every domain on the map becomes twice as clear when you separate what builds intuition, what demands formal rigor, and what ships in production.",
     },
     "pillars": [
         {
-            "id": "intuition",
-            "name": "Intuition",
+            "id": "foundations",
+            "name": "Foundations & Theory",
             "short": "Mental models & phenomena",
             "desc": "Conceptual framing, representation geometry, interpretability, UX trust, and product/architecture trade-offs.",
-            "color": PILLAR_COLORS["intuition"],
+            "color": PILLAR_COLORS["foundations"],
         },
         {
-            "id": "rigor",
-            "name": "Rigor",
+            "id": "systems",
+            "name": "Systems & Models",
             "short": "Math, theory & evaluation",
             "desc": "Probability, optimization, learning theory, causality, alignment math, safety governance, and formal evaluation.",
-            "color": PILLAR_COLORS["rigor"],
+            "color": PILLAR_COLORS["systems"],
         },
         {
-            "id": "applications",
-            "name": "Applications",
+            "id": "production",
+            "name": "Agentic Production & Craft",
             "short": "Systems, harnesses & verticals",
             "desc": "Training/serving infrastructure, retrieval pipelines, agent harnesses, multimodal stacks, and deployed verticals.",
-            "color": PILLAR_COLORS["applications"],
+            "color": PILLAR_COLORS["production"],
         },
     ],
     "stages": _make_stages({
         "philosophy": {
-            "intuition": [
+            "foundations": [
                 {"id": "interp", "note": "Opens the black box via circuits, superposition, and sparse features so internals make intuitive sense."},
                 {"id": "icl", "note": "Explores how and why in-context learning and apparent capabilities emerge from next-token prediction."},
                 {"id": "aiux", "note": "Mental models, streaming feedback, generative UI, and calibrated trust between humans and AI."},
                 {"id": "eduai", "note": "Pedagogical scaffolding and cognitive-load principles turning chat models into effective tutors."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "bench", "note": "Benchmark methodology, saturation, and contamination auditing so scores reflect real capability."},
                 {"id": "judge", "note": "Axial error analysis, binary checks, and human-calibrated LLM-as-a-Judge evaluation rigor."},
                 {"id": "agenteval", "note": "Multi-turn reliability, pass^k consistency, and cost-normalized evaluation for autonomous agents."},
@@ -870,7 +894,7 @@ TOPICS_PHILOSOPHY = {
                 {"id": "privacy", "note": "Memorization audits, PII protection, differential privacy, and machine unlearning."},
                 {"id": "causal", "note": "Structural causal DAGs, interventions, and counterfactuals beyond observational correlation."},
             ],
-            "applications": [
+            "production": [
                 {"id": "inject", "note": "Defending real tool-using applications against direct and indirect prompt injection."},
                 {"id": "guard", "note": "Deploying input/output classifiers, constitutional filters, and policy gates in production."},
                 {"id": "obs", "note": "End-to-end distributed tracing, span telemetry, and production regression monitoring."},
@@ -878,54 +902,54 @@ TOPICS_PHILOSOPHY = {
             ],
         },
         "math": {
-            "intuition": [
+            "foundations": [
                 {"id": "linalg", "note": "Vectors, subspaces, projections, and SVD — the geometric picture behind every representation."},
                 {"id": "dimred", "note": "PCA, t-SNE, and UMAP making high-dimensional structure and manifolds visually inspectable."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "mlmath", "note": "Probability distributions, Bayes' rule, entropy, and cross-entropy loss foundations."},
                 {"id": "slt", "note": "PAC bounds, VC dimension, bias-variance, and modern double-descent generalization theory."},
                 {"id": "bayesml", "note": "Graphical models, variational ELBO inference, and MCMC sampling under uncertainty."},
                 {"id": "formalai", "note": "Formal theorem proving and machine-checked verification in Lean 4."},
             ],
-            "applications": [
+            "production": [
                 {"id": "autograd", "note": "Reverse-mode differentiation and dynamic computational graphs powering every neural framework."},
                 {"id": "timeseries", "note": "Kalman filtering, state-space modeling, and foundation forecasting in real pipelines."},
             ],
         },
         "ml-rl": {
-            "intuition": [
+            "foundations": [
                 {"id": "generalise", "note": "Train/val/test discipline, data leakage intuition, and honest model assessment."},
                 {"id": "features", "note": "Feature engineering, data quality, and SHAP/LIME explainability for tabular models."},
                 {"id": "rlbasics", "note": "Core mental model of agents, environments, MDPs, rewards, and value functions."},
                 {"id": "clustering", "note": "Discovering latent structure via k-means, mixture models, EM, and density clustering."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "linmodels", "note": "Ordinary least squares, generalized linear models, and L1/L2 regularization theory."},
                 {"id": "kernelmethods", "note": "Maximum-margin SVMs, reproducing kernel Hilbert spaces, and Gaussian processes."},
                 {"id": "bandits", "note": "Finite-time regret bounds, UCB, Thompson sampling, and Bayesian optimization."},
                 {"id": "mlmodels", "note": "Trees, bagging, boosting, and classical decision boundaries across structured data."},
             ],
-            "applications": [
+            "production": [
                 {"id": "deeprl", "note": "Implementing DQN, PPO, actor-critic, and AlphaZero search in complex environments."},
                 {"id": "datascienceai", "note": "Autonomous analytics and ML-engineering agents executing iterative Kaggle-grade experiments."},
                 {"id": "simulations", "note": "Multi-agent behavioral, market, and user simulations grounded in rich persona models."},
             ],
         },
         "dl-gen": {
-            "intuition": [
+            "foundations": [
                 {"id": "dlarchs", "note": "Inductive biases of MLPs, CNNs, RNNs, and residual highways across data modalities."},
                 {"id": "embed", "note": "Meaning as geometry: dense vector spaces, cosine similarity, and Matryoshka representations."},
                 {"id": "ssl", "note": "Learning transferable representations without labels through contrastive and masked objectives."},
                 {"id": "ngram", "note": "Perplexity, smoothing, and statistical sequence intuition before neural language models."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "optim", "note": "Gradient flow, normalization, learning-rate schedules, AdamW, Muon, and training stability."},
                 {"id": "dltheory", "note": "Neural Tangent Kernels, μP scaling transfer, and feature-learning dynamics."},
                 {"id": "gnn", "note": "Message passing, equivariance, and geometric deep learning on graphs and manifolds."},
                 {"id": "genmodels", "note": "Unifying VAEs, GANs, score-based SDEs, and continuous flow matching mathematically."},
             ],
-            "applications": [
+            "production": [
                 {"id": "cvarchs", "note": "Deploying ViTs, detectors, SAM segmentation, and 3D Gaussian splatting in vision stacks."},
                 {"id": "multimodal", "note": "Unified vision-language and native omni-modal architectures bridging pixels, audio, and text."},
                 {"id": "genmedia", "note": "Shipping image and video generation and instruction-based editing pipelines in products."},
@@ -935,7 +959,7 @@ TOPICS_PHILOSOPHY = {
             ],
         },
         "llm-reason": {
-            "intuition": [
+            "foundations": [
                 {"id": "seqmodel", "note": "How neural recurrence and soft attention bridged statistical n-grams to modern Transformers."},
                 {"id": "attention", "note": "Self-attention, multi-head routing, and residual blocks — the core mental model of modern AI."},
                 {"id": "pretrainft", "note": "The paradigm shift from task-specific models to general pretraining plus lightweight adaptation."},
@@ -943,7 +967,7 @@ TOPICS_PHILOSOPHY = {
                 {"id": "models", "note": "Navigating frontier APIs, open-weight families, and self-hosting trade-offs clearly."},
                 {"id": "adapt", "note": "Strategic decision tree: when to prompt, when to retrieve (RAG), and when to fine-tune."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "scaling", "note": "Power-law scaling curves, Chinchilla compute optimality, and inference-optimal budgets."},
                 {"id": "pref", "note": "Mathematical foundations of reward modeling, RLHF, DPO, and preference optimization."},
                 {"id": "rlreason", "note": "Verifiable-reward RL (GRPO, RLVR) and test-time compute scaling for multi-step reasoning."},
@@ -951,7 +975,7 @@ TOPICS_PHILOSOPHY = {
                 {"id": "difflm", "note": "Discrete and block-cached diffusion language models challenging autoregressive decoding."},
                 {"id": "continual", "note": "Test-time training, fast weights, and continual learning without catastrophic forgetting."},
             ],
-            "applications": [
+            "production": [
                 {"id": "tokenize", "note": "Byte-level BPE, vocabulary sizing, fertility, and multilingual tokenization engineering."},
                 {"id": "pdata", "note": "Web-scale filtering, deduplication, curriculum mixing, and synthetic pretraining pipelines."},
                 {"id": "blockparts", "note": "Implementing RMSNorm, SwiGLU, GQA, and Multi-Head Latent Attention (MLA) blocks."},
@@ -966,15 +990,15 @@ TOPICS_PHILOSOPHY = {
             ],
         },
         "systems": {
-            "intuition": [
+            "foundations": [
                 {"id": "gpuperf", "note": "Hardware rooflines, arithmetic intensity, and why prefill is compute-bound while decode is memory-bound."},
                 {"id": "kvmem", "note": "Back-of-the-envelope VRAM and KV-cache memory math governing max batch size and context."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "quant", "note": "FP8, INT8, INT4/NF4 quantization theory, activation outliers, and accuracy-speed trade-offs."},
                 {"id": "decode", "note": "Temperature, top-p sampling, constrained grammar decoding, and exact speculative verification."},
             ],
-            "applications": [
+            "production": [
                 {"id": "kernels", "note": "Writing SRAM-tiled FlashAttention, fused Triton ops, and hardware-aware CUDA kernels."},
                 {"id": "dist", "note": "ZeRO/FSDP, tensor/pipeline/context parallelism, and FP8 multi-node cluster training."},
                 {"id": "serve", "note": "PagedAttention, continuous batching, prefix caching, and disaggregated serving engines."},
@@ -982,7 +1006,7 @@ TOPICS_PHILOSOPHY = {
             ],
         },
         "aie-agents": {
-            "intuition": [
+            "foundations": [
                 {"id": "r-prompt", "note": "Rung 1: structuring instructions, examples, and reasoning elicitation cleanly."},
                 {"id": "r-context", "note": "Rung 2: curating, compressing, and isolating the information inside the active window."},
                 {"id": "r-harness", "note": "Rung 3: wrapping models in tool contracts, verification gates, and runtime budgets."},
@@ -991,13 +1015,13 @@ TOPICS_PHILOSOPHY = {
                 {"id": "planning", "note": "Comparing upfront plans, ReWOO decoupling, and tree-search deliberation in agents."},
                 {"id": "worldmodels", "note": "Physical-world simulation and vision-language-action grounding for embodied intelligence."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "rageval", "note": "Measuring retrieval recall, faithfulness, and context relevance with domain-specific golden sets."},
                 {"id": "codeeval", "note": "Verifiable repo-level evaluation harnesses (SWE-bench Pro, Terminal-Bench) for coding agents."},
                 {"id": "autoresearch", "note": "Closed-loop hypothesis generation, experimental verification, and open-ended automated discovery."},
                 {"id": "agentecon", "note": "Mechanism design, trust, and market dynamics for autonomous economic agents."},
             ],
-            "applications": [
+            "production": [
                 {"id": "l-sdd-skills", "note": "Building software with AI via specs, ADRs, and progressive-disclosure SKILL.md playbooks (mattpocock/skills, Superpowers)."},
                 {"id": "l-ai-stacks", "note": "AI-native TypeScript/Python stacks & Code Mode (@tanstack/ai, Vercel AI SDK) where LLMs execute typed code in sandboxes."},
                 {"id": "l-ade-worktrees", "note": "Supervising parallel coding agents in isolated git worktrees with Agent Development Environments like Orca."},
@@ -1052,55 +1076,55 @@ TOPICS_PHILOSOPHY = {
 PIONEERS_PHILOSOPHY = {
     "intro": {
         "title": "Pioneers through Three Lenses",
-        "subtitle": "Every breakthrough in AI needed three kinds of builders: conceptual visionaries and great explainers (Intuition), mathematical and theoretical architects (Rigor), and systems, hardware, and product builders (Applications).",
+        "subtitle": "Every breakthrough in AI needed three kinds of builders: conceptual visionaries and great explainers (Foundations & Theory), mathematical and theoretical architects (Systems & Models), and systems, hardware, and product builders (Agentic Production & Craft).",
         "quote": "Behind every paradigm shift stands a triad: someone who imagined what was possible, someone who proved why it works, and someone who made it real.",
     },
     "pillars": [
         {
-            "id": "intuition",
-            "name": "Intuition",
+            "id": "foundations",
+            "name": "Foundations & Theory",
             "short": "Visionaries & explainers",
             "desc": "Thinkers who reframed what intelligence means, uncovered internal phenomena, and taught the field how to see clearly.",
-            "color": PILLAR_COLORS["intuition"],
+            "color": PILLAR_COLORS["foundations"],
         },
         {
-            "id": "rigor",
-            "name": "Rigor",
+            "id": "systems",
+            "name": "Systems & Models",
             "short": "Theorists & mathematicians",
             "desc": "Founders of information theory, statistical learning, causality, optimization, diffusion math, and scaling laws.",
-            "color": PILLAR_COLORS["rigor"],
+            "color": PILLAR_COLORS["systems"],
         },
         {
-            "id": "applications",
-            "name": "Applications",
+            "id": "production",
+            "name": "Agentic Production & Craft",
             "short": "Architects & systems builders",
             "desc": "Engineers and creators behind landmark architectures, GPU kernels, serving engines, open models, and agent stacks.",
-            "color": PILLAR_COLORS["applications"],
+            "color": PILLAR_COLORS["production"],
         },
     ],
     "stages": _make_stages({
         "philosophy": {
-            "intuition": [
+            "foundations": [
                 {"id": "turing", "note": "Framed computability and the operational question of machine intelligence in 1950."},
                 {"id": "chris-olah", "note": "Pioneered Distill visual explanations, Transformer Circuits, superposition, and sparse autoencoders."},
                 {"id": "weng", "note": "Synthesized sprawling research frontiers into lucid conceptual surveys read across every lab."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "pearl", "note": "Built Bayesian networks and formal causal do-calculus separating correlation from intervention."},
                 {"id": "christiano", "note": "Formalized deep RL from human preferences (RLHF) and scalable oversight for alignment."},
                 {"id": "percy-liang", "note": "Anchored foundation-model transparency, HELM holistic evaluation, and Stanford CS336."},
                 {"id": "carlini", "note": "Brought adversarial security rigor to ML robustness, data extraction, and attack evaluation."},
             ],
-            "applications": [
+            "production": [
                 {"id": "husain-shankar", "note": "Turned abstract AI evaluation into practical error analysis and calibrated production judges."},
                 {"id": "willison", "note": "Defined the prompt-injection security lexicon ('lethal trifecta') while shipping open LLM tools."},
             ],
         },
         "math": {
-            "intuition": [
+            "foundations": [
                 {"id": "hastie-tibshirani", "note": "Gave generations statistical intuition through ISLR, ESL, GAMs, and Lasso regularization."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "shannon", "note": "Created information theory, entropy, and cross-entropy — the mathematical bedrock of every loss."},
                 {"id": "vapnik", "note": "Founded statistical learning theory, VC dimension, and Support Vector Machines."},
                 {"id": "valiant", "note": "Established PAC learning and computational learning theory linking samples to compute."},
@@ -1110,33 +1134,33 @@ PIONEERS_PHILOSOPHY = {
                 {"id": "blei", "note": "Developed Latent Dirichlet Allocation and scalable variational inference for latent-variable models."},
                 {"id": "scholkopf", "note": "Bridged kernel methods, Kernel PCA, and formal causal representation learning."},
             ],
-            "applications": [
+            "production": [
                 {"id": "sparck-jones", "note": "Invented Inverse Document Frequency (IDF), anchoring practical search and retrieval for decades."},
             ],
         },
         "ml-rl": {
-            "intuition": [
+            "foundations": [
                 {"id": "sutton-barto", "note": "Created the conceptual language of reinforcement learning: TD learning, value functions, and policy gradients."},
                 {"id": "breiman", "note": "Championed algorithmic prediction culture while inventing CART, bagging, and Random Forests."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "friedman", "note": "Formulated Gradient Boosting Machines and co-authored The Elements of Statistical Learning."},
                 {"id": "schulman", "note": "Derived TRPO and PPO and led RLHF alignment turning base models into ChatGPT."},
             ],
-            "applications": [
+            "production": [
                 {"id": "tianqi-chen", "note": "Engineered XGBoost, TVM, and MLC-LLM — uniting tabular dominance with ML compiler systems."},
                 {"id": "silver", "note": "Built DQN, AlphaGo, and AlphaZero, proving deep RL plus tree search conquers grandmaster games."},
                 {"id": "sergey-levine", "note": "Pushed deep RL into real-world physical robotics from SAC and CS285 to RT-2 and π0."},
             ],
         },
         "dl-gen": {
-            "intuition": [
+            "foundations": [
                 {"id": "rosenblatt", "note": "Built the Perceptron — the original intuitive leap from biological neurons to trainable machines."},
                 {"id": "hinton", "note": "Championed distributed representations, backpropagation, dropout, t-SNE, and knowledge distillation."},
                 {"id": "lecun", "note": "Pioneered convolutional vision (LeNet), energy-based intuition, and JEPA world representations."},
                 {"id": "feifei-li", "note": "Saw that data scale unlocks vision — creating ImageNet, CS231n, and spatial intelligence."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "bengio", "note": "Co-created neural language models, attention, GANs, and the foundational Deep Learning textbook."},
                 {"id": "hochreiter-schmidhuber", "note": "Diagnosed vanishing gradients mathematically and engineered Long Short-Term Memory (LSTM)."},
                 {"id": "goodfellow", "note": "Invented Generative Adversarial Networks, adversarial examples, and co-authored Deep Learning."},
@@ -1144,24 +1168,24 @@ PIONEERS_PHILOSOPHY = {
                 {"id": "bronstein", "note": "Unified CNNs, GNNs, and Transformers under the mathematical symmetry frame of Geometric Deep Learning."},
                 {"id": "song-ho", "note": "Connected DDPM denoising and score-based SDEs into modern continuous diffusion theory."},
             ],
-            "applications": [
+            "production": [
                 {"id": "kaiming-he", "note": "Designed ResNet, Mask R-CNN, MoCo, and MAE — architectural staples across vision and LLMs."},
                 {"id": "dosovitskiy", "note": "Brought pure patch-based Vision Transformers (ViT) to large-scale image recognition."},
             ],
         },
         "llm-reason": {
-            "intuition": [
+            "foundations": [
                 {"id": "jurafsky-manning", "note": "Bridged linguistics and deep NLP through SLP3, GloVe, and Stanford CS224N."},
                 {"id": "karpathy", "note": "Taught the world deep learning and LLMs from first principles via CS231n, Zero to Hero, and llm.c."},
                 {"id": "sutskever", "note": "Saw the unifying power of scale across AlexNet, seq2seq, scaling laws, and the GPT lineage."},
                 {"id": "jason-wei", "note": "Uncovered Chain-of-Thought prompting, FLAN instruction tuning, and emergent LLM behaviors."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "kaplan-hoffmann", "note": "Established neural scaling laws and Chinchilla compute-optimal training ratios."},
                 {"id": "albert-gu", "note": "Formulated S4 and Mamba selective state-space models challenging quadratic attention."},
                 {"id": "edward-hu", "note": "Created LoRA low-rank adaptation and μTransfer zero-shot hyperparameter scaling."},
             ],
-            "applications": [
+            "production": [
                 {"id": "mikolov", "note": "Built RNN language models and word2vec, making dense word embeddings practical at scale."},
                 {"id": "bahdanau", "note": "Implemented neural attention for seq2seq translation, sparking the attention revolution."},
                 {"id": "vaswani-shazeer", "note": "Engineered the Transformer, Sparse MoE, MQA, and SwiGLU — the backbone of modern LLMs."},
@@ -1171,25 +1195,25 @@ PIONEERS_PHILOSOPHY = {
             ],
         },
         "systems": {
-            "intuition": [
+            "foundations": [
                 {"id": "raschka", "note": "Demystified LLM and reasoning-model engineering through transparent from-scratch books and benchmarks."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "tri-dao", "note": "Turned GPU SRAM memory hierarchy math into FlashAttention 1–4 and Mamba-2 kernels."},
             ],
-            "applications": [
+            "production": [
                 {"id": "woosuk-kwon", "note": "Created PagedAttention and vLLM, turning KV-cache virtual memory into the serving standard."},
             ],
         },
         "aie-agents": {
-            "intuition": [
+            "foundations": [
                 {"id": "chip-huyen", "note": "Articulated the systems architecture of ML and AI Engineering through landmark books and essays."},
                 {"id": "shunyu-yao", "note": "Coined ReAct and Tree of Thoughts while creating SWE-bench and τ-bench agent benchmarks."},
             ],
-            "rigor": [
+            "systems": [
                 {"id": "omar-khattab", "note": "Formalized ColBERT late interaction, DSPy programmatic optimization, and Recursive Language Models."},
             ],
-            "applications": [
+            "production": [
                 {"id": "patrick-lewis", "note": "Co-created Retrieval-Augmented Generation (RAG) and Dense Passage Retrieval."},
                 {"id": "anthropic-eng", "note": "Authored Model Context Protocol (MCP) and canonical blueprints for context and agent harnesses."},
                 {"id": "boris-cherny", "note": "Architected Claude Code, pioneering practical terminal coding-agent harnesses and loops."},
@@ -1207,7 +1231,7 @@ def extract_lens_map(philosophy_dict):
     """Return {item_id: pillar_id} for all curated items in a philosophy dict."""
     out = {}
     for st in philosophy_dict["stages"]:
-        for pid in ("intuition", "rigor", "applications"):
+        for pid in ("foundations", "systems", "production"):
             for item in st["triad"].get(pid, []):
                 out.setdefault(item["id"], pid)
     return out
@@ -1250,16 +1274,16 @@ _INTUITION_TOPICS = {
 
 
 def classify_paper_lens(paper_key, paper_obj, home_topic_id, curated_map):
-    """Return 'intuition', 'rigor', or 'applications' for any paper."""
+    """Return 'foundations', 'systems', or 'production' for any paper."""
     if paper_key in curated_map:
         return curated_map[paper_key]
     text = (paper_obj.get("t", "") + " " + paper_obj.get("w", "")).lower()
     if any(kw in text for kw in _INTUITION_KEYWORDS):
-        return "intuition"
+        return "foundations"
     if any(kw in text for kw in _RIGOR_KEYWORDS):
-        return "rigor"
+        return "systems"
     if home_topic_id in _INTUITION_TOPICS:
-        return "intuition"
+        return "foundations"
     if home_topic_id in _RIGOR_TOPICS:
-        return "rigor"
-    return "applications"
+        return "systems"
+    return "production"

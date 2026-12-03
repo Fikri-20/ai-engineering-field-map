@@ -13,7 +13,7 @@ Papers: papers.json (148, checked v1/v2) + NEW_PAPERS below (63, checked
 against arXiv titles on 15 November 2026). Build: python3 resource-map/build_map.py
 """
 
-UPDATED = "26 November 2026"
+UPDATED = "3 December 2026"
 
 # ---------------------------------------------------------------------------
 # Domains
@@ -412,7 +412,7 @@ topic(id="optim", dom="dl", name="Optimisation & training stability", tier="core
            ("udl", "Fitting models chapter", "Optimisers and their failures"),
            ("cs336", "L3 · Architectures & hyperparameters", "Which knobs matter at LM scale")],
       wk=[1, 4], ch=["06", "07"])
-topic(id="dlarchs", dom="dl", name="Core architectures: MLP, CNN, RNN, residual", tier="working",
+topic(id="dlarchs", dom="dl", name="MLP, CNN, RNN & residual networks", tier="working",
       q="Which inductive biases did deep learning try before the Transformer?",
       know="You can say what convolution, recurrence and residual connections each assume about the data.",
       pre=["autograd"], core=["alexnet-2012", "lstm-1997"], more=["lecun-1998", "resnet-2015"],
@@ -421,7 +421,7 @@ topic(id="dlarchs", dom="dl", name="Core architectures: MLP, CNN, RNN, residual"
            ("cs230", "Sequence models & CNN lectures", "Structured"),
            ("fastai", "Part 1", "Top-down, train first")],
       wk=[4], ch=["07"])
-topic(id="genmodels", dom="dl", name="Deep generative models: VAE, GAN, diffusion", tier="deep",
+topic(id="genmodels", dom="dl", name="Deep generative: VAE, GAN & diffusion", tier="deep",
       q="How does a network learn to generate, not just classify?",
       know="You can contrast likelihood (VAE), adversarial (GAN) and denoising (diffusion) objectives.",
       pre=["optim"], core=["vae-2013", "ddpm-2020"], more=["gan-2014", "ldm-2021", "flowmatching-2022"],
@@ -651,7 +651,7 @@ topic(id="kvmem", dom="llm", stage="inf", name="Memory maths & the KV cache", ti
            ("perf", "Kipply · inference arithmetic", "Bytes and FLOPs per token"),
            ("cs336", "L10 · Inference", "Prefill vs decode")],
       wk=[12], ch=["19", "22"])
-topic(id="serve", dom="llm", stage="inf", name="Serving: batching, paging, prefix caching", tier="working",
+topic(id="serve", dom="llm", stage="inf", name="Serving: paging, batching & caching", tier="working",
       q="How does one GPU serve a hundred users at once?",
       know="You can explain continuous batching, paged KV and prefix caching, and read a throughput/latency curve.",
       pre=["kvmem"], core=["pagedattention-2023", "orca-2022"], more=["sglang-2023"],
@@ -999,7 +999,7 @@ topic(id="worldmodels", dom="front", name="World models & embodied agents (VLA)"
       now="Generalist world models (Cosmos 3, V-JEPA 2) now couple simulation with reasoning and action, while open-world VLAs like π0.7 transfer zero-shot across unseen robot tasks.",
       res=[("cs25", "Robotics / world-model talks", "From the authors"),
            ("berkeley", "Agentic AI MOOC (F25)", "Embodied-agent lectures")])
-topic(id="autoresearch", dom="front", name="Automated research & open-ended discovery", tier="deep",
+topic(id="autoresearch", dom="front", name="Automated research & discovery agents", tier="deep",
       q="Can agent loops discover new algorithms and run science?",
       know="You can say what an evaluator must guarantee for an evolutionary LLM loop to find something real.",
       pre=["r-loop"], core=["alphaevolve-2025", "aiscientist-2024"], more=["dgm-2025", "adas-2024"],
@@ -1038,6 +1038,7 @@ EVENTS = [
     (2026, 7, "MCP 2026-07-28", "protocol"),
     (2026, 7.8, "“Graph engineering”", "term"),
     (2026, 9, "GPT-6", "model"),
+    (2026, 12, "NeurIPS 2026 · Post-Training Theory", "milestone"),
 ]
 
 LINEAGES = [

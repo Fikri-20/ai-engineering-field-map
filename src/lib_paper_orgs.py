@@ -583,6 +583,7 @@ PAPER_AFFILIATIONS = {
     "subliminal-2025": ["anthropic", "berkeley"],
     "superposition-2022": ["anthropic", "harvard"],
     "sweagent-2024": ["stanford", "princeton"],
+    "refusalsteer-2026": ["berkeley"],
     "swebench-2023": ["princeton"],
     "swegym-2024": ["apple", "berkeley", "cmu", "uiuc"],
     "swelancer-2025": ["openai"],
@@ -754,4 +755,6 @@ PAPER_FALLBACK_ORIGIN = {
     "vits-2021": ("company", ["apac"]),
     "whisperhallu-2025": ("university", []),
     "yarn-2023": ("university", ["eu"]),
+    "pacpost-2026": ("university", ["us"]),
+    "harnessnav-2026": ("university", ["cn"]),
 }

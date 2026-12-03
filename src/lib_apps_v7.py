@@ -40,7 +40,7 @@ EDITS = {}
 # =============================================================================
 TOPICS += [
     # --- Agents pool (+1) ---
-    topic(id="sandboxes", dom="app", group="agents", name="Agent sandboxes, code execution & permissions", tier="working",
+    topic(id="sandboxes", dom="app", group="agents", name="Agent sandboxes & code execution", tier="working",
           q="How do you let an agent run code, touch files and call APIs without wrecking the host or leaking secrets?",
           know="You can isolate agent execution in microVMs or containers, decide between CodeAct and JSON tool calls, and scope filesystem, network and credential permissions per run.",
           pre=["agents", "inject"], core=["codeact-2024", "appworld-2024"],
@@ -58,7 +58,7 @@ TOPICS += [
           now="Open 3D generators (TRELLIS, Hunyuan3D 2.0) produce textured meshes and Gaussian splats in seconds, while music/SFX models (Suno, Udio, AudioCraft) ship in creator tools under active music-licensing disputes.",
           res=[("audio3d-shelf", "AudioCraft & TRELLIS repos", "Open music/SFX and structured 3D asset generation"),
                ("comfyui", "3D and audio node workflows", "Running local pipelines behind an API")]),
-    topic(id="avatars", dom="app", group="media", name="Digital humans, avatars & real-time video", tier="deep",
+    topic(id="avatars", dom="app", group="media", name="Digital humans, avatars & live video", tier="deep",
           q="How do apps drive photorealistic talking avatars, live video dubbing and interactive video characters in real time?",
           know="You can explain audio-driven portrait animation, stitching/retargeting vs diffusion vs Gaussian-splatting avatars, and the consent/watermarking duties.",
           pre=["genmedia", "tts"], core=["liveportrait-2024", "hallo-2024"],
@@ -68,7 +68,7 @@ TOPICS += [
                ("euprov", "EU Code of Practice · deepfake labelling", "Disclosure rules for synthetic video and avatars")]),
 
     # --- Product, UX & growth pool (+2) ---
-    topic(id="recsysllm", dom="app", group="product", name="Search, recommendations & conversational commerce", tier="working",
+    topic(id="recsysllm", dom="app", group="product", name="Search, RecSys & AI commerce", tier="working",
           q="How do LLMs change discovery — from semantic IDs and generative recommenders to answer engines and shopping agents?",
           know="You can contrast two-tower retrieval + rankers with generative retrieval (semantic IDs) and explain how answer engines and conversational commerce measure conversion and trust.",
           pre=["retrieval", "aiux"], core=["tiger-2023", "onerec-2025"],
@@ -76,7 +76,7 @@ TOPICS += [
           now="Generative recommenders (OneRec, TIGER) are replacing multi-stage retrieve-and-rank stacks at billion-user scale, while answer engines and conversational shopping shift traffic from blue links to synthesized citations.",
           res=[("eugeneyan", "Patterns · search & recsys background", "Production ranking and latency budgets"),
                ("aipsearch", "Personalisation & signals chapters", "How user signals drive relevance")]),
-    topic(id="flywheels", dom="app", group="product", name="Data flywheels, HITL & continuous improvement", tier="working",
+    topic(id="flywheels", dom="app", group="product", name="Data flywheels & continuous feedback", tier="working",
           q="How do you turn real user edits, rejections and traces into steadily better evals, prompts and tuned models?",
           know="You can instrument implicit feedback (accept, edit, undo, escalate), sample hard failures into golden evals, and close the loop without training on model-collapsed slop.",
           pre=["judge", "obs", "adapt"], core=["validators-2024", "selectiveauto-2026"],
@@ -86,7 +86,7 @@ TOPICS += [
                ("pair-guidebook", "Feedback + Control chapter", "Designing implicit and explicit user feedback")]),
 
     # --- Coding agents pool (+2) ---
-    topic(id="appbuilders", dom="app", group="coding", name="Prompt-to-app & full-stack vibe builders", tier="working",
+    topic(id="appbuilders", dom="app", group="coding", name="Prompt-to-app & vibe coding builders", tier="working",
           q="How do natural-language app builders generate, preview, debug and deploy whole full-stack applications?",
           know="You can architect the generate → bundle → live-preview → console/DOM error-feedback loop, and diagnose the security, auth and maintainability debt of generated apps.",
           pre=["coding", "aiux"], core=["design2code-2024", "vibecoding-2025"],
@@ -94,7 +94,7 @@ TOPICS += [
           now="Prompt-to-app platforms (Lovable, Bolt, v0, Replit Agent) made prototyping minutes-long for non-engineers; the hard engineering moved to sandboxed live previews, DB/auth templates, diff-based edits and security scanning.",
           res=[("appbuilder-shelf", "bolt.diy open full-stack builder", "Inspect a full WebContainer + LLM preview loop"),
                ("aisdk", "Generative UI & artifact patterns", "Streaming structured UI and code blocks")]),
-    topic(id="devopsagents", dom="app", group="coding", name="Code review, testing & SRE/DevOps agents", tier="working",
+    topic(id="devopsagents", dom="app", group="coding", name="Code review, QA & SRE/DevOps agents", tier="working",
           q="How do agents review PRs, write tests, triage production incidents and heal cloud infrastructure?",
           know="You can wire an agent to git diffs, CI logs, metrics and traces with read-only triage vs gated remediation, and measure alert noise vs true-positive catch rate.",
           pre=["coding", "obs"], core=["aiopslab-2025", "autocloud-2024"],
@@ -112,7 +112,7 @@ TOPICS += [
           now="Hybrid browser harnesses (Stagehand, Browser-Use, Playwright + accessibility snapshots) pair deterministic selectors with LLM fallback, cutting cost and flakiness vs pure pixel loops while web-page prompt injection remains unsolved.",
           res=[("browser-shelf", "Browser-Use & Stagehand repos", "Hybrid DOM + vision web-agent frameworks"),
                ("security", "Prompt injection on untrusted web pages", "Why authenticated browser agents are high risk")]),
-    topic(id="personalagents", dom="app", group="computer", name="Personal, OS & ambient background agents", tier="working",
+    topic(id="personalagents", dom="app", group="computer", name="Personal, OS & ambient AI agents", tier="working",
           q="How do always-on assistants act across your inbox, calendar, phone and desktop proactively — without becoming a privacy nightmare?",
           know="You can design event-triggered proactive loops, prospective memory, local-first privacy boundaries and OS action-intent APIs with clear user confirmation policies.",
           pre=["agents", "memory", "privacy"], core=["androidworld-2024", "proactiveagents-2025"],
@@ -122,7 +122,7 @@ TOPICS += [
                ("apple-fm", "Apple on-device Foundation Models", "Local-first OS integration and privacy")]),
 
     # --- Multi-agent & research pool (+1) ---
-    topic(id="simulations", dom="app", group="multi", name="Multi-agent social, market & user simulations", tier="deep",
+    topic(id="simulations", dom="app", group="multi", name="Multi-agent social & market sims", tier="deep",
           q="Can populations of LLM personas simulate users, markets, organisations or policy outcomes before you launch?",
           know="You can ground agent personas in real interview/behavioural data, run controlled counterfactuals, and spot LLM homogeneity bias and sycophancy that invalidate naive synthetic focus groups.",
           pre=["multiagent"], core=["genagents-2023", "sim1000-2024"],
@@ -145,7 +145,7 @@ TOPICS += [
           now="Customer support is the highest-ROI production agent deployment (Intercom Fin, Sierra, Decagon): winners pair strict policy state machines and outcome-based pricing with seamless human handoff.",
           res=[("enterprise-bench", "τ-bench (Sierra)", "Policy-adherence benchmark for retail and airline support agents"),
                ("anthropic", "Building effective agents", "Workflow + escalation patterns for customer ops")]),
-    topic(id="workplaceai", dom="app", group="enterprise", name="Enterprise search, copilots & knowledge workspaces", tier="working",
+    topic(id="workplaceai", dom="app", group="enterprise", name="Enterprise search & knowledge copilots", tier="working",
           q="How do you search and synthesise across Slack, Drive, Jira, email and wikis without ever leaking a document the user cannot see?",
           know="You can architect ACL-enforced indexing and query-time permission filtering, handle stale/conflicting internal docs, and design citation-backed workspace copilots.",
           pre=["rag", "privacy"], core=["eicopilot-2025", "theagentcompany-2024"],
@@ -153,7 +153,7 @@ TOPICS += [
           now="Enterprise knowledge assistants (Glean, M365 Copilot, Notion AI) live or die on permission-mirroring connectors, freshness sync and source-authority ranking rather than the base LLM.",
           res=[("jxnl-rag", "Systematically improving RAG · permissions & freshness", "Production retrieval architecture for enterprise corpora"),
                ("enterprise-bench", "TheAgentCompany benchmark", "Measuring agents inside a simulated enterprise workspace")]),
-    topic(id="bizauto", dom="app", group="enterprise", name="Back-office, finance, sales & workflow automation", tier="working",
+    topic(id="bizauto", dom="app", group="enterprise", name="Finance, sales & workflow automation", tier="working",
           q="How do LLM agents automate invoices, claims, KYC, underwriting, ERP reconciliation and GTM/sales pipelines?",
           know="You can combine document extraction, structured schemas, durable workflows and idempotent ERP/CRM writebacks with exception queues and audit trails.",
           pre=["workflows", "docai", "apilayer"], core=["theagentcompany-2024", "workarena-2024"],
@@ -187,7 +187,7 @@ TOPICS += [
           now="RCT evidence (Bastani et al., PNAS 2025) proved raw chat harms unassisted exam scores (−17%) while pedagogically guarded tutors preserve learning; LearnLM-style pedagogical post-training is now standard in edtech.",
           res=[("edu-shelf", "Google LearnLM docs", "Pedagogical prompting, scaffolding and evaluation principles"),
                ("pair-guidebook", "Mental models & user agency", "Designing AI that builds human skill instead of replacing it")]),
-    topic(id="secopsai", dom="app", group="vertical", name="Cybersecurity, SOC & vulnerability agents", tier="deep",
+    topic(id="secopsai", dom="app", group="vertical", name="Cybersecurity, SOC & vuln agents", tier="deep",
           q="How do AI agents triage SOC alerts, discover and patch zero-day vulnerabilities, and automate continuous red-teaming?",
           know="You can architect isolated analysis sandboxes for vulnerability reproduction and patching, evaluate capability on Cybench/CyberGym, and manage dual-use offense/defense guardrails.",
           pre=["coding", "inject", "sandboxes"], core=["cybench-2024", "cybergym-2025"],
@@ -197,7 +197,7 @@ TOPICS += [
                ("security", "OWASP LLM Top 10 & threat modelling", "Securing the AI systems themselves")]),
 
     # --- Science, data & formal reasoning pool (3) ---
-    topic(id="datascienceai", dom="app", group="science", name="Data science, analytics & ML-engineering agents", tier="working",
+    topic(id="datascienceai", dom="app", group="science", name="Data science & ML-engineering agents", tier="working",
           q="How do agents explore messy datasets, build charts, engineer features and train competitive ML pipelines end to end?",
           know="You can pair sandboxed Python/SQL notebooks with data-leakage checks and holdout validation, and evaluate end-to-end ML agents on MLE-bench.",
           pre=["coding", "sandboxes", "text2sql"], core=["mlebench-2024", "mlagentbench-2023"],
@@ -213,7 +213,7 @@ TOPICS += [
           now="Biomolecular structure models (AlphaFold 3, Chai, Boltz) and agentic literature-to-protocol platforms (FutureHouse, Biomni) compress target discovery and synthesis planning while biosecurity evals become mandatory.",
           res=[("bio-shelf", "AlphaFold 3 & LAB-Bench repos", "Open biomolecular structure code and biology agent benchmarks"),
                ("nanochat", "autoresearch · automated discovery loops", "Connecting hypothesis generation to experimental verification")]),
-    topic(id="formalai", dom="app", group="science", name="Math, theorem proving & formal verification", tier="deep",
+    topic(id="formalai", dom="app", group="science", name="Math, theorem proving & verification", tier="deep",
           q="How do LLMs paired with proof assistants like Lean 4 prove hard theorems and generate mathematically verified software?",
           know="You can explain autoformalization, tactic-by-tactic proof search with compiler feedback, and why a formal proof kernel eliminates hallucination completely.",
           pre=["rlreason", "coding"], core=["deepseekprover2-2025", "verina-2025"],
@@ -227,7 +227,7 @@ TOPICS += [
 # 3. Band 4: Emerging & Future AI Applications (2027–2030+)
 # =============================================================================
 TOPICS += [
-    topic(id="roboticsapps", dom="app", group="future", name="Embodied robotics & spatial/XR assistants", tier="deep",
+    topic(id="roboticsapps", dom="app", group="future", name="Embodied robotics & spatial/XR agents", tier="deep",
           q="How do generalist robots and always-on AR/smart-glasses assistants perceive 3D space and act safely in the physical world?",
           know="You can connect VLA policies and egocentric streaming perception to real-time control loops, explain the sim-to-real gap and physical safety envelopes, and name where embodiments deploy first.",
           pre=["worldmodels", "visionapps"], core=["openvla-2024", "ego4d-2021"],
@@ -235,7 +235,7 @@ TOPICS += [
           now="Open robotics stacks (LeRobot, OpenVLA, π0.7) are moving dexterous manipulation from single-task labs into warehouse and factory pilots, while lightweight smart glasses bring always-on egocentric vision assistants.",
           res=[("robotics-shelf", "Hugging Face LeRobot & OpenVLA", "Open datasets, policies and VLA training stacks for real robots"),
                ("cs25", "Stanford CS25 · Robotics & world-model talks", "The underlying action and simulation architectures")]),
-    topic(id="genworlds", dom="app", group="future", name="Playable neural worlds & AI-native games", tier="deep",
+    topic(id="genworlds", dom="app", group="future", name="Playable neural worlds & AI games", tier="deep",
           q="What happens when a neural world model renders interactive, physics-consistent 3D worlds and persistent NPCs in real time?",
           know="You can contrast frame-by-frame neural game engines (GameNGen, Genie, DIAMOND) with hybrid 3D-asset + LLM-NPC architectures, and identify memory consistency and latency bottlenecks.",
           pre=["worldmodels", "genmedia"], core=["genie-2024", "gamengen-2024"],
@@ -243,7 +243,7 @@ TOPICS += [
           now="Interactive world models (Genie 2, Cosmos Interactive, World Labs) generate playable 3D scenes from a prompt or image; long-horizon spatial consistency and sub-50ms interactivity are the active engineering frontier.",
           res=[("worlds-shelf", "DeepMind Genie 2 overview", "Action-controllable 3D foundation world models"),
                ("audio3d-shelf", "TRELLIS & AudioCraft", "The hybrid 3D-asset + audio path shipping in games today")]),
-    topic(id="agentecon", dom="app", group="future", name="Agentic commerce, wallets & autonomous orgs", tier="deep",
+    topic(id="agentecon", dom="app", group="future", name="Agentic commerce & autonomous orgs", tier="deep",
           q="What infrastructure is needed when agents negotiate, transact, hold budgets and coordinate across company boundaries?",
           know="You can specify cryptographic agent identity, delegated spending limits, payment/checkout protocols and liability boundaries — and spot emergent failure modes in interacting agent markets.",
           pre=["protocols", "multiagent", "governance"], core=["virtualecon-2025", "agenticecon-2025"],
@@ -265,7 +265,7 @@ TOPICS += [
 # 4. Whole-field gaps: Cross-cuts (Governance & Privacy) + Frontier (Continual)
 # =============================================================================
 TOPICS += [
-    topic(id="governance", dom="x", group="gov", name="AI governance, regulation, IP & auditability", tier="working",
+    topic(id="governance", dom="x", group="gov", name="AI governance, regulation & audit", tier="working",
           q="What legal, licensing, transparency and audit duties apply when you ship an AI system?",
           know="You can classify an app under EU AI Act risk tiers and Article 50 labelling rules, audit open-weight vs open-source licences, and run a NIST AI RMF risk review with model cards and logs.",
           pre=["inject", "guard"], core=["fmti-2025", "foundationsafety-2024"],
@@ -273,7 +273,7 @@ TOPICS += [
           now="EU AI Act transparency and AI-content marking rules took effect in August 2026, enterprise procurement demands NIST AI RMF alignment and audit logs, and open-weight licence restrictions remain a recurring legal trap.",
           res=[("governance-shelf", "NIST AI RMF & EU AI Act Explorer", "The two primary governance frameworks engineers must map to"),
                ("euprov", "EU Code of Practice & C2PA", "Mandatory provenance and marking obligations")]),
-    topic(id="privacy", dom="x", group="gov", name="Privacy, PII, confidential AI & unlearning", tier="working",
+    topic(id="privacy", dom="x", group="gov", name="Privacy, PII & confidential AI", tier="working",
           q="How do you keep sensitive user and enterprise data out of prompts, logs, model weights and training pipelines?",
           know="You can wire PII redaction and zero-data-retention APIs, explain confidential GPU TEEs and differential privacy, and say why machine unlearning cannot yet guarantee exact deletion.",
           pre=["inject", "obs"], core=["llmprivacy-2023", "tofu-2024"],

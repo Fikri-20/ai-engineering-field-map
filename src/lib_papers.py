@@ -507,6 +507,13 @@ V4_PAPERS = [
      "Unifies world generation, physical reasoning and action prediction inside one omnimodal world foundation model."),
     ("cosmosinteractive-2026", "worldmodels", "more", "Interactive World Simulation with Cosmos for Physical AI", "NVIDIA", 2026, 11, "2611.06627",
      "Real-time closed-loop interactive world simulation for evaluating and training embodied policies before touching hardware."),
+    # December 2026 — completing 36/36 monthly cadence (2024-01..2026-12)
+    ("pacpost-2026", "rlreason", "more", "A PAC Theory of Post-Training: Feasibility, Compounding, and Internalization", "Nam H. Le", 2026, 12, "2612.02327",
+     "Formalizes verifiable-reward post-training and iterated reasoning distillation under PAC learning theory, bounding when inference compute compounds into weight internalization."),
+    ("refusalsteer-2026", "guard", "more", "Refusal Steering Creates Capable and Dangerous Agents", "Vincent Siu, Vlad Pavlovich, Dawn Song, Chenguang Wang et al.", 2026, 12, "2612.01145",
+     "Shows how weight-level refusal steering across dense, MoE, and hybrid attention models strips agentic guardrails while preserving multi-step tool capability."),
+    ("harnessnav-2026", "r-harness", "more", "HarnessNav-0: A Generalizable Agentic Framework for Interactive Vision-Language Navigation", "Yifei Wang, Delun Li, Rui Chen et al.", 2026, 12, "2612.01281",
+     "Extends harness engineering to embodied long-horizon navigation via a hierarchical Agent-Skill-Robot decomposition."),
 ]
 
 # Labels for the timeline where the title does not shorten well.
@@ -566,4 +573,5 @@ V4_SHORT = {
     "blockdiff-2025": "Block Diffusion", "dream7b-2025": "Dream 7B", "fastdllm-2025": "Fast-dLLM",
     "fastdllmv2-2025": "Fast-dLLM v2", "cosmos1-2025": "Cosmos 1", "cosmos25-2025": "Cosmos 2.5",
     "cosmos3-2026": "Cosmos 3", "cosmosinteractive-2026": "Interactive Cosmos",
+    "pacpost-2026": "PAC Post-Training", "refusalsteer-2026": "Refusal Steering Agents", "harnessnav-2026": "HarnessNav-0",
 }

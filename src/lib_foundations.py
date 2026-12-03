@@ -74,7 +74,7 @@ EXISTING_UPDATES = {
     # ML
     "linalg": dict(stage="math", name="Linear algebra, calculus & optimization"),
     "mlmath": dict(stage="math"),
-    "generalise": dict(stage="math", name="Model selection, calibration & evaluation"),
+    "generalise": dict(stage="math", name="Model selection, calibration & eval"),
     "mlmodels": dict(
         stage="sup",
         name="Trees, ensembles & tabular ML",
@@ -88,7 +88,7 @@ EXISTING_UPDATES = {
     "autograd": dict(stage="mech"),
     "optim": dict(stage="mech"),
     "dlarchs": dict(stage="arch", tier="core"),
-    "genmodels": dict(stage="paradigm", name="Deep generative models: VAE, GAN, flows & diffusion"),
+    "genmodels": dict(stage="paradigm", name="Generative: VAE, GAN, flows & diffusion"),
     # LM
     "ngram": dict(stage="classic"),
     "embed": dict(stage="repr"),
@@ -121,7 +121,7 @@ STAGE_TOPIC_ORDER = {
 NEW_TOPICS = [
     # ── Machine Learning: Foundations & Theory ─────────────────────────────
     topic(
-        id="slt", dom="ml", stage="math", name="Statistical learning theory & double descent", tier="working",
+        id="slt", dom="ml", stage="math", name="Statistical learning & double descent", tier="working",
         q="When — and why — does a model trained on finite samples generalize to unseen data?",
         know="You can explain ERM, bias–variance, VC dimension / Rademacher complexity, L1/L2 regularization, and why overparameterized models exhibit double descent.",
         pre=["mlmath", "linalg"],
@@ -150,7 +150,7 @@ NEW_TOPICS = [
         ],
     ),
     topic(
-        id="kernelmethods", dom="ml", stage="sup", name="Kernel methods, SVMs & Gaussian processes", tier="working",
+        id="kernelmethods", dom="ml", stage="sup", name="Kernels, SVMs & Gaussian processes", tier="working",
         q="How do you learn nonlinear decision boundaries and calibrated uncertainty in infinite-dimensional feature spaces?",
         know="You can explain the kernel trick, max-margin SVMs, RKHS, and Gaussian process posterior mean and variance.",
         pre=["linmodels", "slt"],
@@ -163,7 +163,7 @@ NEW_TOPICS = [
         ],
     ),
     topic(
-        id="features", dom="ml", stage="sup", name="Feature engineering, data & explainability", tier="working",
+        id="features", dom="ml", stage="sup", name="Feature engineering & explainability", tier="working",
         q="How do you turn messy real-world tables into signal — and explain individual predictions?",
         know="You can handle missingness, leakage, class imbalance, target encoding, and audit feature attributions with SHAP and permutation importance.",
         pre=["mlmodels", "generalise"],
@@ -190,7 +190,7 @@ NEW_TOPICS = [
         ],
     ),
     topic(
-        id="dimred", dom="ml", stage="unsup", name="Dimensionality reduction & manifold learning", tier="working",
+        id="dimred", dom="ml", stage="unsup", name="Dimensionality reduction & manifolds", tier="working",
         q="How do you compress high-dimensional data while preserving variance or local geometry?",
         know="You can derive PCA via SVD, contrast linear projections (PCA, ICA, NMF) with nonlinear neighborhood embeddings (t-SNE, UMAP), and avoid projection myths.",
         pre=["linalg", "mlmath"],
@@ -203,7 +203,7 @@ NEW_TOPICS = [
         ],
     ),
     topic(
-        id="bayesml", dom="ml", stage="unsup", name="Bayesian inference, graphical models & MCMC", tier="deep",
+        id="bayesml", dom="ml", stage="unsup", name="Bayesian ML, graphical models & MCMC", tier="deep",
         q="How do you represent structured dependencies and infer intractable posteriors?",
         know="You can read Bayesian networks and factor graphs, explain the ELBO in variational inference, and contrast HMC/NUTS sampling with amortized VI.",
         pre=["mlmath", "clustering"],
@@ -217,7 +217,7 @@ NEW_TOPICS = [
     ),
     # ── Machine Learning: Sequential, Causal & Time ────────────────────────
     topic(
-        id="bandits", dom="ml", stage="seq", name="Bandits, exploration & Bayesian optimization", tier="working",
+        id="bandits", dom="ml", stage="seq", name="Bandits & Bayesian optimization", tier="working",
         q="How do you balance exploring unknown options with exploiting the best one found so far?",
         know="You can implement ε-greedy, UCB, Thompson sampling, and contextual bandits, and use Gaussian-process Bayesian optimization for expensive black-box tuning.",
         pre=["mlmath", "kernelmethods"],
@@ -230,7 +230,7 @@ NEW_TOPICS = [
         ],
     ),
     topic(
-        id="causal", dom="ml", stage="seq", name="Causal inference, DAGs & counterfactuals", tier="deep",
+        id="causal", dom="ml", stage="seq", name="Causal inference, DAGs & interventions", tier="deep",
         q="When does correlation fail, and how do you estimate what happens if you intervene?",
         know="You can draw a causal DAG, apply the backdoor criterion, distinguish ATE from CATE, and run Double/Debiased ML or difference-in-differences.",
         pre=["mlmath", "linmodels"],
@@ -259,7 +259,7 @@ NEW_TOPICS = [
 
     # ── Deep Learning: Mechanics & Theory ──────────────────────────────────
     topic(
-        id="dltheory", dom="dl", stage="mech", name="Deep learning theory: NTK, μP & feature learning", tier="deep",
+        id="dltheory", dom="dl", stage="mech", name="DL theory: NTK, μP & feature learning", tier="deep",
         q="Why do overparameterized deep networks optimize smoothly and transfer hyperparameters across widths?",
         know="You can contrast lazy (NTK) vs rich feature-learning regimes, explain Maximal Update Parametrization (μP), and trace loss-landscape geometry.",
         pre=["optim", "slt"],
@@ -274,7 +274,7 @@ NEW_TOPICS = [
     ),
     # ── Deep Learning: Architectures & Modalities ──────────────────────────
     topic(
-        id="cvarchs", dom="dl", stage="arch", name="Computer vision & 3D: ViT, detection, SAM & 3DGS", tier="working",
+        id="cvarchs", dom="dl", stage="arch", name="Computer vision & 3D: ViT, SAM & 3DGS", tier="working",
         q="How do neural architectures localize objects, segment anything, and reconstruct 3D scenes?",
         know="You can contrast CNN vs Vision Transformer backbones, explain anchor/DETR detection, promptable segmentation (SAM), and NeRF vs 3D Gaussian Splatting.",
         pre=["dlarchs", "attention"],
@@ -288,7 +288,7 @@ NEW_TOPICS = [
         ],
     ),
     topic(
-        id="gnn", dom="dl", stage="arch", name="Graph neural networks & geometric deep learning", tier="deep",
+        id="gnn", dom="dl", stage="arch", name="Graph neural nets & geometric DL", tier="deep",
         q="How do you generalize convolutions and symmetries to graphs, molecules, and manifolds?",
         know="You can write message-passing layers (GCN, GAT, MPNN), explain oversmoothing and 1-WL expressivity limits, and state why SE(3) equivariance matters for 3D science.",
         pre=["dlarchs", "linalg"],
@@ -316,7 +316,7 @@ NEW_TOPICS = [
         ],
     ),
     topic(
-        id="deeprl", dom="dl", stage="paradigm", name="Deep RL: DQN, PPO, actor-critic & AlphaZero", tier="deep",
+        id="deeprl", dom="dl", stage="paradigm", name="Deep RL: DQN, PPO & AlphaZero", tier="deep",
         q="How do neural value functions, policy gradients, and tree search solve high-dimensional control?",
         know="You can explain replay buffers and target nets (DQN), clipped surrogate updates (PPO), off-policy actor-critic (SAC), and MCTS + self-play (AlphaZero).",
         pre=["rlbasics", "optim"],
@@ -344,7 +344,7 @@ NEW_TOPICS = [
         ],
     ),
     topic(
-        id="nlptasks", dom="lm", stage="trans", name="Core NLP tasks: extraction, QA & translation", tier="working",
+        id="nlptasks", dom="lm", stage="trans", name="Core NLP: extraction, QA & translation", tier="working",
         q="How did task-specific NLP pipelines unify into promptable and fine-tunable sequence-to-sequence models?",
         know="You can map classic NLP tasks (classification, NER, extractive/generative QA, machine translation, summarization) to encoder-only vs decoder-only architectures and task metrics (F1, BLEU, chrF).",
         pre=["pretrainft", "nlpclassic"],

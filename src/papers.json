@@ -214,7 +214,8 @@
   "a": "DeepSeek-AI",
   "y": 2025,
   "u": "https://arxiv.org/abs/2501.12948",
-  "w": "RLVR at scale; reasoning as a trainable behavior, not only a prompt."
+  "w": "RLVR at scale; reasoning as a trainable behavior, not only a prompt.",
+  "m": 1
  },
  "christiano-2017": {
   "t": "Deep Reinforcement Learning from Human Preferences",
@@ -256,7 +257,8 @@
   "a": "Shao et al.",
   "y": 2024,
   "u": "https://arxiv.org/abs/2402.03300",
-  "w": "GRPO; group-relative advantages without a critic."
+  "w": "GRPO; group-relative advantages without a critic.",
+  "m": 2
  },
  "distill-2015": {
   "t": "Distilling the Knowledge in a Neural Network",
@@ -452,7 +454,8 @@
   "a": "Yao, Shinn, Razavi & Narasimhan",
   "y": 2024,
   "u": "https://arxiv.org/abs/2406.12045",
-  "w": "Tool + user + pass^k; agent evaluation beyond the answer."
+  "w": "Tool + user + pass^k; agent evaluation beyond the answer.",
+  "m": 6
  },
  "calibration-2017": {
   "t": "On Calibration of Modern Neural Networks",
@@ -466,14 +469,16 @@
   "a": "Shankar et al.",
   "y": 2024,
   "u": "https://arxiv.org/abs/2404.12272",
-  "w": "Human-in-the-loop eval design; criteria drift."
+  "w": "Human-in-the-loop eval design; criteria drift.",
+  "m": 4
  },
  "livebench-2024": {
   "t": "LiveBench: A Challenging, Contamination-Limited LLM Benchmark",
   "a": "White et al.",
   "y": 2024,
   "u": "https://arxiv.org/abs/2406.19314",
-  "w": "Contamination and freshness; why static benchmarks rot."
+  "w": "Contamination and freshness; why static benchmarks rot.",
+  "m": 6
  },
  "indirect-injection-2023": {
   "t": "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
@@ -487,7 +492,8 @@
   "a": "Debenedetti et al.",
   "y": 2024,
   "u": "https://arxiv.org/abs/2406.13352",
-  "w": "A benchmark for agent security, not a checklist."
+  "w": "A benchmark for agent security, not a checklist.",
+  "m": 6
  },
  "hidden-debt-2015": {
   "t": "Hidden Technical Debt in Machine Learning Systems",
@@ -515,14 +521,16 @@
   "a": "Chen, Piet, Sitawarin & Wagner",
   "y": 2024,
   "u": "https://arxiv.org/abs/2402.06363",
-  "w": "Separate instructions from data at the interface."
+  "w": "Separate instructions from data at the interface.",
+  "m": 2
  },
  "camel-2025": {
   "t": "Defeating Prompt Injections by Design",
   "a": "Debenedetti et al.",
   "y": 2025,
   "u": "https://arxiv.org/abs/2503.18813",
-  "w": "Capability control and isolation; security by architecture."
+  "w": "Capability control and isolation; security by architecture.",
+  "m": 3
  },
  "mamba-2023": {
   "t": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
@@ -564,14 +572,16 @@
   "a": "Dao & Gu",
   "y": 2024,
   "u": "https://arxiv.org/abs/2405.21060",
-  "w": "Mamba-2; the SSM/attention duality."
+  "w": "Mamba-2; the SSM/attention duality.",
+  "m": 5
  },
  "llada-2025": {
   "t": "Large Language Diffusion Models",
   "a": "Li et al.",
   "y": 2025,
   "u": "https://arxiv.org/abs/2502.09992",
-  "w": "Diffusion LMs; a non-autoregressive generation path."
+  "w": "Diffusion LMs; a non-autoregressive generation path.",
+  "m": 2
  },
  "flamingo-2022": {
   "t": "Flamingo: a Visual Language Model for Few-Shot Learning",
@@ -690,7 +700,8 @@
   "a": "Penedo et al.",
   "y": 2024,
   "u": "https://arxiv.org/abs/2406.17557",
-  "w": "A fully documented web-data pipeline with ablations for every filter."
+  "w": "A fully documented web-data pipeline with ablations for every filter.",
+  "m": 6
  },
  "phi-2023": {
   "t": "Textbooks Are All You Need",
@@ -725,21 +736,24 @@
   "a": "Jiang et al.",
   "y": 2024,
   "u": "https://arxiv.org/abs/2401.04088",
-  "w": "The open sparse MoE that made the trade-off (active vs total params) concrete."
+  "w": "The open sparse MoE that made the trade-off (active vs total params) concrete.",
+  "m": 1
  },
  "deepseekmoe-2024": {
   "t": "DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models",
   "a": "Dai et al.",
   "y": 2024,
   "u": "https://arxiv.org/abs/2401.06066",
-  "w": "Fine-grained and shared experts; the MoE design most 2025–26 open models follow."
+  "w": "Fine-grained and shared experts; the MoE design most 2025–26 open models follow.",
+  "m": 1
  },
  "deepseekv3-2024": {
   "t": "DeepSeek-V3 Technical Report",
   "a": "DeepSeek-AI",
   "y": 2024,
   "u": "https://arxiv.org/abs/2412.19437",
-  "w": "MLA, auxiliary-loss-free MoE, multi-token prediction and FP8 training in one report."
+  "w": "MLA, auxiliary-loss-free MoE, multi-token prediction and FP8 training in one report.",
+  "m": 12
  },
  "flan-2021": {
   "t": "Finetuned Language Models Are Zero-Shot Learners",
@@ -774,14 +788,16 @@
   "a": "Snell, Lee, Xu & Kumar",
   "y": 2024,
   "u": "https://arxiv.org/abs/2408.03314",
-  "w": "Thinking longer as a scaling axis, with a compute-optimal rule."
+  "w": "Thinking longer as a scaling axis, with a compute-optimal rule.",
+  "m": 8
  },
  "s1-2025": {
   "t": "s1: Simple test-time scaling",
   "a": "Muennighoff et al.",
   "y": 2025,
   "u": "https://arxiv.org/abs/2501.19393",
-  "w": "1,000 examples plus budget forcing gets most of the reasoning gain."
+  "w": "1,000 examples plus budget forcing gets most of the reasoning gain.",
+  "m": 1
  },
  "distilbert-2019": {
   "t": "DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter",
@@ -823,14 +839,16 @@
   "a": "Cai et al.",
   "y": 2024,
   "u": "https://arxiv.org/abs/2401.10774",
-  "w": "Speculation without a draft model: extra heads guess the next tokens."
+  "w": "Speculation without a draft model: extra heads guess the next tokens.",
+  "m": 1
  },
  "eagle-2024": {
   "t": "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty",
   "a": "Li, Wei, Zhang & Zhang",
   "y": 2024,
   "u": "https://arxiv.org/abs/2401.15077",
-  "w": "Draft at the feature level; the speculative method shipped in serving engines."
+  "w": "Draft at the feature level; the speculative method shipped in serving engines.",
+  "m": 1
  },
  "nucleus-2019": {
   "t": "The Curious Case of Neural Text Degeneration",
@@ -914,7 +932,8 @@
   "a": "Yang et al.",
   "y": 2024,
   "u": "https://arxiv.org/abs/2405.15793",
-  "w": "The interface you give the agent matters as much as the model."
+  "w": "The interface you give the agent matters as much as the model.",
+  "m": 5
  },
  "beir-2021": {
   "t": "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
@@ -935,14 +954,16 @@
   "a": "Chiang et al.",
   "y": 2024,
   "u": "https://arxiv.org/abs/2403.04132",
-  "w": "Pairwise human votes and Bradley–Terry ratings: preference as measurement."
+  "w": "Pairwise human votes and Bradley–Terry ratings: preference as measurement.",
+  "m": 3
  },
  "metr-2025": {
   "t": "Measuring AI Ability to Complete Long Software Tasks",
   "a": "Kwa et al.",
   "y": 2025,
   "u": "https://arxiv.org/abs/2503.14499",
-  "w": "Task length at 50% success as the agent capability metric; the doubling-time plot."
+  "w": "Task length at 50% success as the agent capability metric; the doubling-time plot.",
+  "m": 3
  },
  "contamination-2023": {
   "t": "Proving Test Set Contamination in Black Box Language Models",
@@ -1033,6 +1054,7 @@
   "a": "Templeton et al.",
   "y": 2024,
   "u": "https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html",
-  "w": "Sparse autoencoders at production scale: millions of interpretable features."
+  "w": "Sparse autoencoders at production scale: millions of interpretable features.",
+  "m": 5
  }
 }

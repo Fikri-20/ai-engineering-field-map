@@ -1,9 +1,9 @@
-"""Philosophy of the Field & Reading Lenses (Intuition · Rigor · Applications).
+"""Philosophy of the Field & Reading Lenses (Foundations & Theory · Systems & Models · Agentic Production & Craft).
 
 Organizes the library into a 7-stage conceptual progression — starting with the
 philosophy and science of AI, then climbing from mathematical foundations to
 production AI engineering and agentic systems — viewing every layer through
-three complementary lenses: Intuition, Rigor, and Applications.
+three complementary lenses: Foundations & Theory, Systems & Models, and Agentic Production & Craft.
 
 Validated by src/build_map.py against all book IDs and domain IDs.
 """
@@ -11,29 +11,29 @@ Validated by src/build_map.py against all book IDs and domain IDs.
 BOOK_PHILOSOPHY = {
     "intro": {
         "title": "Philosophy of the Field & Reading Lenses",
-        "subtitle": "Start with why machines learn, then climb the seven layers of AI engineering through three complementary lenses: Intuition, Rigor, and Applications.",
-        "quote": "Mastery comes from seeing every layer three ways: why it feels true (Intuition), why it holds up under proof (Rigor), and how it runs in code (Applications).",
+        "subtitle": "Start with why machines learn, then climb the seven layers of AI engineering through three complementary lenses: Foundations & Theory, Systems & Models, and Agentic Production & Craft.",
+        "quote": "Mastery comes from seeing every layer three ways: why it holds in theory (Foundations & Theory), how models and GPUs compute it (Systems & Models), and how it ships reliably in production (Agentic Production & Craft).",
     },
     "pillars": [
         {
-            "id": "intuition",
-            "name": "Intuition",
-            "short": "Why & mental models",
-            "desc": "Narrative science, geometric pictures, conceptual clarity, and the big-picture questions before heavy formalism.",
+            "id": "foundations",
+            "name": "Foundations & Theory",
+            "short": "Math, science & mental models",
+            "desc": "Conceptual clarity, statistical learning theory, causality, alignment science, and mathematical foundations.",
             "color": "#f59e0b",
         },
         {
-            "id": "rigor",
-            "name": "Rigor",
-            "short": "Math, proofs & theory",
-            "desc": "Formal derivations, probabilistic and statistical foundations, optimization theory, and principled engineering frameworks.",
+            "id": "systems",
+            "name": "Systems & Models",
+            "short": "Architectures, training & GPU serving",
+            "desc": "Formal derivations, model internals, post-training, RLVR reasoning, scaling physics, and inference systems.",
             "color": "#2a78d6",
         },
         {
-            "id": "applications",
-            "name": "Applications",
-            "short": "Code, repos & systems",
-            "desc": "Runnable from-scratch builds, GPU and tensor puzzles, living playbooks, and production AI systems.",
+            "id": "production",
+            "name": "Agentic Production & Craft",
+            "short": "RAG, harnesses, evals & shipping",
+            "desc": "Runnable from-scratch builds, context/harness playbooks, evals, security, and solo-founder production AI systems.",
             "color": "#1baf7a",
         },
     ],
@@ -52,7 +52,7 @@ BOOK_PHILOSOPHY = {
             ),
             "next_bridge": "Once you know what learning, causality, and alignment demand conceptually, you are ready for the mathematical language that makes them precise.",
             "triad": {
-                "intuition": [
+                "foundations": [
                     {"id": "ananthaswamy", "note": "Tells the human and conceptual story behind perceptrons, Bayes, kernels, and backprop so every later equation feels motivated."},
                     {"id": "mitchell-ai", "note": "Draws the line between statistical pattern matching and genuine human-like understanding across vision, language, and analogy."},
                     {"id": "christian", "note": "Traces how reward misspecification, bias, and uncertainty turn alignment into a deep scientific problem rather than a policy footnote."},
@@ -60,12 +60,12 @@ BOOK_PHILOSOPHY = {
                     {"id": "pearl-why", "note": "Introduces the Ladder of Causation to show why passive curve-fitting cannot answer interventional or counterfactual questions."},
                     {"id": "russell-hc", "note": "Reframes AI around preference uncertainty and human deference instead of optimizing brittle, fixed objectives."},
                 ],
-                "rigor": [
+                "systems": [
                     {"id": "hendrycks", "note": "Organizes robustness, monitoring, alignment, and systemic AI risk into a unified technical safety vocabulary."},
                     {"id": "atlas", "note": "Maps capabilities, threat models, interpretability, and governance evaluations into a continuously updated safety reference."},
                     {"id": "ppa", "note": "Interrogates what prediction is actually for, exposing how benchmark culture, feedback loops, and causality govern real ML."},
                 ],
-                "applications": [
+                "production": [
                     {"id": "molnar", "note": "Turns philosophical questions about model explanations into concrete SHAP, partial-dependence, and permutation audits on real models."},
                     {"id": "arena-mechinterp", "note": "Puts safety and understanding directly into code through test-driven TransformerLens, SAE, and AI-control labs."},
                 ],
@@ -85,17 +85,17 @@ BOOK_PHILOSOPHY = {
             ),
             "next_bridge": "With vectors, probabilities, entropy, and gradients fluent, you can build and analyze your first statistical and reinforcement learning models.",
             "triad": {
-                "intuition": [
+                "foundations": [
                     {"id": "strang", "note": "Builds lasting geometric intuition for matrices, subspaces, eigenvalues, and the SVD before abstract proofs."},
                     {"id": "blitzstein", "note": "Teaches probability through conditioning and stories so expectations, Bayes' rule, and joint distributions become second nature."},
                 ],
-                "rigor": [
+                "systems": [
                     {"id": "mml", "note": "Consolidates linear algebra, vector calculus, probability, and continuous optimization in the exact notation ML textbooks use."},
                     {"id": "axler", "note": "Rebuilds linear algebra from vector spaces and linear maps up, giving proof-level precision behind matrix operations."},
                     {"id": "mackay", "note": "Unites entropy, coding theory, and Bayesian inference to prove why cross-entropy measures learning in bits."},
                     {"id": "boyd", "note": "Establishes the formal vocabulary of convexity, duality, and descent methods borrowed by every modern optimizer paper."},
                 ],
-                "applications": [
+                "production": [
                     {"id": "alice", "note": "Translates derivatives, tensors, and autodiff directly into composable differentiable programming blocks."},
                     {"id": "tensor-puzzles", "note": "Drills broadcasting, strides, and vectorized indexing in 21 PyTorch challenges so shape bugs stop slowing you down."},
                 ],
@@ -115,13 +115,13 @@ BOOK_PHILOSOPHY = {
             ),
             "next_bridge": "When hand-engineered features hit their ceiling on images, audio, and language, deep representation learning takes over.",
             "triad": {
-                "intuition": [
+                "foundations": [
                     {"id": "islr", "note": "Delivers the clearest intuition for regression, classification, trees, and resampling before heavy graduate derivations."},
                     {"id": "burkov-ml", "note": "Compresses the entire landscape of classical models, regularization, and evaluation into one high-clarity mental map."},
                     {"id": "suttonbarto", "note": "Builds the foundational mental model of MDPs, value functions, temporal differences, and policy gradients."},
                     {"id": "aima", "note": "Frames search, planning, uncertainty, and learning under the classical intelligent-agent definition that modern AI inherited."},
                 ],
-                "rigor": [
+                "systems": [
                     {"id": "esl", "note": "Provides the full statistical derivations behind linear methods, trees, boosting, random forests, and model assessment."},
                     {"id": "prml", "note": "Grounds classical ML, kernels, and graphical models in rigorous Bayesian decision theory and inference."},
                     {"id": "pml1", "note": "Unifies classical supervised, unsupervised, and neural models under a single modern probabilistic framework."},
@@ -130,7 +130,7 @@ BOOK_PHILOSOPHY = {
                     {"id": "zhao-rl", "note": "Derives Bellman equations and policy gradients with step-by-step mathematical clarity."},
                     {"id": "murphy-rl", "note": "Synthesizes classical value and policy methods directly into modern deep and LLM-era reinforcement learning."},
                 ],
-                "applications": [
+                "production": [
                     {"id": "geron", "note": "Walks through end-to-end scikit-learn and PyTorch pipelines with disciplined train/validation/test habits on real datasets."},
                     {"id": "raschka-ml", "note": "Implements classical algorithms from scratch in Python before wrapping them in scikit-learn and PyTorch."},
                     {"id": "lerobot-repo", "note": "Brings sequential control and policy learning into runnable PyTorch robotics and vision-language-action tutorials."},
@@ -151,13 +151,13 @@ BOOK_PHILOSOPHY = {
             ),
             "next_bridge": "Once backpropagation, residual architectures, and self-attention click, you are ready to scale sequence modeling to language and reasoning.",
             "triad": {
-                "intuition": [
+                "foundations": [
                     {"id": "nielsen", "note": "Derives gradient descent and backpropagation four patient ways until credit assignment across layers feels obvious."},
                     {"id": "lbdl", "note": "Distills every modern deep-learning layer, residual block, and attention mechanism into a crisp, visual pocket guide."},
                     {"id": "udl", "note": "Pairs the clearest architectural diagrams in print with intuitive explanations of double descent, Transformers, and diffusion."},
                     {"id": "foster", "note": "Builds mental models for VAEs, GANs, flows, and diffusion one generative family at a time."},
                 ],
-                "rigor": [
+                "systems": [
                     {"id": "goodfellow", "note": "Remains the foundational treatment of computational-graph backprop, regularization, and why deep optimization is hard."},
                     {"id": "bishop", "note": "Revisits deep architectures, Transformers, and generative models through a principled probability-first lens."},
                     {"id": "pdlt", "note": "Applies theoretical physics to derive why initialization scale and width-to-depth ratios govern signal propagation."},
@@ -165,7 +165,7 @@ BOOK_PHILOSOPHY = {
                     {"id": "fmdm", "note": "Develops ODEs, SDEs, score matching, and flow matching into the clean mathematical backbone of modern generators."},
                     {"id": "focv", "note": "Connects image formation, convolutional inductive biases, self-supervised representations, and vision-language geometry."},
                 ],
-                "applications": [
+                "production": [
                     {"id": "fastbook", "note": "Trains strong models top-down in chapter one, then rebuilds SGD, CNNs, and ResNets from scratch in PyTorch."},
                     {"id": "chollet", "note": "Teaches the universal deep-learning workflow from overfitting diagnostics to working vision and language models."},
                     {"id": "d2l", "note": "Turns core architectures, Muon optimization, diffusion, and flow matching into runnable multi-framework notebooks."},
@@ -190,20 +190,20 @@ BOOK_PHILOSOPHY = {
             ),
             "next_bridge": "Knowing what a frontier LLM computes is half the battle; making it train and serve fast requires mastering GPU hardware physics.",
             "triad": {
-                "intuition": [
+                "foundations": [
                     {"id": "superstudy", "note": "Maps tokenization, attention variants, RLHF, and quantization onto dense visual spreads for rapid intuition."},
                     {"id": "burkov", "note": "Compresses the entire arc from n-grams and RNNs to decoder Transformers into a single lucid technical narrative."},
                     {"id": "raschka-reason-tut", "note": "Clarifies the four paths to reasoning models — inference scaling, pure RLVR, SFT+RL, and distillation — without jargon."},
                     {"id": "wolfe-deepfocus", "note": "Turns sprawling frontier paper clusters on GRPO, test-time training, and long context into cohesive conceptual guides."},
                 ],
-                "rigor": [
+                "systems": [
                     {"id": "slp3", "note": "Grounds language modeling in linguistic structure, BPE, embeddings, Transformers, and information retrieval."},
                     {"id": "xiao", "note": "Provides a formal textbook-length synthesis of pretraining, prompting, alignment, decoding, and reasoning theory."},
                     {"id": "rlhfbook", "note": "Details the mathematics and failure modes of SFT, reward modeling, PPO, DPO, and verifiable-reward RL."},
                     {"id": "raschka-arch-comp", "note": "Systematically dissects MLA, MoE routing, QK-norm, and hybrid attention trade-offs across frontier open models."},
                     {"id": "irbook", "note": "Supplies the rigorous inverted-index, BM25, and ranking theory that modern dense retrieval and RAG rediscover."},
                 ],
-                "applications": [
+                "production": [
                     {"id": "handson", "note": "Pairs visual explanations with runnable code for embeddings, prompting, RAG, and QLoRA adaptation."},
                     {"id": "raschka-llm", "note": "Builds a complete GPT tokenizer, attention stack, pretraining loop, and instruction tuner line by line in PyTorch."},
                     {"id": "llama3-scratch", "note": "Executes real Llama 3 weights matrix by matrix so RMSNorm, RoPE, GQA, and SwiGLU become concrete tensor shapes."},
@@ -229,18 +229,18 @@ BOOK_PHILOSOPHY = {
             ),
             "next_bridge": "Once models are fast, affordable, and reliable to serve, the engineering frontier shifts upward to applications, context, evals, and agents.",
             "triad": {
-                "intuition": [
+                "foundations": [
                     {"id": "scalingbook", "note": "Builds back-of-the-envelope roofline intuition for compute- vs memory-bound Transformers and cluster sharding."},
                     {"id": "modal-gpu-gloss", "note": "Makes SMs, warps, SRAM vs HBM, occupancy, and tensor cores visual and immediately legible."},
                     {"id": "inferenceeng", "note": "Explains KV caching, continuous batching, quantization, and autoscaling in plain systems terms before touching engine flags."},
                 ],
-                "rigor": [
+                "systems": [
                     {"id": "pmpp", "note": "Provides the definitive architectural and parallel-programming foundation for CUDA execution and memory hierarchies."},
                     {"id": "mlsys", "note": "Frames accelerators, model compression, deployment, and cluster operations as a principled systems discipline."},
                     {"id": "quant-fast-inf", "note": "Analyzes PTQ, QAT, activation outliers, FP4/NF4 formats, and KV-cache quantization with rigorous accuracy-speed trade-offs."},
                     {"id": "fregly", "note": "Systematizes profiling-first optimization across CUDA kernels, PyTorch compilation, multi-node training, and serving."},
                 ],
-                "applications": [
+                "production": [
                     {"id": "ultrascale", "note": "Benchmarks data, tensor, pipeline, and context parallelism across thousands of real GPU cluster runs."},
                     {"id": "smolplaybook", "note": "Documents real architecture ablations, data mixtures, and failed runs from an end-to-end frontier open training project."},
                     {"id": "triton-puzzles", "note": "Builds custom GPU tiling, fused softmax, and matmul kernels step by step with visual memory-access tests."},
@@ -265,21 +265,21 @@ BOOK_PHILOSOPHY = {
             ),
             "next_bridge": "",
             "triad": {
-                "intuition": [
+                "foundations": [
                     {"id": "huyen-aie", "note": "Maps the entire foundation-model application stack — evals, prompting, RAG, agents, and UX — in practitioner order."},
                     {"id": "berryman", "note": "Teaches you to see the context window from the model's perspective, treating prompting as budgeted context assembly."},
                     {"id": "bhagwat", "note": "Distills models, tools, memory, workflows, MCP, and evals into a clean, framework-agnostic agent mental model."},
                     {"id": "illustratedagents", "note": "Visualizes tool loops, memory architectures, planning, and multi-agent coordination through clear architectural diagrams."},
                     {"id": "osmani", "note": "Articulates the human engineering habits — specs, review, and testing — required to ship real software with coding agents."},
                 ],
-                "rigor": [
+                "systems": [
                     {"id": "huyen-dmls", "note": "Establishes enduring production ML discipline around data leakage, distribution shift, monitoring, and feedback loops."},
                     {"id": "kaestner", "note": "Applies software-engineering rigor — requirements, QA, hazard analysis, and operations — to systems containing models."},
                     {"id": "evalsbook", "note": "Formalizes trace inspection, failure taxonomies, binary checks, and calibrated LLM judges as the backbone of AI reliability."},
                     {"id": "wilson", "note": "Builds concrete OWASP threat models for prompt injection, confused-deputy attacks, and excessive agent permissions."},
                     {"id": "ctx-eng-manning", "note": "Unifies structured state management, context compression, harness contracts, and context-aware observability into one methodology."},
                 ],
-                "applications": [
+                "production": [
                     {"id": "ctx-handbook", "note": "Dissects real context failure modes and production system prompts from frontier coding agents like Claude Code and Codex."},
                     {"id": "dspy-official-tut", "note": "Turns brittle hand-tuned prompts into testable, metric-optimized Python programs and ReAct pipelines."},
                     {"id": "build-agent-scratch", "note": "Builds an autonomous research agent in plain Python with zero frameworks so you own every line of the tool loop."},
