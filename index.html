@@ -3814,8 +3814,8 @@ function catalogue(kind) {
       <p>Stanford's LLM sequence (CS336, CME295, CS329Z, CS224V) is the densest, CMU covers systems and NLP end to end, MIT leads on efficiency and generative models, Harvard added CS249r ML Systems, and Berkeley leads on agents and RL.</p>
       <button type="button" class="chip ug-go" data-schools>${ico("people")}Compare what each school focuses on →</button>
       ${f.grp || f.dom ? `<button class="chip on" data-clearug>✕ ${esc([f.grp && GRP["course:" + f.grp].name, f.dom && DOM[f.dom].name].filter(Boolean).join(" · "))}</button>` : ""}</div></div>`;
-    top.querySelectorAll("td[data-g]").forEach(c => c.onclick = () => { const same = f.grp === c.dataset.g && f.dom === c.dataset.d; f.grp = same ? null : c.dataset.g; f.dom = same ? null : c.dataset.d; draw(); });
-    top.querySelectorAll("tbody th[data-g]").forEach(c => c.onclick = () => { f.grp = f.grp === c.dataset.g && !f.dom ? null : c.dataset.g; f.dom = null; draw(); });
+    top.querySelectorAll("td[data-g]").forEach(c => c.onclick = () => { const same = f.grp === c.dataset.g && f.dom === c.dataset.d; f.grp = same ? null : c.dataset.g; f.dom = same ? null : c.dataset.d; f.nonuniCat = null; draw(); });
+    top.querySelectorAll("tbody th[data-g]").forEach(c => c.onclick = () => { f.grp = f.grp === c.dataset.g && !f.dom ? null : c.dataset.g; f.dom = null; f.nonuniCat = null; draw(); });
     top.querySelectorAll("thead th[data-d]").forEach(c => c.onclick = () => { f.dom = f.dom === c.dataset.d && !f.grp ? null : c.dataset.d; f.grp = null; draw(); });
     top.querySelector("[data-schools]").onclick = () => window._openSchool();
     const cu = top.querySelector("[data-clearug]"); if (cu) cu.onclick = () => { f.grp = f.dom = null; draw(); };
@@ -3823,6 +3823,7 @@ function catalogue(kind) {
   root.querySelectorAll("button[data-f]").forEach(b => b.onclick = () => {
     const k = b.dataset.f, v = b.dataset.val;
     if (k === "level") f.level.has(+v) ? f.level.delete(+v) : f.level.add(+v);
+    else if (k === "nonuniCat") { f.nonuniCat = v ? (f.nonuniCat === v ? null : v) : null; f.grp = null; }
     else if (k === "prov") { f.prov = v; f.grp = null; }
     else if (k === "triad") { f.stageIds = null; f.triad = v === "all" ? "all" : (f.triad === v ? "all" : v); }
     else if (k === "free") { f.free = !f.free; if (f.free) f.paid = false; }
@@ -3833,6 +3834,173 @@ function catalogue(kind) {
   });
   root.querySelector('[data-f="q"]').oninput = e => { f.q = e.target.value.trim().toLowerCase(); draw(); };
   if (mode === "browse") draw();
+}
+
+// ---------- AI ARCHITECTURES & BLUEPRINT VAULT TAB ----------
+function buildOperatingModels() {
+  const root = $("#opmroot"); if (!root) return;
+  let catF = "all", triadF = "all", q = "";
+  root.innerHTML = `<div class="bar">
+      <div class="grp"><span class="lab">Category</span><button class="chip on" data-omcat="all">All <span class="n">${(OM.models || []).length}</span></button>${(OM.categories || []).map(([cid, cnm]) => `<button class="chip" data-omcat="${cid}">${esc(cnm)}</button>`).join("")}</div>
+      <div class="grp"><span class="lab">Triad</span><button class="chip on" data-omtr="all">All</button>${TRIAD_PILLARS.map(p => `<button class="triad-pill" data-omtr="${p.id}" style="--tc:${p.color}"><i></i>${esc(p.name)}</button>`).join("")}</div>
+      <div class="grp"><span class="lab">Find</span><input class="search" id="omq" placeholder="RAG, MCP, vLLM, Anthropic, Cursor, blueprint…"></div>
+      <span class="count" id="omcnt"></span>
+    </div><div id="ombody"></div>`;
+  function draw() {
+    const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const matchW = hay => !words.length || words.every(w => hay.toLowerCase().includes(w));
+    const models = (OM.models || []).filter(m => (catF === "all" || m.category === catF) && (triadF === "all" || m.triad === triadF) && matchW(m.name + " " + (m.tagline || "") + " " + (m.core_thesis || "") + " " + (m.state_data_layer || "") + " " + omExampleText(m.canonical_examples)));
+    const cos = (OM.companies || []).filter(c => (triadF === "all" || c.triad === triadF) && matchW(c.company + " " + c.arch_id + " " + (c.model_layer || "") + " " + (c.retrieval_context || "") + " " + (c.agent_orchestration || "") + " " + (c.evals_guardrails || "") + " " + (c.serving_infra || "") + " " + c.takeaway));
+    const bps = (OM.blueprints || []).filter(b => (triadF === "all" || b.triad === triadF) && matchW(b.title + " " + (b.subtitle || "") + " " + b.when_to_use + " " + bpSecText(b.sections)));
+    root.querySelectorAll("[data-omcat]").forEach(b => b.classList.toggle("on", b.dataset.omcat === catF));
+    root.querySelectorAll("[data-omtr]").forEach(b => b.classList.toggle("on", b.dataset.omtr === triadF));
+    $("#omcnt").textContent = `${models.length} architectures · ${cos.length} companies · ${bps.length} blueprints`;
+    $("#ombody").innerHTML = `
+      <h3 class="om-sec-h">1. Canonical AI System Families <small>${models.length} architectures</small></h3>
+      <p class="om-sec-d">Side-by-side comparison of production AI architectures — from RAG, Hybrid Search, MCP Tool-Use &amp; Multi-Agent Orchestration to Eval-Driven LLMOps, Model Routing, Guardrails, Voice Realtime, Local Edge, and Solo Founder AI Workforce.</p>
+      <div class="om-grid">${models.map(m => `<article class="om-card" style="--tc:${triadColor(m.triad)}">
+        <div class="om-card-h"><button type="button" data-om="${m.id}">${esc(m.name)}</button>${triadPillHTML(m.triad)}</div>
+        <div class="om-tagline">${esc(m.tagline || "")}</div><div class="om-thesis">${esc(m.core_thesis)}</div>
+        <div class="om-meta-row" style="flex-direction:column;gap:3px">${m.state_data_layer ? `<span><b>State &amp; Data:</b> ${esc(m.state_data_layer)}</span>` : ""}${m.canonical_examples?.length ? `<span><b>Orgs:</b> ${esc(omExampleNames(m.canonical_examples).slice(0, 4).join(", "))}</span>` : ""}</div>
+        <div class="om-fe-box"><b>Solo Founder / Founding Engineer rule</b>${esc(m.when_founding_engineer || "")}</div>
+        <div class="rel">${(m.topics || []).filter(tid => T[tid]).slice(0, 5).map(tid => `<button style="--c:var(--${T[tid].dom})" data-go="${tid}">${esc(T[tid].name)}</button>`).join("")}</div>
+      </article>`).join("") || `<div class="hint">No AI architectures match this filter.</div>`}</div>
+      <h3 class="om-sec-h">2. 30-Company AI Stack Matrix <small>${cos.length} companies</small></h3>
+      <p class="om-sec-d">How category-defining AI companies compose their model layer, retrieval/context, agent orchestration, evals/guardrails, and serving infrastructure. Click any company row for the full breakdown.</p>
+      <div class="om-mx-wrap"><table class="om-mx"><thead><tr><th>Company</th><th>Architecture</th><th>Model Layer</th><th>Retrieval &amp; Context</th><th>Agent Orchestration</th><th>Evals &amp; Guardrails</th><th>Serving Infra</th></tr></thead><tbody>
+        ${cos.map(c => `<tr><td class="om-co"><button type="button" data-comp="${c.id}">${esc(c.company)}</button></td><td><button class="srcb" data-om="${c.arch_id}">${esc(OM_BY_ID[c.arch_id]?.name || c.arch_id)}</button></td><td>${esc(c.model_layer || "")}</td><td>${esc(c.retrieval_context || "")}</td><td>${esc(c.agent_orchestration || "")}</td><td>${esc(c.evals_guardrails || "")}</td><td>${esc(c.serving_infra || "")}</td></tr>`).join("")}
+      </tbody></table></div>
+      <h3 class="om-sec-h">3. Production Blueprint Vault <small>${bps.length} copyable Markdown specs</small></h3>
+      <p class="om-sec-d">Ready-to-ship Markdown templates for Eval Harnesses, Agent Loop RFCs, Prompt/Context Budgets, RAG Specs, Security Threat Checklists, Token Unit-Economics, Fine-Tune vs. Prompt Decisions, and MCP Tool Contracts.</p>
+      <div class="om-bp-grid">${bps.map(b => `<article class="om-bp-card">
+        <div class="om-card-h"><button type="button" data-bp="${b.id}">${esc(b.title)}</button>${triadPillHTML(b.triad)}</div>
+        <div style="font-size:13px;color:var(--ink2)">${esc(b.subtitle || "")}</div>
+        <div class="om-fe-box" style="--tc:${triadColor(b.triad)}"><b>Decision rule</b>${esc(b.decision_rule || "")}</div>
+        <details><summary style="cursor:pointer;font-size:12px;font-weight:600;color:var(--accent)">Preview Markdown Template</summary><pre class="om-md-pre">${esc(b.template_markdown || "")}</pre></details>
+        <div class="om-bp-acts"><button type="button" class="om-copy-btn" data-copy-bp="${b.id}">${ico("copy")}Copy Markdown</button><button type="button" class="chip" data-bp="${b.id}">Full breakdown →</button></div>
+      </article>`).join("")}</div>`;
+    $("#ombody").querySelectorAll("[data-om]").forEach(b => b.onclick = () => nav("opmodel", b.dataset.om));
+    $("#ombody").querySelectorAll("[data-comp]").forEach(b => b.onclick = () => nav("company", b.dataset.comp));
+    $("#ombody").querySelectorAll("[data-bp]").forEach(b => b.onclick = () => nav("blueprint", b.dataset.bp));
+    $("#ombody").querySelectorAll("[data-go]").forEach(b => b.onclick = () => nav("topic", b.dataset.go));
+    $("#ombody").querySelectorAll("[data-copy-bp]").forEach(b => b.onclick = () => { const bp = BP_BY_ID[b.dataset.copyBp]; if (bp) copyTextBtn(b, bp.template_markdown || "", `${ico("copy")}Copy Markdown`); });
+  }
+  root.querySelectorAll("[data-omcat]").forEach(b => b.onclick = () => { catF = b.dataset.omcat; draw(); });
+  root.querySelectorAll("[data-omtr]").forEach(b => b.onclick = () => { triadF = b.dataset.omtr; draw(); });
+  $("#omq").oninput = e => { q = e.target.value; draw(); };
+  draw();
+}
+
+// ---------- CASE STUDIES, FAILURES & EVOLUTIONS TAB ----------
+function buildCaseStudies() {
+  const root = $("#csroot"); if (!root) return;
+  let catF = "all", outF = "all", triadF = "all", q = "";
+  root.innerHTML = `<div class="bar">
+      <div class="grp"><span class="lab">Category</span><button class="chip on" data-cscat="all">All <span class="n">${(CS_DATA.studies || []).length}</span></button>${(CS_DATA.categories || []).map(([cid, cnm]) => `<button class="chip" data-cscat="${cid}">${esc(cnm)}</button>`).join("")}</div>
+      <div class="grp"><span class="lab">Outcome</span><button class="chip on" data-csout="all">All</button><button class="chip" data-csout="win">Win / Breakout</button><button class="chip" data-csout="migration">Migration / Pivot</button><button class="chip" data-csout="outage">Failure / Postmortem</button></div>
+      <div class="grp"><span class="lab">Triad</span><button class="chip on" data-cstr="all">All</button>${TRIAD_PILLARS.map(p => `<button class="triad-pill" data-cstr="${p.id}" style="--tc:${p.color}"><i></i>${esc(p.name)}</button>`).join("")}</div>
+      <div class="grp"><span class="lab">Find</span><input class="search" id="csq" placeholder="hallucination, injection, Cursor, DeepSeek, MCP…"></div>
+      <span class="count" id="cscnt"></span>
+    </div><div id="csbody"></div>`;
+  function draw() {
+    const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const matchW = hay => !words.length || words.every(w => hay.toLowerCase().includes(w));
+    const studies = (CS_DATA.studies || []).filter(c => (catF === "all" || c.category === catF) && (outF === "all" || c.outcome_kind === outF) && (triadF === "all" || c.triad === triadF) && matchW(c.title + " " + c.company + " " + c.summary + " " + c.takeaway));
+    const lines = PL_LIST.filter(p => (triadF === "all" || p.triad === triadF) && matchW(p.name + " " + (p.org || "") + " " + p.core_wedge + " " + p.steal_sheet));
+    const anat = CS_DATA.anatomy || {};
+    root.querySelectorAll("[data-cscat]").forEach(b => b.classList.toggle("on", b.dataset.cscat === catF));
+    root.querySelectorAll("[data-csout]").forEach(b => b.classList.toggle("on", b.dataset.csout === outF));
+    root.querySelectorAll("[data-cstr]").forEach(b => b.classList.toggle("on", b.dataset.cstr === triadF));
+    $("#cscnt").textContent = `${studies.length} case studies · ${lines.length} platform evolutions`;
+    $("#csbody").innerHTML = `
+      <h3 class="om-sec-h">1. Real-World AI Engineering Case Studies &amp; Failure Postmortems <small>${studies.length} cases</small></h3>
+      <div class="cs-grid">${studies.map(c => `<article class="cs-card" style="--tc:${triadColor(c.triad)}">
+        <div class="cs-card-top"><button type="button" class="cs-card-title" data-cs="${c.id}">${esc(c.title)}</button><span class="cs-badge ${esc(c.outcome_kind || "win")}">${esc(c.outcome_kind || "win")}</span></div>
+        <div class="om-meta-row"><b>${esc(c.company)}</b> · ${c.year}${c.arch_id && OM_BY_ID[c.arch_id] ? ` · <button class="tlb" data-om="${c.arch_id}">${esc(OM_BY_ID[c.arch_id].name)}</button>` : ""}</div>
+        <div class="om-thesis">${esc(c.summary)}</div>
+        <div class="om-fe-box"><b>Founding Engineer Takeaway</b>${esc(c.takeaway)}</div>
+      </article>`).join("") || `<div class="hint">No case studies match this filter.</div>`}</div>
+      <h3 class="om-sec-h">2. Platform &amp; Model-Stack Evolutions <small>${lines.length} evolutions</small></h3>
+      <p class="om-sec-d">How model families, serving engines, agent protocols, coding harnesses, and eval platforms evolved from early demos into 2026 production infrastructure.</p>
+      <div class="pl-grid">${lines.map(pl => `<article class="pl-card">
+        <div class="om-card-h"><button type="button" data-pl="${pl.id}">${esc(pl.name)}</button>${triadPillHTML(pl.triad)}</div>
+        <div class="om-meta-row"><b>${esc(pl.org || "")}</b> · Wedge: ${esc(pl.core_wedge)}</div>
+        <div class="pl-acts">${(pl.scaling_acts || []).slice(0, 3).map((a, i) => `<div class="pl-act"><b>Act ${i + 1}: ${esc(a.act || "")}</b>${esc((a.desc || "").slice(0, 110))}</div>`).join("")}</div>
+        <div class="om-fe-box" style="--tc:${triadColor(pl.triad)}"><b>Architectural steal-sheet</b>${esc(pl.steal_sheet || "")}</div>
+      </article>`).join("")}</div>
+      ${(anat.sections || []).length ? `<div class="anat-wrap">
+        <h3 style="margin:0;font:600 18px var(--font-display)">3. ${esc(anat.title || "Staff AI RFC & Eval Postmortem Anatomy")}</h3>
+        <p style="margin:4px 0 10px;color:var(--ink2);font-size:13.5px">${esc(anat.subtitle || "")}</p>
+        <div class="anat-secs">${anat.sections.map(s => `<div class="anat-sec"><h4>${s.num}. ${esc(s.name)} <small style="color:var(--ink3)">(${esc(s.time_share || "")})</small></h4><p style="margin:0 0 6px;font-size:12.5px;color:var(--ink2)">${esc(s.what_reviewers_check || "")}</p>${(s.artifact_checklist || []).length ? `<ul style="margin:0;padding-left:15px;font-size:11.5px;color:var(--ink2)">${s.artifact_checklist.slice(0, 2).map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${s.weak_vs_strong ? `<div style="margin-top:6px;font-size:11.5px;color:var(--ink3)"><b>Strong signal:</b> ${esc(s.weak_vs_strong[1])}</div>` : ""}</div>`).join("")}</div>
+        ${(anat.rigor_ladder || []).length ? `<h4 style="margin:12px 0 6px;font:600 15px var(--font-display)">AI Production Rigor Ladder</h4><div class="om-mx-wrap"><table class="om-mx"><thead><tr><th>Level</th><th>Evidence Signal</th><th>Anti-Pattern</th></tr></thead><tbody>${anat.rigor_ladder.map(([lvl, sig, anti]) => `<tr><td><b>${esc(lvl)}</b></td><td>${esc(sig)}</td><td>${esc(anti)}</td></tr>`).join("")}</tbody></table></div>` : ""}
+      </div>` : ""}`;
+    $("#csbody").querySelectorAll("[data-cs]").forEach(b => b.onclick = () => nav("casestudy", b.dataset.cs));
+    $("#csbody").querySelectorAll("[data-pl]").forEach(b => b.onclick = () => nav("productline", b.dataset.pl));
+    $("#csbody").querySelectorAll("[data-om]").forEach(b => b.onclick = () => nav("opmodel", b.dataset.om));
+  }
+  root.querySelectorAll("[data-cscat]").forEach(b => b.onclick = () => { catF = b.dataset.cscat; draw(); });
+  root.querySelectorAll("[data-csout]").forEach(b => b.onclick = () => { outF = b.dataset.csout; draw(); });
+  root.querySelectorAll("[data-cstr]").forEach(b => b.onclick = () => { triadF = b.dataset.cstr; draw(); });
+  $("#csq").oninput = e => { q = e.target.value; draw(); };
+  draw();
+}
+
+// ---------- AI PLAYBOOKS, DECISIONS, BENCHMARKS & ROLE TRACKS TAB ----------
+function buildPlaybooks() {
+  const root = $("#pbroot"); if (!root) return;
+  let phaseF = "all", triadF = "all", q = "";
+  root.innerHTML = `<div class="bar">
+      <div class="grp"><span class="lab">Phase</span><button class="chip on" data-pbph="all">All</button>${(PB_DATA.phases || []).map(([pid, pnm]) => `<button class="chip" data-pbph="${pid}">${esc(pnm)}</button>`).join("")}</div>
+      <div class="grp"><span class="lab">Triad</span><button class="chip on" data-pbtr="all">All</button>${TRIAD_PILLARS.map(p => `<button class="triad-pill" data-pbtr="${p.id}" style="--tc:${p.color}"><i></i>${esc(p.name)}</button>`).join("")}</div>
+      <div class="grp"><span class="lab">Find</span><input class="search" id="pbq" placeholder="solo founder, RAG, eval gate, margin, coding agent…"></div>
+      <span class="count" id="pbcnt"></span>
+    </div><div id="pbbody"></div>`;
+  function draw() {
+    const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const matchW = hay => !words.length || words.every(w => hay.toLowerCase().includes(w));
+    const tracks = (PB_DATA.tracks || []).filter(r => (triadF === "all" || r.triad === triadF) && matchW(r.name + " " + (r.tagline || "") + " " + (r.core_outcome || "") + " " + (Array.isArray(r.who) ? r.who.join(" ") : (r.who || ""))));
+    const techs = (PB_DATA.techniques || []).filter(t => (phaseF === "all" || t.phase === phaseF) && (triadF === "all" || t.triad === triadF) && matchW(t.name + " " + (t.artifact || "") + " " + (t.when || "") + " " + (t.fe_shortcut || "")));
+    const decs = (PB_DATA.decisions || []).filter(d => (triadF === "all" || d.triad === triadF) && matchW(d.name + " " + (d.stakes || "") + " " + d.when_to_use + " " + d.quantitative_guardrails));
+    const bms = (PB_DATA.benchmarks || []).filter(b => matchW(b.name + " " + (b.focus || "") + " " + (b.atlas_bridge || "")));
+    root.querySelectorAll("[data-pbph]").forEach(b => b.classList.toggle("on", b.dataset.pbph === phaseF));
+    root.querySelectorAll("[data-pbtr]").forEach(b => b.classList.toggle("on", b.dataset.pbtr === triadF));
+    $("#pbcnt").textContent = `${tracks.length} tracks · ${techs.length} techniques · ${decs.length} decisions · ${bms.length} benchmarks`;
+    $("#pbbody").innerHTML = `
+      <h3 class="om-sec-h">1. Curated AI Role Mastery Tracks <small>${tracks.length} tracks</small></h3>
+      <div class="pb-tracks">${tracks.map(r => `<article class="pb-track" style="--tc:${triadColor(r.triad)}">
+        <div class="om-card-h"><button type="button" data-trk="${r.id}">${esc(r.name)}</button>${triadPillHTML(r.triad)}</div>
+        <div class="om-meta-row"><span>${esc(r.duration || "")}</span>${r.who ? ` · <span>${esc(Array.isArray(r.who) ? r.who.join(", ") : r.who)}</span>` : ""}</div>
+        <div class="om-thesis">${esc(r.tagline || "")}</div>
+        <div class="pb-steps">${(r.milestones || []).slice(0, 4).map(ms => `<div class="pb-step"><b>Step ${ms.step}: ${esc(ms.title)}</b>${esc(ms.goal || "")}</div>`).join("")}</div>
+        <div class="om-fe-box"><b>Outcome</b>${esc(r.core_outcome || "")}</div>
+      </article>`).join("")}</div>
+      <h3 class="om-sec-h">2. Practical AI Engineering Techniques &amp; Solo-Founder Shortcuts <small>${techs.length} techniques</small></h3>
+      <div class="pb-tech-grid">${techs.map(t => `<article class="pb-tech">
+        <div class="om-card-h"><button type="button" data-tc="${t.id}">${esc(t.name)}</button>${triadPillHTML(t.triad)}</div>
+        <div class="om-meta-row"><span>${esc(PB_PHASE_BY_ID[t.phase]?.name || t.phase)}</span> · <span>${esc(t.timebox || "")}</span> · <span>${esc(t.artifact || "")}</span></div>
+        <div class="om-fe-box" style="--tc:${triadColor(t.triad)}"><b>Solo-Founder / Founding Engineer Shortcut</b>${esc(t.fe_shortcut || "")}</div>
+      </article>`).join("")}</div>
+      <h3 class="om-sec-h">3. High-Stakes AI Decision Playbooks <small>${decs.length} decision playbooks</small></h3>
+      <div class="pb-dec-grid">${decs.map(d => `<article class="pb-dec">
+        <div class="om-card-h"><button type="button" data-dec="${d.id}">${esc(d.name)}</button>${triadPillHTML(d.triad)}</div>
+        ${d.stakes ? `<div class="pb-stakes">${esc(d.stakes)}</div>` : ""}
+        <div style="font-size:12.5px;color:var(--ink2)">${esc(d.when_to_use)}</div>
+        <div class="pb-guard"><b>Guardrails:</b> ${esc(d.quantitative_guardrails)}</div>
+        <div style="font-size:12px;color:var(--ink2)"><b>Tradeoffs:</b> ${esc(d.tradeoffs)}</div>
+      </article>`).join("")}</div>
+      <h3 class="om-sec-h">4. External AI Roadmaps Benchmarked <small>${bms.length} curricula &amp; roadmaps</small></h3>
+      <div class="om-mx-wrap"><table class="om-mx"><thead><tr><th>Roadmap / Curriculum</th><th>Focus</th><th>What It Misses</th><th>How This Atlas Bridges It</th></tr></thead><tbody>
+        ${bms.map(b => `<tr><td class="om-co"><button type="button" data-bm="${b.id}">${esc(b.name)}</button>${b.url ? ` <a href="${esc(b.url)}" target="_blank" rel="noopener">↗</a>` : ""}</td><td>${esc(b.focus || "")}</td><td>${esc((b.gaps || []).slice(0, 2).join("; "))}</td><td>${esc(b.atlas_bridge || "")}</td></tr>`).join("")}
+      </tbody></table></div>`;
+    $("#pbbody").querySelectorAll("[data-trk]").forEach(b => b.onclick = () => nav("track", b.dataset.trk));
+    $("#pbbody").querySelectorAll("[data-tc]").forEach(b => b.onclick = () => nav("technique", b.dataset.tc));
+    $("#pbbody").querySelectorAll("[data-dec]").forEach(b => b.onclick = () => nav("decision", b.dataset.dec));
+    $("#pbbody").querySelectorAll("[data-bm]").forEach(b => b.onclick = () => nav("benchmark", b.dataset.bm));
+  }
+  root.querySelectorAll("[data-pbph]").forEach(b => b.onclick = () => { phaseF = b.dataset.pbph; draw(); });
+  root.querySelectorAll("[data-pbtr]").forEach(b => b.onclick = () => { triadF = b.dataset.pbtr; draw(); });
+  $("#pbq").oninput = e => { q = e.target.value; draw(); };
+  draw();
 }
 
 // ---------- SHARED PHILOSOPHY & LENSES (TRIAD CURRICULUM ENGINE) ----------
@@ -4010,7 +4178,7 @@ function renderTriadPhilosophy(container, phil, opts = {}) {
           <span class="lab">Lens</span>
           <button type="button" class="bp-mode-btn${activeLens === "all" ? " on" : ""}" data-bplens="all" role="tab" aria-selected="${activeLens === "all"}">All 3 Lenses (Triad)</button>
           ${pillars.map(p => `<button type="button" class="bp-mode-btn${activeLens === p.id ? " on" : ""}" data-bplens="${p.id}" style="--pc:${p.color}" role="tab" aria-selected="${activeLens === p.id}"><span class="bp-dot"></span>${esc(p.name)} <span style="opacity:.7;font-size:11px">${pillarIds[p.id].length}</span></button>`).join("")}
-          <span class="bp-mode-hint">${isSingle ? "Focused single-lens vertical slice across all stages" : "Side-by-side Triad: Intuition · Rigor · Applications"}</span>
+          <span class="bp-mode-hint">${isSingle ? "Focused single-lens vertical slice across all stages" : "Side-by-side Triad: " + pillars.map(p => p.name).join(" · ")}</span>
         </div>
 
         <div class="bp-pillars">
@@ -5645,8 +5813,8 @@ const sliderToZ = v => Math.pow(24, Math.max(0, Math.min(100, +v)) / 100);
 function paperVisual(it, ink3) {
   if (tlColor === "domain") return {fill: color(it.c), shape: "circle", bucket: it.c, label: DOM[it.c].short};
   if (tlColor === "triad") {
-    const tp = TRIAD_BY_ID[it.p.triad] || TRIAD_BY_ID.applications;
-    const sh = tp.id === "rigor" ? "square" : tp.id === "applications" ? "diamond" : "circle";
+    const tp = TRIAD_BY_ID[it.p.triad] || TRIAD_BY_ID.production || TRIAD_PILLARS[2];
+    const sh = tp.id === "systems" ? "square" : tp.id === "production" ? "diamond" : "circle";
     return {fill: tp.color, shape: sh, bucket: tp.id, label: tp.name};
   }
   const os = it.p.o || [];
@@ -5690,7 +5858,7 @@ function tlBucketOrder(ink3) {
   if (tlColor === "domain") return DOMS.map(d => ({id: d, label: DOM[d].name, fill: color(d), shape: "circle"}));
   if (tlColor === "triad") return TRIAD_PILLARS.map(p => ({
     id: p.id, label: p.name + " · " + p.short, fill: p.color,
-    shape: p.id === "rigor" ? "square" : p.id === "applications" ? "diamond" : "circle",
+    shape: p.id === "systems" ? "square" : p.id === "production" ? "diamond" : "circle",
     act: () => { pstageIds = null; plens = plens === p.id ? "all" : p.id; drawPapers(); },
     on: () => plens === p.id,
   }));
@@ -5728,7 +5896,7 @@ function renderTimelineVisLegend(activeList, ink3) {
   const counts = {};
   activeList.forEach(it => { const v = paperVisual(it, ink3); counts[v.bucket] = (counts[v.bucket] || 0) + 1; });
   const order = tlBucketOrder(ink3);
-  const title = tlColor === "triad" ? "Triad Lens (● Intuition · ■ Rigor · ◆ Applications)" : tlColor === "kind" ? "Labs vs. Universities" : tlColor === "company" ? "By Company / Lab" : "By Region (■ Lab · ● Uni · ◆ Joint)";
+  const title = tlColor === "triad" ? `Triad Lens (● ${TRIAD_PILLARS[0].name} · ■ ${TRIAD_PILLARS[1].name} · ◆ ${TRIAD_PILLARS[2].name})` : tlColor === "kind" ? "Labs vs. Universities" : tlColor === "company" ? "By Company / Lab" : "By Region (■ Lab · ● Uni · ◆ Joint)";
   elLeg.classList.add("on");
   elLeg.innerHTML = `<span class="lab">${esc(title)}</span>` + order.map((b, i) => {
     const n = counts[b.id] || 0;
@@ -7120,7 +7288,7 @@ window._openGraphLens = opts => {
 };
 {
   const navBase = nav, closeBase = closeDrawer;
-  nav = (kind, id, replace) => { navBase(kind, id, replace); G.onNav(kind, id); };
+  nav = (kind, id, replace, extra) => { navBase(kind, id, replace, extra); G.onNav(kind, id); };
   closeDrawer = () => { closeBase(); G.onClose(); };
 }
 
@@ -7144,15 +7312,18 @@ const OV = (() => {
   const fmt = n => Number(n).toLocaleString("en");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // the eight Atlas views, in one place, for every Overview to present its own way
+  // the Atlas views, in one place, for view headers and Overview links
   const VIEWS8 = [
-    ["map", "The Field Map", N.topics, "topics", `${N.topics} topics across ${N.domains} nested domains, with prerequisite arrows, depth filters and a source lens.`],
+    ["map", "The Field Map", N.topics, "topics", `${N.topics} topics across ${N.domains} nested domains, 5-rung AI Production Ladder, Founding Engineer Workbench, prerequisite arrows, depth filters and source lens.`],
     ["graph", "Prerequisite graph", N.topics, "nodes", "The same topics as a living network: clusters by domain, or a left-to-right learning flow."],
-    ["papers", "Papers & lineages", N.papers, "papers", `${N.papers} papers in ${N.lineages} lineages, ${N.y0}–${N.y1}, on a timeline you can zoom 24×.`],
-    ["pioneers", "Pioneers", N.pioneers, "people", `${N.pioneers} researchers and engineers, with portraits, verified links and their papers.`],
+    ["papers", "Papers & lineages", N.papers, "papers", `${N.papers} papers in ${N.lineages} lineages, ${N.y0}–${N.y1} (36/36 monthly 2024–2026 cadence), on a timeline you can zoom 24×.`],
+    ["pioneers", "Pioneers", N.pioneers, "people", `${N.pioneers} researchers and engineers, with 240×240 portraits, verified links and their papers.`],
+    ["courses", "Courses (Dual-Part)", N.courses, "courses", `${nonUniCourses.length} non-university courses across ${NON_UNI_TAX.length} categories + ${uniCourses.length} university courses across ${N.unis} schools, with syllabi and Schools & Focus.`],
     ["books", "Books & tutorials", N.books, "volumes", `${N.books} books, playbooks and from-scratch repos, ${N.covers} covers, ${N.edges} reading dependencies.`],
-    ["courses", "Courses", N.courses, "courses", `${N.courses} courses from ${N.unis} universities and ${N.platforms} platforms, with where to stop.`],
-    ["guides", "Guides & feeds", N.guides, "sources", `${N.guides} videos, open courses, essays, repos and trackers.`],
+    ["opmodels", "AI Architectures & Blueprint Vault", (OM.models || []).length, "architectures", `${(OM.models || []).length} canonical AI system families, ${(OM.companies || []).length}-company AI Stack Matrix, and ${(OM.blueprints || []).length} copy-ready production Markdown blueprints.`],
+    ["cases", "Case Studies, Failures & Evolutions", (CS_DATA.studies || []).length, "cases", `${(CS_DATA.studies || []).length} real-world AI engineering wins & postmortems, ${PL_LIST.length} platform evolutions, and a 7-section Staff AI RFC & Eval Postmortem Anatomy.`],
+    ["playbooks", "AI Playbooks, Decisions & Role Tracks", (PB_DATA.techniques || []).length, "techniques", `${(PB_DATA.tracks || []).length} role mastery tracks (incl. One-Man AI Company), ${(PB_DATA.techniques || []).length} practical techniques, ${(PB_DATA.decisions || []).length} decision playbooks, and ${(PB_DATA.benchmarks || []).length} external roadmap benchmarks.`],
+    ["guides", "Guides & feeds", N.guides, "sources", `${N.guides} videos, open courses, essays, repos and trackers with collapsible/searchable coverage drawers.`],
     ["matrix", "Coverage matrix", null, "", "Every course, book and guide checked against every topic on the map."],
   ];
   const VIEW_BY = Object.fromEntries(VIEWS8.map(v => [v[0], v]));
@@ -7611,15 +7782,15 @@ const OV = (() => {
 
   // ---------- the collection, as one sentence + Three Lenses overview ----------
   const L = (v, txt) => `<button type="button" data-go="${v}">${txt}</button>`;
-  $("#chcoll").innerHTML = `The whole collection is here: ${L("papers", `${OV.fmt(OV.N.papers)} papers in ${OV.N.lineages} lineages`)} on a timeline you can zoom 24×, ${L("map", `${OV.N.topics} topics on the map`)} with their ${L("graph", "prerequisite graph")}, ${L("pioneers", `${OV.N.pioneers} pioneers`)}, ${L("books", `${OV.N.books} books and tutorials`)}, ${L("courses", `${OV.N.courses} courses from ${OV.N.unis} universities`)} and ${L("guides", `${OV.N.guides} guides and feeds`)}, every one checked against every topic in the ${L("matrix", "coverage matrix")}.`;
+  $("#chcoll").innerHTML = `The whole 12-tab Atlas is here: ${L("papers", `${OV.fmt(OV.N.papers)} papers in ${OV.N.lineages} lineages`)} on a zoomable timeline, ${L("map", `${OV.N.topics} topics + Founding Workbench`)} with their ${L("graph", "prerequisite graph")}, ${L("pioneers", `${OV.N.pioneers} pioneers`)}, ${L("courses", `${OV.N.courses} dual-part courses`)} (${nonUniCourses.length} non-uni + ${uniCourses.length} across ${OV.N.unis} schools), ${L("books", `${OV.N.books} books and tutorials`)}, ${L("opmodels", `${(OM.models || []).length} AI architectures & ${(OM.blueprints || []).length} blueprints`)}, ${L("cases", `${(CS_DATA.studies || []).length} case studies & postmortems`)}, ${L("playbooks", `${(PB_DATA.tracks || []).length} role tracks & ${(PB_DATA.decisions || []).length} decision playbooks`)}, and ${L("guides", `${OV.N.guides} guides & feeds`)}, cross-checked in the ${L("matrix", "coverage matrix")}.`;
   $$("#chcoll [data-go]").forEach(b => b.onclick = () => OV.go(b.dataset.go));
 
   const chTriad = $("#chtriad");
   if (chTriad) {
     const descs = {
-      intuition: "Mental models, visual explainers, conceptual breakthroughs, and the big-picture questions before heavy formalism.",
-      rigor: "Mathematical derivations, probability, scaling laws, causal proofs, formal evaluation, and graduate theory.",
-      applications: "Runnable builds, GPU kernels, serving engines, RAG pipelines, agent harnesses, and production systems.",
+      foundations: "Linear algebra, probability, statistical learning, causality, interpretability, alignment science, and durable mental models.",
+      systems: "Transformers, MoE, hybrid SSMs, scaling laws, RLHF/GRPO/RLVR, GPU kernels, distributed training, quantization & vLLM/SGLang serving.",
+      production: "Context & harness engineering, agent loops, MCP tool contracts, golden evals, prompt-injection security, unit economics & solo-founder AI shipping.",
     };
     const jumps = [
       ["map", "Map Triad", () => { showView("map"); if (window._openMapTriad) window._openMapTriad(); }],
@@ -7627,18 +7798,21 @@ const OV = (() => {
       ["pioneers", "Pioneers Triad", () => { showView("pioneers"); if (window._openPioneersTriad) window._openPioneersTriad(); }],
       ["courses", "Courses Triad", () => { showView("courses"); if (window._openCoursesTriad) window._openCoursesTriad(); }],
       ["books", "Books Triad", () => { showView("books"); if (window._openBooksTriad) window._openBooksTriad(); }],
+      ["opmodels", "AI Architectures", () => showView("opmodels")],
+      ["cases", "Case Studies", () => showView("cases")],
+      ["playbooks", "Playbooks & Tracks", () => showView("playbooks")],
       ["guides", "Guides Triad", () => { showView("guides"); if (window._openGuidesTriad) window._openGuidesTriad(); }],
     ];
     chTriad.innerHTML = `<div class="ch-triad-head">
-        <h3>Read the entire Atlas through Three Lenses</h3>
-        <p>Every section — Map, Graph, Papers, Pioneers, Courses, Books, Guides &amp; Coverage — is organized into the same Triad.</p>
+        <h3>Read the entire 12-Tab Atlas through Three Lenses</h3>
+        <p>Every section — Map, Graph, Papers, Pioneers, Courses, Books, Architectures, Cases, Playbooks, Guides &amp; Coverage — is organized into the same Triad.</p>
       </div>
       <div class="ch-triad-grid">${TRIAD_PILLARS.map(p => `<div class="ch-triad-card" style="--tc:${p.color}">
         <b><i></i>${esc(p.name)}</b>
         <small>${esc(p.short)}</small>
-        <p>${esc(descs[p.id])}</p>
+        <p>${esc(p.desc || descs[p.id] || "")}</p>
       </div>`).join("")}</div>
-      <div class="ch-triad-links"><span>Open Philosophy &amp; Lenses in:</span>${jumps.map(([k, lab]) => `<button type="button" data-tjump="${k}">${esc(lab)} →</button>`).join("")}</div>`;
+      <div class="ch-triad-links"><span>Jump straight into:</span>${jumps.map(([k, lab]) => `<button type="button" data-tjump="${k}">${esc(lab)} →</button>`).join("")}</div>`;
     chTriad.querySelectorAll("[data-tjump]").forEach(b => {
       const hit = jumps.find(x => x[0] === b.dataset.tjump);
       if (hit) b.onclick = () => hit[2]();
@@ -7648,14 +7822,24 @@ const OV = (() => {
   render();
 })();
 
-// start + hashchange: honour #view, #view/kind/id
+// start + hashchange: honour #view, #view/kind/id across all 13 drawer kinds
 function applyHash() {
   const [v, kind, ...rest] = decodeURIComponent(location.hash.slice(1)).split("/"), id = rest.join("/");
   showView(v || "home", true);
+  if (!kind && $("#drawer").classList.contains("on")) closeDrawer();  // a plain #view link closes an open drawer
   if (kind === "topic" && T[id]) nav("topic", id);
-  if (kind === "paper" && D.papers[id]) nav("paper", id);
-  if (kind === "source" && S[id]) nav("source", id);
-  if (kind === "pioneer" && PIO_BY_ID[id]) nav("pioneer", id);
+  else if (kind === "paper" && D.papers[id]) nav("paper", id);
+  else if (kind === "source" && S[id]) nav("source", id);
+  else if (kind === "pioneer" && PIO_BY_ID[id]) nav("pioneer", id);
+  else if (kind === "opmodel" && OM_BY_ID[id]) nav("opmodel", id);
+  else if (kind === "company" && COMP_BY_ID[id]) nav("company", id);
+  else if (kind === "blueprint" && BP_BY_ID[id]) nav("blueprint", id);
+  else if (kind === "casestudy" && CS_BY_ID[id]) nav("casestudy", id);
+  else if (kind === "productline" && PL_BY_ID[id]) nav("productline", id);
+  else if (kind === "technique" && TC_BY_ID[id]) nav("technique", id);
+  else if (kind === "decision" && DEC_BY_ID[id]) nav("decision", id);
+  else if (kind === "track" && TRK_BY_ID[id]) nav("track", id);
+  else if (kind === "benchmark" && BM_BY_ID[id]) nav("benchmark", id);
 }
 applyHash();
 window.addEventListener("hashchange", applyHash);
