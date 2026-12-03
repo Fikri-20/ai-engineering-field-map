@@ -4416,14 +4416,55 @@ function renderTriadPhilosophy(container, phil, opts = {}) {
     let cur = 0;
     els.forEach((el, i) => { if (el.getBoundingClientRect().top <= line) cur = i; });
     const steps = wrap.querySelectorAll(".ph-step");
+    steps.forEach((b, i) => { const on = i === cur; b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    const st = steps[cur], bar = wrap.querySelector(".ph-steps");
+    if (st && bar && bar.scrollWidth > bar.clientWidth) {
+      const l = st.offsetLeft - bar.offsetLeft, r = l + st.offsetWidth;
+      if (l < bar.scrollLeft || r > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = l - 12;
+    }
+  };
+  if (container._phScroll) window.removeEventListener("scroll", container._phScroll);
+  let spyQueued = false;
+  container._phScroll = () => { if (spyQueued) return; spyQueued = true; requestAnimationFrame(() => { spyQueued = false; spy(); }); };
+  window.addEventListener("scroll", container._phScroll, {passive: true});
+
+  const jumpTo = idx => {
+    syncTop();
+    const el = container.querySelector(`[data-ph-stage="${idx}"]`);
+    if (el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+  };
+
+  // Which stage is in view, so a lens switch from the sticky bar keeps the reader in place
+  const currentStage = () => {
+    const on = container.querySelector(".ph-step.on");
+    return on ? +on.dataset.phJump : 0;
+  };
+
+  function setLens(l, keepStage) {
+    const navEl = container.querySelector(".ph-nav");
+    const stuck = keepStage && navEl && navEl.getBoundingClientRect().top <= parseFloat(getComputedStyle(container).getPropertyValue("--ph-top")) + 1;
+    const stage = stuck ? currentStage() : null;
+    activeLens = l;
+    draw();
+    if (stage != null) { const el = container.querySelector(`[data-ph-stage="${stage}"]`); if (el) el.scrollIntoView({block: "start"}); }
+  }
+
+  function draw() {
+    syncTop();
+    container.innerHTML = `<div class="ph">
+      ${heroHTML()}
+      ${lensesHTML()}
+      ${navHTML()}
+      <div class="ph-stages">${stages.map((sg, idx) => stageHTML(sg, idx) + bridgeHTML(sg, idx)).join("")}</div>
     </div>`;
 
-    container.querySelectorAll("[data-bplens]").forEach(b => b.onclick = () => { activeLens = b.dataset.bplens; draw(); });
-    container.querySelectorAll("[data-bplens-tog]").forEach(b => b.onclick = () => {
-      const pid = b.dataset.bplensTog;
-      activeLens = activeLens === pid ? "all" : pid;
-      draw();
-    });
+    const activate = (el, fn) => {
+      el.onclick = e => { if (e.target.closest(".ph-act")) return; fn(); };
+      if (el.getAttribute("role") === "button") el.onkeydown = e => { if ((e.key === "Enter" || e.key === " ") && e.target === el) { e.preventDefault(); fn(); } };
+    };
+    container.querySelectorAll("[data-bplens]").forEach(b => activate(b, () => setLens(b.dataset.bplens, !!b.closest(".ph-nav"))));
+    container.querySelectorAll("[data-bplens-tog]").forEach(b => activate(b, () => setLens(activeLens === b.dataset.bplensTog ? "all" : b.dataset.bplensTog)));
+    container.querySelectorAll("[data-ph-jump]").forEach(b => b.onclick = () => jumpTo(+b.dataset.phJump));
     if (opts.onTracePillar) {
       container.querySelectorAll("[data-bptrace-pillar]").forEach(b => b.onclick = () => {
         const p = pillars.find(x => x.id === b.dataset.bptracePillar);
@@ -4439,20 +4480,17 @@ function renderTriadPhilosophy(container, phil, opts = {}) {
     if (opts.onTraceStage) {
       container.querySelectorAll("[data-bptrace-stage]").forEach(b => b.onclick = () => {
         const idx = +b.dataset.bptraceStage, sg = stages[idx];
-        if (!sg) return;
-        const domKey = DOM[sg.dom] ? sg.dom : "x";
-        opts.onTraceStage(sg, stageIdsOf(sg), idx, color(domKey) || "#2a78d6");
+        if (sg) opts.onTraceStage(sg, stageIdsOf(sg), idx, color(stageDom(sg)) || "#2a78d6");
       });
     }
     if (opts.onSecondaryTraceStage) {
       container.querySelectorAll("[data-bptrace2-stage]").forEach(b => b.onclick = () => {
         const idx = +b.dataset.bptrace2Stage, sg = stages[idx];
-        if (!sg) return;
-        const domKey = DOM[sg.dom] ? sg.dom : "x";
-        opts.onSecondaryTraceStage(sg, stageIdsOf(sg), idx, color(domKey) || "#2a78d6");
+        if (sg) opts.onSecondaryTraceStage(sg, stageIdsOf(sg), idx, color(stageDom(sg)) || "#2a78d6");
       });
     }
     container.querySelectorAll("[data-triad-nav]").forEach(b => b.onclick = () => nav(b.dataset.triadNav, b.dataset.triadId));
+    spy();
   }
 
   container._setLens = l => {
@@ -4465,7 +4503,7 @@ function renderBookPhilosophy(container) {
   renderTriadPhilosophy(container, D.book_philosophy, {
     kind: "book",
     unit: ["book", "books"],
-    kicker: "Philosophy & Three-Lens Curriculum",
+    kicker: "Philosophy & Four-Lens Curriculum",
     traceLabel: "Trace on Canvas →",
     stageTraceLabel: "Trace stage on Canvas →",
     onTracePillar: (p, ids) => {
@@ -5722,7 +5760,7 @@ function drawPaperTriad() {
   renderTriadPhilosophy($("#pv-triad"), D.triad?.papers, {
     kind: "paper",
     unit: ["paper", "papers"],
-    kicker: "Philosophy & Three-Lens Paper Canon",
+    kicker: "Philosophy & Four-Lens Paper Canon",
     traceLabel: "Trace on Timeline →",
     stageTraceLabel: "Trace stage on Timeline →",
     onTracePillar: p => {
@@ -5968,11 +6006,12 @@ const tlZ = () => 1 / Math.max(TL_MIN_SPAN, tlV1 - tlV0);
 const zToSlider = z => Math.round(100 * Math.log(Math.max(1, Math.min(24, z))) / Math.log(24));
 const sliderToZ = v => Math.pow(24, Math.max(0, Math.min(100, +v)) / 100);
 
+const TRIAD_SHAPE = {foundations: "circle", systems: "square", build: "triangle", production: "diamond"};
 function paperVisual(it, ink3) {
   if (tlColor === "domain") return {fill: color(it.c), shape: "circle", bucket: it.c, label: DOM[it.c].short};
   if (tlColor === "triad") {
-    const tp = TRIAD_BY_ID[it.p.triad] || TRIAD_BY_ID.production || TRIAD_PILLARS[2];
-    const sh = tp.id === "systems" ? "square" : tp.id === "production" ? "diamond" : "circle";
+    const tp = TRIAD_BY_ID[it.p.triad] || TRIAD_BY_ID.production;
+    const sh = TRIAD_SHAPE[tp.id] || "circle";
     return {fill: tp.color, shape: sh, bucket: tp.id, label: tp.name};
   }
   const os = it.p.o || [];
@@ -6005,6 +6044,10 @@ function dotShapeSVG(vis, cx, cy, r, cls, op, panel, sw, k) {
     const s = r * 1.85, rx = Math.max(1.2, r * 0.35);
     return `<rect x="${(cx - s / 2).toFixed(2)}" y="${(cy - s / 2).toFixed(2)}" width="${s.toFixed(2)}" height="${s.toFixed(2)}" rx="${rx.toFixed(2)}" ${attrs}/>`;
   }
+  if (vis.shape === "triangle") {
+    const d = r * 1.4;
+    return `<polygon points="${cx.toFixed(2)},${(cy - d).toFixed(2)} ${(cx + d * 0.9).toFixed(2)},${(cy + d * 0.62).toFixed(2)} ${(cx - d * 0.9).toFixed(2)},${(cy + d * 0.62).toFixed(2)}" ${attrs}/>`;
+  }
   if (vis.shape === "diamond") {
     const d = r * 1.25;
     return `<polygon points="${cx.toFixed(2)},${(cy - d).toFixed(2)} ${(cx + d).toFixed(2)},${cy.toFixed(2)} ${cx.toFixed(2)},${(cy + d).toFixed(2)} ${(cx - d).toFixed(2)},${cy.toFixed(2)}" ${attrs}/>`;
@@ -6016,7 +6059,7 @@ function tlBucketOrder(ink3) {
   if (tlColor === "domain") return DOMS.map(d => ({id: d, label: DOM[d].name, fill: color(d), shape: "circle"}));
   if (tlColor === "triad") return TRIAD_PILLARS.map(p => ({
     id: p.id, label: p.name + " · " + p.short, fill: p.color,
-    shape: p.id === "systems" ? "square" : p.id === "production" ? "diamond" : "circle",
+    shape: TRIAD_SHAPE[p.id] || "circle",
     act: () => { pstageIds = null; plens = plens === p.id ? "all" : p.id; drawPapers(); },
     on: () => plens === p.id,
   }));
@@ -6054,7 +6097,7 @@ function renderTimelineVisLegend(activeList, ink3) {
   const counts = {};
   activeList.forEach(it => { const v = paperVisual(it, ink3); counts[v.bucket] = (counts[v.bucket] || 0) + 1; });
   const order = tlBucketOrder(ink3);
-  const title = tlColor === "triad" ? `Triad Lens (● ${TRIAD_PILLARS[0].name} · ■ ${TRIAD_PILLARS[1].name} · ◆ ${TRIAD_PILLARS[2].name})` : tlColor === "kind" ? "Labs vs. Universities" : tlColor === "company" ? "By Company / Lab" : "By Region (■ Lab · ● Uni · ◆ Joint)";
+  const title = tlColor === "triad" ? `Lens (${TRIAD_PILLARS.map(p => ({circle: "●", square: "■", triangle: "▲", diamond: "◆"}[TRIAD_SHAPE[p.id]] || "●") + " " + p.name).join(" · ")})` : tlColor === "kind" ? "Labs vs. Universities" : tlColor === "company" ? "By Company / Lab" : "By Region (■ Lab · ● Uni · ◆ Joint)";
   elLeg.classList.add("on");
   elLeg.innerHTML = `<span class="lab">${esc(title)}</span>` + order.map((b, i) => {
     const n = counts[b.id] || 0;
@@ -6092,7 +6135,7 @@ function renderTimelineControls() {
     const [e0, e1] = clampTL(sc.u(a), sc.u(b));
     return Math.abs(tlV0 - e0) < 0.015 && Math.abs(tlV1 - e1) < 0.015;
   };
-  const colorModes = [["domain", "Domain"], ["triad", "Triad"], ["kind", "Labs vs. Uni"], ["company", "Company"], ["region", "US vs. China"]];
+  const colorModes = [["domain", "Domain"], ["triad", "Lens"], ["kind", "Labs vs. Uni"], ["company", "Company"], ["region", "US vs. China"]];
   ctl.innerHTML = `<div class="grp"><span class="lab">Zoom</span>
       <button class="zbtn" data-tlz="down" title="Zoom out (−)">−</button>
       ${tlYear === null ? `<input type="range" class="tl-zslider" id="tlzrange" min="0" max="100" value="${zToSlider(z)}" title="Zoom level (1× to 24×)">` : ""}
@@ -6725,7 +6768,7 @@ function buildMatrix() {
     ss.forEach(s => {
       let n = 0;
       const tp = TRIAD_BY_ID[s.triad];
-      const dot = tp ? `<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${tp.color};margin-right:5px;vertical-align:middle" title="Triad lens: ${esc(tp.name)}"></span>` : "";
+      const dot = tp ? `<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${tp.color};margin-right:5px;vertical-align:middle" title="Lens: ${esc(tp.name)}"></span>` : "";
       h += `<tr><th class="sn" data-src="${s.id}" title="${esc(s.full)}">${dot}${esc(s.name)}</th>`;
       cols.forEach(({t, first}, i) => {
         const r = t.res.find(r => r[0] === s.id), fc = first && i ? " first" : "";
@@ -7483,6 +7526,7 @@ const OV = (() => {
     ["playbooks", "AI Playbooks, Decisions & Role Tracks", (PB_DATA.techniques || []).length, "techniques", `${(PB_DATA.tracks || []).length} role mastery tracks (incl. One-Man AI Company), ${(PB_DATA.techniques || []).length} practical techniques, ${(PB_DATA.decisions || []).length} decision playbooks, and ${(PB_DATA.benchmarks || []).length} external roadmap benchmarks.`],
     ["guides", "Guides & feeds", N.guides, "sources", `${N.guides} videos, open courses, essays, repos and trackers with collapsible/searchable coverage drawers.`],
     ["matrix", "Coverage matrix", null, "", "Every course, book and guide checked against every topic on the map."],
+    ["build", "Build it yourself", null, "", "Exercises, projects and routes for learning each mechanism by implementing it, from backprop to a coding agent."],
   ];
   const VIEW_BY = Object.fromEntries(VIEWS8.map(v => [v[0], v]));
 
@@ -7938,9 +7982,9 @@ const OV = (() => {
   });
   OV.onView(v => { if (v !== "home" && playing) stop(); });
 
-  // ---------- the collection, as one sentence + Three Lenses overview ----------
+  // ---------- the collection, as one sentence + Four Lenses overview ----------
   const L = (v, txt) => `<button type="button" data-go="${v}">${txt}</button>`;
-  $("#chcoll").innerHTML = `The whole 12-tab Atlas is here: ${L("papers", `${OV.fmt(OV.N.papers)} papers in ${OV.N.lineages} lineages`)} on a zoomable timeline, ${L("map", `${OV.N.topics} topics + Founding Workbench`)} with their ${L("graph", "prerequisite graph")}, ${L("pioneers", `${OV.N.pioneers} pioneers`)}, ${L("courses", `${OV.N.courses} dual-part courses`)} (${nonUniCourses.length} non-uni + ${uniCourses.length} across ${OV.N.unis} schools), ${L("books", `${OV.N.books} books and tutorials`)}, ${L("opmodels", `${(OM.models || []).length} AI architectures & ${(OM.blueprints || []).length} blueprints`)}, ${L("cases", `${(CS_DATA.studies || []).length} case studies & postmortems`)}, ${L("playbooks", `${(PB_DATA.tracks || []).length} role tracks & ${(PB_DATA.decisions || []).length} decision playbooks`)}, and ${L("guides", `${OV.N.guides} guides & feeds`)}, cross-checked in the ${L("matrix", "coverage matrix")}.`;
+  $("#chcoll").innerHTML = `The whole 13-view Atlas is here: ${L("papers", `${OV.fmt(OV.N.papers)} papers in ${OV.N.lineages} lineages`)} on a zoomable timeline, ${L("map", `${OV.N.topics} topics + Founding Workbench`)} with their ${L("graph", "prerequisite graph")}, ${L("pioneers", `${OV.N.pioneers} pioneers`)}, ${L("courses", `${OV.N.courses} dual-part courses`)} (${nonUniCourses.length} non-uni + ${uniCourses.length} across ${OV.N.unis} schools), ${L("books", `${OV.N.books} books and tutorials`)}, ${L("opmodels", `${(OM.models || []).length} AI architectures & ${(OM.blueprints || []).length} blueprints`)}, ${L("cases", `${(CS_DATA.studies || []).length} case studies & postmortems`)}, ${L("playbooks", `${(PB_DATA.tracks || []).length} role tracks & ${(PB_DATA.decisions || []).length} decision playbooks`)}, and ${L("guides", `${OV.N.guides} guides & feeds`)}, cross-checked in the ${L("matrix", "coverage matrix")}. And when reading is not enough, ${L("build", `${(D.build?.exercises || []).length} exercises, ${(D.build?.projects || []).length} projects and ${(D.build?.routes || []).length} routes`)} let you build each mechanism yourself.`;
   $$("#chcoll [data-go]").forEach(b => b.onclick = () => OV.go(b.dataset.go));
 
   const chTriad = $("#chtriad");
@@ -7948,22 +7992,24 @@ const OV = (() => {
     const descs = {
       foundations: "Linear algebra, probability, statistical learning, causality, interpretability, alignment science, and durable mental models.",
       systems: "Transformers, MoE, hybrid SSMs, scaling laws, RLHF/GRPO/RLVR, GPU kernels, distributed training, quantization & vLLM/SGLang serving.",
+      build: "Rebuild it to understand it: from-scratch repos, puzzles, graded assignments, and single-mechanism exercises like writing backprop or attention by hand.",
       production: "Context & harness engineering, agent loops, MCP tool contracts, golden evals, prompt-injection security, unit economics & solo-founder AI shipping.",
     };
     const jumps = [
-      ["map", "Map Triad", () => { showView("map"); if (window._openMapTriad) window._openMapTriad(); }],
-      ["papers", "Papers Triad", () => { showView("papers"); if (window._openPapersTriad) window._openPapersTriad(); }],
-      ["pioneers", "Pioneers Triad", () => { showView("pioneers"); if (window._openPioneersTriad) window._openPioneersTriad(); }],
-      ["courses", "Courses Triad", () => { showView("courses"); if (window._openCoursesTriad) window._openCoursesTriad(); }],
-      ["books", "Books Triad", () => { showView("books"); if (window._openBooksTriad) window._openBooksTriad(); }],
+      ["map", "Map lenses", () => { showView("map"); if (window._openMapTriad) window._openMapTriad(); }],
+      ["papers", "Papers lenses", () => { showView("papers"); if (window._openPapersTriad) window._openPapersTriad(); }],
+      ["pioneers", "Pioneers lenses", () => { showView("pioneers"); if (window._openPioneersTriad) window._openPioneersTriad(); }],
+      ["courses", "Courses lenses", () => { showView("courses"); if (window._openCoursesTriad) window._openCoursesTriad(); }],
+      ["books", "Books lenses", () => { showView("books"); if (window._openBooksTriad) window._openBooksTriad(); }],
       ["opmodels", "AI Architectures", () => showView("opmodels")],
       ["cases", "Case Studies", () => showView("cases")],
       ["playbooks", "Playbooks & Tracks", () => showView("playbooks")],
-      ["guides", "Guides Triad", () => { showView("guides"); if (window._openGuidesTriad) window._openGuidesTriad(); }],
+      ["guides", "Guides lenses", () => { showView("guides"); if (window._openGuidesTriad) window._openGuidesTriad(); }],
+      ["build", "Build: exercises, projects & routes", () => { showView("build"); window.scrollTo({top: 0}); }],
     ];
     chTriad.innerHTML = `<div class="ch-triad-head">
-        <h3>Read the entire 12-Tab Atlas through Three Lenses</h3>
-        <p>Every section — Map, Graph, Papers, Pioneers, Courses, Books, Architectures, Cases, Playbooks, Guides &amp; Coverage — is organized into the same Triad.</p>
+        <h3>Read the entire Atlas through Four Lenses</h3>
+        <p>Every section — Map, Graph, Papers, Pioneers, Courses, Books, Architectures, Cases, Playbooks, Guides, Build &amp; Coverage — is organized into the same four lenses.</p>
       </div>
       <div class="ch-triad-grid">${TRIAD_PILLARS.map(p => `<div class="ch-triad-card" style="--tc:${p.color}">
         <b><i></i>${esc(p.name)}</b>
@@ -7979,6 +8025,151 @@ const OV = (() => {
 
   render();
 })();
+
+
+// ---------- BUILD VIEW: exercises · projects · routes (the Build lens, made actionable) ----------
+// Exercises are one mechanism (minutes); projects are a working system with milestones (hours); routes are
+// ordered paths through resources and projects (weeks). All three share the 7-stage spine of the lenses.
+function buildBuildView() {
+  const root = $("#v-build");
+  const B = D.build || {exercises: [], projects: [], routes: [], stages: [], quotes: []};
+  const STG = B.stages || [];
+  const STG_BY_ID = Object.fromEntries(STG.map(s => [s.id, s]));
+  const st = {mode: "exercises", stage: "all", level: 0, topic: null, q: "", flash: null};
+  const sizes = [
+    ["exercises", "Exercises", B.exercises.length, "30–120 min", "One mechanism, one sitting: write backprop, attention, BM25 or a KV cache, and check it against a reference."],
+    ["projects", "Projects", B.projects.length, "evenings → weekends", "A working system with milestones and a testable finish line: your own autograd, GPT, kernel, inference server or agent."],
+    ["routes", "Routes", B.routes.length, "weeks → months", "Ordered paths through the Atlas's from-scratch books, courses and repos, with a build at every step."],
+  ];
+  const refHTML = r => {
+    if (!r) return "";
+    if (S[r]) return `<button type="button" class="bv-ref" data-so="${esc(r)}" title="${esc(S[r].full || S[r].title || S[r].name)}">${ico(TYPE[S[r].type] ? TYPE[S[r].type].icon : "book")}${esc(S[r].name || S[r].title)}</button>`;
+    if (D.papers[r]) return `<button type="button" class="bv-ref" data-paper="${esc(r)}" title="${esc(D.papers[r].t)}">${ico("paper")}${esc(D.short[r] || D.papers[r].t)}</button>`;
+    if (T[r]) return `<button type="button" class="bv-ref tp" data-go="${esc(r)}" style="--c:var(--${T[r].dom})">${esc(T[r].name)}</button>`;
+    if (/^https?:\/\//.test(r)) { let h = r; try { const u = new URL(r); h = u.hostname.replace(/^www\./, "") + (u.pathname.length > 1 ? u.pathname.replace(/\/$/, "") : ""); } catch (e) {} return `<a class="bv-ref" href="${esc(r)}" target="_blank" rel="noopener" title="${esc(r)}">${esc(h.length > 46 ? h.slice(0, 45) + "…" : h)} ↗</a>`; }
+    return `<span class="bv-ref">${esc(r)}</span>`;
+  };
+  const topicsHTML = ids => (ids || []).filter(id => T[id]).map(id => `<button type="button" class="bv-ref tp" data-go="${esc(id)}" style="--c:var(--${T[id].dom})">${esc(T[id].name)}</button>`).join("");
+  const doneHTML = txt => txt ? `<div class="bv-done">${ico("check")}<span><b>Done when</b> ${esc(txt)}</span></div>` : "";
+  const stageCol = sid => STG_BY_ID[sid] ? `var(--${STG_BY_ID[sid].dom})` : "var(--bld)";
+  const hay = x => [x.title, x.build, x.done_when, x.stretch, (x.milestones || []).join(" "), (x.topics || []).map(t => T[t] ? T[t].name : t).join(" "), x.name, x.for, (x.steps || []).map(s => s.label + " " + s.do).join(" ")].filter(Boolean).join(" ").toLowerCase();
+  const pass = x => (st.stage === "all" || x.stage === st.stage || (x.stages || []).includes(st.stage))
+    && (!st.level || x.level === st.level)
+    && (!st.topic || (x.topics || []).includes(st.topic))
+    && (!st.q || hay(x).includes(st.q));
+
+  const exCard = x => `<article class="bv-card" id="bx-${esc(x.id)}" style="--c:${stageCol(x.stage)}">
+      <div class="bv-meta"><span class="t">⏱ ${esc(x.minutes || "")} min</span>${lv(x.level)}</div>
+      <h3>${esc(x.title)}</h3>
+      <p>${esc(x.build)}</p>
+      ${doneHTML(x.done_when)}
+      ${(x.topics || []).length ? `<div class="bv-refs">${topicsHTML(x.topics)}</div>` : ""}
+      ${(x.refs || []).length ? `<div class="bv-refs"><span class="lab">Reference</span>${x.refs.map(refHTML).join("")}</div>` : ""}
+    </article>`;
+  const prCard = x => `<article class="bv-card" id="bx-${esc(x.id)}" style="--c:${stageCol(x.stage)}">
+      <div class="bv-meta"><span class="t">⏱ ${esc(x.hours || "")} h</span>${lv(x.level)}</div>
+      <h3>${esc(x.title)}</h3>
+      <p>${esc(x.build)}</p>
+      ${(x.milestones || []).length ? `<ol class="bv-ms">${x.milestones.map(m => `<li>${esc(m)}</li>`).join("")}</ol>` : ""}
+      ${doneHTML(x.done_when)}
+      ${x.stretch ? `<div class="bv-st"><b>Stretch:</b> ${esc(x.stretch)}</div>` : ""}
+      ${(x.topics || []).length ? `<div class="bv-refs">${topicsHTML(x.topics)}</div>` : ""}
+      ${(x.refs || []).length ? `<div class="bv-refs"><span class="lab">Reference</span>${x.refs.map(refHTML).join("")}</div>` : ""}
+    </article>`;
+  const routeCard = r => `<article class="bv-route" id="bx-${esc(r.id)}">
+      <header><h3>${esc(r.name)}</h3><span class="bv-meta"><span class="t">⏱ ${esc(r.duration || "")}</span>${r.h ? `<span title="Weeks × hours a week">≈ ${r.h[0]}–${r.h[1]} h in all</span>` : ""}<span>${r.steps.length} steps</span></span></header>
+      ${r.for ? `<p class="for"><b>For:</b> ${esc(r.for)}</p>` : ""}
+      ${r.philosophy ? `<p class="phil">${esc(r.philosophy)}</p>` : ""}
+      <ol class="bv-steps">${r.steps.map(s => `<li><b>${esc(s.label)}</b>${s.ref ? `<div class="bv-refs">${refHTML(s.ref)}</div>` : ""}<span>${esc(s.do)}</span></li>`).join("")}</ol>
+    </article>`;
+
+  const byStage = (list, card, wide) => {
+    const groups = STG.map(sg => [sg, list.filter(x => x.stage === sg.id)]).filter(g => g[1].length);
+    return groups.map(([sg, xs]) => `<section class="bv-stage" style="--c:var(--${sg.dom})">
+        <h3 class="bv-sh"><b>${String(sg.num).padStart(2, "0")}</b><span>${esc(sg.title)}</span><em>${xs.length}</em></h3>
+        <div class="bv-grid${wide ? " wide" : ""}">${xs.map(card).join("")}</div>
+      </section>`).join("");
+  };
+
+  function body() {
+    if (st.mode === "routes") {
+      const rs = B.routes.filter(pass);
+      return rs.length ? rs.map(routeCard).join("") : `<div class="bv-empty">No routes match these filters.</div>`;
+    }
+    const list = (st.mode === "exercises" ? B.exercises : B.projects).filter(pass);
+    return list.length ? byStage(list, st.mode === "exercises" ? exCard : prCard, st.mode === "projects") : `<div class="bv-empty">No ${st.mode} match these filters.</div>`;
+  }
+
+  function draw() {
+    const q = B.quotes && B.quotes[0];
+    const stageCounts = Object.fromEntries(STG.map(sg => [sg.id, (st.mode === "exercises" ? B.exercises : st.mode === "projects" ? B.projects : B.routes).filter(x => x.stage === sg.id || (x.stages || []).includes(sg.id)).length]));
+    root.innerHTML = `<div class="bv">
+      <header class="bv-hero">
+        <div>
+          <span class="bv-kick">${ico("build")}The Build lens · learn it by building it</span>
+          <h2>Build it to understand it</h2>
+          <p>Foundations &amp; Theory tells you why it works, Systems &amp; Models shows how it computes, Agentic Production &amp; Craft ships it. Build is the fourth lens: you write the mechanism yourself, from one function to a whole system. Start small: implementing backprop or attention once teaches more than reading about it ten times.</p>
+          ${q ? `<blockquote class="bv-quote">“${esc(q.quote)}”<cite>${q.url ? `<a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.title)}</a>` : esc(q.title)}</cite></blockquote>` : ""}
+        </div>
+        <div class="bv-sizes" role="group" aria-label="Size of build">${sizes.map(([id, nm, n, t, d]) => `<button type="button" class="bv-size${st.mode === id ? " on" : ""}" data-bvmode="${id}" aria-pressed="${st.mode === id}"><b>${n}</b><strong>${esc(nm)}</strong><em>${esc(t)}</em><small>${esc(d)}</small></button>`).join("")}</div>
+      </header>
+      <div class="bar bv-bar">
+        <div class="grp"><span class="lab">Stage</span><button type="button" class="chip${st.stage === "all" ? " on" : ""}" data-bvstage="all">All</button>${STG.map(sg => `<button type="button" class="chip${st.stage === sg.id ? " on" : ""}" data-bvstage="${sg.id}" style="--c:var(--${sg.dom})" title="${esc(sg.title)}"><i class="sd"></i>${sg.num}. ${esc(sg.short || sg.title)} <span class="n">${stageCounts[sg.id]}</span></button>`).join("")}</div>
+        ${st.mode !== "routes" ? `<div class="grp"><span class="lab">Level</span>${[[0, "All"], [1, "Intro"], [2, "Intermediate"], [3, "Advanced"]].map(([v, l]) => `<button type="button" class="chip${st.level === v ? " on" : ""}" data-bvlevel="${v}">${l}</button>`).join("")}</div>` : ""}
+        <div class="grp"><span class="lab">Find</span><input class="search" id="bvq" placeholder="backprop, attention, BM25, kernel…" value="${esc(st.q)}" aria-label="Search builds"></div>
+      </div>
+      ${st.topic && T[st.topic] ? `<div class="bv-active">Showing builds for <button type="button" data-bvtopic-clear>${esc(T[st.topic].name)} ✕</button></div>` : ""}
+      <div id="bvbody">${body()}</div>
+      <div class="bv-lensrow"><b>Build-lens resources by stage:</b>${[["books", "Books"], ["courses", "Courses"], ["guides", "Guides"], ["papers", "Papers to reimplement"], ["map", "Topics"], ["pioneers", "Builders"]].map(([k, l]) => `<button type="button" data-bvlens="${k}">${esc(l)} →</button>`).join("")}</div>
+    </div>`;
+    wire();
+  }
+  function redrawBody() { const b = $("#bvbody"); if (b) { b.innerHTML = body(); wireBody(); } }
+  function wireBody() {
+    root.querySelectorAll("#bvbody [data-go]").forEach(b => b.onclick = () => nav("topic", b.dataset.go));
+    root.querySelectorAll("#bvbody [data-so]").forEach(b => b.onclick = () => nav("source", b.dataset.so));
+    root.querySelectorAll("#bvbody [data-paper]").forEach(b => b.onclick = () => nav("paper", b.dataset.paper));
+    if (st.flash) {
+      const el = document.getElementById("bx-" + st.flash);
+      st.flash = null;
+      if (el) { el.scrollIntoView({block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); el.classList.add("flash"); }
+    }
+  }
+  function wire() {
+    root.querySelectorAll("[data-bvmode]").forEach(b => b.onclick = () => { st.mode = b.dataset.bvmode; if (st.mode === "routes") st.level = 0; draw(); });
+    root.querySelectorAll("[data-bvstage]").forEach(b => b.onclick = () => { st.stage = st.stage === b.dataset.bvstage ? "all" : b.dataset.bvstage; draw(); });
+    root.querySelectorAll("[data-bvlevel]").forEach(b => b.onclick = () => { const v = +b.dataset.bvlevel; st.level = st.level === v ? 0 : v; draw(); });
+    const tc = root.querySelector("[data-bvtopic-clear]"); if (tc) tc.onclick = () => { st.topic = null; draw(); };
+    const qi = $("#bvq"); if (qi) qi.oninput = () => { st.q = qi.value.trim().toLowerCase(); redrawBody(); };
+    const openers = {books: "_openBooksTriad", courses: "_openCoursesTriad", guides: "_openGuidesTriad", papers: "_openPapersTriad", map: "_openMapTriad", pioneers: "_openPioneersTriad"};
+    root.querySelectorAll("[data-bvlens]").forEach(b => b.onclick = () => {
+      const k = b.dataset.bvlens, fn = openers[k];
+      if (!window[fn]) showView(k);  // catalogue views register their opener when first built
+      if (window[fn]) { window[fn]("build"); window.scrollTo({top: 0}); }
+    });
+    wireBody();
+  }
+  // Open from elsewhere (topic drawer, history strip): optional topic filter, mode and an item to flash
+  window._openBuild = (o = {}) => {
+    if (o.mode) st.mode = o.mode;
+    st.topic = o.topic || null; st.stage = "all"; st.level = 0; st.q = ""; st.flash = o.focus || null;
+    draw();
+  };
+  draw();
+}
+// Builds that practise a topic, for its drawer
+const BUILD_BY_TOPIC = {};
+if (D.build) [["exercises", "Exercise"], ["projects", "Project"]].forEach(([k, lab]) => (D.build[k] || []).forEach(x => (x.topics || []).forEach(t => (BUILD_BY_TOPIC[t] = BUILD_BY_TOPIC[t] || []).push({x, k, lab}))));
+const topicBuildHTML = id => {
+  const xs = BUILD_BY_TOPIC[id] || [];
+  if (!xs.length) return "";
+  return `<h4>${ico("build")}Build it yourself · ${xs.length}</h4><div class="tbuild">${xs.map(({x, k, lab}) => `<button type="button" data-bopen="${esc(x.id)}" data-bmode="${k}" data-btopic="${esc(id)}"><i>${lab}</i><span>${esc(x.title)}</span><small>${esc(k === "exercises" ? (x.minutes || "") + " min" : (x.hours || "") + " h")}</small></button>`).join("")}</div>`;
+};
+const openBuildFrom = (mode, topic, focus) => {
+  closeDrawer();
+  showView("build");
+  if (window._openBuild) window._openBuild({mode, topic, focus});
+};
 
 // start + hashchange: honour #view, #view/kind/id across all 13 drawer kinds
 function applyHash() {
