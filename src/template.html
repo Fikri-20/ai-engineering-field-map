@@ -1689,6 +1689,8 @@ img.pio-av{border-radius:inherit}
 .gs-m-foot{display:flex;flex-wrap:wrap;gap:12px;padding:8px 14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink3);background:var(--wall)}
 @media (max-width:960px){.om-grid,.om-bp-grid,.cs-grid,.pl-grid,.pb-tracks,.pb-dec-grid{grid-template-columns:1fr}}
 
+/* v5: inline `code` and **bold** written in vault data (rendered by inlineMd) */
+.imd-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; padding: .05em .35em; border-radius: 6px; background: color-mix(in srgb, currentColor 9%, transparent); white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -1995,6 +1997,37 @@ const el = (t, a = {}, h = "") => { const e = document.createElement(t); for (co
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const CF = (getComputedStyle(document.documentElement).getPropertyValue("--canvas-font") || "").trim() || "ui-sans-serif,system-ui,sans-serif";
 const ico = n => `<svg class="ic"><use href="#i-${n}"/></svg>`;
+// v5: vault data uses Markdown-style `code` and **bold** in prose; show them as inline code / bold.
+// Text nodes only, so attributes and <pre> Markdown templates (copied verbatim) stay raw.
+const INLINE_MD = /`([^`\n]+)`|\*\*([^*\n]+)\*\*/;
+function inlineMd(root) {
+  if (!root || !root.ownerDocument) return;
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: n => INLINE_MD.test(n.nodeValue) && n.parentElement && !n.parentElement.closest("pre, code, textarea, script, style, .imd-code") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT});
+  const nodes = [];
+  while (tw.nextNode()) nodes.push(tw.currentNode);
+  for (const n of nodes) {
+    const frag = document.createDocumentFragment();
+    let rest = n.nodeValue, mm;
+    while ((mm = rest.match(INLINE_MD))) {
+      if (mm.index) frag.append(rest.slice(0, mm.index));
+      const e = document.createElement(mm[1] !== undefined ? "code" : "b");
+      if (mm[1] !== undefined) e.className = "imd-code";
+      e.textContent = mm[1] !== undefined ? mm[1] : mm[2];
+      frag.append(e);
+      rest = rest.slice(mm.index + mm[0].length);
+    }
+    if (rest) frag.append(rest);
+    n.replaceWith(frag);
+  }
+}
+const IMD_ROOTS = "#opmroot, #csroot, #pbroot, #din, #v-map";
+new MutationObserver(ms => {
+  const seen = new Set();
+  for (const m of ms) {
+    const t = m.target.nodeType === 1 ? m.target : m.target.parentElement;
+    if (t && !seen.has(t) && t.closest(IMD_ROOTS)) { seen.add(t); inlineMd(t); }
+  }
+}).observe(document.body, {childList: true, subtree: true});
 const DOM = Object.fromEntries(D.domains.map(d => [d.id, d]));
 const T = Object.fromEntries(D.topics.map(t => [t.id, t]));
 const S = Object.fromEntries(D.sources.map(s => [s.id, s]));
@@ -2139,10 +2172,13 @@ $("#theme").onclick = () => {
   const dark = getComputedStyle(document.documentElement).colorScheme.includes("dark") && !getComputedStyle(document.documentElement).colorScheme.includes("light");
   const next = dark ? "light" : "dark";
   document.documentElement.dataset.theme = next;
-  try { localStorage.setItem("fieldmap-theme", next); } catch (e) {}
+  lsSet("theme", next);
   if (curView() === "papers") drawPapers();
 };
-try { const th = localStorage.getItem("fieldmap-theme"); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
+// v5: own storage prefix (aifm-) so sibling atlases on the same origin do not share progress; read the old fieldmap- key once.
+const lsGet = (k) => { try { const v = localStorage.getItem("aifm-" + k); if (v !== null) return v; const old = localStorage.getItem("fieldmap-" + k); if (old !== null) localStorage.setItem("aifm-" + k, old); return old; } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem("aifm-" + k, v); } catch (e) {} };
+try { const th = lsGet("theme"); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
 $("#foot").innerHTML = `${D.version ? `<b>${esc(D.version)}</b> · ` : ""}Checked ${esc(D.updated)}. AI Atlas: ${D.topics.length} topics across 8 domains, ${Object.keys(D.papers).length} papers (${D.lineages.length} lineages), ${PIO.length} pioneers, ${ofType("course").length} courses (${nonUniCourses.length} non-uni + ${uniCourses.length} uni across ${unis.size} schools), ${ofType("book").length} books &amp; tutorials, ${(OM.models || []).length} AI architectures, ${(OM.companies || []).length} companies, ${(OM.blueprints || []).length} blueprints, ${(CS_DATA.studies || []).length} case studies, ${(PB_DATA.techniques || []).length} techniques, ${(PB_DATA.decisions || []).length} decisions, ${(PB_DATA.tracks || []).length} role tracks, and ${guideSources.length} guides &amp; feeds. Repo: <a href="https://github.com/Fikri-20/ai-engineering-field-map" target="_blank" rel="noopener">Fikri-20/ai-engineering-field-map</a> · <a href="https://github.com/Fikri-20/ai-engineering-field-map/releases" target="_blank" rel="noopener">Releases</a> · Text: <a href="https://github.com/Fikri-20/ai-engineering-field-map/blob/main/RESOURCE-MAP.md" target="_blank" rel="noopener">RESOURCE-MAP.md</a> · Manifest: <a href="atlas-manifest.json" target="_blank" rel="noopener">atlas-manifest.json</a>.`;
 $("#ribboncnt").textContent = `${D.ribbon.length} highlights`;
 $("#ribbonprev").textContent = D.ribbon.slice(0, 3).map(x => x[1]).join(" · ") + "…";
@@ -2154,11 +2190,11 @@ $$("#ribbon [data-go]").forEach(c => c.onclick = () => nav("topic", c.dataset.go
     rb.classList.toggle("is-open", open);
     rtog.setAttribute("aria-expanded", open ? "true" : "false");
     rbtn.textContent = open ? "Hide" : "Show";
-    try { localStorage.setItem("fieldmap-ribbon-open", open ? "1" : "0"); } catch (e) {}
+    lsSet("ribbon-open", open ? "1" : "0");
     if (curView() === "map") requestAnimationFrame(redrawEdges);
   };
   let initOpen = false;
-  try { initOpen = localStorage.getItem("fieldmap-ribbon-open") === "1"; } catch (e) {}
+  initOpen = lsGet("ribbon-open") === "1";
   setRibbon(initOpen);
   rtog.onclick = () => setRibbon(!rb.classList.contains("is-open"));
 }
@@ -2543,15 +2579,15 @@ function renderFlow(root, cfg) {
   const P = cfg.priority || FLOW_PRIORITY;
   const DP = cfg.depth || FLOW_DEPTH;
   const tracks = cfg.tracks || FLOW_TRACKS;
-  const storeTrack = "fieldmap-flow-" + cfg.id + "-track";
-  const storeDone = "fieldmap-flow-" + cfg.id + "-done";
+  const storeTrack = "flow-" + cfg.id + "-track";
+  const storeDone = "flow-" + cfg.id + "-done";
   let trk = "e", doneMap = {};
-  try { trk = localStorage.getItem(storeTrack) || "e"; doneMap = JSON.parse(localStorage.getItem(storeDone) || "{}") || {}; } catch (e) {}
+  try { trk = lsGet(storeTrack) || "e"; doneMap = JSON.parse(lsGet(storeDone) || "{}") || {}; } catch (e) {}
   if (!(trk in PR)) trk = "e";
   const isDone = k => cfg.getDone ? cfg.getDone(k) : !!doneMap[k];
   const setDone = (k, val) => {
     if (cfg.setDone) cfg.setDone(k, val);
-    else { if (val) doneMap[k] = 1; else delete doneMap[k]; try { localStorage.setItem(storeDone, JSON.stringify(doneMap)); } catch (e) {} }
+    else { if (val) doneMap[k] = 1; else delete doneMap[k]; lsSet(storeDone, JSON.stringify(doneMap)); }
   };
   const inTrk = p => PR[p] <= PR[trk];
   const capOfS = s => s.capstone && inTrk(s.capstone.pri) ? s.capstone : null;
@@ -2628,7 +2664,7 @@ function renderFlow(root, cfg) {
     });
     progUpdate();
   };
-  const setTrk = k => { trk = k; try { localStorage.setItem(storeTrack, trk); } catch (e) {} draw(); };
+  const setTrk = k => { trk = k; lsSet(storeTrack, trk); draw(); };
   root.innerHTML = `<div class="bar"><div class="grp"><span class="lab">Track</span>${tracks.map(([k, nm, sub]) => `<button class="chip" data-ftrk-btn="${k}" title="${esc(sub)}">${esc(nm)} <span class="n">${trkCount(k)} · ~${trkHours(k)} h</span></button>`).join("")}</div>
       <div class="rt-prog" data-fprog></div></div>
     <div class="hint">${cfg.hint}</div>
@@ -7790,6 +7826,7 @@ const OV = (() => {
 function applyHash() {
   const [v, kind, ...rest] = decodeURIComponent(location.hash.slice(1)).split("/"), id = rest.join("/");
   showView(v || "home", true);
+  if (!kind && $("#drawer").classList.contains("on")) closeDrawer();  // a plain #view link closes an open drawer
   if (kind === "topic" && T[id]) nav("topic", id);
   else if (kind === "paper" && D.papers[id]) nav("paper", id);
   else if (kind === "source" && S[id]) nav("source", id);

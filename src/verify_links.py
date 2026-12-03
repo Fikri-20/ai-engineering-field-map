@@ -536,6 +536,8 @@ def _check_one_url(url: str, timeout: int = 12) -> tuple[str, str, int | str]:
             except Exception:
                 pass
             hdrs = str(e.headers).lower()
+            if e.code == 999 and "linkedin.com" in host:
+                return url, "waf", e.code
             if e.code in (401, 403, 429, 503) and (
                 host in WAF_GATED_HOSTS
                 or any(h in host for h in (".edu", ".ac.uk", ".gov"))
@@ -552,8 +554,32 @@ def _check_one_url(url: str, timeout: int = 12) -> tuple[str, str, int | str]:
         except Exception as exc:
             if method == "HEAD":
                 continue
+            snap = _wayback_live(url, exc)
+            if snap:
+                return url, "route", f"unreachable from this machine ({str(exc)[:60]}); Wayback 200 snapshot {snap}"
             return url, "fail", str(exc)
     return url, "fail", "unknown"
+
+
+def _wayback_live(url: str, exc: Exception) -> str:
+    """Some hosts (Netlify/AWS Frankfurt, some stanford.edu servers) time out from this machine only.
+    For timeouts and dropped connections (not DNS failures), accept the URL if the Wayback Machine
+    holds a 200 snapshot from the last 400 days; return its timestamp, else ""."""
+    msg = str(exc).lower()
+    if "name or service not known" in msg or "nodename nor servname" in msg or "no address associated" in msg:
+        return ""
+    if not any(k in msg for k in ("timed out", "timeout", "closed connection", "empty response", "reset by peer", "handshake")):
+        return ""
+    try:
+        api = "https://archive.org/wayback/available?url=" + urllib.parse.quote(url, safe="")
+        with urllib.request.urlopen(urllib.request.Request(api, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r:
+            snap = json.loads(r.read().decode("utf-8")).get("archived_snapshots", {}).get("closest", {})
+        ts = snap.get("timestamp", "")
+        if snap.get("status") == "200" and ts and time.time() - time.mktime(time.strptime(ts[:8], "%Y%m%d")) < 400 * 86400:
+            return ts[:8]
+    except Exception:
+        return ""
+    return ""
 
 
 def run_urls(fresh: bool = False, strict_waf: bool = False, limit: int = 0) -> int:
@@ -573,6 +599,7 @@ def run_urls(fresh: bool = False, strict_waf: bool = False, limit: int = 0) -> i
     ok_urls: list[tuple[str, int | str]] = []
     waf_urls: list[tuple[str, int | str]] = []
     fail_urls: list[tuple[str, int | str]] = []
+    route_urls: list[tuple[str, int | str]] = []
 
     for u in urls:
         entry = cache.get(u)
@@ -590,6 +617,8 @@ def run_urls(fresh: bool = False, strict_waf: bool = False, limit: int = 0) -> i
                 cache[u] = {"kind": kind, "code": detail, "ts": now}
                 if kind == "ok":
                     ok_urls.append((u, detail))
+                elif kind == "route":
+                    route_urls.append((u, detail))
                 elif kind == "waf":
                     waf_urls.append((u, detail))
                 else:
@@ -599,7 +628,11 @@ def run_urls(fresh: bool = False, strict_waf: bool = False, limit: int = 0) -> i
         except Exception as exc:
             print(f"WARN: could not write cache {CACHE_FILE}: {exc}", file=sys.stderr)
 
-    print(f"URL results: ok={len(ok_urls)}, waf_gated={len(waf_urls)}, failed={len(fail_urls)}")
+    print(f"URL results: ok={len(ok_urls)}, waf_gated={len(waf_urls)}, route_blocked={len(route_urls)}, failed={len(fail_urls)}")
+    if route_urls:
+        print(f"Unreachable from this machine but live per the Wayback Machine ({len(route_urls)}):")
+        for u, why in sorted(route_urls):
+            print(f"  [ROUTE] {u}  -- {why}")
     if waf_urls:
         print(f"WAF/Cloudflare/bot-gated ({len(waf_urls)}) [transparently logged]:")
         for u, code in sorted(waf_urls):
