@@ -3,7 +3,7 @@
 Preserves all 5 existing v4.5 Engineering Ladder rung topic IDs
 (r-prompt -> r-context -> r-harness -> r-loop -> r-graph) and the 3 Build-with-AI
 workbench topics (l-sdd-skills, l-ai-stacks, l-ade-worktrees) verbatim, while adding
-8 verified 2026 AI stack recipes tailored for founding engineers and solo one-man AI
+8 AI stack recipes tailored for founding engineers and solo one-man AI
 company builders.
 """
 
@@ -19,7 +19,7 @@ WORKBENCH_META = dict(
     tag="FOUNDING ENGINEER AI WORKBENCH · 2026",
     title="Founding Engineer & Solo One-Man AI Company Workbench",
     subtitle=(
-        "8 verified 2026 production AI stack recipes spanning typed LLM gateways, hybrid pgvector+BM25 RAG, "
+        "8 production AI stack recipes spanning typed LLM gateways, hybrid pgvector+BM25 RAG, "
         "CI golden evals & OTel tracing, stateless MCP & microVM sandboxes, spec-driven coding agents, "
         "vLLM/SGLang & RLVR post-training, realtime WebRTC voice, and local MLX/llama.cpp edge inference."
     ),
@@ -60,8 +60,8 @@ WORKBENCH_TOOLS = [
         links=[
             ("pgvector (GitHub)", "https://github.com/pgvector/pgvector"),
             ("Anthropic: Contextual Retrieval", "https://www.anthropic.com/engineering/contextual-retrieval"),
-            ("ImprovingRAG Guide", "https://improvingrag.com/"),
-            ("Docling (IBM)", "https://github.com/docling-project/docling"),
+            ("PostgreSQL Full-Text Search", "https://www.postgresql.org/docs/current/textsearch.html"),
+            ("Docling (GitHub)", "https://github.com/docling-project/docling"),
             ("Qdrant Docs", "https://qdrant.tech/documentation/"),
         ],
         topics=["retrieval", "rag", "ingest", "docai", "rageval", "r-context"],
@@ -88,7 +88,7 @@ WORKBENCH_TOOLS = [
     dict(
         id="wb-agents-mcp",
         title="4. Agent Harness, Stateless MCP & Sandboxed Execution Stack",
-        stack="MCP (2026 Stateless Spec) · E2B / Modal MicroVMs · LangGraph · Temporal · HITL Gates",
+        stack="MCP (2026-07-28 spec, stateless Streamable HTTP) · E2B / Modal sandboxes · LangGraph · Temporal · HITL Gates",
         when_to_use="When your AI moves beyond Q&A to take actions: running code, editing files, querying APIs, or executing durable multi-hour background workflows.",
         workflow_steps=[
             "Keep the agent loop simple and inspectable first; enforce strict step, token, USD cost, and wall-clock ceilings so runaway loops are mathematically impossible.",
@@ -108,20 +108,20 @@ WORKBENCH_TOOLS = [
     dict(
         id="wb-coding-agents",
         title="5. Spec-Driven Coding Agents & Parallel Worktree Solo-Dev Stack",
-        stack="Claude Code · OpenAI Codex · CLAUDE.md / AGENTS.md · Skills · Superpowers · Orca ADE",
+        stack="Claude Code · OpenAI Codex · CLAUDE.md / AGENTS.md · Skills · Superpowers · Orca",
         when_to_use="Core multiplier for a 1-person AI company or founding engineer shipping full-stack features, migrations, and evals at 5-person velocity without sacrificing code quality.",
         workflow_steps=[
             "Maintain concise, high-signal repo instructions (`AGENTS.md` / `CLAUDE.md`) plus composable `SKILL.md` playbooks instead of stuffing sprawling prompts.",
             "Drive non-trivial work through a spec -> test -> small-diff -> verify loop: run typecheck, unit/integration tests, and linters automatically inside every agent iteration.",
-            "Isolate parallel agent branches in clean Git worktrees (Orca ADE / `git worktree`) with shared build caches so multiple tasks run concurrently without stepping on each other.",
+            "Isolate parallel agent branches in clean Git worktrees (Orca / `git worktree`) with shared build caches so multiple tasks run concurrently without stepping on each other.",
             "Keep human line-by-line review mandatory on auth, tenant isolation, billing/idempotency, schema migrations, and prompt-injection boundaries.",
         ],
         links=[
-            ("Claude Code Docs", "https://docs.anthropic.com/en/docs/claude-code/overview"),
+            ("Claude Code Docs", "https://code.claude.com/docs/en/overview"),
             ("Matt Pocock Agent Skills", "https://github.com/mattpocock/skills"),
             ("Superpowers (obra)", "https://github.com/obra/superpowers"),
             ("OpenAI Codex CLI", "https://github.com/openai/codex"),
-            ("Orca ADE", "https://www.orca-ade.com/"),
+            ("Orca (agent development environment)", "https://orca.dev/"),
         ],
         topics=["l-sdd-skills", "l-ade-worktrees", "coding", "codeeval", "devopsagents", "appbuilders"],
     ),
@@ -149,10 +149,10 @@ WORKBENCH_TOOLS = [
         id="wb-voice-multimodal",
         title="7. Realtime Voice, Audio & Multimodal Document AI Stack",
         stack="Pipecat · LiveKit Agents · Deepgram / Whisper · Cartesia / ElevenLabs · WebRTC · VLMs",
-        when_to_use="Building phone/browser voice agents, live multimodal copilots, or visual document/screen extractors where >800ms turn latency kills natural conversation.",
+        when_to_use="Building phone/browser voice agents, live multimodal copilots, or visual document/screen extractors where slow turn-taking kills natural conversation.",
         workflow_steps=[
             "Use WebRTC (LiveKit/Daily/Pipecat) instead of raw HTTP/WebSockets for voice transport to achieve low jitter, acoustic echo cancellation, and smooth user barge-in.",
-            "Measure end-to-end voice-to-voice latency budget (VAD + STT + LLM TTFT + TTS first byte <= 600-800ms) and stream phrase chunks directly into TTS.",
+            "Measure the end-to-end voice-to-voice budget (VAD + STT + LLM TTFT + TTS first byte) against a stated target — the Voice AI primer uses 1,500 ms as its reference — and stream phrase chunks directly into TTS.",
             "Route scanned PDFs, charts, and dense tables directly through vision-language models (VLMs) with structured schemas instead of brittle legacy OCR heuristics.",
             "Enforce explicit tool-call filler cues and deterministic fallbacks when live phone calls hit provider timeouts or noisy transcripts.",
         ],

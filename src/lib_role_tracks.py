@@ -8,18 +8,18 @@ and course IDs are strictly validated by src/build_map.py.
 ROADMAP_BENCHMARKS = [
     dict(
         id="01-ai-founder-corpus",
-        name="01-AI Founding Engineer Corpus (Lean Path + LLM Deep + AI Apps + Founder Reps)",
-        kind="Practitioner Workspace & Shipping Curriculum",
+        name="01-AI Founding Engineer Corpus (Owner's Local Curriculum)",
+        kind="Owner's Own Local Curriculum, Not an External Benchmark",
         url="https://fikri-20.github.io/ai-engineering-field-map/",
-        focus="Builder-first mastery combining Karpathy+Raschka LLM internals (~225h), Huyen/Husain/Anthropic AI Apps (~210h), PRODUCTION-CHECKLIST.md (A-I), and 4 time-boxed Founder Reps.",
+        focus="The owner's private 01-AI study corpus: a lean path through LLM internals, production AI applications, PRODUCTION-CHECKLIST.md (A-I), and four time-boxed Founder Reps, published through this atlas rather than as an independent course.",
         strengths=[
-            "Strict 'build from scratch, measure before improving, break it on purpose' discipline with frozen evals and real-user shipping reps.",
-            "Unifies LLM internals, production RAG/agents/MCP, Lethal Trifecta security, and solvent unit economics in one coherent path.",
+            "Written for one reader, so it can be edited freely and tied directly to the projects being shipped.",
+            "No enrollment, schedule, or tuition: it is a working checklist set, not a marketed course.",
         ],
         gaps=[
-            "Standalone Markdown tracks lacked an interactive 12-tab visual atlas, prerequisite DAG, 30-company stack matrix, and copyable blueprints.",
+            "Not an external benchmark: no independent syllabus, no cohort, and no third-party review. Any hours quoted from it are the owner's estimates, not published figures.",
         ],
-        atlas_bridge="AI Atlas v5.0.0 weaves all 01-AI checklists, Founder Reps, and 2026 landscape updates directly into interactive Blueprints, Playbooks, and Role Tracks.",
+        atlas_bridge="This entry is the atlas's own curriculum; every other entry in this list is an external course or book that the atlas can be compared against.",
         topics=["r-harness", "bench", "rag", "cost", "l-sdd-skills"],
     ),
     dict(
@@ -27,13 +27,13 @@ ROADMAP_BENCHMARKS = [
         name="Stanford CS336 — Language Modeling from Scratch",
         kind="Flagship University Systems Course",
         url="https://cs336.stanford.edu/",
-        focus="Complete bottom-up training & systems spine: BPE tokenizer -> Transformer -> Triton/CUDA kernels -> 3D parallelism -> scaling laws -> pretraining data -> RLVR alignment.",
+        focus="Bottom-up training and systems spine: BPE tokenizer -> Transformer -> Triton/CUDA kernels -> 3D parallelism -> scaling laws -> pretraining data -> RLVR alignment.",
         strengths=[
-            "Unmatched systems-first university rigor bridging hardware physics, scaling laws, data filtering, and post-training in 5 deep assignments.",
+            "Systems-first rigor bridging hardware physics, scaling laws, data filtering, and post-training in 5 programming assignments.",
             "Public lecture videos, slides, and open GitHub starter repositories.",
         ],
         gaps=[
-            "Heavy ~200h training-systems focus — does not cover RAG, MCP servers, eval-driven app LLMOps, voice pipelines, or 0->1 startup product shipping.",
+            "Full-quarter training-systems focus (about 20 lectures) — does not cover RAG, MCP servers, eval-driven app LLMOps, voice pipelines, or 0->1 startup product shipping.",
         ],
         atlas_bridge="Atlas anchors the LLM Systems & Training track on CS336 while surrounding it with production RAG, MCP, evals, security, and solo-founder shipping.",
         topics=["tokenize", "kernels", "dist", "scaling", "rlreason"],
@@ -41,15 +41,15 @@ ROADMAP_BENCHMARKS = [
     dict(
         id="chip-huyen-aie",
         name="Chip Huyen — AI Engineering & Designing ML Systems",
-        kind="Canonical Production AI Engineering Books",
+        kind="Production AI Engineering Books",
         url="https://www.oreilly.com/library/view/ai-engineering/9781098166298/",
-        focus="The most complete structured map of building applications atop foundation models: evaluation methodology, prompt/RAG/agent architecture, fine-tuning, dataset engineering, inference, and UX.",
+        focus="A structured map of building applications atop foundation models: evaluation methodology, prompt/RAG/agent architecture, fine-tuning, dataset engineering, inference, and UX.",
         strengths=[
             "Vendor-neutral, deeply grounded in real production failure modes and engineering trade-offs rather than fleeting framework APIs.",
-            "Pairs seamlessly with Designing ML Systems for classical ML, drift, and data flywheels.",
+            "Pairs with Designing ML Systems for classical ML, drift, and data flywheels.",
         ],
         gaps=[
-            "Published late 2024 — predates 2025-2026 stateless MCP, automated harness adaptation, GRPO RLVR reasoning models, and spec-driven coding-agent loops.",
+            "Published in 2024 — predates the 2025-2026 stateless MCP spec, automated harness adaptation, GRPO/RLVR reasoning models, and spec-driven coding-agent loops.",
         ],
         atlas_bridge="Atlas keeps Huyen as the conceptual spine of AI Applications and updates every layer through December 2026 papers, MCP contracts, and harness playbooks.",
         topics=["apilayer", "rag", "agents", "adapt", "obs"],
@@ -61,8 +61,8 @@ ROADMAP_BENCHMARKS = [
         url="https://karpathy.ai/zero-to-hero.html",
         focus="Hands-on, zero-magic implementations from scalar autograd (`micrograd`) and MLP/WaveNet dynamics (`makemore`) to BPE tokenization, GPT-2 (124M) reproduction, and `nanochat`.",
         strengths=[
-            "Unrivaled bottom-up pedagogy proving every gradient, initialization curve, and Transformer tensor shape in clean code.",
-            "100% free YouTube lectures + minimal reproducible GitHub repos.",
+            "Bottom-up pedagogy that works through every gradient, initialization curve, and Transformer tensor shape in clean code.",
+            "Free YouTube lectures plus minimal reproducible GitHub repos.",
         ],
         gaps=[
             "Stops at model internals and pretraining/minimal RL — omits RAG retrieval, production eval harnesses, prompt-injection defense, and SaaS FinOps.",
@@ -78,7 +78,7 @@ ROADMAP_BENCHMARKS = [
         focus="Step-by-step PyTorch implementation of GPT, Llama 3, Qwen3, KV caching, LoRA/DPO fine-tuning, inference-time scaling, GRPO/RLVR verifiers, and reasoning trace distillation.",
         strengths=[
             "Bridges classic GPT-2 cleanly into 2025-2026 architectures (RoPE, GQA, SwiGLU, MoE) and verifiable-reward reasoning loops.",
-            "Companion open GitHub repos and 11-hour free reasoning video series.",
+            "Companion open GitHub repos, plus a 17-hour and 15-minute companion video course that codes through the LLM book chapter by chapter.",
         ],
         gaps=[
             "Model-centric scope — does not cover enterprise RAG permissions, WebRTC voice pipelines, multi-tenant gateways, or solo SaaS monetization.",
@@ -88,13 +88,13 @@ ROADMAP_BENCHMARKS = [
     ),
     dict(
         id="husain-shankar-evals",
-        name="Hamel Husain & Shreya Shankar — Evals for AI Engineers",
-        kind="Canonical AI Evaluation Methodology",
+        name="Hamel Husain & Shreya Shankar — AI Evals Methodology",
+        kind="AI Evaluation Methodology",
         url="https://hamel.dev/blog/posts/evals/",
         focus="Practical error analysis (open & axial coding), code-first checks, human-calibrated binary LLM judges (TPR/TNR), RAG & multi-turn agent evaluation, and CI regression flywheels.",
         strengths=[
             "Replaces vague 'vibe checks' and broken 1-10 judge rubrics with concrete statistical and software-engineering rigor.",
-            "Directly grounded in consulting across dozens of shipping AI companies.",
+            "Starts from hand-labelling real failures, then turns them into code checks and calibrated judges.",
         ],
         gaps=[
             "Focused strictly on evaluation and iteration loops — assumes you learn model architectures, GPU serving, security sandboxing, and UX elsewhere.",
@@ -107,10 +107,10 @@ ROADMAP_BENCHMARKS = [
         name="Anthropic Engineering Canon (Agents, Context, Harnesses, Tools & Evals)",
         kind="Frontier Lab Practitioner Guides",
         url="https://www.anthropic.com/engineering",
-        focus="Field-defining essays on Building Effective Agents, Contextual Retrieval, Writing Agent Tools, Effective Context Engineering, Long-Running Harnesses, Multi-Agent Research, and Claude Code.",
+        focus="Engineering essays on Building Effective Agents, Contextual Retrieval, Writing Agent Tools, Effective Context Engineering, long-running harnesses, multi-agent research, and Claude Code.",
         strengths=[
-            "Distills hard-won engineering lessons from shipping Claude Code and production agentic systems with clear 'keep it simple' pragmatism.",
-            "Completely free, concise, and immediately actionable for solo and staff engineers.",
+            "Distills engineering lessons from shipping Claude Code and production agentic systems, with a consistent 'keep it simple' argument.",
+            "Free, concise, and actionable for solo and staff engineers.",
         ],
         gaps=[
             "Naturally centered on Claude-era application patterns — lighter on classical ML/stats theory, GPU CUDA/Triton kernels, and open-weight vLLM/SGLang ops.",
@@ -120,29 +120,29 @@ ROADMAP_BENCHMARKS = [
     ),
     dict(
         id="huggingface-learn",
-        name="Hugging Face Learn (LLM, Agents, MCP, Smol Post-Training & Deep RL)",
+        name="Hugging Face Learn (LLM, Agents, Smol Post-Training, Deep RL & Robotics)",
         kind="Open-Source Hands-On Lab Courses",
         url="https://huggingface.co/learn",
-        focus="Nine free open-source courses covering Transformers, TRL post-training (`Smol Course`), `smolagents`, MCP, Deep RL, Diffusion, Audio, Vision, and LeRobot robotics.",
+        focus="Eleven free courses covering the LLM course, context engineering, TRL post-training (the smol course), agents, deep RL, diffusion, audio, computer vision, ML for 3D, ML for games, and LeRobot robotics.",
         strengths=[
-            "100% free, runnable notebook labs grounded in the open-source Python ecosystem (transformers, datasets, TRL, diffusers, peft).",
-            "Rapidly updated across 2025-2026 for MCP, GRPO, and embodied robotics.",
+            "Free, runnable notebook labs grounded in the open-source Python ecosystem (transformers, datasets, TRL, diffusers, peft).",
+            "Each course links to its own notebooks and companion materials on the Hub.",
         ],
         gaps=[
             "Broad survey depth per track — lighter on production multi-tenant security, gross-margin FinOps, incident postmortems, and Staff RFC rigor.",
         ],
-        atlas_bridge="Atlas indexes all 9 HF Learn courses inside Part I Vendor Academies and pairs them with production security, FinOps, and Staff AI RFC playbooks.",
+        atlas_bridge="Atlas indexes the HF Learn courses inside Part I Vendor Academies and pairs them with production security, FinOps, and Staff AI RFC playbooks.",
         topics=["sft", "peft", "agents", "protocols", "roboticsapps"],
     ),
     dict(
         id="arena-alignment",
-        name="ARENA 3.0 — Alignment, Mechanistic Interpretability & Evals Curriculum",
-        kind="Test-Driven Safety & Internals Curriculum",
+        name="ARENA — Alignment Research Engineer Accelerator (Interpretability & Evals Curriculum)",
+        kind="Safety & Interpretability Curriculum",
         url="https://www.arena.education/",
-        focus="Rigorous test-driven coding curriculum covering PyTorch Transformers, TransformerLens circuits, sparse autoencoders (SAEs), PPO/RLHF, and systematic LLM agent evaluations.",
+        focus="Four-chapter curriculum: PyTorch transformers and mechanistic interpretability (transformer circuits, induction heads, TransformerLens), reinforcement learning and RLHF, LLM evaluations (multiple-choice benchmarks and agent evals), and alignment science.",
         strengths=[
-            "Every exercise ships with automated PyTorch unit tests enforcing true implementation understanding.",
-            "Gold-standard open entry point into mechanistic interpretability and technical AI safety.",
+            "Exercises are notebook-based and build each concept in code, from transformers to agent evaluations.",
+            "Open materials and a public entry point into mechanistic interpretability and technical AI safety.",
         ],
         gaps=[
             "Research/safety-engineer focus — does not address hybrid production RAG, voice pipelines, billing/margins, or customer-facing SaaS shipping.",
@@ -163,7 +163,7 @@ ROADMAP_BENCHMARKS = [
         gaps=[
             "Flat topic nodes lack deep primary papers, prerequisite DAG semantics, failure postmortems, quantitative FinOps guardrails, and copyable RFC specs.",
         ],
-        atlas_bridge="Atlas replaces flat checklists with 131 prerequisite-linked topics, 720 verified papers, 24 real case studies/postmortems, and 8 copyable blueprints.",
+        atlas_bridge="Atlas replaces flat checklists with prerequisite-linked topics, hundreds of verified papers, 24 case studies/postmortems, and 8 copyable blueprints.",
         topics=["apilayer", "rag", "agents", "bench", "models"],
     ),
     dict(
@@ -173,7 +173,7 @@ ROADMAP_BENCHMARKS = [
         url="https://course.fast.ai/",
         focus="Top-down pedagogy building working vision/tabular/NLP models in Lesson 1 before peeling back PyTorch internals, backprop, and Stable Diffusion from scratch in Part 2.",
         strengths=[
-            "Proved software engineers learn ML fastest by shipping real models first and uncovering math abstractions on demand.",
+            "Built on the argument that software engineers learn ML fastest by shipping real models first and uncovering math abstractions on demand.",
             "Free lectures, open book, and honest focus on validation splits and practical debugging.",
         ],
         gaps=[
@@ -184,13 +184,13 @@ ROADMAP_BENCHMARKS = [
     ),
     dict(
         id="berkeley-rdi-fsdl",
-        name="UC Berkeley RDI LLM Agents MOOC & Full Stack Deep Learning",
+        name="UC Berkeley RDI — Large Language Model Agents MOOC (Fall 2024)",
         kind="University-Backed Practitioner Lecture Series",
         url="https://llmagents-learning.org/f24",
-        focus="Guest lectures from frontier researchers and startup builders covering compound AI systems, agent safety, reasoning, LLMOps, and AI product UX.",
+        focus="Guest lectures from researchers and builders covering reasoning, agent infrastructure, RAG, compound AI systems (DSPy), evaluation, safety, and multi-agent collaboration.",
         strengths=[
-            "Direct perspectives from leaders at Berkeley, Stanford, Anthropic, OpenAI, and leading AI startups.",
-            "FSDL's LLMOps and AI UX framing remains timeless for product builders.",
+            "Lectures from Dawn Song, Xinyun Chen, and guests from Google DeepMind, OpenAI, Databricks, and LlamaIndex.",
+            "Lecture videos and slides remain online even though the course has ended.",
         ],
         gaps=[
             "Talk-heavy format without a unified hands-on codebase, copyable Markdown specs, or structured 0->1 solo-founder shipping drills.",
@@ -263,9 +263,9 @@ ROLE_TRACKS = [
     dict(
         id="founding-ai-apps-engineer",
         name="0->1 Founding AI Applications Engineer",
-        tagline="Master the full 11-step AI Apps stack end to end: structured calls -> golden evals -> hybrid RAG -> raw agent loops -> long-running harnesses -> MCP -> security -> voice/VLM -> production.",
+        tagline="Work the whole AI Apps stack end to end: structured calls -> golden evals -> hybrid RAG -> raw agent loops -> long-running harnesses -> MCP -> security -> voice/VLM -> production.",
         triad="production",
-        duration="10-14 weeks · 15 h/week (~210 h AI Apps Track)",
+        duration="10-14 weeks · 15 h/week (about 210 h of the AI Apps Track)",
         who="Software and full-stack engineers becoming production AI application engineers and founding startup hires.",
         core_outcome="One production-hardened AI application passing `01-AI/PRODUCTION-CHECKLIST.md` Sections A-I with verified evals, MCP server, and cost/latency telemetry.",
         milestones=[
@@ -322,7 +322,7 @@ ROLE_TRACKS = [
         name="LLM Internals, Post-Training & RLVR Engineer",
         tagline="Build neural nets, BPE tokenizers, GPT/Llama/Qwen3 Transformers, SFT/LoRA pipelines, and GRPO verifiable-reward reasoning models from first principles (`LLM Deep Track`).",
         triad="systems",
-        duration="12-16 weeks · 15 h/week (~225 h LLM Deep Track)",
+        duration="12-16 weeks · 15 h/week (about 225 h of the LLM Deep Track)",
         who="AI/ML engineers seeking true bottom-up command of model architectures, post-training, RLVR reasoning, and distillation.",
         core_outcome="From-scratch PyTorch implementations of autograd, BPE, Qwen3/Llama loading real weights, QLoRA SFT, and a working rule-verified GRPO reasoning loop.",
         milestones=[
@@ -380,7 +380,7 @@ ROLE_TRACKS = [
         tagline="Master GPU hardware physics, HBM/SRAM roofline math, Triton/CUDA kernels, PagedAttention/RadixAttention, FP8/NVFP4 quantization, and high-throughput vLLM/SGLang serving.",
         triad="systems",
         duration="8-10 weeks · 10-12 h/week",
-        who="Systems, ML infra, and performance engineers slashing LLM serving latency and cloud GPU spend 3-10x.",
+        who="Systems, ML infra, and performance engineers cutting LLM serving latency and cloud GPU spend.",
         core_outcome="Deep command of roofline arithmetic intensity, custom Triton kernels, vLLM/SGLang prefix-cached serving, quantization audits, and GPU TCO modeling.",
         milestones=[
             dict(
@@ -460,7 +460,7 @@ ROLE_TRACKS = [
                 case_studies=["chevrolet-watsonville-prompt-hijack", "dpd-chatbot-jailbreak", "microsoft-copilot-echo-leak", "mcp-tool-poisoning-postmortem"],
                 books=["hendrycks", "atlas"],
                 courses=["lab-gandalf-injection", "dlai-guardrails"],
-                drill="Beat Gandalf levels 1-8, author a Lethal Trifecta threat model, and ship a 25-case CI red-team test suite asserting 0 leaks.",
+                drill="Beat the Gandalf prompt-injection levels, author a Lethal Trifecta threat model, and ship a 25-case CI red-team test suite asserting 0 leaks.",
             ),
             dict(
                 step=3,
@@ -491,11 +491,11 @@ ROLE_TRACKS = [
     dict(
         id="voice-multimodal-builder",
         name="Realtime Voice & Multimodal AI Product Builder",
-        tagline="Engineer natural <700ms WebRTC voice agents, barge-in turn-taking, VLM document/screen extraction, and streaming multimodal product UX.",
+        tagline="Engineer natural low-latency WebRTC voice agents, barge-in turn-taking, VLM document/screen extraction, and streaming multimodal product UX.",
         triad="production",
         duration="6-8 weeks · 8-10 h/week",
         who="Product-minded AI engineers building phone agents, multimodal copilots, document extractors, and interactive voice tutors.",
-        core_outcome="A live WebRTC voice + multimodal agent hitting <=700ms p95 voice-to-voice latency, clean barge-in interruption, structured VLM extraction, and audio evals.",
+        core_outcome="A live WebRTC voice + multimodal agent meeting a stated voice-to-voice latency budget (the Voice AI primer uses 1,500 ms as its reference), with clean barge-in interruption, structured VLM extraction, and audio evals.",
         milestones=[
             dict(
                 step=1,
@@ -517,7 +517,7 @@ ROLE_TRACKS = [
                 case_studies=["duolingo-max-batch-voice"],
                 books=["huyen-aie", "llmsprod"],
                 courses=["dlai-voice-livekit", "hf-audio-course"],
-                drill="Ship a WebRTC browser/phone voice agent hitting <=700ms p95 turn latency and verifying clean <150ms barge-in audio cutoff.",
+                drill="Ship a WebRTC browser/phone voice agent inside your stated voice-to-voice budget and verify clean barge-in audio cutoff.",
             ),
             dict(
                 step=3,
