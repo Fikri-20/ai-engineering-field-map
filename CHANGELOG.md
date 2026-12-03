@@ -2,9 +2,52 @@
 
 All notable changes to **AI Atlas** (formerly *The AI Engineering Field Map*) are documented in this file.
 
-This project uses `v4.x` [Semantic Versioning](https://semver.org/) (staying on the **v4** major line):
-- **MINOR** (`4.Y.0` — e.g. `v4.1.0`, `v4.2.0`, `v4.3.0`) — new views, interactive canvas/UI features, topics, lineages, or batches of books/papers/resources
-- **PATCH** (`4.y.Z` — e.g. `v4.1.1`, `v4.1.2`) — bug fixes, link fixes, metadata updates, UI/CSS fixes, and wording improvements
+This project uses [Semantic Versioning](https://semver.org/):
+- **MAJOR** (`5.0.0`) — 12-tab flagship architecture parity across the Field Atlas family, Founding Engineer AI Workbench, Cross-Atlas Manifest, and three practitioner-grade tabs
+- **MINOR** (`4.Y.0` / `5.Y.0`) — new views, interactive canvas/UI features, topics, lineages, or batches of books/papers/resources
+- **PATCH** (`5.y.Z`) — bug fixes, link fixes, metadata updates, UI/CSS fixes, and wording improvements
+
+## [5.0.0] - 2026-12-03
+
+### Added
+- **12-view atlas (`src/template.html`, `src/build_map.py`):** History, Map, Graph, Papers, Pioneers, Courses, Books, **Architectures**, **Cases**, **Playbooks**, Guides and Coverage. `/` opens one search over all 12 views. Deep links use `#<view>/<kind>/<id>`.
+- **AI triad:** three pillars (*Foundations & Theory*, *Systems & Models*, *Agentic Production & Craft*) over a 7-stage path, applied to topics, papers, pioneers, courses, books and guides.
+- **Map additions:** the 5-rung AI production ladder (prompt, context, harness, loop, graph) and the AI Workbench with 8 stack recipes.
+- **Vault data:** 10 AI system architectures, a 30-company AI stack matrix, 8 copyable Markdown blueprints, 24 case studies, 14 platform evolutions, a 7-section case anatomy, 28 techniques, 14 decision playbooks, 12 roadmap benchmarks and 6 role tracks.
+- **Coverage floor:** every one of the 131 topics now has at least 3 papers, 1 course, 3 guides and a 2025–26 "now" note. 126 topics also have 2 or more books.
+- **v5 overlay modules:** `lib_v5_now.py` (43 new "now" notes, 9 papers for thin topics), `lib_v5_books.py`, `lib_v5_guides.py` and `lib_v5_guides_b.py`, `lib_v5_courses.py` and `lib_v5_pioneers.py`. Each adds its own entries and places existing sources on more topics (`EXTRA_COVERS`); `build_map.py` merges them and stops on an unknown id.
+- **`src/check_data.py`:** builds in memory without writing files, prints counts, lists topics below the coverage floor (`--gaps`), shows one topic (`--topic <id>`) and reports duplicate URLs among new sources.
+- **`atlas-manifest.json`:** machine-readable index of every entity with deep links and cross-links to the sibling atlases.
+- **`src/verify_links.py`:** `integrity` checks the v4.5 baseline IDs, topic titles of 39 characters or fewer, acyclic topic and book graphs, monthly paper cadence, portraits, the manifest and the dedication. `urls` checks every link; it reports sites that block scripts (403, 429, LinkedIn 999) separately, and treats a timeout as a network-route problem only when the Wayback Machine has a recent working copy. `arxiv` checks paper titles against arXiv.
+
+### Changed
+- **Content counts:**
+  - **131 topics** in 8 domains (all preserved).
+  - **729 papers** (717 preserved, 12 new) in 16 lineages, with papers in every month from 2024-01 to 2026-12. Titles of all 661 arXiv-linked papers were checked against arXiv; the one difference, `dml-2018`, uses its published journal title.
+  - **85 pioneers** (61 preserved, 24 new), all with 240×240 portraits: 82 photos and 3 initials placeholders where no usable public photo exists.
+  - **416 courses** (401 preserved, 15 new): 122 non-university courses in 8 categories and 294 university courses at 36 schools.
+  - **173 books and tutorials** (135 preserved, 38 new), 106 with local covers, 235 acyclic prerequisite edges, plus 82 placements of 28 existing books on more topics.
+  - **270 guides and feeds** (153 preserved, 117 new).
+- **Fact-check of the vault:** every company row, case study, evolution, technique, playbook, benchmark, role track and workbench recipe was checked against a page opened on 3 December 2026.
+  - The company matrix now cites each company's own engineering posts. One row that could not be sourced (Midjourney) was replaced with Spotify recommendations.
+  - Case studies were rewritten from their primary sources (court decisions, CVE write-ups, papers and company posts). Entries that could not be verified were replaced with documented ones: EchoLeak (CVE-2025-32711), a catalogue of 63 agent budget-overrun incidents, DoorDash's support-agent improvement harness and Duolingo's Video Call.
+  - Numbers that had no source were removed or labelled "Rule of thumb" or "Illustrative"; blueprint token prices are placeholders with a dated vendor note.
+- **"Now" notes:** 21 notes drafted from single obscure papers were rewritten from primary results (for example DeepSeek-V2/V3, FineWeb, Tulu 3, S-LoRA, Scaling Monosemanticity), and 5 existing notes had wrong numbers or attributions corrected.
+- **Books:** each new placement names the chapter when the table of contents was open; where it was paywalled the placement covers the whole book and no chapter is named. GitHub tool repositories were not added as books; the five topics that still lack a second real book (computer use, browser agents, personal agents, data-science agents, auto-research) are left as known gaps.
+- **Courses:** 17 of the 34 non-university courses had their title, instructor, date or coverage corrected against the live page.
+- **Browser storage:** preferences and reading progress now use the `aifm-` prefix (old `fieldmap-` values are migrated), so this atlas no longer shares keys with sibling atlases on the same site.
+
+### Fixed
+- **Company matrix:** the table and company drawer showed five empty cells per company because the data used different field names from the template. The data now uses the template's names.
+- **Inline formatting:** `code` and **bold** markers in vault cards and drawers showed as raw characters; they now render.
+- **Drawer:** following a plain `#view` link now closes an open drawer.
+- **Links:** dead or wrong links replaced with the correct page, including the Orca workbench (now `orca.dev`), the Turing archive (now at King's College Cambridge), Sutton's ACM page, the Welch Labs channel, the DeepLearning.AI DSPy course (also corrected to its one instructor, Chen Qian), dead X and LinkedIn profiles, and homepage citations that did not contain the claim they supported. The final check of all 2,029 links finds no dead link: 1,971 load, 48 are on sites that block scripts (publishers, DOI, LinkedIn, Udemy) and were confirmed in a browser or by search, and 10 time out only from the build machine (Stanford course sites, 3Blue1Brown, State of AI, the ESL book site) and are confirmed live by the Wayback Machine or a search.
+- **Book `nlidb-book`:** now links to the Springer book page and lists all three authors.
+
+### Preserved
+- Every v4.5 ID: 8 domains, 131 topics, 717 papers, 61 pioneers, 401 courses, 135 books and 153 guides.
+- The self-contained single-file `index.html` and the generated `RESOURCE-MAP.md`.
+- The verbatim Arabic dedication to **Amal Abdelrazek (أمل عبدالرازق)** in the page footer, `README.md` and `RESOURCE-MAP.md`.
 
 ## [4.5.0] - 2026-11-30
 

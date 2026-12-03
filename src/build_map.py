@@ -52,6 +52,11 @@ import lib_architectures  # noqa: E402
 import lib_case_studies  # noqa: E402
 import lib_playbooks  # noqa: E402
 import manifest_writer  # noqa: E402
+import lib_v5_books  # noqa: E402
+import lib_v5_guides  # noqa: E402
+import lib_v5_courses  # noqa: E402
+import lib_v5_now  # noqa: E402
+import lib_v5_pioneers  # noqa: E402
 
 ARABIC_DEDICATION_MD = (
     "> **علم ينتفع به، أحتسبه في ميزان حسنات أمي** — اللهم ارحم أمل عبدالرازق واغفر لها، "
@@ -101,10 +106,29 @@ _first = m.TOPICS.index(_app[0])
 _rest = [t for t in m.TOPICS if t["dom"] != "app"]
 _app.sort(key=lambda t: _rank.get(t["id"], len(_rank)))
 m.TOPICS[:] = _rest[:_first] + _app + _rest[_first:]
-lib_papers.V4_PAPERS += lib_foundations.FOUNDATION_PAPERS + lib_apps.PAPERS + lib_apps_v7.PAPERS
+lib_papers.V4_PAPERS += lib_foundations.FOUNDATION_PAPERS + lib_apps.PAPERS + lib_apps_v7.PAPERS + lib_v5_now.PAPERS
+# ---- v5.0 overlays: now notes, books, guides, courses, pioneers ----------------
+for _tid, _now in lib_v5_now.NOW.items():
+    _t = next((t for t in m.TOPICS if t["id"] == _tid), None)
+    if _t is None:
+        sys.exit(f"lib_v5_now.NOW: unknown topic {_tid}")
+    _t["now"] = (_t["now"] + " " if _t["now"] else "") + _now
+lib_books.BOOKS += lib_v5_books.BOOKS
+lib_guides.GUIDES += lib_v5_guides.GUIDES
+lib_triad.GUIDE_LENS_EXTRA.update(lib_v5_guides.GUIDE_LENS)
+lib_pioneers.PIONEERS += lib_v5_pioneers.PIONEERS
+for _pid, (_sid, _pil, _note) in lib_v5_pioneers.STAGE.items():
+    _st = next((x for x in lib_triad.PIONEERS_PHILOSOPHY["stages"] if x["id"] == _sid), None)
+    if _st is None or _pil not in _st["triad"]:
+        sys.exit(f"lib_v5_pioneers.STAGE {_pid}: unknown stage {_sid} or pillar {_pil}")
+    _st["triad"][_pil].append(dict(id=_pid, note=_note))
+_V5_EXTRA_COVERS = {}
+for _src_map in (lib_v5_books.EXTRA_COVERS, lib_v5_guides.EXTRA_COVERS, lib_v5_courses.EXTRA_COVERS):
+    for _sid, _covs in _src_map.items():
+        _V5_EXTRA_COVERS.setdefault(_sid, []).extend(_covs)
 lib_guides.GUIDES += lib_apps.GUIDES + lib_apps_v7.GUIDES
 lib_books.BOOKS += lib_apps.BOOKS
-lib_courses.COURSES += lib_apps.COURSES + lib_uni_catalog.COURSES
+lib_courses.COURSES += lib_apps.COURSES + lib_uni_catalog.COURSES + lib_v5_courses.COURSES
 _course_by_id = {c["id"]: c for c in lib_courses.COURSES}
 _unit_errors = [f"UNITS for unknown course: {cid}" for cid in lib_uni_catalog.UNITS if cid not in _course_by_id]
 for _cid, _units in lib_uni_catalog.UNITS.items():
@@ -281,6 +305,11 @@ type_order = {t["id"]: i for i, t in enumerate(types)}
 errors += [f"{s['id']}: unknown type {s['type']}" for s in sources if s["type"] not in type_order]
 
 # ---- place the new sources on the map ----------------------------------------
+for _sid, _covs in _V5_EXTRA_COVERS.items():
+    if _sid not in src_by_id:
+        errors.append(f"v5 EXTRA_COVERS: unknown source {_sid}")
+        continue
+    src_by_id[_sid].setdefault("covers", []).extend(tuple(c) for c in _covs)
 for t in topics:
     t["res"] = [tuple(r) for r in t["res"]]
 for s in sources:
@@ -547,6 +576,8 @@ for _s in sources:
     if _ty == "book":
         if _sid in _book_lens:
             _s["triad"] = _book_lens[_sid]
+        elif _s.get("triad") in _REQ_PILLARS:
+            pass
         elif _s.get("fmt") in ("repo", "playbook", "tutorial") or _s.get("grp") in ("aie", "agents", "systems"):
             _s["triad"] = "production"
         elif _s.get("grp") in ("math", "safety", "ml", "rl"):
@@ -937,7 +968,7 @@ w(f"> Version v{VERSION} · Checked {m.UPDATED}: {len(topics)} topics across {le
   f"{len(of_type('book'))} books, playbooks, guides & tutorials ({n_free} free online, {n_covers} covers, {len(lib_book_deps.BOOK_DEPS)} dependency edges), "
   f"{len(architectures['models'])} AI architecture families, {len(architectures['companies'])} companies in the AI Stack Matrix, {len(architectures['blueprints'])} production blueprints, "
   f"{len(case_studies['studies'])} case studies & postmortems, {len(case_studies['platform_evolutions'])} platform evolutions, "
-  f"{len(playbooks['techniques'])} practical techniques, {len(playbooks['decisions'])} decision playbooks, {len(playbooks['benchmarks'])} external roadmap benchmarks, "
+  f"{len(playbooks['techniques'])} practical techniques, {len(playbooks['decisions'])} decision playbooks, {len(playbooks['benchmarks'])} roadmap benchmarks, "
   f"{len(playbooks['tracks'])} role mastery tracks, and {n_other} videos, essays, toolkits & feeds. "
   "Regenerate with `python3 src/build_map.py`.")
 w("")
@@ -1065,7 +1096,7 @@ w("## AI Playbooks, Decisions, Benchmarks & Role Tracks")
 w("")
 w(f"{len(playbooks['techniques'])} practical AI engineering techniques across {len(playbooks['phases'])} phases, "
   f"{len(playbooks['decisions'])} high-stakes decision playbooks with quantitative guardrails, "
-  f"{len(playbooks['benchmarks'])} external roadmap benchmarks, and {len(playbooks['tracks'])} role mastery tracks.")
+  f"{len(playbooks['benchmarks'])} roadmap benchmarks, and {len(playbooks['tracks'])} role mastery tracks.")
 w("")
 _phase_map = {pid: pnm for pid, pnm, _ in playbooks["phases"]}
 w("| Technique | Phase | Timebox | Output Artifact | Solo-Founder Shortcut |")
