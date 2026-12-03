@@ -193,6 +193,20 @@ EXISTING_NON_UNI_CAT = {
     "dlai-spec-dev": "coding_agents",
     "dlai-vibe-replit": "coding_agents",
     "kaggle-vibe-coding": "coding_agents",
+    # Build-lens courses from lib_build_sources (v4.6.0), placed by platform
+    "minitorch": "cohorts",
+    "fastai-numla": "cohorts",
+    "imperial-mml": "coursera",
+    "practical-rl": "cohorts",
+    "cuda-course-fcc": "youtube",
+    "dlai-efficient-serving": "vendor_academies",
+    "dlai-quant-depth": "vendor_academies",
+    "mlc-course": "cohorts",
+    "codecrafters-claude-code": "coding_agents",
+    "decodingai-coding-agent": "coding_agents",
+    "vectordb-scratch": "websites",
+    "made-with-ml": "cohorts",
+    "kaggle-comps": "labs_evals",
 }
 
 

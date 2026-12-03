@@ -3,15 +3,17 @@
 All notable changes to **AI Atlas** (formerly *The AI Engineering Field Map*) are documented in this file.
 
 This project uses [Semantic Versioning](https://semver.org/):
-- **MAJOR** (`5.0.0`) — 12-tab flagship architecture parity across the Field Atlas family, Founding Engineer AI Workbench, Cross-Atlas Manifest, and three practitioner-grade tabs
+- **MAJOR** (`5.0.0`) — the 13-view v5 atlas shared across the Field Atlas family: AI Workbench, cross-atlas manifest, and the Architectures, Cases and Playbooks views
 - **MINOR** (`4.Y.0` / `5.Y.0`) — new views, interactive canvas/UI features, topics, lineages, or batches of books/papers/resources
 - **PATCH** (`5.y.Z`) — bug fixes, link fixes, metadata updates, UI/CSS fixes, and wording improvements
 
 ## [5.0.0] - 2026-12-03
 
+Includes 4.6.0 (Build lens and Build view) and 4.7.0 (hours to finish), merged into the v5 work.
+
 ### Added
-- **12-view atlas (`src/template.html`, `src/build_map.py`):** History, Map, Graph, Papers, Pioneers, Courses, Books, **Architectures**, **Cases**, **Playbooks**, Guides and Coverage. `/` opens one search over all 12 views. Deep links use `#<view>/<kind>/<id>`.
-- **AI triad:** three pillars (*Foundations & Theory*, *Systems & Models*, *Agentic Production & Craft*) over a 7-stage path, applied to topics, papers, pioneers, courses, books and guides.
+- **13-view atlas (`src/template.html`, `src/build_map.py`):** History, Map, Graph, Papers, Pioneers, Courses, Books, **Architectures**, **Cases**, **Playbooks**, Guides, **Build** and Coverage. `/` opens one search over all 13 views, including the Build view's exercises, projects and routes. Deep links use `#<view>/<kind>/<id>`.
+- **Four lenses:** *Foundations & Theory*, *Systems & Models*, *Build* and *Agentic Production & Craft*, over a 7-stage path, applied to topics, papers, pioneers, courses, books and guides. The v5 pillars replace Intuition, Rigor and Applications; the 4.6.0 Build lens sits between Systems & Models and Agentic Production & Craft, which keeps shipping and operating.
 - **Map additions:** the 5-rung AI production ladder (prompt, context, harness, loop, graph) and the AI Workbench with 8 stack recipes.
 - **Vault data:** 10 AI system architectures, a 30-company AI stack matrix, 8 copyable Markdown blueprints, 24 case studies, 14 platform evolutions, a 7-section case anatomy, 28 techniques, 14 decision playbooks, 12 roadmap benchmarks and 6 role tracks.
 - **Coverage floor:** every one of the 131 topics now has at least 3 papers, 1 course, 3 guides and a 2025–26 "now" note. 126 topics also have 2 or more books.
@@ -25,9 +27,9 @@ This project uses [Semantic Versioning](https://semver.org/):
   - **131 topics** in 8 domains (all preserved).
   - **729 papers** (717 preserved, 12 new) in 16 lineages, with papers in every month from 2024-01 to 2026-12. Titles of all 661 arXiv-linked papers were checked against arXiv; the one difference, `dml-2018`, uses its published journal title.
   - **85 pioneers** (61 preserved, 24 new), all with 240×240 portraits: 82 photos and 3 initials placeholders where no usable public photo exists.
-  - **416 courses** (401 preserved, 15 new): 122 non-university courses in 8 categories and 294 university courses at 36 schools.
-  - **173 books and tutorials** (135 preserved, 38 new), 106 with local covers, 235 acyclic prerequisite edges, plus 82 placements of 28 existing books on more topics.
-  - **270 guides and feeds** (153 preserved, 117 new).
+  - **429 courses** (401 preserved, 15 new in v5, 13 from 4.6.0): 135 non-university courses in 8 categories and 294 university courses at 36 schools. The 13 Build courses are placed in the v5 categories by platform.
+  - **208 books and tutorials** (135 preserved, 38 new in v5, 35 from 4.6.0), 106 with local covers, 270 acyclic prerequisite edges, plus 82 placements of 28 existing books on more topics.
+  - **284 guides and feeds** (153 preserved, 117 new in v5, 14 from 4.6.0).
 - **Fact-check of the vault:** every company row, case study, evolution, technique, playbook, benchmark, role track and workbench recipe was checked against a page opened on 3 December 2026.
   - The company matrix now cites each company's own engineering posts. One row that could not be sourced (Midjourney) was replaced with Spotify recommendations.
   - Case studies were rewritten from their primary sources (court decisions, CVE write-ups, papers and company posts). Entries that could not be verified were replaced with documented ones: EchoLeak (CVE-2025-32711), a catalogue of 63 agent budget-overrun incidents, DoorDash's support-agent improvement harness and Duolingo's Video Call.
@@ -35,13 +37,14 @@ This project uses [Semantic Versioning](https://semver.org/):
 - **"Now" notes:** 21 notes drafted from single obscure papers were rewritten from primary results (for example DeepSeek-V2/V3, FineWeb, Tulu 3, S-LoRA, Scaling Monosemanticity), and 5 existing notes had wrong numbers or attributions corrected.
 - **Books:** each new placement names the chapter when the table of contents was open; where it was paywalled the placement covers the whole book and no chapter is named. GitHub tool repositories were not added as books; the five topics that still lack a second real book (computer use, browser agents, personal agents, data-science agents, auto-research) are left as known gaps.
 - **Courses:** 17 of the 34 non-university courses had their title, instructor, date or coverage corrected against the live page.
+- **Filters:** the 4.6.0 multi-select chips now cover v5's non-university categories too; picking a category leaves the university grid filter, and the reverse.
 - **Browser storage:** preferences and reading progress now use the `aifm-` prefix (old `fieldmap-` values are migrated), so this atlas no longer shares keys with sibling atlases on the same site.
 
 ### Fixed
 - **Company matrix:** the table and company drawer showed five empty cells per company because the data used different field names from the template. The data now uses the template's names.
 - **Inline formatting:** `code` and **bold** markers in vault cards and drawers showed as raw characters; they now render.
 - **Drawer:** following a plain `#view` link now closes an open drawer.
-- **Links:** dead or wrong links replaced with the correct page, including the Orca workbench (now `orca.dev`), the Turing archive (now at King's College Cambridge), Sutton's ACM page, the Welch Labs channel, the DeepLearning.AI DSPy course (also corrected to its one instructor, Chen Qian), dead X and LinkedIn profiles, and homepage citations that did not contain the claim they supported. The final check of all 2,029 links finds no dead link: 1,971 load, 48 are on sites that block scripts (publishers, DOI, LinkedIn, Udemy) and were confirmed in a browser or by search, and 10 time out only from the build machine (Stanford course sites, 3Blue1Brown, State of AI, the ESL book site) and are confirmed live by the Wayback Machine or a search.
+- **Links:** dead or wrong links replaced with the correct page, including the Orca workbench (now `orca.dev`), the Turing archive (now at King's College Cambridge), Sutton's ACM page, the Welch Labs channel, the DeepLearning.AI DSPy course (also corrected to its one instructor, Chen Qian), dead X and LinkedIn profiles, and homepage citations that did not contain the claim they supported. The final check covers 2,291 links: 2,217 load, 49 are on sites that block scripts (publishers, DOI, LinkedIn, Udemy) and were confirmed in a browser or by search, and 12 time out only from the build machine (Stanford course sites, 3Blue1Brown, State of AI) and are confirmed live by the Wayback Machine or a search. The 13 Open Library API links used as evidence for 4.7.0 page counts could not be checked, because the build machine cannot connect to openlibrary.org.
 - **Book `nlidb-book`:** now links to the Springer book page and lists all three authors.
 
 ### Preserved
@@ -49,6 +52,34 @@ This project uses [Semantic Versioning](https://semver.org/):
 - The self-contained single-file `index.html` and the generated `RESOURCE-MAP.md`.
 - The verbatim Arabic dedication to **Amal Abdelrazek (أمل عبدالرازق)** in the page footer, `README.md` and `RESOURCE-MAP.md`.
 
+## [4.7.0] - 2026-12-01
+
+### Added
+- **Hours to finish on every resource, paper and build (`src/lib_hours.py`, `src/hours_research.json`, `src/build_map.py`, `src/template.html`):**
+  - Every course, book and guide shows two numbers: hours for the recommended part (its "where to stop" note) and hours for the whole resource. Cards show `⏱ 80 h / 190 h`; book covers show the recommended part; the detail panel spells both out with the arithmetic and a link to where the length was found.
+  - **430 resources were researched** for their real length on 2026-12-01: page counts, lecture counts and lengths, platform-stated durations, notebook and problem counts. 106 are measured, 262 derived (size found, recommended share assumed), 62 estimates where no size was published.
+  - The other 268 (university courses without public videos, essays) use stated rules and are marked **est.**; the 19 feeds and trackers are marked **ongoing**.
+  - Papers show a core read (main body, up to 10 pages) and a full read at 3 pages an hour, using the arXiv page count where the record states one (106 papers) and a 14-page assumption otherwise.
+  - Routes show their total (weeks × hours a week, e.g. ≈ 80–140 h); exercises and projects keep their minute and hour ranges.
+  - New **Time** filter in Courses, Books and Guides: under 5 h, 5–20 h, 20–60 h, 60 h + (by the recommended part).
+  - `RESOURCE-MAP.md` gains a **Time** column in the course, book and guide tables, and route totals.
+- `build_map.py` rejects research for unknown ids, a recommended time above the full time, and builds whose time range cannot be read.
+
+## [4.6.0] - 2026-12-01
+
+### Added
+- **Build — a fourth lens beside Intuition · Rigor · Applications (`src/lib_build.py`, `src/build_map.py`, `src/template.html`):**
+  - *"What I cannot create, I do not understand."* Build means learning a mechanism by implementing it yourself, at any size: one function (backprop, attention, BM25), a working system, or a months-long route. Applications now means shipping and operating; from-scratch building moved to Build.
+  - All six **Philosophy & Lenses** views (Map, Papers, Pioneers, Courses, Books, Guides) gain a purple **Build** lane in every stage (order: Intuition → Rigor → Build → Applications; 4 lanes on desktop, 2×2 on tablets, stacked on phones), and every lens filter, the Coverage matrix, the Graph, the paper timeline (`Color by: Lens`, Build = ▲) and the History **Four Lenses** strip include it.
+  - Moved into Build: **15 topics** (backprop & autograd, tokenization, the Transformer, the modern block, a pretraining run, MoE, PEFT, kernels, serving, retrieval, the agent loop, coding agents, LLM judges, n-grams, deep RL), **18 papers to reimplement** (backprop, LeNet, ResNet, DDPM, ViT, Attention, GPT-2, BPE, LoRA, DPO, GRPO, FlashAttention, PagedAttention, ReAct, SWE-agent, DQN, PPO, Towards Monosemanticity), **5 builder pioneers**, and **111 books, courses & guides** in total.
+  - Each section's intro and Applications pillar were reworded so the four lenses do not overlap; the curated three-lens dicts stay untouched and the Build pillar is applied on top (`lib_build.apply_build_lens`).
+- **New Build view (`#build`): 84 exercises · 35 projects · 10 routes (`src/lib_build_data.py`):**
+  - **Exercises** — one mechanism in 30–120 minutes with a testable *Done when* (e.g. RoPE, KV-cache decoding, DPO loss, GRPO advantages, im2col conv, online softmax, a paged block table, ring all-reduce, BM25, RRF, HNSW, a hand-written MCP server, an LLM judge with an agreement check).
+  - **Projects** — milestones, a finish line and a stretch goal (scalar autograd, mini-PyTorch, DDPM + flow matching, a GPT-2 with real weights and a KV cache, GRPO reasoning, SGEMM at 80% of cuBLAS, FlashAttention-2 in Triton, a mini vLLM, DP/ZeRO/TP/PP from primitives, a tiny tensor compiler, a coding agent grown into a Claude-Code-like harness, a calibrated eval harness, grokking, SAEs, an MLRC-style reproduction).
+  - **Routes** — Classical ML & RL in NumPy · Interpretability & evals by building · Karpathy · Raschka · Graded assignments (CS231n → CS336) · Kernels · Inference engine · Coding agent · RAG from raw parts · the 7-stage capstone *From micrograd to your own coding agent*.
+  - Filter by stage, level, topic and search; every topic drawer gains **Build it yourself** links into the view; `RESOURCE-MAP.md` gets a matching section.
+- **62 new verified from-scratch resources (`src/lib_build_sources.py`)** — 35 books & repo/paper tutorials (micrograd, microgpt, picoGPT, build-nanogpt, nanoVLM, nanoAhaMoment, mamba-minimal, makeMoE, CleanRL, ML-From-Scratch, flash-attention-minimal, Simon Boehm's SGEMM, gpt-fast, mini-sglang, picotron, LLM Training Puzzles, mini-swe-agent, learn-claude-code, Huntley's coding-agent workshop, VMLS, Think Bayes, …), 13 courses (MiniTorch, Practical RL, MLC, freeCodeCamp CUDA, CodeCrafters *Build your own Claude Code*, Vector DB from Scratch, Made With ML, …) and 14 guides, including a new **Build katas, puzzles & competitions** group (Deep-ML, TensorTonic, TorchLeet, LeetGPU, Tensara, GPU MODE kernels, KernelBench, build-your-own-x, MLRC). Every URL fetched on 1 December 2026; each new book joins the Dependency Canvas (235 edges).
+- `build_map.py` validates every exercise, project and route (unique ids, stages, levels, topic ids, and refs that must resolve to an Atlas source, paper, topic or URL).
 ## [4.5.0] - 2026-11-30
 
 ### Added

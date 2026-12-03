@@ -8,9 +8,9 @@
 [![Live Atlas](https://img.shields.io/badge/live_atlas-GitHub_Pages-1baf7a)](https://fikri-20.github.io/ai-engineering-field-map/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-5b6472)](LICENSE)
 
-An interactive, self-contained **12-view field atlas** of AI and AI engineering, for engineers who build with models and for solo founders. One offline page maps **131 topics** in **8 nested domains**, **729 papers** in **16 lineages** (every month of 2024–2026 has papers), **85 pioneers** with portraits, **416 courses** (**122 non-university** in 8 categories and **294 university** courses at 36 schools), **173 books and tutorials** (**106 covers**, 235 prerequisite edges), **270 guides and feeds**, **10 AI system architectures**, a **30-company AI stack matrix**, **8 copyable blueprints**, **24 case studies**, **14 platform evolutions**, **28 techniques**, **14 decision playbooks**, **12 roadmap benchmarks** and **6 role tracks**.
+An interactive, self-contained **13-view field atlas** of AI and AI engineering, for engineers who build with models and for solo founders. One offline page maps **131 topics** in **8 nested domains**, **729 papers** in **16 lineages** (every month of 2024–2026 has papers), **85 pioneers** with portraits, **429 courses** (**135 non-university** in 8 categories and **294 university** courses at 36 schools), **208 books and tutorials** (**106 covers**, 270 prerequisite edges), **284 guides and feeds**, **84 build exercises, 35 projects and 10 routes**, **10 AI system architectures**, a **30-company AI stack matrix**, **8 copyable blueprints**, **24 case studies**, **14 platform evolutions**, **28 techniques**, **14 decision playbooks**, **12 roadmap benchmarks** and **6 role tracks**. Every course, book and guide shows its hours to finish.
 
-Every topic carries a 2025–26 "now" note and meets the coverage floor of 3 papers, 1 course and 3 guides; 126 of 131 topics also have 2 or more books (the five newest agent topics have no second real book yet).
+Every topic carries a 2025–26 "now" note and meets the coverage floor of 3 papers, 1 course and 3 guides; 126 of 131 topics also have 2 or more books (five agent topics have no second real book yet).
 
 **[Open the live atlas](https://fikri-20.github.io/ai-engineering-field-map/)** · **[Read as Markdown (`RESOURCE-MAP.md`)](RESOURCE-MAP.md)** · **[Cross-atlas manifest (`atlas-manifest.json`)](atlas-manifest.json)** · **[Changelog](CHANGELOG.md)**
 
@@ -27,27 +27,30 @@ LLM Applications:
   • Engineering Ladder: Prompt → Context → Harness → Loop → Graph, plus the AI Workbench
   • Core stack, agent apps, verticals and the research frontier
 Cross-cutting: Evaluation · Safety & Security · Governance & Privacy · Cost
-Three-lens triad: Foundations & Theory · Systems & Models · Agentic Production & Craft
+Four lenses: Foundations & Theory · Systems & Models · Build · Agentic Production & Craft
 ```
 
-### The 12 views
+### The 13 views
 
 | View | What you get |
 | --- | --- |
-| **History** | AI timeline from 1948 to 2026: yearly to 2023, then month by month for all 36 months of 2024–2026, with domain colours, milestones and triad jumps. |
+| **History** | AI timeline from 1948 to 2026: yearly to 2023, then month by month for all 36 months of 2024–2026, with domain colours, milestones and jumps into each lens. |
 | **Map** | All 131 topics in nested domains, each with a question, a "you have it when" test, papers, courses, books, guides and a 2025–26 "now" note; the 5-rung AI production ladder, the AI Workbench (8 stack recipes), prerequisite arrows, pioneer strips and the 7-stage philosophy view. |
-| **Graph** | Pan-and-zoom prerequisite graph of all 131 topics (acyclic), with minimap and triad highlighting. |
-| **Papers** | 729 papers on a zoomable timeline in 16 lineages, with lab, university, region and triad filters, five colour modes and a reading list. |
+| **Graph** | Pan-and-zoom prerequisite graph of all 131 topics (acyclic), with minimap and lens highlighting. |
+| **Papers** | 729 papers on a zoomable timeline in 16 lineages, with lab, university, region and lens filters, five colour modes, a reading list and a core/full reading time per paper. |
 | **Pioneers** | 85 researchers, authors and engineers with 240×240 portraits, checked links and their papers. |
-| **Courses** | 416 courses in two parts: 122 non-university courses in 8 categories (YouTube, websites, Coursera, Udemy, vendor academies, labs and evals, cohorts, coding agents) and 294 university courses at 36 schools, with syllabi and school profiles. |
-| **Books** | 173 books, playbooks, repo tutorials and paper walkthroughs (91 free online, 106 covers), shelves and reading paths, a 7-stage reading spine and a dependency canvas with 235 acyclic edges. |
+| **Courses** | 429 courses in two parts: 135 non-university courses in 8 categories (YouTube, websites, Coursera, Udemy, vendor academies, labs and evals, cohorts, coding agents) and 294 university courses at 36 schools, with syllabi and school profiles. |
+| **Books** | 208 books, playbooks, repo tutorials and paper walkthroughs (124 free online, 106 covers), shelves and reading paths, a 7-stage reading spine and a dependency canvas with 270 acyclic edges. |
 | **Architectures** | 10 AI system families (RAG, hybrid search, tool-using agents and MCP, multi-agent orchestration, eval-driven LLMOps, routing and caching, guardrails, real-time voice, local inference, solo-founder AI workforce), a 30-company stack matrix sourced from each company's own engineering posts, and 8 copyable Markdown blueprints. |
 | **Cases** | 24 case studies (shipping wins, migrations, and postmortems of hallucinations, prompt injection, MCP tool poisoning, cost overruns and benchmark contamination), each linked to its primary source; 14 platform evolutions and a case-study anatomy. |
 | **Playbooks** | 28 techniques, 14 decision playbooks, 12 roadmap benchmarks and 6 role tracks, with sourced numbers or clearly labelled rules of thumb. |
-| **Guides** | 270 videos, open courses and repos, essays and feeds, with searchable drawers and topic previews. |
+| **Guides** | 284 videos, open courses and repos, build katas and puzzles, essays and feeds, with searchable drawers and topic previews. |
+| **Build** | The Build lens made actionable: 84 exercises (one mechanism in 30–120 minutes, such as backprop, attention, a KV cache or BM25), 35 projects with milestones and a testable "done when", and 10 routes from micrograd to your own coding agent. Topic drawers link to the builds that practise them. |
 | **Coverage** | Source × topic matrix to compare courses, books and guides side by side. |
 
-> Press `/` anywhere to search all 12 views. Switch light and dark themes, deep-link any entity (`#map/topic/<id>`, `#cases/casestudy/<id>`), and use it fully offline. Preferences and reading progress are stored in your browser under the `aifm-` prefix.
+> Course, book and guide filters are multi-select, including a **Time** filter (under 5 h, 5–20 h, 20–60 h, 60 h +). Each resource shows hours for the recommended part and for the whole thing, with how the number was found.
+>
+> Press `/` anywhere to search all 13 views. Switch light and dark themes, deep-link any entity (`#map/topic/<id>`, `#cases/casestudy/<id>`), and use it fully offline. Preferences and reading progress are stored in your browser under the `aifm-` prefix.
 
 ---
 
@@ -83,7 +86,7 @@ python3 -m http.server 8000
 ai-engineering-field-map/
 ├── VERSION                      # Semantic version (5.0.0)
 ├── CHANGELOG.md                 # Release history
-├── index.html                   # Generated self-contained 12-view atlas
+├── index.html                   # Generated self-contained 13-view atlas
 ├── RESOURCE-MAP.md              # Generated Markdown edition
 ├── atlas-manifest.json          # Generated machine-readable manifest and deep links
 ├── assets/
@@ -117,7 +120,12 @@ ai-engineering-field-map/
     ├── lib_courses.py, lib_courses_nonuni.py, lib_uni_catalog.py  # Courses
     ├── lib_books.py, lib_book_deps.py, lib_book_philosophy.py      # Books, DAG, reading spine
     ├── lib_guides.py            # v4 guides
-    ├── lib_triad.py             # Three-lens triad across all views
+    ├── lib_triad.py             # Lens pillars and 7-stage curricula across all views
+    ├── lib_build.py             # The Build lens: pillar, lens moves and the Build view
+    ├── lib_build_data.py        # Build exercises, projects and routes
+    ├── lib_build_sources.py     # From-scratch books, courses and guides for the Build lens
+    ├── lib_hours.py             # Hours to finish: conventions and rules for unmeasured items
+    ├── hours_research.json      # Researched lengths (pages, lecture hours, platform durations)
     ├── pioneer_photos.json      # Portrait manifest
     └── book_covers.json         # Cover manifest
 ```

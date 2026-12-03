@@ -273,7 +273,7 @@ def run_integrity() -> int:
 
     # 7. Triad pillars & 7-stage progressive curricula
     triad = D.get("triad", {})
-    req_pillars = ["foundations", "systems", "production"]
+    req_pillars = ["foundations", "systems", "build", "production"]
     got_pillars = [p.get("id") for p in triad.get("pillars", [])]
     if got_pillars != req_pillars:
         errors.append(f"Triad pillar IDs={got_pillars}, expected {req_pillars}")

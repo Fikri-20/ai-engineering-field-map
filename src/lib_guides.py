@@ -25,6 +25,7 @@ TYPES = [
         ("fund", "Models & training", "Free courses on how models are built and trained."),
         ("build", "Building with LLMs", "Free courses from the labs and platforms on prompts, retrieval, tools and agents."),
         ("safety", "Interpretability & safety", "Hands-on programmes for looking inside models and making them safe."),
+        ("katas", "Build katas, puzzles & competitions", "Graded problem banks, kernel leaderboards and reproduction challenges: build one mechanism, get checked."),
     ]),
     ("essay", "Essays & practitioner shelves", "Essay or shelf", "essay", [
         ("ladder", "Ladder writing (2025–26)", "The essays that named each rung: prompt, context, harness, loop, graph."),

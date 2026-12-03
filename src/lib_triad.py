@@ -1231,7 +1231,7 @@ def extract_lens_map(philosophy_dict):
     """Return {item_id: pillar_id} for all curated items in a philosophy dict."""
     out = {}
     for st in philosophy_dict["stages"]:
-        for pid in ("foundations", "systems", "production"):
+        for pid in ("foundations", "systems", "build", "production"):
             for item in st["triad"].get(pid, []):
                 out.setdefault(item["id"], pid)
     return out

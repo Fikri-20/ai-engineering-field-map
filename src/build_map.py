@@ -45,6 +45,7 @@ import lib_pioneers  # noqa: E402
 import lib_book_deps  # noqa: E402
 import lib_book_philosophy  # noqa: E402
 import lib_triad  # noqa: E402
+import lib_build  # noqa: E402
 import lib_paper_orgs  # noqa: E402
 import lib_uni_catalog  # noqa: E402
 import lib_workbench  # noqa: E402
@@ -65,6 +66,7 @@ ARABIC_DEDICATION_MD = (
     "> *Beneficial knowledge (**ʿIlm Yuntafaʿu Bihi**), dedicated to my mother "
     "**Amal Abdelrazek (أمل عبدالرازق)** — may Allah have mercy on her, forgive her, and grant her Paradise.*"
 )
+import lib_hours  # noqa: E402
 
 # ---- v3 Atlas: authoritative domain bases + expanded ML/DL/LM foundations -----
 for _d in m.DOMAINS:
@@ -134,6 +136,11 @@ _unit_errors = [f"UNITS for unknown course: {cid}" for cid in lib_uni_catalog.UN
 for _cid, _units in lib_uni_catalog.UNITS.items():
     if _cid in _course_by_id and not _course_by_id[_cid].get("units"):
         _course_by_id[_cid]["units"] = list(_units)
+import lib_build_sources  # noqa: E402  (Build lens: new from-scratch resources, Dec 2026)
+lib_guides.GUIDES += lib_build_sources.GUIDES
+lib_books.BOOKS += lib_build_sources.BOOKS
+lib_courses.COURSES += lib_build_sources.COURSES
+lib_book_deps.BOOK_DEPS += lib_build_sources.BOOK_DEPS
 
 topics = m.TOPICS
 by_id = {}
@@ -480,7 +487,23 @@ if _bdep_bad:
     sys.exit("\n".join(_bdep_bad))
 
 # ---- book philosophy & cross-Atlas Triad validation --------------------------
-_REQ_PILLARS = ["foundations", "systems", "production"]
+_REQ_PILLARS = list(lib_build.PILLAR_ORDER)
+
+# Every Philosophy & Lenses dict gains the Build pillar here; the curated three-lens dicts stay untouched.
+PHIL = {
+    "books": lib_build.apply_build_lens(lib_book_philosophy.BOOK_PHILOSOPHY, "books"),
+    "courses": lib_build.apply_build_lens(lib_triad.COURSES_PHILOSOPHY, "courses"),
+    "guides": lib_build.apply_build_lens(lib_triad.GUIDES_PHILOSOPHY, "guides"),
+    "papers": lib_build.apply_build_lens(lib_triad.PAPERS_PHILOSOPHY, "papers"),
+    "topics": lib_build.apply_build_lens(lib_triad.TOPICS_PHILOSOPHY, "topics"),
+    "pioneers": lib_build.apply_build_lens(lib_triad.PIONEERS_PHILOSOPHY, "pioneers"),
+}
+# The site-wide pillar list: the three v5 pillars with Build inserted after Systems & Models.
+TRIAD_PILLARS = [dict(p) for p in lib_triad.PILLARS]
+TRIAD_PILLARS.insert(next(i + 1 for i, p in enumerate(TRIAD_PILLARS) if p["id"] == "systems"), dict(
+    id="build", name="Build", short="From scratch & projects", color=lib_build.BUILD_COLOR,
+    desc="Rebuild it to understand it: from-scratch repos, puzzles, graded assignments and single-mechanism exercises such as writing backprop or attention by hand."))
+assert [p["id"] for p in TRIAD_PILLARS] == _REQ_PILLARS, [p["id"] for p in TRIAD_PILLARS]
 
 
 def _validate_philosophy(name, phil, valid_ids, require_all=False):
@@ -542,14 +565,14 @@ _guide_ids = {s["id"] for s in sources if s["type"] not in ("course", "book")}
 _topic_ids = set(by_id.keys())
 _paper_ids = set(papers.keys())
 
-_phil = lib_book_philosophy.BOOK_PHILOSOPHY
+_phil = PHIL["books"]
 _phil_bad = []
-_phil_bad += _validate_philosophy("book_philosophy", lib_book_philosophy.BOOK_PHILOSOPHY, _book_ids)
-_phil_bad += _validate_philosophy("courses_philosophy", lib_triad.COURSES_PHILOSOPHY, _course_ids)
-_phil_bad += _validate_philosophy("guides_philosophy", lib_triad.GUIDES_PHILOSOPHY, _guide_ids)
-_phil_bad += _validate_philosophy("papers_philosophy", lib_triad.PAPERS_PHILOSOPHY, _paper_ids)
-_phil_bad += _validate_philosophy("topics_philosophy", lib_triad.TOPICS_PHILOSOPHY, _topic_ids, require_all=True)
-_phil_bad += _validate_philosophy("pioneers_philosophy", lib_triad.PIONEERS_PHILOSOPHY, _pio_ids, require_all=True)
+_phil_bad += _validate_philosophy("book_philosophy", PHIL["books"], _book_ids)
+_phil_bad += _validate_philosophy("courses_philosophy", PHIL["courses"], _course_ids)
+_phil_bad += _validate_philosophy("guides_philosophy", PHIL["guides"], _guide_ids)
+_phil_bad += _validate_philosophy("papers_philosophy", PHIL["papers"], _paper_ids)
+_phil_bad += _validate_philosophy("topics_philosophy", PHIL["topics"], _topic_ids, require_all=True)
+_phil_bad += _validate_philosophy("pioneers_philosophy", PHIL["pioneers"], _pio_ids, require_all=True)
 for _cid, _l in lib_triad.COURSE_LENS_EXTRA.items():
     if _cid not in _course_ids or _l not in _REQ_PILLARS:
         _phil_bad.append(f"COURSE_LENS_EXTRA invalid entry: {_cid}={_l}")
@@ -559,13 +582,56 @@ for _gid, _l in lib_triad.GUIDE_LENS_EXTRA.items():
 if _phil_bad:
     sys.exit("\n".join(_phil_bad))
 
-# Attach .triad lens ("intuition" | "rigor" | "applications") to 100% of topics, pioneers, sources, and papers
-_book_lens = lib_triad.extract_lens_map(lib_book_philosophy.BOOK_PHILOSOPHY)
-_course_lens = {**lib_triad.COURSE_LENS_EXTRA, **lib_triad.extract_lens_map(lib_triad.COURSES_PHILOSOPHY)}
-_guide_lens = {**lib_triad.GUIDE_LENS_EXTRA, **lib_triad.extract_lens_map(lib_triad.GUIDES_PHILOSOPHY)}
-_paper_lens_curated = lib_triad.extract_lens_map(lib_triad.PAPERS_PHILOSOPHY)
-_topic_lens = lib_triad.extract_lens_map(lib_triad.TOPICS_PHILOSOPHY)
-_pioneer_lens = lib_triad.extract_lens_map(lib_triad.PIONEERS_PHILOSOPHY)
+# ---- Build view: exercises, projects and routes ------------------------------
+_stage_ids_all = {x[0] for x in lib_triad.STAGE_META}
+_src_ids_all = {x["id"] for x in sources}
+_build_bad = []
+_seen_build = set()
+
+
+def _check_ref(where, r):
+    if not (r in _src_ids_all or r in papers or r in by_id or re.match(r"https?://", str(r))):
+        _build_bad.append(f"{where}: unknown ref '{r}'")
+
+
+for _kind, _rows, _req in (
+    ("exercise", lib_build.EXERCISES, ("id", "stage", "title", "topics", "level", "minutes", "build", "done_when", "refs")),
+    ("project", lib_build.PROJECTS, ("id", "stage", "title", "topics", "level", "hours", "build", "milestones", "done_when", "refs")),
+    ("route", lib_build.ROUTES, ("id", "stage", "name", "for", "duration", "steps")),
+):
+    for _x in _rows:
+        _w = f"build {_kind} '{_x.get('id')}'"
+        for _k in _req:
+            if not _x.get(_k):
+                _build_bad.append(f"{_w}: missing '{_k}'")
+        if _x.get("id") in _seen_build:
+            _build_bad.append(f"{_w}: duplicate id")
+        _seen_build.add(_x.get("id"))
+        for _sid in [_x.get("stage")] + list(_x.get("stages", [])):
+            if _sid not in _stage_ids_all:
+                _build_bad.append(f"{_w}: unknown stage '{_sid}'")
+        if _kind != "route" and _x.get("level") not in (1, 2, 3):
+            _build_bad.append(f"{_w}: level must be 1–3")
+        for _t in _x.get("topics", []):
+            if _t not in by_id:
+                _build_bad.append(f"{_w}: unknown topic '{_t}'")
+        for _r in _x.get("refs", []):
+            _check_ref(_w, _r)
+        for _st in _x.get("steps", []):
+            if not (_st.get("label") and _st.get("do")):
+                _build_bad.append(f"{_w}: step missing label/do")
+            if _st.get("ref"):
+                _check_ref(_w, _st["ref"])
+if _build_bad:
+    sys.exit("\n".join(_build_bad))
+
+# Attach .triad lens ("intuition" | "rigor" | "build" | "applications") to 100% of topics, pioneers, sources, and papers
+_book_lens = lib_triad.extract_lens_map(PHIL["books"])
+_course_lens = {**lib_triad.COURSE_LENS_EXTRA, **lib_triad.extract_lens_map(PHIL["courses"])}
+_guide_lens = {**lib_triad.GUIDE_LENS_EXTRA, **lib_triad.extract_lens_map(PHIL["guides"])}
+_paper_lens_curated = lib_triad.extract_lens_map(PHIL["papers"])
+_topic_lens = lib_triad.extract_lens_map(PHIL["topics"])
+_pioneer_lens = lib_triad.extract_lens_map(PHIL["pioneers"])
 
 for _t in topics:
     _t["triad"] = _topic_lens[_t["id"]]
@@ -799,6 +865,23 @@ non_uni_taxonomy = [
     dict(id=a, name=b, short=c, color=d, desc=e, best_for=f)
     for a, b, c, d, e, f in _non_uni_tax
 ]
+# ---- hours to finish: two numbers per source, a reading time per paper, totals per route --------
+_hours_err = [f"hours research for unknown source: {k}" for k in lib_hours.RESEARCH if k not in {s["id"] for s in sources}]
+_hours_err += [f"paper pages for unknown paper: {k}" for k in lib_hours.PAPER_PAGES if k not in papers]
+for _s in sources:
+    _s.update(lib_hours.source_hours(_s))
+    if not _s.get("ongoing") and not (_s["h"] and 0 < _s["h"][0] <= _s["h"][1]):
+        _hours_err.append(f"bad hours for {_s['id']}: {_s.get('h')}")
+for _k in papers:
+    papers[_k]["h"] = lib_hours.paper_hours(_k)
+for _x in lib_build.EXERCISES:
+    _x["h"] = lib_hours.exercise_hours(_x["minutes"]) or _hours_err.append(f"exercise {_x['id']}: unreadable minutes {_x['minutes']!r}")
+for _x in lib_build.PROJECTS:
+    _x["h"] = lib_hours.project_hours(_x["hours"]) or _hours_err.append(f"project {_x['id']}: unreadable hours {_x['hours']!r}")
+for _x in lib_build.ROUTES:
+    _x["h"] = lib_hours.route_hours(_x.get("duration")) or _hours_err.append(f"route {_x['id']}: unreadable duration {_x.get('duration')!r}")
+if _hours_err:
+    sys.exit("\n".join(_hours_err))
 
 data = dict(
     version=f"v{VERSION}",
@@ -810,16 +893,8 @@ data = dict(
     buildpath=[list(x) for x in lib_books.BUILD_PATH],
     book_formats=[list(x) for x in lib_books.FORMATS],
     book_deps=[list(x) for x in lib_book_deps.BOOK_DEPS],
-    book_philosophy=lib_book_philosophy.BOOK_PHILOSOPHY,
-    triad=dict(
-        pillars=list(lib_triad.PILLARS),
-        books=lib_book_philosophy.BOOK_PHILOSOPHY,
-        courses=lib_triad.COURSES_PHILOSOPHY,
-        guides=lib_triad.GUIDES_PHILOSOPHY,
-        papers=lib_triad.PAPERS_PHILOSOPHY,
-        topics=lib_triad.TOPICS_PHILOSOPHY,
-        pioneers=lib_triad.PIONEERS_PHILOSOPHY,
-    ),
+    book_philosophy=PHIL["books"],
+    triad=dict(pillars=TRIAD_PILLARS, **PHIL),
     paper_orgs=paper_orgs,
     paper_regions=paper_regions,
     workbench=workbench,
@@ -843,6 +918,14 @@ data = dict(
     course_providers=[list(x) for x in lib_courses.PROVIDERS],
     non_uni_taxonomy=non_uni_taxonomy,
     uni_profiles=uni_profiles,
+    build=dict(
+        stages=[dict(id=sid, num=num, title=title, dom=dom, short=lib_build.STAGE_SHORT[sid])
+                for sid, num, _badge, title, dom, *_ in lib_triad.STAGE_META],
+        quotes=lib_build.QUOTES,
+        exercises=lib_build.EXERCISES,
+        projects=lib_build.PROJECTS,
+        routes=lib_build.ROUTES,
+    ),
 )
 
 manifest = manifest_writer.build_manifest(
@@ -1215,11 +1298,21 @@ for cid, cname, cdesc in lib_pioneers.PIONEER_CATS:
 
 LEVELS = {1: "intro", 2: "intermediate", 3: "advanced"}
 
+def hrs(s):
+    """'25 h / 60 h' = recommended part / whole resource; '(est.)' when no published size was found."""
+    if s.get("ongoing"):
+        return "ongoing"
+    r, f, c = s["h"]
+    t = lambda x: f"{x:g} h"
+    return (t(f) if r == f else f"{t(r)} / {t(f)}") + (" (est.)" if c == "e" else "")
+
+
 w("## Courses")
 w("")
 w(f"{len(_all_courses)} courses organized into **{len(_nonuni_courses)} Non-University Courses & Learning Channels** across {len(_non_uni_tax)} categories "
   f"(`YouTube`, `Websites`, `Coursera`, `Udemy`, `Vendor Academies`, `Labs & Evals`, `Cohorts`, `Coding Agents`) and **{len(_uni_courses)} University Courses** "
-  f"across {n_uni} schools. ★ = start here · 🆕 = new or newly public in 2025–26 · ▶ = lecture videos are public.")
+  f"across {n_uni} schools. ★ = start here · 🆕 = new or newly public in 2025–26 · ▶ = lecture videos are public "
+  "(sometimes from an earlier term than the one listed). **Time** = hours for the recommended part / the whole thing (est. = no published length, so a rule-based estimate).")
 w("")
 w("### Part I · Dedicated Non-University Courses Taxonomy")
 w("")
@@ -1275,39 +1368,39 @@ for g in next(t for t in types if t["id"] == "course")["groups"]:
         continue
     w(f"### {g['name']}")
     w("")
-    w("| Course | Taught by · term | Level | What it teaches | Covers | Where to stop |")
-    w("| --- | --- | --- | --- | --- | --- |")
+    w("| Course | Taught by · term | Level | Time | What it teaches | Covers | Where to stop |")
+    w("| --- | --- | --- | --- | --- | --- | --- |")
     for s in rows:
         who = " · ".join(x for x in (s["by"], s["when"]) if x)
         units = " → ".join(s.get("units") or []) or s["what"]
-        w(f"| {marks(s)}[{cell(s['full'])}]({s['url']}){' ▶' if s['video'] else ''} | {cell(who)} | {LEVELS[s['level']]} | {cell(units)} | {cell(covers_of(s))} | {cell(s['stop'])} |")
+        w(f"| {marks(s)}[{cell(s['full'])}]({s['url']}){' ▶' if s['video'] else ''} | {cell(who)} | {LEVELS[s['level']]} | {hrs(s)} | {cell(units)} | {cell(covers_of(s))} | {cell(s['stop'])} |")
     w("")
 
 _fmt_label = {x[0]: x[1] for x in lib_books.FORMATS}
 w("## The library: books, playbooks, guides & tutorials")
 w("")
 w(f"{len(of_type('book'))} books, living playbooks, guides, repo tutorials and paper walkthroughs on {len(lib_books.SHELVES)} shelves; "
-  f"{n_free} are free online, legally, at the link (marked **free**). ★ = start here · 🆕 = published or newly revised in 2025–26.")
+  f"{n_free} are free online, legally, at the link (marked **free**). ★ = start here · 🆕 = published or newly revised in 2025–26. **Time** = hours for the recommended part / the whole thing (est. = no published length, so a rule-based estimate).")
 w("")
 w("**If you read six:** " + " → ".join(f"{lab}: [{src_by_id[b]['title']}]({src_by_id[b]['url']})" for lab, b in lib_books.START_PATH) + ".")
 w("")
 w("**If you build six from scratch:** " + " → ".join(f"{lab}: [{src_by_id[b]['title']}]({src_by_id[b]['url']})" for lab, b in lib_books.BUILD_PATH) + ".")
 w("")
-w("### Philosophy of the Field & Reading Lenses (Foundations & Theory · Systems & Models · Agentic Production & Craft)")
+w("### Philosophy of the Field & Reading Lenses (Foundations & Theory · Systems & Models · Build · Agentic Production & Craft)")
 w("")
 w(f"*{_phil['intro']['subtitle']}*")
 w("")
 w(f"> {_phil['intro']['quote']}")
 w("")
-w("| Stage | Driving question | Foundations & Theory | Systems & Models | Agentic Production & Craft |")
-w("| --- | --- | --- | --- | --- |")
+w("| Stage | Driving question | Foundations & Theory | Systems & Models | Build | Agentic Production & Craft |")
+w("| --- | --- | --- | --- | --- | --- |")
 for _st in _phil["stages"]:
     _triad_cells = []
     for _pid in _REQ_PILLARS:
         _links = " · ".join(f"[{cell(src_by_id[x['id']]['name'])}]({src_by_id[x['id']]['url']})" for x in _st["triad"][_pid])
         _triad_cells.append(_links)
     _badge = f" *({_st['badge']})*" if _st.get("badge") else ""
-    w(f"| {_st['num']}. **{cell(_st['title'])}**{_badge} | {cell(_st['question'])} | {_triad_cells[0]} | {_triad_cells[1]} | {_triad_cells[2]} |")
+    w(f"| {_st['num']}. **{cell(_st['title'])}**{_badge} | {cell(_st['question'])} | {' | '.join(_triad_cells)} |")
 w("")
 for sid, sname, sdesc in lib_books.SHELVES:
     rows = [s for s in of_type("book") if s["grp"] == sid]
@@ -1317,16 +1410,43 @@ for sid, sname, sdesc in lib_books.SHELVES:
     w("")
     w(sdesc)
     w("")
-    w("| Title | Format | Authors · edition | Level | Covers | Where to start and stop |")
-    w("| --- | --- | --- | --- | --- | --- |")
+    w("| Title | Format | Authors · edition | Level | Time | Covers | Where to start and stop |")
+    w("| --- | --- | --- | --- | --- | --- | --- |")
     for s in rows:
         flab = _fmt_label.get(s.get("fmt", "book"), "Book")
-        w(f"| {marks(s)}[{cell(s['title'])}]({s['url']}){' · **free**' if s['free'] else ''} | {cell(flab)} | {cell(s['by'])} · {cell(s['when'])} | {LEVELS[s['level']]} | {cell(covers_of(s))} | {cell(s['stop'])} |")
+        w(f"| {marks(s)}[{cell(s['title'])}]({s['url']}){' · **free**' if s['free'] else ''} | {cell(flab)} | {cell(s['by'])} · {cell(s['when'])} | {LEVELS[s['level']]} | {hrs(s)} | {cell(covers_of(s))} | {cell(s['stop'])} |")
+    w("")
+
+_ref_md = lambda r: (f"[{cell(src_by_id[r]['name'])}]({src_by_id[r]['url']})" if r in src_by_id
+                    else f"[{cell(short(r))}]({papers[r]['u']})" if r in papers
+                    else cell(by_id[r]['name']) if r in by_id else f"<{r}>")
+_stage_title = {x[0]: x[3] for x in lib_triad.STAGE_META}
+w("## Build it yourself: exercises, projects & routes")
+w("")
+w("The Build lens: learn each mechanism by implementing it. **Exercises** are one mechanism in one sitting; "
+  "**projects** are a working system with a testable finish line; **routes** are ordered paths through the from-scratch resources above.")
+w("")
+w("### Routes")
+w("")
+for _r in lib_build.ROUTES:
+    w(f"**{cell(_r['name'])}** — {cell(_r['for'])} · {cell(_r['duration'])} (≈ {_r['h'][0]:g}–{_r['h'][1]:g} h in all)")
+    w("")
+    for _i, _st in enumerate(_r["steps"], 1):
+        w(f"{_i}. **{cell(_st['label'])}**{' · ' + _ref_md(_st['ref']) if _st.get('ref') else ''} — {cell(_st['do'])}")
+    w("")
+for _title, _rows, _size in (("Projects", lib_build.PROJECTS, "hours"), ("Exercises", lib_build.EXERCISES, "minutes")):
+    w(f"### {_title}")
+    w("")
+    w(f"| Stage | Build | Level | {'Hours' if _size == 'hours' else 'Minutes'} | Done when | Reference |")
+    w("| --- | --- | --- | --- | --- | --- |")
+    for _sid in [x[0] for x in lib_triad.STAGE_META]:
+        for _x in [x for x in _rows if x["stage"] == _sid]:
+            w(f"| {cell(_stage_title[_sid])} | **{cell(_x['title'])}** — {cell(_x['build'])} | {LEVELS[_x['level']]} | {cell(_x[_size])} | {cell(_x['done_when'])} | {' · '.join(_ref_md(r) for r in _x['refs'])} |")
     w("")
 
 w("## Guides and feeds")
 w("")
-w("Videos and visual guides, open courses, essays and practitioner shelves, blogs and trackers. ★ = start here.")
+w("Videos and visual guides, open courses, essays and practitioner shelves, blogs and trackers. ★ = start here. **Time** = hours for the recommended part / the whole thing (est. = no published length, so a rule-based estimate).")
 w("")
 for ty in types:
     if ty["id"] in ("course", "book"):
@@ -1337,11 +1457,11 @@ for ty in types:
         if g["desc"]:
             w(g["desc"])
             w("")
-        w("| Source | By · when | Covers | Where to stop |")
-        w("| --- | --- | --- | --- |")
+        w("| Source | By · when | Time | Covers | Where to stop |")
+        w("| --- | --- | --- | --- | --- |")
         for s in [s for s in of_type(ty["id"]) if s["grp"] == g["id"]]:
             who = " · ".join(x for x in (s["by"], s["when"]) if x)
-            w(f"| {marks(s)}[{cell(s['full'])}]({s['url']}) | {cell(who)} | {cell(covers_of(s))} | {cell(s['stop'])} |")
+            w(f"| {marks(s)}[{cell(s['full'])}]({s['url']}) | {cell(who)} | {hrs(s)} | {cell(covers_of(s))} | {cell(s['stop'])} |")
         w("")
 
 (ROOT / "RESOURCE-MAP.md").write_text("\n".join(out) + "\n")
