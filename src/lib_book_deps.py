@@ -229,3 +229,48 @@ BOOK_DEPS = [
     ("wilson", "atlas", "App-level LLM security → broader safety & governance map"),
     ("arena-mechinterp", "atlas", "Interpretability & alignment labs → full AI safety synthesis"),
 ]
+
+# ── v5.0 books overlay (books worker) ──────────────────────────────────────
+_BOOK_DEPS_V5 = [
+    # society, economics & governance
+    ("mitchell-ai", "susskind-howthink", "What current AI can and cannot do before the argument about professional work"),
+    ("mollick", "susskind-howthink", "Everyday working practice with AI before the institutional argument"),
+    ("susskind-howthink", "kearns-roth", "AI's effect on professional judgement before the fairness and privacy mechanisms"),
+    ("dwork-roth", "kearns-roth", "Differential privacy before fairness and privacy as design choices"),
+    ("dwork-roth", "mlhc-book", "Formal privacy before clinical data governance"),
+    ("topol-deep-medicine", "mlhc-book", "The clinical picture before the data-science methods"),
+    ("kearns-roth", "atlas", "Fairness and privacy mechanisms before the wider safety landscape"),
+    ("prediction-machines", "agrawal-power", "The economics of cheap prediction before the redesign argument"),
+    ("khan-brave", "teaching-ai", "The case for AI tutors before classroom practice"),
+    ("susskind-lawyers", "ashley-legal", "The legal-tech landscape before computational legal reasoning"),
+    # math, formal methods & decision theory
+    ("tpil4", "math-in-lean", "Lean 4 and dependent types before formalising real mathematics"),
+    ("blitzstein", "bandit-book-cup", "Probability before regret bounds and bandit algorithms"),
+    ("shoham-mas", "nisan-agt", "Multiagent systems before the algorithmic game theory treatment"),
+    # machine learning & deep learning
+    ("suttonbarto", "morales-gdrl", "RL fundamentals before the deep RL implementations"),
+    ("udl", "ssl-cookbook", "Deep learning before self-supervised objectives"),
+    ("ssl-cookbook", "vlmbook", "Self-supervised representations before vision-language models"),
+    ("pdlt", "math-dl", "The physics-style theory primer before the full mathematical treatment"),
+    ("pml2", "math-dl", "Probabilistic ML before approximation and generalisation theory"),
+    ("pml1", "bischof-yee", "Matrix factorisation and ranking theory before the recommender book"),
+    ("szeliski-cv", "focv", "Classical computer vision before the modern vision textbook"),
+    ("pcg-book", "yannakakis-games", "Content generation methods before the AI-and-games survey"),
+    ("chen-liu-lifelong", "chen-reliableml", "Continual-learning methods before operating models that keep learning"),
+    ("huyen-dmls", "chen-reliableml", "ML system design before SRE practice for model services"),
+    ("chen-reliableml", "evalsbook", "Reliability and incident practice before evaluation practice"),
+    ("eisenstein-nlp", "slp3", "NLP fundamentals before the speech-and-language reference"),
+    # systems, isolation & speech
+    ("lynch-park", "thrun-probrob", "Kinematics and control before probabilistic state estimation"),
+    # agents, evaluation & data work
+    ("slp3", "nlidb-book", "Semantic parsing and IR before natural-language database interfaces"),
+    ("udl", "ramsundar-dlls", "Deep learning before molecular and protein models"),
+    ("rice-container-security", "agent-platforms", "Container isolation before agent platform security boundaries"),
+    ("slp3", "yu-deng-asr", "Speech processing fundamentals before deep-learning ASR"),
+    ("wilson", "sikos-genai-cyber", "Application security before the wider generative-AI security picture"),
+    ("slp3", "hotz-voice", "Speech processing before production voice systems"),
+    ("ramsundar-dlls", "cartwright-mlchem", "Molecular deep learning before the wider chemistry ML volume"),
+    ("hogai", "kiaer-metaverse", "Image and audio generation before the study of embodied avatars"),
+    ("badler-digital-human", "kiaer-metaverse", "Building digital humans before the study of embodied conversation"),
+]
+BOOK_DEPS += _BOOK_DEPS_V5
