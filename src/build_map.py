@@ -47,6 +47,19 @@ import lib_book_philosophy  # noqa: E402
 import lib_triad  # noqa: E402
 import lib_paper_orgs  # noqa: E402
 import lib_uni_catalog  # noqa: E402
+import lib_workbench  # noqa: E402
+import lib_architectures  # noqa: E402
+import lib_case_studies  # noqa: E402
+import lib_playbooks  # noqa: E402
+import manifest_writer  # noqa: E402
+
+ARABIC_DEDICATION_MD = (
+    "> **علم ينتفع به، أحتسبه في ميزان حسنات أمي** — اللهم ارحم أمل عبدالرازق واغفر لها، "
+    "وعافها واعفُ عنها، وأكرم نزلها، ووسّع مدخلها، واجعل قبرها روضةً من رياض الجنة، "
+    "واجعل هذا العمل في ميزان حسناتها.\n>\n"
+    "> *Beneficial knowledge (**ʿIlm Yuntafaʿu Bihi**), dedicated to my mother "
+    "**Amal Abdelrazek (أمل عبدالرازق)** — may Allah have mercy on her, forgive her, and grant her Paradise.*"
+)
 
 # ---- v3 Atlas: authoritative domain bases + expanded ML/DL/LM foundations -----
 for _d in m.DOMAINS:
@@ -105,8 +118,33 @@ for _t in topics:
     if _t["id"] in by_id:
         errors.append(f"duplicate topic id: {_t['id']}")
     by_id[_t["id"]] = _t
+    if len(_t.get("name", "")) > 39:
+        errors.append(f"topic {_t['id']}: name exceeds 39 chars ({len(_t['name'])}): {_t['name']!r}")
 dom_by_id = {d["id"]: d for d in m.DOMAINS}
 DOM_ORDER = ["ml", "dl", "lm", "llm", "ladder", "app", "x", "front"]
+
+# Validate topic prerequisite DAG is acyclic
+_t_adj = {tid: [] for tid in by_id}
+_t_indeg = {tid: 0 for tid in by_id}
+for _t in topics:
+    for _p in _t["pre"]:
+        if _p == _t["id"]:
+            errors.append(f"{_t['id']}: self-prerequisite")
+        elif _p in by_id:
+            _t_adj[_p].append(_t["id"])
+            _t_indeg[_t["id"]] += 1
+_tq = [tid for tid, deg in _t_indeg.items() if deg == 0]
+_tvis = 0
+while _tq:
+    _tu = _tq.pop()
+    _tvis += 1
+    for _tv in _t_adj[_tu]:
+        _t_indeg[_tv] -= 1
+        if _t_indeg[_tv] == 0:
+            _tq.append(_tv)
+if _tvis != len(by_id):
+    _tcyc = sorted(tid for tid, deg in _t_indeg.items() if deg > 0)
+    errors.append(f"topic prerequisites contain cycle(s): {_tcyc}")
 
 # ---- papers: carried over + v3 + v4 ------------------------------------------
 papers = json.loads((HERE / "papers.json").read_text())
@@ -191,6 +229,8 @@ course_groups = (
     + [dict(id="r-" + rid, name=rname, desc="", kind="university") for rid, rname in lib_courses.REGIONS]
     + [dict(id=pid, name=pname, desc=pdesc, kind="thirdparty") for pid, pname, pdesc in lib_courses.PROVIDERS]
 )
+_non_uni_tax = list(lib_courses.NON_UNI_TAXONOMY)
+_non_uni_cat_ids = {x[0] for x in _non_uni_tax}
 for c in lib_courses.COURSES:
     c = dict(c, free=c.get("free", True))
     if c.get("kind", "university") == "university":
@@ -204,6 +244,10 @@ for c in lib_courses.COURSES:
     else:
         c["grp"] = c["prov"]
         c["sec"] = False
+        cat = c.get("cat") or lib_courses.EXISTING_NON_UNI_CAT.get(c["id"])
+        if cat not in _non_uni_cat_ids:
+            errors.append(f"course {c['id']}: invalid/missing non-uni category {cat!r}")
+        c["cat"] = cat
     sources.append(c)
 _book_fmts = {x[0] for x in lib_books.FORMATS}
 _covers_file = HERE / "book_covers.json"
@@ -295,6 +339,22 @@ for s in sources:  # a source's colour is the domain it covers most
 # Only the papers the map uses are published.
 used = [k for t in topics for k in t["core"] + t["more"]]
 papers = {k: papers[k] for k in dict.fromkeys(used)}
+# Enforce 36/36 monthly cadence across 2024-01..2026-12
+_ym_cnt = Counter()
+_mo_bad = []
+for _pk, _po in papers.items():
+    if _po["y"] in (2024, 2025, 2026):
+        _mo = _po.get("m")
+        if not isinstance(_mo, int) or not (1 <= _mo <= 12):
+            _mo_bad.append(f"paper {_pk} ({_po['y']}): requires integer month 1..12, got {_mo!r}")
+        else:
+            _ym_cnt[(_po["y"], _mo)] += 1
+for _yr in (2024, 2025, 2026):
+    for _mo in range(1, 13):
+        if _ym_cnt[(_yr, _mo)] < 1:
+            _mo_bad.append(f"monthly history gap: missing papers for {_yr}-{_mo:02d}")
+if _mo_bad:
+    sys.exit("\n".join(_mo_bad))
 for lid, _, _, ks in LINEAGES:
     missing = [k for k in ks if k not in papers]
     if missing:
@@ -391,7 +451,7 @@ if _bdep_bad:
     sys.exit("\n".join(_bdep_bad))
 
 # ---- book philosophy & cross-Atlas Triad validation --------------------------
-_REQ_PILLARS = ["intuition", "rigor", "applications"]
+_REQ_PILLARS = ["foundations", "systems", "production"]
 
 
 def _validate_philosophy(name, phil, valid_ids, require_all=False):
@@ -488,15 +548,20 @@ for _s in sources:
         if _sid in _book_lens:
             _s["triad"] = _book_lens[_sid]
         elif _s.get("fmt") in ("repo", "playbook", "tutorial") or _s.get("grp") in ("aie", "agents", "systems"):
-            _s["triad"] = "applications"
+            _s["triad"] = "production"
         elif _s.get("grp") in ("math", "safety", "ml", "rl"):
-            _s["triad"] = "rigor"
+            _s["triad"] = "systems"
         else:
-            _s["triad"] = "intuition"
+            _s["triad"] = "foundations"
     elif _ty == "course":
-        _s["triad"] = _course_lens.get(_sid, "rigor" if _s.get("level", 2) == 3 else "applications" if _s.get("kind") == "thirdparty" else "intuition")
+        if _sid in _course_lens:
+            _s["triad"] = _course_lens[_sid]
+        elif _s.get("triad") in _REQ_PILLARS:
+            pass
+        else:
+            _s["triad"] = "systems" if _s.get("level", 2) == 3 else "production" if _s.get("kind") == "thirdparty" else "foundations"
     else:
-        _s["triad"] = _guide_lens.get(_sid, "intuition" if _ty == "video" else "rigor" if _ty == "feed" else "applications")
+        _s["triad"] = _guide_lens.get(_sid, "foundations" if _ty == "video" else "systems" if _ty == "feed" else "production")
 for _pk, _po in papers.items():
     _htid = home[_pk][0] if _pk in home else ""
     _po["triad"] = lib_triad.classify_paper_lens(_pk, _po, _htid, _paper_lens_curated)
@@ -544,6 +609,166 @@ _org_cnt = Counter(_oid for _p in papers.values() for _oid in _p.get("o", []))
 paper_orgs = [dict(_org_meta[oid], n=_org_cnt[oid]) for oid, *_ in lib_paper_orgs.PAPER_ORGS if _org_cnt[oid] > 0]
 paper_regions = [dict(id=rid, name=nm, color=col) for rid, nm, col in lib_paper_orgs.PAPER_REGIONS]
 
+# ---- v5.0.0: Workbench, AI Architectures, Case Studies & Playbooks -----------
+_v5_bad = []
+for _wt in lib_workbench.WORKBENCH_TOOLS:
+    for _tid in _wt.get("topics", []):
+        if _tid not in by_id:
+            _v5_bad.append(f"workbench '{_wt.get('id')}': unknown topic '{_tid}'")
+
+_acat_ids = {cid for cid, _, _ in lib_architectures.ARCH_CATEGORIES}
+_arch_ids = set()
+for _am in lib_architectures.ARCHITECTURES:
+    _aid = _am.get("id")
+    if not _aid or _aid in _arch_ids:
+        _v5_bad.append(f"architectures duplicate/missing id: {_aid}")
+        continue
+    _arch_ids.add(_aid)
+    if _am.get("category") not in _acat_ids:
+        _v5_bad.append(f"architecture '{_aid}': unknown category '{_am.get('category')}'")
+    if _am.get("triad") not in _REQ_PILLARS:
+        _v5_bad.append(f"architecture '{_aid}': invalid triad '{_am.get('triad')}'")
+    _v5_bad += [f"architecture '{_aid}': unknown topic '{_tid}'" for _tid in _am.get("topics", []) if _tid not in by_id]
+
+_comp_ids = set()
+for _cm in lib_architectures.COMPANY_MATRIX:
+    _cid = _cm.get("id")
+    if not _cid or _cid in _comp_ids:
+        _v5_bad.append(f"company_matrix duplicate/missing id: {_cid}")
+        continue
+    _comp_ids.add(_cid)
+    if _cm.get("arch_id") not in _arch_ids:
+        _v5_bad.append(f"company_matrix '{_cid}': unknown arch_id '{_cm.get('arch_id')}'")
+    if _cm.get("triad") not in _REQ_PILLARS:
+        _v5_bad.append(f"company_matrix '{_cid}': invalid triad '{_cm.get('triad')}'")
+    _v5_bad += [f"company_matrix '{_cid}': unknown topic '{_tid}'" for _tid in _cm.get("topics", []) if _tid not in by_id]
+
+_bp_ids = set()
+for _bp in lib_architectures.PRODUCTION_BLUEPRINTS:
+    _bid = _bp.get("id")
+    if not _bid or _bid in _bp_ids:
+        _v5_bad.append(f"blueprints duplicate/missing id: {_bid}")
+        continue
+    _bp_ids.add(_bid)
+    if _bp.get("triad") not in _REQ_PILLARS:
+        _v5_bad.append(f"blueprint '{_bid}': invalid triad '{_bp.get('triad')}'")
+    if not _bp.get("sections") or not _bp.get("template_markdown"):
+        _v5_bad.append(f"blueprint '{_bid}': missing sections or template_markdown")
+    _v5_bad += [f"blueprint '{_bid}': unknown topic '{_tid}'" for _tid in _bp.get("topics", []) if _tid not in by_id]
+
+_cs_cat_ids = {cid for cid, _, _ in lib_case_studies.CASE_STUDY_CATEGORIES}
+_cs_ids = set()
+for _cs in lib_case_studies.CASE_STUDIES:
+    _cid = _cs.get("id")
+    if not _cid or _cid in _cs_ids:
+        _v5_bad.append(f"case_studies duplicate/missing id: {_cid}")
+        continue
+    _cs_ids.add(_cid)
+    if _cs.get("category") not in _cs_cat_ids:
+        _v5_bad.append(f"case_study '{_cid}': unknown category '{_cs.get('category')}'")
+    if _cs.get("triad") not in _REQ_PILLARS:
+        _v5_bad.append(f"case_study '{_cid}': invalid triad '{_cs.get('triad')}'")
+    if _cs.get("arch_id") and _cs.get("arch_id") not in _arch_ids:
+        _v5_bad.append(f"case_study '{_cid}': unknown arch_id '{_cs.get('arch_id')}'")
+    _v5_bad += [f"case_study '{_cid}': unknown topic '{_tid}'" for _tid in _cs.get("topics", []) if _tid not in by_id]
+
+_pe_ids = set()
+for _pe in lib_case_studies.PLATFORM_EVOLUTIONS:
+    _pid = _pe.get("id")
+    if not _pid or _pid in _pe_ids:
+        _v5_bad.append(f"platform_evolutions duplicate/missing id: {_pid}")
+        continue
+    _pe_ids.add(_pid)
+    if _pe.get("triad") not in _REQ_PILLARS:
+        _v5_bad.append(f"platform_evolution '{_pid}': invalid triad '{_pe.get('triad')}'")
+    _v5_bad += [f"platform_evolution '{_pid}': unknown topic '{_tid}'" for _tid in _pe.get("topics", []) if _tid not in by_id]
+
+_anat = lib_case_studies.RFC_ANATOMY
+if not isinstance(_anat, dict) or len(_anat.get("sections", [])) != 7:
+    _v5_bad.append("RFC_ANATOMY must have exactly 7 sections")
+
+_phase_ids = {pid for pid, _, _ in lib_playbooks.TECHNIQUE_PHASES}
+_tech_ids = set()
+for _tc in lib_playbooks.TECHNIQUES:
+    _tcid = _tc.get("id")
+    if not _tcid or _tcid in _tech_ids:
+        _v5_bad.append(f"techniques duplicate/missing id: {_tcid}")
+        continue
+    _tech_ids.add(_tcid)
+    if _tc.get("phase") not in _phase_ids:
+        _v5_bad.append(f"technique '{_tcid}': unknown phase '{_tc.get('phase')}'")
+    if _tc.get("triad") not in _REQ_PILLARS:
+        _v5_bad.append(f"technique '{_tcid}': invalid triad '{_tc.get('triad')}'")
+    _v5_bad += [f"technique '{_tcid}': unknown topic '{_tid}'" for _tid in _tc.get("topics", []) if _tid not in by_id]
+
+_dec_ids = set()
+for _dp in lib_playbooks.DECISION_PLAYBOOKS:
+    _dpid = _dp.get("id")
+    if not _dpid or _dpid in _dec_ids:
+        _v5_bad.append(f"decision_playbooks duplicate/missing id: {_dpid}")
+        continue
+    _dec_ids.add(_dpid)
+    if _dp.get("triad") not in _REQ_PILLARS:
+        _v5_bad.append(f"decision '{_dpid}': invalid triad '{_dp.get('triad')}'")
+    _v5_bad += [f"decision '{_dpid}': unknown topic '{_tid}'" for _tid in _dp.get("topics", []) if _tid not in by_id]
+
+_bm_ids = set()
+for _bm in lib_playbooks.ROADMAP_BENCHMARKS:
+    _bid = _bm.get("id")
+    if not _bid or _bid in _bm_ids:
+        _v5_bad.append(f"benchmarks duplicate/missing id: {_bid}")
+        continue
+    _bm_ids.add(_bid)
+    _v5_bad += [f"benchmark '{_bid}': unknown topic '{_tid}'" for _tid in _bm.get("topics", []) if _tid not in by_id]
+
+_trk_ids = set()
+for _rk in lib_playbooks.ROLE_TRACKS:
+    _rid = _rk.get("id")
+    if not _rid or _rid in _trk_ids:
+        _v5_bad.append(f"role_tracks duplicate/missing id: {_rid}")
+        continue
+    _trk_ids.add(_rid)
+    if _rk.get("triad") not in _REQ_PILLARS:
+        _v5_bad.append(f"role_track '{_rid}': invalid triad '{_rk.get('triad')}'")
+    for _ms in _rk.get("milestones", []):
+        _v5_bad += [f"track '{_rid}' step {_ms.get('step')}: unknown topic '{x}'" for x in _ms.get("topics", []) if x not in by_id]
+        _v5_bad += [f"track '{_rid}' step {_ms.get('step')}: unknown technique '{x}'" for x in _ms.get("techniques", []) if x not in _tech_ids]
+        _v5_bad += [f"track '{_rid}' step {_ms.get('step')}: unknown case_study '{x}'" for x in _ms.get("case_studies", []) if x not in _cs_ids]
+        _v5_bad += [f"track '{_rid}' step {_ms.get('step')}: unknown book '{x}'" for x in _ms.get("books", []) if x not in _book_ids]
+        _v5_bad += [f"track '{_rid}' step {_ms.get('step')}: unknown course '{x}'" for x in _ms.get("courses", []) if x not in _course_ids]
+
+if _v5_bad:
+    sys.exit("\n".join(_v5_bad))
+
+workbench = dict(
+    meta=dict(lib_workbench.WORKBENCH_META),
+    rungs=[list(x) for x in lib_workbench.LADDER_RUNGS],
+    tools=list(lib_workbench.WORKBENCH_TOOLS),
+)
+architectures = dict(
+    categories=[list(x) for x in lib_architectures.ARCH_CATEGORIES],
+    models=list(lib_architectures.ARCHITECTURES),
+    companies=list(lib_architectures.COMPANY_MATRIX),
+    blueprints=list(lib_architectures.PRODUCTION_BLUEPRINTS),
+)
+case_studies = dict(
+    categories=[list(x) for x in lib_case_studies.CASE_STUDY_CATEGORIES],
+    studies=list(lib_case_studies.CASE_STUDIES),
+    platform_evolutions=list(lib_case_studies.PLATFORM_EVOLUTIONS),
+    anatomy=dict(_anat),
+)
+playbooks = dict(
+    phases=[list(x) for x in lib_playbooks.TECHNIQUE_PHASES],
+    techniques=list(lib_playbooks.TECHNIQUES),
+    decisions=list(lib_playbooks.DECISION_PLAYBOOKS),
+    benchmarks=list(lib_playbooks.ROADMAP_BENCHMARKS),
+    tracks=list(lib_playbooks.ROLE_TRACKS),
+)
+non_uni_taxonomy = [
+    dict(id=a, name=b, short=c, color=d, desc=e, best_for=f)
+    for a, b, c, d, e, f in _non_uni_tax
+]
+
 data = dict(
     version=f"v{VERSION}",
     updated=m.UPDATED,
@@ -556,6 +781,7 @@ data = dict(
     book_deps=[list(x) for x in lib_book_deps.BOOK_DEPS],
     book_philosophy=lib_book_philosophy.BOOK_PHILOSOPHY,
     triad=dict(
+        pillars=list(lib_triad.PILLARS),
         books=lib_book_philosophy.BOOK_PHILOSOPHY,
         courses=lib_triad.COURSES_PHILOSOPHY,
         guides=lib_triad.GUIDES_PHILOSOPHY,
@@ -565,6 +791,10 @@ data = dict(
     ),
     paper_orgs=paper_orgs,
     paper_regions=paper_regions,
+    workbench=workbench,
+    architectures=architectures,
+    case_studies=case_studies,
+    playbooks=playbooks,
     topics=topics,
     papers=papers,
     home={k: [v[0], v[1]] for k, v in home.items()},
@@ -580,8 +810,27 @@ data = dict(
     weekdirs={int(d.name[1:3]): d.name for d in (ROOT / "curriculum").glob("w[0-9][0-9]-*") if d.is_dir()} if (ROOT / "curriculum").is_dir() else {},
     chdirs={d.name[:2]: d.name for d in (ROOT / "archive" / "challenges").glob("[0-9][0-9]-*") if d.is_dir()} if (ROOT / "archive" / "challenges").is_dir() else {},
     course_providers=[list(x) for x in lib_courses.PROVIDERS],
+    non_uni_taxonomy=non_uni_taxonomy,
     uni_profiles=uni_profiles,
 )
+
+manifest = manifest_writer.build_manifest(
+    version=VERSION,
+    updated=m.UPDATED,
+    pillars=lib_triad.PILLARS,
+    domains=m.DOMAINS,
+    topics=topics,
+    covered=covered,
+    sources=sources,
+    architectures=architectures,
+    case_studies=case_studies,
+    playbooks=playbooks,
+    non_uni_taxonomy=non_uni_taxonomy,
+    uni_profiles=uni_profiles,
+    papers_count=len(papers),
+    pioneers_count=len(pioneers),
+)
+manifest_writer.write_atlas_manifest(ROOT / "atlas-manifest.json", manifest)
 
 template = (HERE / "template.html").read_text()
 html = template.replace("/*__DATA__*/null", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
@@ -638,35 +887,69 @@ for gid, nm, sub in x["groups"]:
 fr = dom_by_id["front"]
 SECTIONS.append((fr["name"], 2, domain_intro(fr), section_for(lambda t: t["dom"] == "front")))
 
+def cell(x):
+    return str(x).replace("|", "\\|")
+
+
+def covers_of(s):
+    return " · ".join(t["name"] for t in covered[s["id"]])
+
+
+def marks(s):
+    return ("★ " if s["pick"] else "") + ("🆕 " if s["isnew"] else "")
+
+
+_course_grp_name = {g["id"]: g["name"] for g in next(t for t in types if t["id"] == "course")["groups"]}
+
+
+def grp_label(s):
+    return _course_grp_name.get(s.get("grp", ""), s.get("uni") or "")
+
+
 out = []
 w = out.append
 w("# AI Atlas")
 w("")
+w(ARABIC_DEDICATION_MD)
+w("")
 w("**A map, not a plan.** Large language models sit inside language models, inside deep learning, inside machine learning. "
-  "LLM applications are built on top: the five-rung engineering ladder (prompt → context → harness → loop → graph) and thirteen "
-  "segmented application pools across four horizons — the core stack (model call, RAG, agents, voice, vision/audio/3D/avatars, product/UX), "
+  "LLM applications are built on top: the five-rung engineering ladder (prompt → context → harness → loop → graph), the Founding Engineer AI Workbench, "
+  "and thirteen segmented application pools across four horizons — the core stack (model call, RAG, agents, voice, vision/audio/3D/avatars, product/UX), "
   "autonomous agent apps (coding/app builders/SRE, computer/browser/personal OS, research & multi-agent simulations), "
   "real-world verticals (enterprise ops, healthcare/legal/education/cybersecurity, data science/bio/formal verification), "
   "and emerging 2027+ applications (robotics & XR, playable neural worlds, agentic economies, continual/ephemeral software). "
-  "Evaluation, safety, governance/privacy and operations cut across everything. Each topic lists its load-bearing papers, its state in November 2026, and the exact lecture, "
-  "chapter or post that teaches it. The visual version — nested map, source lens, paper timeline with lineages, course catalogue "
-  "by university, the library by shelf, coverage matrix — is [index.html](index.html).")
+  "Evaluation, safety, governance/privacy and operations cut across everything. Each topic lists its load-bearing papers, its state in December 2026, and the exact lecture, "
+  "chapter or post that teaches it. The visual version — nested map, prerequisite graph, 1948–2026 timeline with monthly 2024–2026 cadence and lineages, "
+  "dual-part university & non-university course catalogs, library with Dependency Canvas, **AI Architectures & Blueprint Vault**, **Case Studies, Failures & Evolutions**, "
+  "**AI Playbooks, Decisions, Benchmarks & Role Tracks**, guides, and coverage matrix — is [index.html](index.html).")
 w("")
 of_type = lambda ty: [s for s in sources if s["type"] == ty]  # noqa: E731
-n_uni = len({s["uni"] for s in of_type("course") if s.get("kind", "university") != "thirdparty"})
+_all_courses = of_type("course")
+_uni_courses = [s for s in _all_courses if s.get("kind", "university") != "thirdparty"]
+_nonuni_courses = [s for s in _all_courses if s.get("kind") == "thirdparty"]
+n_uni = len({s["uni"] for s in _uni_courses})
 n_free = sum(1 for s in of_type("book") if s["free"])
-n_other = len(sources) - len(of_type("course")) - len(of_type("book"))
-w(f"> Version v{VERSION} · Checked {m.UPDATED}: {len(topics)} topics, {len(papers)} papers, {len(of_type('course'))} courses across {n_uni} "
-  f"universities & leading AI platforms, {len(of_type('book'))} books, playbooks, guides, repo & paper tutorials ({n_free} free to read online) and {n_other} videos, open courses, essays and feeds. "
-  "Every arXiv id was verified against its title, and every link was fetched (a few publisher pages refuse automated checks). "
+n_other = len(sources) - len(_all_courses) - len(of_type("book"))
+n_covers = sum(1 for s in of_type("book") if s.get("cover"))
+n_pphotos = sum(1 for p in pioneers if p.get("photo"))
+w(f"> Version v{VERSION} · Checked {m.UPDATED}: {len(topics)} topics across {len(m.DOMAINS)} domains, {len(papers)} papers ({len(LINEAGES)} lineages, 36/36 monthly cadence across 2024–2026), "
+  f"{len(pioneers)} pioneers ({n_pphotos} portraits), {len(_all_courses)} courses ({len(_nonuni_courses)} non-university across {len(_non_uni_tax)} categories + {len(_uni_courses)} university across {n_uni} schools), "
+  f"{len(of_type('book'))} books, playbooks, guides & tutorials ({n_free} free online, {n_covers} covers, {len(lib_book_deps.BOOK_DEPS)} dependency edges), "
+  f"{len(architectures['models'])} AI architecture families, {len(architectures['companies'])} companies in the AI Stack Matrix, {len(architectures['blueprints'])} production blueprints, "
+  f"{len(case_studies['studies'])} case studies & postmortems, {len(case_studies['platform_evolutions'])} platform evolutions, "
+  f"{len(playbooks['techniques'])} practical techniques, {len(playbooks['decisions'])} decision playbooks, {len(playbooks['benchmarks'])} external roadmap benchmarks, "
+  f"{len(playbooks['tracks'])} role mastery tracks, and {n_other} videos, essays, toolkits & feeds. "
   "Regenerate with `python3 src/build_map.py`.")
 w("")
 w("## How to read it")
 w("")
+w("- **Three-Lens AI Engineering Triad:** Every tab and entity is tagged along **Foundations & Theory** (math, probability, learning theory, causality, alignment science), "
+  "**Systems & Models** (Transformers, scaling, pretraining/post-training, RLVR, inference kernels, distributed systems, retrieval engines), and "
+  "**Agentic Production & Craft** (prompt/context/harness engineering, agents, MCP, evals, security, unit economics, solo-founder AI workforce shipping).")
 w("- **Domain** answers *which part of the field is this?* The domains nest: ML ⊃ DL ⊃ LM ⊃ LLM. Inside the LLM box, topics follow the model's life, from tokens to serving.")
 w("- **Tier** answers *how deep does an AI engineer need it?* **Core** = everyone; **Working** = practitioner depth; **Deep** = specialist.")
 w("- **Needs** lists the topics it assumes. That is the only ordering in the map — it is conceptual, not a schedule.")
-w("- **★** marks the papers that define a topic's frame. Read those first. **Now** is the state as of November 2026.")
+w("- **★** marks the papers that define a topic's frame. Read those first. **Now** is the state as of December 2026.")
 w("")
 w("## What changed in 2026")
 w("")
@@ -704,13 +987,112 @@ for head, lvl, intro, ts in SECTIONS:
     if ts:
         w(f"| **{head}** | " + " · ".join(t["name"] + tier_tag(t) for t in ts) + " |")
 w("")
-w("## The engineering ladder, in one table")
+w("## The engineering ladder & Founding Engineer AI Workbench")
 w("")
 w("| Rung | Named | Engineers | Question | Framing papers |")
 w("| --- | --- | --- | --- | --- |")
 for t in sorted([t for t in topics if t["dom"] == "ladder" and t.get("rung")], key=lambda t: t["rung"]):
     w(f"| {t['rung']}. **{t['name']}** | {t['era']} | {t['unit']} | {t['q']} | "
       + "; ".join(f"[{papers[k]['t'].split(':')[0]}]({papers[k]['u']})" for k in t["core"]) + " |")
+w("")
+w("### Founding Engineer 2026 Stack Recipes (Workbench)")
+w("")
+w("| Recipe | Stack | When to use |")
+w("| --- | --- | --- |")
+for _wt in workbench["tools"]:
+    _wlink = f"[{cell(_wt['title'])}]({_wt['links'][0][1]})" if _wt.get("links") else cell(_wt["title"])
+    w(f"| **{_wlink}** | {cell(_wt.get('stack', ''))} | {cell(_wt.get('when_to_use', ''))} |")
+w("")
+w("## AI Architectures, Company Matrix & Production Blueprint Vault")
+w("")
+w(f"{len(architectures['models'])} canonical AI system families, {len(architectures['companies'])} real-world companies in the AI Stack Matrix, "
+  f"and {len(architectures['blueprints'])} copy-ready Production Blueprints.")
+w("")
+w("| Architecture Family | Category | Triad | State & Retrieval Layer | Solo-Founder & Founding Engineer Guidance |")
+w("| --- | --- | --- | --- | --- |")
+for _am in architectures["models"]:
+    w(f"| **{cell(_am['name'])}** | {cell(_am['category'])} | {cell(_am['triad'])} | {cell(_am.get('state_data_layer', ''))} | {cell(_am.get('when_founding_engineer', ''))} |")
+w("")
+w("### 30-Company AI Stack Matrix")
+w("")
+w("| Company | Architecture | Model Layer | Retrieval & Context | Agent Orchestration | Evals & Guardrails | Serving Infra |")
+w("| --- | --- | --- | --- | --- | --- | --- |")
+for _cm in architectures["companies"]:
+    _clink = f"[{cell(_cm['company'])}]({_cm['url']})" if _cm.get("url") else cell(_cm["company"])
+    w(f"| {_clink} | {cell(_cm['arch_id'])} | {cell(_cm.get('model_layer', ''))} | {cell(_cm.get('retrieval_context', ''))} | "
+      f"{cell(_cm.get('agent_orchestration', ''))} | {cell(_cm.get('evals_guardrails', ''))} | {cell(_cm.get('serving_infra', ''))} |")
+w("")
+w("### Production Blueprint Vault")
+w("")
+for _bp in architectures["blueprints"]:
+    w(f"- **{_bp['title']}** (`{_bp['triad']}`) — *{_bp.get('subtitle', '')}* When to use: {_bp.get('when_to_use', '')}")
+w("")
+w("## Case Studies, Failures & Platform Evolutions")
+w("")
+w(f"{len(case_studies['studies'])} real-world AI engineering case studies & postmortems, "
+  f"{len(case_studies['platform_evolutions'])} platform & model-stack evolutions, and a 7-section Staff AI RFC & Eval Postmortem Anatomy.")
+w("")
+w("| Case Study | Company | Year | Category | Kind | Triad | Founding Engineer Takeaway |")
+w("| --- | --- | --- | --- | --- | --- | --- |")
+for _cs in case_studies["studies"]:
+    _link = f"[{cell(_cs['title'])}]({_cs['links'][0][1]})" if _cs.get("links") else cell(_cs["title"])
+    w(f"| {_link} | {cell(_cs['company'])} | {_cs['year']} | {cell(_cs['category'])} | {cell(_cs.get('outcome_kind', 'win'))} | {cell(_cs['triad'])} | {cell(_cs['takeaway'])} |")
+w("")
+w("### Platform & Model-Stack Evolutions")
+w("")
+w("| Platform / Stack | Org / Ecosystem | Architecture Family | Core Wedge | Architectural Steal-Sheet |")
+w("| --- | --- | --- | --- | --- |")
+for _pe in case_studies["platform_evolutions"]:
+    _link = f"[{cell(_pe['name'])}]({_pe['links'][0][1]})" if _pe.get("links") else cell(_pe["name"])
+    w(f"| {_link} | {cell(_pe.get('org', ''))} | {cell(_pe.get('arch_family', ''))} | {cell(_pe.get('core_wedge', ''))} | {cell(_pe.get('steal_sheet', ''))} |")
+w("")
+w(f"### {_anat.get('title', 'Staff AI RFC & Eval Postmortem Anatomy')}")
+w("")
+w(f"*{_anat.get('subtitle', '')}*")
+w("")
+for _sec in _anat.get("sections", []):
+    w(f"- **{_sec.get('num')}. {_sec.get('name')}** ({_sec.get('time_share', '')}) — {_sec.get('what_reviewers_check', '')}")
+w("")
+if _anat.get("rigor_ladder"):
+    w("#### AI Production Rigor Ladder")
+    w("")
+    w("| Tier | Signal | Anti-Pattern |")
+    w("| --- | --- | --- |")
+    for _lvl, _sig, _anti in _anat["rigor_ladder"]:
+        w(f"| **{cell(_lvl)}** | {cell(_sig)} | {cell(_anti)} |")
+    w("")
+w("## AI Playbooks, Decisions, Benchmarks & Role Tracks")
+w("")
+w(f"{len(playbooks['techniques'])} practical AI engineering techniques across {len(playbooks['phases'])} phases, "
+  f"{len(playbooks['decisions'])} high-stakes decision playbooks with quantitative guardrails, "
+  f"{len(playbooks['benchmarks'])} external roadmap benchmarks, and {len(playbooks['tracks'])} role mastery tracks.")
+w("")
+_phase_map = {pid: pnm for pid, pnm, _ in playbooks["phases"]}
+w("| Technique | Phase | Timebox | Output Artifact | Solo-Founder Shortcut |")
+w("| --- | --- | --- | --- | --- |")
+for _tc in playbooks["techniques"]:
+    _link = f"[{cell(_tc['name'])}]({_tc['refs'][0][1]})" if _tc.get("refs") else cell(_tc["name"])
+    w(f"| {_link} | {cell(_phase_map.get(_tc['phase'], _tc['phase']))} | {cell(_tc.get('timebox', ''))} | {cell(_tc.get('artifact', ''))} | {cell(_tc.get('fe_shortcut', ''))} |")
+w("")
+w("### High-Stakes AI Decision Playbooks")
+w("")
+w("| Decision Playbook | Triad | Stakes | Quantitative Guardrails | Trade-offs |")
+w("| --- | --- | --- | --- | --- |")
+for _dp in playbooks["decisions"]:
+    _link = f"[{cell(_dp['name'])}]({_dp['links'][0][1]})" if _dp.get("links") else cell(_dp["name"])
+    w(f"| {_link} | {cell(_dp['triad'])} | {cell(_dp.get('stakes', ''))} | {cell(_dp.get('quantitative_guardrails', ''))} | {cell(_dp.get('tradeoffs', ''))} |")
+w("")
+w("### External AI Roadmaps Benchmarked")
+w("")
+w("| Roadmap / Curriculum | Focus | What It Misses | How This Atlas Bridges It |")
+w("| --- | --- | --- | --- |")
+for _bm in playbooks["benchmarks"]:
+    w(f"| [{cell(_bm['name'])}]({_bm['url']}) | {cell(_bm.get('focus', ''))} | {cell('; '.join(_bm.get('gaps', [])[:2]))} | {cell(_bm.get('atlas_bridge', ''))} |")
+w("")
+w("### Curated Role Mastery Tracks")
+w("")
+for _rk in playbooks["tracks"]:
+    w(f"- **{_rk['name']}** (*{_rk.get('duration', '')}*, `{_rk['triad']}`): {_rk.get('tagline', '')} Outcome: {_rk.get('core_outcome', '')}")
 w("")
 
 for head, lvl, intro, ts in SECTIONS:
@@ -724,7 +1106,7 @@ for head, lvl, intro, ts in SECTIONS:
         w(f"**Question.** {t['q']}  ")
         w(f"**You have it when** {t['know'][0].lower() + t['know'][1:]}  ")
         if t["now"]:
-            w(f"**Now (Nov 2026).** {t['now']}  ")
+            w(f"**Now (Dec 2026).** {t['now']}  ")
         if t["pre"]:
             w("**Needs.** " + " · ".join(by_id[p]["name"] for p in t["pre"]) + "  ")
         if t["post_"]:
@@ -802,25 +1184,41 @@ for cid, cname, cdesc in lib_pioneers.PIONEER_CATS:
 
 LEVELS = {1: "intro", 2: "intermediate", 3: "advanced"}
 
-
-def cell(x):
-    return str(x).replace("|", "\\|")
-
-
-def covers_of(s):
-    return " · ".join(t["name"] for t in covered[s["id"]])
-
-
-def marks(s):
-    return ("★ " if s["pick"] else "") + ("🆕 " if s["isnew"] else "")
-
-
 w("## Courses")
 w("")
-w(f"{len(of_type('course'))} courses across {n_uni} universities and leading AI platforms. ★ = start here · 🆕 = new or newly public in 2025–26 · ▶ = lecture videos are public "
-  "(sometimes from an earlier term than the one listed).")
+w(f"{len(_all_courses)} courses organized into **{len(_nonuni_courses)} Non-University Courses & Learning Channels** across {len(_non_uni_tax)} categories "
+  f"(`YouTube`, `Websites`, `Coursera`, `Udemy`, `Vendor Academies`, `Labs & Evals`, `Cohorts`, `Coding Agents`) and **{len(_uni_courses)} University Courses** "
+  f"across {n_uni} schools. ★ = start here · 🆕 = new or newly public in 2025–26 · ▶ = lecture videos are public.")
 w("")
-w("### What each school focuses on")
+w("### Part I · Dedicated Non-University Courses Taxonomy")
+w("")
+w("| Category | Courses | Free | Public Video | Focus & Approach | Best For |")
+w("| --- | --- | --- | --- | --- | --- |")
+for _cid, _cnm, _csh, _ccol, _cdesc, _cbest in _non_uni_tax:
+    _crows = [s for s in _nonuni_courses if s.get("cat") == _cid]
+    _cf = sum(1 for s in _crows if s.get("free"))
+    _cv = sum(1 for s in _crows if s.get("video"))
+    w(f"| **{cell(_cnm)}** | {len(_crows)} | {_cf} | {_cv} | {cell(_cdesc)} | {cell(_cbest)} |")
+w("")
+w("### Non-University Courses by Category")
+w("")
+for _cid, _cnm, _csh, _ccol, _cdesc, _cbest in _non_uni_tax:
+    _crows = [s for s in _nonuni_courses if s.get("cat") == _cid]
+    if not _crows:
+        continue
+    w(f"#### {_cnm} ({len(_crows)})")
+    w("")
+    w(f"{_cdesc} *Best for: {_cbest}.*")
+    w("")
+    w("| Course | Platform / Channel · Author | Level | Access | What it teaches | Covers | Where to stop |")
+    w("| --- | --- | --- | --- | --- | --- | --- |")
+    for s in _crows:
+        _who = " · ".join(x for x in (grp_label(s), s.get("by"), s.get("when")) if x)
+        _acc = "Free" if s.get("free") else "Paid"
+        _units = " → ".join(s.get("units") or []) or s["what"]
+        w(f"| {marks(s)}[{cell(s['full'])}]({s['url']}){' ▶' if s['video'] else ''} | {cell(_who)} | {LEVELS[s['level']]} | {_acc} | {cell(_units)} | {cell(covers_of(s))} | {cell(s['stop'])} |")
+    w("")
+w(f"### Part II · University Catalog ({n_uni} Universities · What Each School Focuses On)")
 w("")
 w("Share of each school's topic coverage by part of the map (ML · DL · LM · LLM · Ladder · Apps · Cross-cuts · Frontier), "
   "with what it is known for. Schools are listed by number of courses.")
@@ -830,8 +1228,8 @@ w("| --- | --- | --- | --- | --- |")
 _dshort = {d["id"]: d["short"] for d in m.DOMAINS}
 for _p in sorted(uni_profiles, key=lambda p: (-n_at[p["id"]], p["name"])):
     _n = Counter()
-    for _c in of_type("course"):
-        if _c.get("kind", "university") == "university" and _c["unikey"] == _p["id"]:
+    for _c in _uni_courses:
+        if _c["unikey"] == _p["id"]:
             _n.update(t["dom"] for t in covered[_c["id"]])
     _tot = sum(_n.values()) or 1
     _mix = " · ".join(f"{_dshort[d]} {round(100 * _n[d] / _tot)}%" for d in sorted(DOM_ORDER, key=lambda d: -_n[d]) if _n[d] / _tot >= 0.05)
@@ -839,7 +1237,11 @@ for _p in sorted(uni_profiles, key=lambda p: (-n_at[p["id"]], p["name"])):
     w(f"| {cell(_p['name'])}{_cat} | {n_at[_p['id']]} | {cell(', '.join(_p['strengths']))} | {cell(_p['focus'])} | {cell(_mix)} |")
 w("")
 for g in next(t for t in types if t["id"] == "course")["groups"]:
-    rows = [s for s in of_type("course") if s["grp"] == g["id"]]
+    if g.get("kind") == "thirdparty":
+        continue
+    rows = [s for s in _uni_courses if s["grp"] == g["id"]]
+    if not rows:
+        continue
     w(f"### {g['name']}")
     w("")
     w("| Course | Taught by · term | Level | What it teaches | Covers | Where to stop |")
@@ -860,13 +1262,13 @@ w("**If you read six:** " + " → ".join(f"{lab}: [{src_by_id[b]['title']}]({src
 w("")
 w("**If you build six from scratch:** " + " → ".join(f"{lab}: [{src_by_id[b]['title']}]({src_by_id[b]['url']})" for lab, b in lib_books.BUILD_PATH) + ".")
 w("")
-w("### Philosophy of the Field & Reading Lenses (Intuition · Rigor · Applications)")
+w("### Philosophy of the Field & Reading Lenses (Foundations & Theory · Systems & Models · Agentic Production & Craft)")
 w("")
 w(f"*{_phil['intro']['subtitle']}*")
 w("")
 w(f"> {_phil['intro']['quote']}")
 w("")
-w("| Stage | Driving question | Intuition | Rigor | Applications |")
+w("| Stage | Driving question | Foundations & Theory | Systems & Models | Agentic Production & Craft |")
 w("| --- | --- | --- | --- | --- |")
 for _st in _phil["stages"]:
     _triad_cells = []
@@ -911,9 +1313,10 @@ for ty in types:
             w(f"| {marks(s)}[{cell(s['full'])}]({s['url']}) | {cell(who)} | {cell(covers_of(s))} | {cell(s['stop'])} |")
         w("")
 
-n_covers = sum(1 for s in of_type("book") if s.get("cover"))
-n_pphotos = sum(1 for p in pioneers if p.get("photo"))
 (ROOT / "RESOURCE-MAP.md").write_text("\n".join(out) + "\n")
-print(f"v{VERSION} — index.html and RESOURCE-MAP.md written: {len(topics)} topics, {len(papers)} papers, "
-      f"{len(pioneers)} pioneers ({n_pphotos} with photos), {len(of_type('course'))} courses, "
-      f"{len(of_type('book'))} books & tutorials ({n_covers} with covers), {n_other} guides and feeds, {len(LINEAGES)} lineages")
+print(f"v{VERSION} — index.html, RESOURCE-MAP.md & atlas-manifest.json written: {len(topics)} topics, {len(papers)} papers, "
+      f"{len(pioneers)} pioneers ({n_pphotos} portraits), {len(_all_courses)} courses ({len(_nonuni_courses)} non-uni + {len(_uni_courses)} uni across {n_uni} schools), "
+      f"{len(of_type('book'))} books & tutorials ({n_covers} covers), {len(architectures['models'])} architectures, {len(architectures['companies'])} companies, "
+      f"{len(architectures['blueprints'])} blueprints, {len(case_studies['studies'])} case studies, {len(case_studies['platform_evolutions'])} evolutions, "
+      f"{len(playbooks['techniques'])} techniques, {len(playbooks['decisions'])} decisions, {len(playbooks['benchmarks'])} benchmarks, "
+      f"{len(playbooks['tracks'])} tracks, {n_other} guides & feeds, {len(LINEAGES)} lineages")
