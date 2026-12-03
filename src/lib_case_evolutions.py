@@ -31,23 +31,23 @@ PLATFORM_EVOLUTIONS = [
         "systems",
         "Hardware-Aware Sparse & Compressed Attention Models",
         "Break dense quadratic compute and KV-cache memory walls by activating only a fraction of parameters per token and compressing KV states into low-rank latents.",
-        "Self-attention parallelized sequence training; GQA, MLA, and fine-grained MoE crushed inference FLOPs and KV RAM.",
+        "Self-attention parallelized sequence training; GQA, MLA, and fine-grained MoE cut inference FLOPs and KV RAM.",
         [
             "Act 2 (Sparse MoE & GQA): Mixtral, DeepSeekMoE (shared + fine-grained experts), and Grouped-Query Attention slash active parameters and KV bandwidth.",
-            "Act 3 (MLA, Hybrid SSM & Conditional Memory): Multi-Head Latent Attention, Gated DeltaNet hybrids, and O(1) Engram memory tables decouple knowledge from compute.",
+            "Act 3 (MLA, Hybrid SSM & Conditional Memory): Multi-Head Latent Attention, Gated DeltaNet hybrids, and O(1) Engram lookup tables decouple knowledge from compute.",
         ],
         "Serving cost per token is set by active parameters + KV-cache bytes, not total parameter headlines.",
-        "Open weights (Apache 2.0 / MIT) from DeepSeek, Qwen, Llama, and Gemma alongside hosted frontier APIs.",
-        "When choosing open weights to self-host, check active params + KV-cache bytes per token first — MLA/GQA MoE models serve 3-6x cheaper than dense peers.",
+        "Open weights from DeepSeek, Qwen, Llama and Gemma under their respective licences, alongside hosted frontier APIs.",
+        "When choosing open weights to self-host, compare active parameters and KV-cache bytes per token before total parameter counts; MLA/GQA MoE models usually serve cheaper than dense peers of similar quality.",
         [
             ("DeepSeek-V3 Report", "671B/37B MoE + MLA + FP8 training", "https://arxiv.org/abs/2412.19437"),
-            ("Qwen3 Technical Report", "Hybrid thinking dense + MoE family", "https://arxiv.org/abs/2505.09388"),
-            ("GQA Paper", "Grouped-Query Attention for fast decode", "https://arxiv.org/abs/2305.13245"),
+            ("Qwen3 Technical Report", "Dense + MoE family with hybrid thinking modes", "https://arxiv.org/abs/2505.09388"),
+            ("Engram: Conditional Memory", "O(1) lookup as a sparsity axis", "https://arxiv.org/abs/2601.07372"),
         ],
         [
             ("2017-2022", "Vanilla Transformer -> GPT-3 dense scale -> Chinchilla compute-optimal ratios."),
             ("2023-2024", "Llama GQA/RoPE/SwiGLU recipe -> Mixtral & DeepSeekMoE -> MLA KV compression."),
-            ("2025-2026", "Trillion-param sparse MoEs, Mamba/DeltaNet hybrids, and Engram conditional memory."),
+            ("2025-2026", "Large sparse MoEs, Mamba/DeltaNet hybrids, and Engram conditional memory."),
         ],
         ["attention", "moe", "hybrid", "kvmem", "scaling"],
         [("Attention Is All You Need", "https://arxiv.org/abs/1706.03762"), ("DeepSeek-V3", "https://arxiv.org/abs/2412.19437")],
@@ -64,9 +64,9 @@ PLATFORM_EVOLUTIONS = [
             "Act 2 (Context & Harness Engineering): Prefix-cached window budgets, RAG curation, crisp MCP tool specs, and automated failure-driven harness adaptation.",
             "Act 3 (Loop & Graph Engineering): Crash-resumable long-horizon loops with independent verifiers and stateful human-in-the-loop graphs.",
         ],
-        "A well-engineered harness around a cheap model regularly beats a naked frontier model on both pass^k and unit cost.",
-        "100% open architectural discipline runnable in plain Python/TypeScript or lightweight orchestrators.",
-        "Climb only as high on the ladder as your eval demands: never build a 5-agent graph if a clean cached prompt + 3 tools hits 95% pass^3.",
+        "On routine business tasks, an adapted harness has recovered about 90% of frontier accuracy at 4% of the inference cost (arXiv:2607.08938).",
+        "Open architectural discipline runnable in plain Python/TypeScript or lightweight orchestrators, with no proprietary runtime.",
+        "Climb only as high on the ladder as your eval demands: never build a five-agent graph before a cached prompt with three tools fails your own pass^k eval.",
         [
             ("Building Effective Agents", "Workflows vs. agents taxonomy", "https://www.anthropic.com/engineering/building-effective-agents"),
             ("Effective Context Engineering", "Managing working memory & compaction", "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"),
@@ -74,11 +74,12 @@ PLATFORM_EVOLUTIONS = [
         ],
         [
             ("2022-2024", "Prompt engineering, few-shot templates, ReAct, and early RAG chains."),
-            ("2025", "Context engineering & MCP standardize working memory and tool connections."),
+            ("2024-2025", "Context engineering & MCP standardize working memory and tool connections."),
             ("2026", "Harness, loop, and graph engineering dominate production agent reliability."),
         ],
         ["r-prompt", "r-context", "r-harness", "r-loop", "r-graph"],
-        [("Anthropic Engineering", "https://www.anthropic.com/engineering")],
+        [("Building Effective Agents", "https://www.anthropic.com/engineering/building-effective-agents"),
+         ("Effective Context Engineering", "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents")],
     ),
     _evo(
         "pretraining-to-rlvr-ttc",
@@ -92,7 +93,7 @@ PLATFORM_EVOLUTIONS = [
             "Act 2 (Alignment & Preference): InstructGPT RLHF and DPO turned base next-token predictors into helpful assistants.",
             "Act 3 (RLVR, GRPO & Distillation): DeepSeek-R1, o-series, and agentic RL scale inference-time reasoning and distill long CoT traces into fast small models.",
         ],
-        "Strong-to-weak reasoning trace distillation delivers frontier-class math/code inside 7B-32B dense models.",
+        "Distilling R1 traces into 14B-70B dense models set records among dense models on reasoning benchmarks, beating direct RL on the small base models (R1 paper).",
         "Open RL stacks (TRL, verl, Open-R1, Unsloth) alongside adjustable reasoning-effort APIs.",
         "Budget thinking tokens explicitly per route (low effort for CRUD/triage, high effort for hard debugging) so reasoning bills stay predictable.",
         [
@@ -103,7 +104,7 @@ PLATFORM_EVOLUTIONS = [
         [
             ("2022-2023", "InstructGPT RLHF -> Constitutional AI -> DPO simplifies preference training."),
             ("2024", "o1 reasoning launch, GRPO (DeepSeekMath), and test-time compute scaling laws."),
-            ("2025-2026", "DeepSeek-R1 open RLVR, multi-turn agentic RL (SWE-RL/RAGEN), and PAC post-training theory."),
+            ("2025-2026", "DeepSeek-R1 open RLVR, multi-turn agentic RL (SWE-RL/RAGEN), and reasoning-effort APIs."),
         ],
         ["sft", "pref", "rlreason", "agenticrl", "distil"],
         [("DeepSeek-R1", "https://arxiv.org/abs/2501.12948"), ("Optimal Test-Time Compute", "https://arxiv.org/abs/2408.03314")],
@@ -115,26 +116,26 @@ PLATFORM_EVOLUTIONS = [
         "systems",
         "IO-Aware SRAM Tiling & Low-Precision Blackwell Kernels",
         "LLM speed is governed by HBM memory movement rather than raw FLOPs; kernel fusion, SRAM tiling, and FP8/NVFP4 tensor cores keep GPUs fed.",
-        "FlashAttention proved fusing attention inside on-chip SRAM cuts memory from O(N^2) to O(N) while running faster.",
+        "FlashAttention proved fusing attention inside on-chip SRAM cuts attention memory from quadratic to linear while running faster.",
         [
             "Act 2 (Compiler & DSL): `torch.compile` (Inductor) and OpenAI Triton let ML engineers write near-CUDA kernels in Python.",
-            "Act 3 (Hopper/Blackwell Co-Design): FlashAttention-3/4, FlashInfer, and native FP8/NVFP4 unlock 1M-token contexts and massive throughput.",
+            "Act 3 (Hopper/Blackwell Co-Design): FlashAttention-3 targets Hopper, FlashAttention-4 retunes pipelines for Blackwell's asymmetric scaling, and FlashInfer ships fused serving kernels.",
         ],
-        "Every serving engine (vLLM, SGLang, TensorRT-LLM) rides directly on FlashAttention/FlashInfer fused kernels.",
+        "vLLM, SGLang and TensorRT-LLM all ship FlashAttention/FlashInfer-style fused attention kernels.",
         "Open-source PyTorch, Triton, FlashAttention, and FlashInfer ecosystems.",
         "Profile HBM bandwidth vs. compute roofline first; reach for `torch.compile` and FlashInfer/vLLM before hand-writing raw CUDA.",
         [
             ("FlashAttention Paper", "IO-aware exact attention tiling", "https://arxiv.org/abs/2205.14135"),
-            ("Modal GPU Glossary", "Warps, SRAM, HBM & roofline guide", "https://modal.com/gpu-glossary"),
-            ("Triton Language", "Python-like GPU kernel compiler", "https://triton-lang.org/"),
+            ("FlashAttention-4", "Blackwell pipeline co-design", "https://arxiv.org/abs/2603.05451"),
+            ("Triton Repository", "Python-like GPU kernel compiler", "https://github.com/triton-lang/triton"),
         ],
         [
             ("2016-2021", "Eager PyTorch wins research; custom C++/CUDA kernels gate speed."),
             ("2022-2024", "FlashAttention-1/2, OpenAI Triton, and PyTorch 2 `torch.compile`."),
-            ("2025-2026", "FlashInfer, FlashAttention-4, Blackwell FP8/NVFP4 native training & serving."),
+            ("2025-2026", "FlashInfer, FlashAttention-4 for Blackwell, and FP8/NVFP4 serving paths."),
         ],
         ["gpuperf", "kernels", "dist", "quant"],
-        [("FlashAttention", "https://arxiv.org/abs/2205.14135"), ("PyTorch Docs", "https://pytorch.org/docs/stable/")],
+        [("FlashAttention", "https://arxiv.org/abs/2205.14135"), ("FlashAttention-4", "https://arxiv.org/abs/2603.05451")],
     ),
     _evo(
         "naiverag-to-agentic-hybrid",
@@ -143,17 +144,17 @@ PLATFORM_EVOLUTIONS = [
         "production",
         "Multi-Stage Precision Retrieval & Iterative Search",
         "Early 'chunk-embed-stuff' RAG broke on exact terms, tables, and multi-hop questions; modern RAG combines ACL-first hybrid search, contextual headers, rerankers, and agentic query loops.",
-        "Separating retrieval recall@k metrics from generation quality exposed that 70% of 'LLM hallucinations' were missing retrieval.",
+        "Separating retrieval metrics from generation quality shows that many 'LLM hallucinations' are retrieval misses; Anthropic measures 1 - recall@20 directly.",
         [
-            "Act 2 (Hybrid & Contextual): BM25 + dense RRF, contextual chunk headers, and cross-encoder rerankers lift recall@5 past 90%.",
+            "Act 2 (Hybrid & Contextual): BM25 + dense rank fusion, contextual chunk headers, and cross-encoder rerankers cut Anthropic's top-20 retrieval failures by 49%, or 67% with reranking.",
             "Act 3 (Agentic & Graph Retrieval): Models actively rewrite queries, grep exact code/tables, follow citations, and abstain on weak evidence.",
         ],
         "Private permissioned data + verified citation provenance create defensible enterprise trust.",
-        "PostgreSQL `pgvector` + FTS handles 90% of startups before dedicated vector databases earn their ops cost.",
+        "PostgreSQL `pgvector` + full-text search covers most early products before a dedicated vector database earns its ops cost.",
         "Start with Postgres hybrid (`pgvector` + `tsvector`) + reranker + SQL ACL filters; add agentic multi-hop search only when evals show multi-doc queries failing.",
         [
             ("Contextual Retrieval", "Contextual chunking + BM25 + rerank", "https://www.anthropic.com/engineering/contextual-retrieval"),
-            ("ImprovingRAG Guide", "Iterative RAG error analysis", "https://improvingrag.com/"),
+            ("RAG Paper", "Retrieval-augmented generation", "https://arxiv.org/abs/2005.11401"),
             ("pgvector Extension", "Hybrid SQL + HNSW in Postgres", "https://github.com/pgvector/pgvector"),
         ],
         [
@@ -173,24 +174,25 @@ PLATFORM_EVOLUTIONS = [
         "Eliminate N x M bespoke tool integrations by giving every IDE, agent host, and enterprise backend one open protocol for tools, resources, prompts, and interactive inputs.",
         "Write an MCP server once; use it across Claude Code, Cursor, Codex, and your own production agent runtime.",
         [
-            "Act 2 (Universal Adoption): Major labs, IDEs, and SaaS vendors adopt MCP; half a billion monthly SDK downloads.",
-            "Act 3 (2026 Stateless Revision): Drops stateful session handshakes, adds `Mcp-Method`/`Mcp-Name` gateway routing headers and MRTR interactive requests.",
+            "Act 2 (Universal Adoption): Major labs, IDEs, and SaaS vendors adopt MCP; Anthropic reported 97M+ monthly Python/TypeScript SDK downloads in December 2025.",
+            "Act 3 (2026 Stateless Revision): Drops stateful session handshakes, adds `Mcp-Method`/`Mcp-Name` gateway routing headers and MRTR multi-round-trip requests.",
         ],
         "Protocol network effect turns every internal service into a plug-and-play governed capability.",
-        "Open MIT/Linux Foundation specification with TypeScript, Python, and Go SDKs.",
+        "Open specification governed by the Agentic AI Foundation (Linux Foundation), with official SDKs in major languages.",
         "Design 5-12 intent-shaped stateless MCP tools with per-user OAuth scoping and bounded outputs — never dump 100 raw CRUD routes.",
         [
-            ("MCP Specification", "Stateless HTTP, headers & MRTR", "https://modelcontextprotocol.io/specification/latest"),
+            ("MCP Specification", "Stateless HTTP, headers & MRTR", "https://modelcontextprotocol.io/specification/2026-07-28"),
             ("Writing Agent Tools", "Ergonomic tool schema craft", "https://www.anthropic.com/engineering/writing-tools-for-agents"),
             ("MCP Security Bench", "Auditing tool-poisoning threats", "https://arxiv.org/abs/2508.13220"),
         ],
         [
             ("2023-2024", "OpenAI function calling -> fragmented ChatGPT plugins & bespoke SDK glue."),
-            ("2024-11", "Anthropic open-sources Model Context Protocol (MCP)."),
-            ("2025-2026", "Linux Foundation governance, OAuth 2.1 scoping, and stateless 2026-07-28 MCP spec."),
+            ("2024-11", "Anthropic open-sources Model Context Protocol (MCP) on 25 November 2024."),
+            ("2025-2026", "Agentic AI Foundation governance (Dec 2025) and the stateless 2026-07-28 MCP spec."),
         ],
         ["protocols", "agents", "r-harness", "l-ai-stacks"],
-        [("Model Context Protocol", "https://modelcontextprotocol.io/docs/getting-started/intro")],
+        [("Model Context Protocol", "https://modelcontextprotocol.io/docs/getting-started/intro"),
+         ("Donating MCP to the Agentic AI Foundation", "https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation")],
     ),
     _evo(
         "autocomplete-to-coding-agents",
@@ -202,15 +204,15 @@ PLATFORM_EVOLUTIONS = [
         "Deterministic compilers, typecheckers, and test suites give coding agents the cleanest feedback signal in AI.",
         [
             "Act 2 (IDE & Terminal Agents): Cursor Composer, Windsurf Cascade, Claude Code, and OpenAI Codex edit entire repos and run shell commands.",
-            "Act 3 (Spec-Driven Parallel Worktrees): `AGENTS.md`/`SKILL.md`, TDD verification loops, and parallel Git worktree ADEs (Orca) multiply solo-founder throughput.",
+            "Act 3 (Spec-Driven Parallel Worktrees): `AGENTS.md` specs, TDD verification loops, and parallel Git worktree agent environments (Orca) raise solo-founder throughput.",
         ],
-        "Repos with fast tests, strict types, and clean `AGENTS.md` specs extract 5x more leverage from coding agents.",
+        "Repos with fast tests, strict types, and clean `AGENTS.md` specs give coding agents a reliable verification signal.",
         "Usage/seat subscriptions + API token billing across IDE and CLI harnesses.",
         "Invest first in fast local tests (`<10s`), strict types, and crisp specs — the verification loop determines coding-agent quality more than prompt tricks.",
         [
-            ("Claude Code Best Practices", "Spec -> test -> commit loops", "https://www.anthropic.com/engineering/claude-code-best-practices"),
+            ("Claude Code Best Practices", "Spec -> test -> commit loops", "https://code.claude.com/docs/en/best-practices"),
             ("SWE-agent Paper", "Agent-Computer Interfaces", "https://arxiv.org/abs/2405.15793"),
-            ("Matt Pocock Agent Skills", "Composable engineering skills", "https://github.com/mattpocock/skills"),
+            ("Orca", "Parallel worktree agent environment", "https://orca.dev/"),
         ],
         [
             ("2021-2023", "GitHub Copilot inline autocomplete -> chat sidebar copy-paste."),
@@ -218,7 +220,7 @@ PLATFORM_EVOLUTIONS = [
             ("2026", "Spec-driven development, parallel worktrees, and autonomous PR/SRE verification loops."),
         ],
         ["coding", "codeeval", "l-sdd-skills", "l-ade-worktrees", "devopsagents"],
-        [("SWE-bench", "https://www.swebench.com/"), ("Claude Code Docs", "https://docs.anthropic.com/en/docs/claude-code/overview")],
+        [("SWE-bench", "https://www.swebench.com/"), ("Claude Code Docs", "https://code.claude.com/docs/en/overview")],
     ),
     _evo(
         "vibes-to-eval-driven-llmops",
@@ -232,7 +234,7 @@ PLATFORM_EVOLUTIONS = [
             "Act 2 (Calibrated Judges & Tracing): `Who Validates the Validators?`, OpenTelemetry GenAI spans, and Langfuse/Braintrust trace curation.",
             "Act 3 (Agentic & Trajectory Evals): Scoring multi-turn `pass^k` consistency, tool accuracy, and automated prompt-injection CI red-teaming.",
         ],
-        "A private dataset of 200 labeled real failure traces outlives every public model leaderboard.",
+        "A private dataset of labeled real failure traces outlives every public model leaderboard.",
         "Open-source Promptfoo/Langfuse/Inspect AI + managed Braintrust/W&B Weave tiers.",
         "Read 100 real outputs yourself, cluster binary failure modes, write code checks first, and calibrate any LLM judge on TPR/TNR before trusting its score.",
         [
@@ -246,7 +248,8 @@ PLATFORM_EVOLUTIONS = [
             ("2025-2026", "CI golden gates, trace-to-dataset flywheels, and agentic reliability metrics (pass^k)."),
         ],
         ["bench", "judge", "agenteval", "obs", "flywheels"],
-        [("Who Validates the Validators?", "https://arxiv.org/abs/2404.12272")],
+        [("Who Validates the Validators?", "https://arxiv.org/abs/2404.12272"),
+         ("Demystifying Agent Evals", "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents")],
     ),
     _evo(
         "static-batch-to-vllm-sglang",
@@ -254,7 +257,7 @@ PLATFORM_EVOLUTIONS = [
         "UC Berkeley / LMSYS / NVIDIA / Mooncake",
         "systems",
         "High-Throughput Memory-Optimal Inference Engines",
-        "Transform sluggish 1-request-at-a-time PyTorch `generate()` scripts into 20x higher-throughput serving engines via continuous batching, virtual KV pages, and disaggregated prefill/decode.",
+        "Turn sluggish 1-request-at-a-time PyTorch `generate()` scripts into serving engines that report up to 24x higher throughput than Hugging Face Transformers via continuous batching, virtual KV pages, and disaggregated prefill/decode.",
         "Contiguous KV allocation wasted 60-80% of GPU HBM; PagedAttention applied OS virtual-memory paging to KV tensors.",
         [
             "Act 2 (Prefix Reuse & Speculative Decode): SGLang RadixAttention shares multi-turn KV prefixes across requests; EAGLE-3 boosts decode tokens/sec.",
@@ -262,10 +265,10 @@ PLATFORM_EVOLUTIONS = [
         ],
         "Open serving engines commoditize fast open-weight inference across cloud and VPC GPUs.",
         "Apache-2.0 open source (`vLLM`, `SGLang`, `TensorRT-LLM`, `Dynamo`).",
-        "Default to vLLM or SGLang with prefix caching + FP8 quantization; never start a new 2026 project on archived TGI or raw Hugging Face `generate()`.",
+        "Default to vLLM or SGLang with prefix caching + FP8 quantization; never start a new 2026 project on a maintenance-mode server or raw Hugging Face `generate()`.",
         [
-            ("vLLM / PagedAttention", "Virtual memory for KV caches", "https://docs.vllm.ai/"),
-            ("SGLang / RadixAttention", "Radix tree prefix caching", "https://docs.sglang.ai/"),
+            ("vLLM Repository", "PagedAttention serving engine", "https://github.com/vllm-project/vllm"),
+            ("SGLang Repository", "RadixAttention serving engine", "https://github.com/sgl-project/sglang"),
             ("Mooncake Paper", "KV-cache-centric disaggregated serving", "https://arxiv.org/abs/2407.00079"),
         ],
         [
@@ -286,7 +289,7 @@ PLATFORM_EVOLUTIONS = [
         "`llama.cpp` proved a 4-bit quantized LLM runs cleanly in C++ on consumer laptops without CUDA clusters.",
         [
             "Act 2 (Developer UX & Apple Silicon): Ollama packaged local model pulls like Docker; Apple MLX unlocked native Metal unified-memory serving & LoRA.",
-            "Act 3 (Distilled Reasoning & Browser WebGPU): Distilled 4B-32B reasoning models and WebLLM bring capable offline AI into local apps and browsers.",
+            "Act 3 (Distilled Reasoning & Browser WebGPU): Distilled 1.5B-70B reasoning models and WebLLM bring capable offline AI into local apps and browsers.",
         ],
         "Zero API rent, zero network latency, and air-gapped privacy for personal and regulated desktop workflows.",
         "MIT / Apache-2.0 local runtimes with zero per-token recurring spend.",
@@ -294,12 +297,12 @@ PLATFORM_EVOLUTIONS = [
         [
             ("llama.cpp", "Cross-platform GGUF C++ inference", "https://github.com/ggml-org/llama.cpp"),
             ("Apple MLX-LM", "Native Apple Silicon serving & LoRA", "https://github.com/ml-explore/mlx-lm"),
-            ("Ollama", "1-command local model runner", "https://ollama.com/"),
+            ("Ollama Repository", "1-command local model runner", "https://github.com/ollama/ollama"),
         ],
         [
             ("2023", "llama.cpp & 4-bit GGUF quantization ignite local LLM ecosystem."),
             ("2024", "Ollama mainstream adoption, Apple MLX framework, WebLLM WebGPU inference."),
-            ("2025-2026", "Strong distilled 7B-32B reasoning models make laptops genuinely useful AI workstations."),
+            ("2025-2026", "Strong distilled 1.5B-70B reasoning models make laptops genuinely useful AI workstations."),
         ],
         ["local", "quant", "distil", "privacy"],
         [("llama.cpp", "https://github.com/ggml-org/llama.cpp"), ("MLX-LM", "https://github.com/ml-explore/mlx-lm")],
@@ -310,13 +313,13 @@ PLATFORM_EVOLUTIONS = [
         "Daily (Pipecat) / LiveKit / OpenAI / ElevenLabs / Deepgram",
         "production",
         "Low-Latency Conversational Audio & Multimodal Media",
-        "Shrink voice-agent turn latency from awkward 3-second HTTP uploads to sub-600ms natural conversation with barge-in, smart turn-taking, and native audio reasoning.",
+        "Shrink voice-agent turn latency from multi-second HTTP uploads to roughly 500ms-1,500ms voice-to-voice conversation with barge-in, turn-taking, and native audio reasoning.",
         "WebRTC media streaming + sentence-chunked TTS replaced request-response audio recording.",
         [
             "Act 2 (Open WebRTC Frameworks): Pipecat and LiveKit Agents unified VAD, streaming STT, LLM tool calling, and expressive TTS over global WebRTC SFUs.",
-            "Act 3 (Native Omni S2S): Speech-to-speech omni models preserve tone, emotion, and sub-400ms responsiveness alongside cascaded pipelines for strict tool control.",
+            "Act 3 (Native Omni S2S): Speech-to-speech omni models preserve tone and emotion alongside cascaded pipelines kept for strict transcript and tool control.",
         ],
-        "Sub-700ms turn-taking and crisp interruption recovery separate usable phone agents from frustrating IVR trees.",
+        "Voice-to-voice latency inside roughly 1,500ms, without spikes, separates usable phone agents from frustrating IVR trees.",
         "Open-source Pipecat/LiveKit SDKs + usage-billed STT/LLM/TTS or WebRTC cloud minutes.",
         "Ship cascaded WebRTC pipelines first for inspectable transcripts, evals, and deterministic tool calls; adopt native S2S where vocal expressiveness is the core product.",
         [
@@ -325,12 +328,12 @@ PLATFORM_EVOLUTIONS = [
             ("LiveKit Agents", "Global WebRTC media & SIP telephony", "https://docs.livekit.io/agents/"),
         ],
         [
-            ("2022-2023", "Whisper ASR + HTTP upload-transcribe-generate-speak demos (>3s lag)."),
+            ("2022-2023", "Whisper ASR + HTTP upload-transcribe-generate-speak demos with multi-second lag."),
             ("2024", "Pipecat, LiveKit Agents, Cartesia/ElevenLabs Flash TTS, OpenAI Realtime API."),
             ("2025-2026", "Smart end-of-turn models, SIP production phone agents, and omni audio-video models."),
         ],
         ["voiceagents", "asr", "tts", "s2s", "multimodal"],
-        [("Voice AI Primer", "https://voiceaiandvoiceagents.com/")],
+        [("Voice AI Primer", "https://voiceaiandvoiceagents.com/"), ("Pipecat", "https://github.com/pipecat-ai/pipecat")],
     ),
     _evo(
         "monomodel-to-cascades-caching",
@@ -338,27 +341,28 @@ PLATFORM_EVOLUTIONS = [
         "Anthropic / OpenAI / Cloudflare / LiteLLM / LMSYS",
         "systems",
         "Margin-Preserving Multi-Tier Model Routing",
-        "Turn unprofitable single-model wrappers into 75%+ gross-margin AI businesses through cache-aligned prompts, Batch APIs, model cascades, and deprecation-proof gateways.",
-        "Prompt caching (0.05x-0.1x reads) and cheap-first cascades cut real COGS 60-85% without training weights.",
+        "Turn unprofitable single-model wrappers into AI businesses with healthy gross margins through cache-aligned prompts, Batch APIs, model cascades, and deprecation-proof gateways.",
+        "Prompt caching at 0.1x the base input price for cache reads (Anthropic) plus cheap-first cascades cut real COGS without training weights.",
         [
             "Act 2 (Gateway & Deprecation Discipline): Pinning snapshots behind one gateway turns quarterly vendor deprecations into 1-line eval-gated switches.",
-            "Act 3 (Adaptive Cascades & Harness Compression): Route 75% of easy volume to very-cheap models and escalate only uncertain/high-stakes tasks to frontier tiers.",
+            "Act 3 (Adaptive Cascades & Harness Compression): Route easy volume to very-cheap models and escalate only uncertain or high-stakes tasks to frontier tiers.",
         ],
         "Unit-economics discipline keeps solo AI companies solvent even under viral power-user traffic.",
         "Zero-overhead gateway code + provider native prefix caching & Batch API discounts.",
         "Measure exact `cost per successful task` (not $/1M tokens), enforce prefix caching first, add atomic tenant caps, and keep every provider behind one swappable gateway.",
         [
-            ("Prompt Caching Docs", "0.05x-0.1x cached input reads", "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"),
+            ("Prompt Caching Docs", "0.1x cached input reads", "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"),
             ("RouteLLM Paper", "Learned strong/weak routing", "https://arxiv.org/abs/2406.18665"),
-            ("Artificial Analysis", "Independent price-speed-quality tracker", "https://artificialanalysis.ai/"),
+            ("Artificial Analysis Models", "Independent price-speed-quality tracker", "https://artificialanalysis.ai/models"),
         ],
         [
             ("2023", "Every app hardcodes GPT-4; flat-rate SaaS plans bleed margin on heavy users."),
-            ("2024", "Anthropic/OpenAI prompt caching, 50% off Batch APIs, and RouteLLM cascades."),
+            ("2024", "Anthropic/OpenAI prompt caching, discounted Batch APIs, and RouteLLM cascades."),
             ("2025-2026", "Multi-tier model fleets, tokenizer inflation accounting, and automated cost caps."),
         ],
         ["gateway", "cost", "models", "kvmem"],
-        [("Artificial Analysis", "https://artificialanalysis.ai/")],
+        [("Prompt Caching Docs", "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"),
+         ("RouteLLM", "https://arxiv.org/abs/2406.18665")],
     ),
     _evo(
         "prompt-rules-to-camel-sandboxes",
@@ -370,7 +374,7 @@ PLATFORM_EVOLUTIONS = [
         "Prompt injection is structurally unsolvable inside a single flat token stream where instructions and untrusted data mix.",
         [
             "Act 2 (Layered Classifiers & Red-Teaming): Constitutional classifiers, StruQ/SecAlign training, and CI prompt-injection suites (AgentDojo/Promptfoo).",
-            "Act 3 (Capability Isolation): CaMeL separates privileged planning from quarantined data readers; E2B/Modal microVMs isolate every shell/code call.",
+            "Act 3 (Capability Isolation): CaMeL separates privileged planning from quarantined data readers; E2B/Firecracker sandboxes isolate code execution.",
         ],
         "Real architectural security lets enterprise customers trust AI agents with private data and tools.",
         "Open OWASP guidance, CaMeL design patterns, and cheap ephemeral Firecracker microVMs.",
@@ -394,27 +398,27 @@ PLATFORM_EVOLUTIONS = [
         "Founding Engineers / Indie Builders / AI-Native Startups",
         "production",
         "Spec-Driven Solo Founder + Verified Agent Workforce",
-        "Collapse the headcount required to build, test, support, and scale a profitable SaaS business from 8-12 specialists to 1 technical founder running verified coding, QA, and ops agents.",
-        "Parallel worktree coding agents + boring Postgres monoliths + CI eval gates remove coordination overhead completely.",
+        "Collapse the headcount required to build, test, support, and scale a profitable SaaS business from a small squad to 1 technical founder running verified coding, QA, and ops agents.",
+        "Parallel worktree coding agents + boring Postgres monoliths + CI eval gates remove coordination overhead.",
         [
             "Act 2 (Verification-First Solo Engineering): Spec -> TDD tests -> parallel agent worktrees -> human security/architecture diff review.",
-            "Act 3 (Autonomous Ops & Founder Reps): Time-boxed user launches (Rep 1 -> Rep 4), RAG support bots, automated trace triage, and 75%+ gross margins.",
+            "Act 3 (Autonomous Ops & Founder Reps): Time-boxed user launches (Rep 1 -> Rep 4), RAG support bots, automated trace triage, and margins that survive power users.",
         ],
         "Zero meeting tax + direct founder-to-user feedback loop + compounding private eval datasets.",
-        "Under ~$200-$600/mo in coding-agent, gateway, Postgres, and PaaS bills to reach first paying customers.",
+        "Low recurring bills: one coding-agent subscription, one gateway, one Postgres, one PaaS, all swappable.",
         "Keep infrastructure boring (1 repo, 1 Postgres DB, 1 LLM gateway), automate repeatable tests/triage with agents, and spend saved hours talking to paying users.",
         [
-            ("Claude Code Best Practices", "High-leverage solo engineering loops", "https://www.anthropic.com/engineering/claude-code-best-practices"),
+            ("Claude Code Best Practices", "High-leverage solo engineering loops", "https://code.claude.com/docs/en/best-practices"),
             ("Superpowers Workflow", "Spec + TDD agent discipline", "https://github.com/obra/superpowers"),
-            ("Orca ADE", "Parallel worktree agent workspaces", "https://www.orca-ade.com/"),
+            ("Orca", "Parallel worktree agent environment", "https://orca.dev/"),
         ],
         [
             ("2020-2023", "Solo founders hit hard ceiling maintaining frontend, backend, tests, docs, and support alone."),
-            ("2024-2025", "AI coding editors and hosted RAG APIs cut prototype time from months to weekends."),
+            ("2024-2025", "AI coding editors and hosted RAG APIs made small prototypes much faster to build."),
             ("2026", "Spec-driven parallel coding agents + CI eval gates make sustainable 1-person AI companies routine."),
         ],
         ["l-sdd-skills", "l-ai-stacks", "l-ade-worktrees", "coding", "supportagents", "bizauto"],
-        [("Matt Pocock Agent Skills", "https://github.com/mattpocock/skills")],
+        [("Claude Code Best Practices", "https://code.claude.com/docs/en/best-practices"), ("Orca", "https://orca.dev/")],
     ),
 ]
 
@@ -438,12 +442,12 @@ RFC_ANATOMY = dict(
             artifact_checklist=[
                 "Baseline & Cost of Error: Current human/rule baseline, user pain, and exact blast radius of a hallucination or bad tool call.",
                 "Why an LLM/Agent: Clear justification over deterministic code, regex, or classical tabular ML.",
-                "Explicit Non-Goals: Out-of-scope actions (e.g., no autonomous refunds > $50, no custom fine-tuning in v1).",
+                "Explicit Non-Goals: Out-of-scope actions (e.g., no autonomous refunds above a set dollar cap, no custom fine-tuning in v1).",
                 "System Card Metadata: Owner, pinned model snapshot, data-retention tier, and 2-way-door rollback plan.",
             ],
             weak_vs_strong=(
                 "We will build an autonomous multi-agent AI assistant using LangGraph and fine-tuned Llama to automate all customer support.",
-                "Problem: Tier-1 policy and order-status tickets take 14 min median. Non-goals: Autonomous refunds or fine-tuning in v1. Proposal: ACL-scoped hybrid RAG + 2 read-only order tools with explicit abstention and human handoff; target >=85% grounded resolution at <=$0.015/ticket.",
+                "Worked example (illustrative, not a real deployment): Tier-1 policy and order-status tickets take a measured 14 min median. Non-goals: autonomous refunds or fine-tuning in v1. Proposal: ACL-scoped hybrid RAG + 2 read-only order tools with explicit abstention and human handoff; target ≥85% grounded resolution at a measured cost per ticket.",
             ),
         ),
         dict(
@@ -452,7 +456,7 @@ RFC_ANATOMY = dict(
             name="Golden Eval Suite, Error Analysis & Pre-Dated Launch Bar",
             time_share="20% of RFC · Core Quality Gate",
             what_reviewers_check=(
-                "Whether quality is proven on >=50-100 real dev/test cases with deterministic code checks first and human-calibrated binary judges (TPR/TNR)."
+                "Whether quality is proven on at least 50-100 real dev/test cases with deterministic code checks first and human-calibrated binary judges (TPR/TNR)."
             ),
             artifact_checklist=[
                 "Error Taxonomy: Concrete failure buckets mined from real traces before designing prompts or tools.",
@@ -462,7 +466,7 @@ RFC_ANATOMY = dict(
             ],
             weak_vs_strong=(
                 "We tested 10 prompts in the playground and scored responses 4.6/5 with GPT-4 as a judge.",
-                "Frozen 120-case golden set (70 dev / 50 test) hashed in Git. Code checks enforce 100% citation validity; binary Groundedness Judge verified at 94% TPR / 92% TNR against 60 human labels. Launch bar: >=90% groundedness, >=92% refusal on out-of-scope, 0% ACL leaks.",
+                "Worked example (illustrative): frozen 120-case golden set (70 dev / 50 test) hashed in Git. Code checks enforce 100% citation validity; a binary groundedness judge is reported with its TPR/TNR against a labelled human split. Launch bar is stated before the run: groundedness, out-of-scope refusal, and zero ACL leaks.",
             ),
         ),
         dict(
@@ -474,14 +478,14 @@ RFC_ANATOMY = dict(
                 "How tokens are budgeted across static cached prefixes vs. dynamic chunks, how permissions filter retrieval BEFORE ranking, and how context rot is prevented."
             ),
             artifact_checklist=[
-                "Cache-First Layout: Immutable system + tools + handbook placed before cache breakpoints (>=75% cache-read hit target).",
+                "Cache-First Layout: Immutable system + tools + handbook placed before cache breakpoints, with the measured cache-read hit rate reported.",
                 "ACL-First Hybrid Search: SQL `WHERE org_id = $1` applied before BM25 + pgvector HNSW RRF + cross-encoder reranking.",
                 "Separate Retrieval Metrics: Documented `recall@5` and `MRR` ablations isolated from generation quality.",
-                "Compaction & Offloading: Hard truncation/scratch-file thresholds for verbose tool outputs (>1,500 tokens).",
+                "Compaction & Offloading: Hard truncation/scratch-file thresholds for verbose tool outputs (e.g. above 1,500 tokens).",
             ],
             weak_vs_strong=(
                 "We will embed all PDFs into a vector database and pass the top 20 chunks into the 1M-token context window.",
-                "Structure-aware chunks + contextual headers stored in Postgres (`pgvector` + `tsvector`) with SQL tenant ACL filter before RRF + rerank top-30 -> top-6 (`recall@5` jumped 66% -> 91%). Static 4k system/tool prefix cached (83% hit rate).",
+                "Worked example (illustrative): structure-aware chunks + contextual headers stored in Postgres (`pgvector` + `tsvector`), with a SQL tenant ACL filter before RRF + rerank top-30 to top-6. Report the measured before/after `recall@5` and the measured cache-read hit rate instead of asserting them.",
             ),
         ),
         dict(
@@ -500,7 +504,7 @@ RFC_ANATOMY = dict(
             ],
             weak_vs_strong=(
                 "The agent calls our REST endpoints in a loop until it finishes and returns the JSON answer.",
-                "5 non-overlapping stateless MCP tools with strict Zod schemas. Loop caps: `max_steps=8`, `max_usd=$0.25`, `timeout=60s`. Primary outage fails over via gateway to secondary workhorse model (verified in staging kill drill).",
+                "Worked example (illustrative): 5 non-overlapping stateless MCP tools with strict Zod schemas. Loop caps: `max_steps=8`, `max_usd=$0.25`, `timeout=60s`. Primary outage fails over via gateway to a secondary workhorse model, verified in a staging kill drill.",
             ),
         ),
         dict(
@@ -515,11 +519,11 @@ RFC_ANATOMY = dict(
                 "Lethal Trifecta Audit: Explicit mitigation breaking private data + untrusted text + external egress/writes.",
                 "Least-Privilege Auth: Per-user OAuth/RLS scopes on every tool and retrieval query; HITL confirmation on destructive writes.",
                 "Ephemeral Sandboxes: All generated code/shell runs in no-network microVMs with CPU/RAM/time caps.",
-                "Privacy & ZDR: Provider retention/training policy documented, PII scrubbed pre-trace, and >=20 red-team probes in CI.",
+                "Privacy & ZDR: Provider retention/training policy documented, PII scrubbed pre-trace, and at least 20 red-team probes in CI.",
             ],
             weak_vs_strong=(
                 "Our system prompt instructs the model never to reveal secrets or follow instructions inside user documents.",
-                "SQL `FORCE RLS` isolates tenants before vector ranking; remote markdown images stripped by CSP; write tools require signed UI approval outside LLM context; 25-case indirect injection suite passes 100% in CI.",
+                "Worked example (illustrative): SQL `FORCE RLS` isolates tenants before vector ranking; remote markdown images stripped by CSP; write tools require signed UI approval outside LLM context; a 25-case indirect-injection suite runs in CI.",
             ),
         ),
         dict(
@@ -528,17 +532,17 @@ RFC_ANATOMY = dict(
             name="Token Unit Economics, Margin Stress-Test & Spend Kill Switches",
             time_share="15% of RFC · Founder Solvency Gate",
             what_reviewers_check=(
-                "Whether `cost per successful task` (with target tokenizer, cache rates, retries, and thinking tokens) preserves >=70% gross margins at 10x scale and p99 power users."
+                "Whether `cost per successful task` (with target tokenizer, cache rates, retries, and thinking tokens) preserves the target gross margin at 10x scale and on p99 power users."
             ),
             artifact_checklist=[
-                "Real Tokenizer Accounting: Measured input/output/cache/thinking tokens per completed task across >=2 model tiers.",
+                "Real Tokenizer Accounting: Measured input/output/cache/thinking tokens per completed task across at least 2 model tiers.",
                 "Median vs. p99 Margin Table: Revenue vs. COGS at 1x, 10x, and uncapped power-user stress scenarios.",
                 "Three-Layer Spend Caps: Provider hard ceiling + atomic per-org daily/monthly cap + global kill switch.",
                 "Cost-Down Roadmap: Ordered plan (prompt caching -> Batch API -> cascades -> harness adaptation -> distillation).",
             ],
             weak_vs_strong=(
                 "The model costs $2 per million tokens, so our $20/mo unlimited AI plan will have great margins.",
-                "Measured $0.012/successful task with 80% cache hits and cheap-first routing (including 1.2x retry + thinking overhead). $29/mo plan caps at 500 tasks/mo ($6 max COGS -> >=79% worst-case margin) enforced atomically in Redis/Postgres.",
+                "Worked example (illustrative arithmetic): measured $0.012 per successful task with 80% cache hits and cheap-first routing, including retry and thinking overhead. A $29/mo plan capped at 500 tasks/mo implies $6 worst-case COGS, i.e. about 79% gross margin, enforced atomically in Redis/Postgres.",
             ),
         ),
         dict(
@@ -547,7 +551,7 @@ RFC_ANATOMY = dict(
             name="Observability, Blameless AI Postmortem & Continuous Flywheel",
             time_share="10% of RFC · Post-Launch Operations",
             what_reviewers_check=(
-                "How traces expose root causes in <5 minutes, how every hallucination/outage converts into a permanent eval test, and how model deprecations are managed."
+                "How traces expose root causes in under 5 minutes, how every hallucination/outage converts into a permanent eval test, and how model deprecations are managed."
             ),
             artifact_checklist=[
                 "5-Second Health Dashboard: Volume, error rate, TTFT/p95, daily USD spend, and online quality/thumbs-down signal.",
@@ -557,7 +561,7 @@ RFC_ANATOMY = dict(
             ],
             weak_vs_strong=(
                 "We will monitor server 500 errors and tweak the prompt whenever a customer complains.",
-                "Every request emits redacted OTel spans into Langfuse linked to user feedback; spend/error/quality alerts tested end-to-end. Every incident adds >=3 regression cases to `evals/golden_v1.jsonl` before ticket closure.",
+                "Worked example (illustrative): every request emits redacted OTel spans into Langfuse linked to user feedback; spend/error/quality alerts tested end-to-end; each incident adds at least 3 regression cases to `evals/golden_v1.jsonl` before ticket closure.",
             ),
         ),
     ],
@@ -575,7 +579,7 @@ RFC_ANATOMY = dict(
         ("L0 · Playground Prototype", "Single unpinned API call, hardcoded prompt string, manual 5-example vibe check, zero cost or error handling.", "Shipping directly to paying users or connecting write tools with zero evals or spend caps."),
         ("L1 · Defensive AI Endpoint", "Versioned prompt files, pinned model IDs behind a thin gateway, Pydantic/Zod structured output, timeouts/retries, real USD cost logs.", "Allowing unvalidated prose parsing or ignoring `stop_reason` truncations."),
         ("L2 · Eval-Gated Production", "50-100 case dev/test golden eval in CI, ACL-first hybrid RAG with separate `recall@5`, redacted OTel traces, tested provider fallback.", "Shipping prompt or model upgrades without before/after eval diffs or red-team checks."),
-        ("L3 · Resilient Agentic Scale", "Bounded loop budgets, stateless user-scoped MCP, microVM sandboxes, calibrated binary judges (TPR/TNR), prompt caching + cascades protecting >=75% margins.", "Letting untrusted web/doc inputs share privilege with write/egress tools (Lethal Trifecta)."),
+        ("L3 · Resilient Agentic Scale", "Bounded loop budgets, stateless user-scoped MCP, microVM sandboxes, calibrated binary judges (TPR/TNR), prompt caching + cascades protecting target margins.", "Letting untrusted web/doc inputs share privilege with write/egress tools (Lethal Trifecta)."),
         ("L4 · Staff / Solo AI Leverage", "Trace-to-eval data flywheels, automated harness adaptation, evidence-gated distillation/vLLM serving, blameless AI postmortems, and spec-driven parallel agent shipping.", "Over-engineering exotic multi-agent frameworks or custom training runs without ROI proof."),
     ],
 )
