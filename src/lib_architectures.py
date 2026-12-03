@@ -31,7 +31,7 @@ ARCH_CATEGORIES = [
     (
         "multimodal-edge-solo",
         "Voice/Multimodal, Local/Edge & Solo AI Workforce",
-        "Sub-700ms WebRTC voice pipelines, on-device MLX/llama.cpp inference, and 1-person AI company automation stacks.",
+        "Low-latency WebRTC voice pipelines, on-device MLX/llama.cpp inference, and 1-person AI company automation stacks.",
     ),
 ]
 
@@ -68,18 +68,18 @@ ARCHITECTURES = [
             dict(
                 id="glean-enterprise-rag",
                 company="Glean",
-                role="Permission-aware enterprise RAG pioneer",
-                why="Enforces live cross-app document ACLs across Slack, Drive, Jira, and GitHub before ranking passages.",
-                docs_url="https://www.glean.com/",
-                case_url="https://www.glean.com/blog",
+                role="Permission-aware enterprise code and document search",
+                why="Combines semantic and lexical code search with source-system permissions, so results carry the exact ACLs of the underlying systems.",
+                docs_url="https://docs.glean.com/security/how-code-search-works",
+                case_url="https://docs.glean.com/security/how-code-search-works",
             ),
             dict(
                 id="harvey-legal-rag",
                 company="Harvey",
                 role="Citation-verified legal RAG",
-                why="Pairs deep legal corpus retrieval with strict clause-level provenance where every hallucinated citation is unacceptable.",
-                docs_url="https://www.harvey.ai/",
-                case_url="https://www.harvey.ai/blog",
+                why="Runs hybrid keyword + dense retrieval over Vault projects in the customer's own cloud buckets, with LanceDB Enterprise in production.",
+                docs_url="https://www.harvey.ai/blog/enterprise-grade-rag-systems",
+                case_url="https://www.harvey.ai/blog/enterprise-grade-rag-systems",
             ),
             dict(
                 id="anthropic-contextual-rag",
@@ -129,10 +129,10 @@ ARCHITECTURES = [
         ],
         state_data_layer=(
             "Dual-index storage: PostgreSQL (`pgvector` + `pg_search`/BM25), Elasticsearch/OpenSearch, Qdrant (dense + sparse SPLADE), "
-            "or Turbopuffer object-backed hybrid vector+BM25 namespaces."
+            "or Turbopuffer hybrid namespaces."
         ),
         deployment_topology=(
-            "Low-latency search tier (<150ms p95) with warm HNSW/BM25 indexes, batched GPU/API reranker service, "
+            "Low-latency search tier with warm HNSW/BM25 indexes, a batched GPU/API reranker service, "
             "and nightly click/feedback mining to catch vocabulary drift."
         ),
         canonical_examples=[
@@ -140,25 +140,25 @@ ARCHITECTURES = [
                 id="perplexity-hybrid-search",
                 company="Perplexity",
                 role="Real-time web hybrid search + synthesis",
-                why="Combines massive lexical/semantic web indexing, freshness ranking, and fast snippet reranking beneath citation-first answers.",
-                docs_url="https://docs.perplexity.ai/",
-                case_url="https://www.perplexity.ai/hub",
+                why="Photon runs a sharded inverted index with per-document ranking records and a broker that merges shard results.",
+                docs_url="https://docs.perplexity.ai/getting-started/models",
+                case_url="https://www.perplexity.ai/hub/blog/photon",
             ),
             dict(
-                id="cursor-turbopuffer-code-search",
-                company="Cursor",
-                role="Merkle-synced semantic + lexical code search",
-                why="Pairs fast Merkle-tree diff syncing with Turbopuffer hybrid indexing and ripgrep exact matching across million-line repos.",
-                docs_url="https://docs.cursor.com/",
-                case_url="https://cursor.com/blog",
+                id="glean-code-search",
+                company="Glean",
+                role="Hybrid code search over the Enterprise Graph",
+                why="Combines semantic understanding with precise lexical matching across a codebase, then joins results to document search under source permissions.",
+                docs_url="https://docs.glean.com/security/how-code-search-works",
+                case_url="https://docs.glean.com/security/how-code-search-works",
             ),
             dict(
                 id="cohere-rerank-stack",
                 company="Cohere",
                 role="Multilingual embeddings + cross-encoder reranking",
-                why="Popularized two-stage retrieve-then-rerank pipelines across English, Arabic, and 100+ enterprise languages.",
-                docs_url="https://docs.cohere.com/",
-                case_url="https://cohere.com/blog",
+                why="Two-stage retrieve-then-rerank with multilingual models; Rerank 5.0 reorders candidates by query-document relevance.",
+                docs_url="https://docs.cohere.com/docs/rerank-overview",
+                case_url="https://cohere.com/research/papers/command-a-an-enterprise-ready-family-of-large-language-models-2025-03-27",
             ),
         ],
         when_founding_engineer=(
@@ -211,9 +211,9 @@ ARCHITECTURES = [
                 id="anthropic-claude-code",
                 company="Anthropic (Claude Code)",
                 role="Canonical single-loop coding harness + MCP",
-                why="Proved a disciplined single main loop with grep/edit/bash tools, subagents for isolated search, and CLAUDE.md beats over-engineered frameworks.",
+                why="A single main loop with file and shell tools, subagents for parallel work, hooks that enforce checks, and CLAUDE.md for repo rules.",
                 docs_url="https://docs.anthropic.com/en/docs/claude-code/overview",
-                case_url="https://www.anthropic.com/engineering/building-effective-agents",
+                case_url="https://www.anthropic.com/engineering/claude-code-best-practices",
             ),
             dict(
                 id="mcp-linux-foundation",
@@ -281,7 +281,7 @@ ARCHITECTURES = [
                 id="anthropic-multiagent-research",
                 company="Anthropic (Multi-Agent Research)",
                 role="Lead-orchestrator + parallel subagent workers",
-                why="Showed parallel subagents with isolated context windows outperformed a single agent by >90% on breadth-first research tasks.",
+                why="A lead agent with parallel subagents beat single-agent Claude Opus 4 by 90.2% on Anthropic's internal research eval, at roughly 15x the tokens of chat.",
                 docs_url="https://www.anthropic.com/engineering/multi-agent-research-system",
                 case_url="https://www.anthropic.com/engineering/multi-agent-research-system",
             ),
@@ -289,17 +289,17 @@ ARCHITECTURES = [
                 id="cognition-devin",
                 company="Cognition (Devin)",
                 role="Long-horizon autonomous software engineering",
-                why="Combines persistent planning state, shell/browser/editor sandboxes, CI feedback loops, and human PR checkpoints.",
-                docs_url="https://cognition.ai/",
+                why="Argues for one long-lived agent sharing full context, because actions carry implicit decisions that lossy subagent handoffs break.",
+                docs_url="https://cognition.ai/blog/dont-build-multi-agents",
                 case_url="https://cognition.ai/blog/dont-build-multi-agents",
             ),
             dict(
                 id="langchain-langgraph",
                 company="LangChain (LangGraph)",
                 role="Stateful cyclic agent graph runtime",
-                why="Made explicit state schemas, cycles, checkpoint time-travel, and human interrupts first-class primitives.",
+                why="Adds cycles and explicit state machines to agent runtimes, so a loop can be inspected and controlled instead of hidden in a prompt chain.",
                 docs_url="https://langchain-ai.github.io/langgraph/",
-                case_url="https://blog.langchain.dev/",
+                case_url="https://blog.langchain.dev/langgraph/",
             ),
         ],
         when_founding_engineer=(
@@ -351,25 +351,25 @@ ARCHITECTURES = [
                 id="braintrust-eval-loop",
                 company="Braintrust",
                 role="Trace-to-dataset CI eval platform",
-                why="Connects live production traces directly to offline scoring experiments and PR diff comments.",
-                docs_url="https://www.braintrust.dev/docs",
-                case_url="https://www.braintrust.dev/blog",
+                why="Documents an offline-plus-online evaluation loop with scorers, datasets and agent evaluation.",
+                docs_url="https://www.braintrust.dev/docs/guides/evals",
+                case_url="https://www.braintrust.dev/docs/guides/evals",
             ),
             dict(
                 id="langfuse-oss-obs",
                 company="Langfuse",
                 role="Open-source LLM tracing & prompt versioning",
-                why="Gives solo founders and enterprises self-hostable OTel GenAI tracing, cost attribution, and dataset curation.",
+                why="Open, self-hostable tracing built on OpenTelemetry, with cost and latency tracking across every LLM call.",
                 docs_url="https://langfuse.com/docs",
-                case_url="https://langfuse.com/blog",
+                case_url="https://langfuse.com/docs",
             ),
             dict(
                 id="ramp-eval-flywheel",
                 company="Ramp",
                 role="High-volume fintech AI eval engineering",
-                why="Runs rigorous offline + shadow evaluations on receipt extraction, policy classification, and accounting automation.",
-                docs_url="https://engineering.ramp.com/",
-                case_url="https://engineering.ramp.com/",
+                why="Monitors a merchant-classification agent against incorrect merchant reports and bounds what the model is allowed to change.",
+                docs_url="https://builders.ramp.com/post/fixing-merchant-classifications-with-ai",
+                case_url="https://builders.ramp.com/post/fixing-merchant-classifications-with-ai",
             ),
         ],
         when_founding_engineer=(
@@ -377,7 +377,7 @@ ARCHITECTURES = [
         ),
         failure_modes=[
             "Logging raw customer PII, cookies, or API keys inside unredacted prompt traces.",
-            "Trusting uncalibrated 1-10 LLM-judge averages that disagree with human domain experts 35% of the time.",
+            "Trusting uncalibrated 1-10 LLM-judge averages that drift from human expert labels without anyone measuring agreement.",
             "Zero alerts on silent model drift or runaway daily token spend until the monthly invoice lands.",
             "Running 20-minute expensive eval suites on every commit instead of tiered PR smoke vs. nightly full runs.",
         ],
@@ -395,16 +395,16 @@ ARCHITECTURES = [
         name="Model Routing, Cascades & Prefix Prompt Caching",
         category="evals-routing-safety",
         triad="systems",
-        tagline="Slash inference spend 60-85% and protect uptime via multi-provider gateways, cheap-first cascades, and cache-aligned prefixes.",
+        tagline="Cut inference spend and protect uptime via multi-provider gateways, cheap-first cascades, and cache-aligned prefixes.",
         core_thesis=(
             "Sending every request to a $10/$50 frontier reasoning model destroys SaaS margins and creates single-vendor outage risk. "
-            "A thin LLM gateway pins versions, maximizes 0.05x-0.1x prefix cache hits, routes easy queries to fast cheap models, "
+            "A thin LLM gateway pins versions, maximizes 0.1x-price prefix cache reads, routes easy queries to fast cheap models, "
             "escalates hard cases via confidence cascades, and fails over automatically."
         ),
         request_lifecycle=[
-            "1. Request enters gateway with `org_id`, budget check, and route policy; semantic/exact cache answers identical hot queries in <20ms.",
+            "1. Request enters gateway with `org_id`, budget check, and route policy; an exact or semantic cache answers repeated hot queries before any model call.",
             "2. Lightweight classifier or rule router picks tier: Very Cheap (classification/extract), Workhorse (daily RAG/code), or Frontier (complex reasoning).",
-            "3. Prompt builder orders immutable system + tools + static docs first to hit provider KV prefix cache (`0.05x-0.1x` input rate).",
+            "3. Prompt builder orders immutable system + tools + static docs first to hit provider KV prefix cache (0.1x cache-read rate on Anthropic).",
             "4. Cascade verifies cheap-model confidence/schema; only low-confidence or failed outputs escalate to frontier tier.",
             "5. Circuit breaker handles 429/5xx with backoff + cross-provider fallback while logging exact USD cost against tenant caps.",
         ],
@@ -421,9 +421,9 @@ ARCHITECTURES = [
                 id="cloudflare-ai-gateway",
                 company="Cloudflare AI Gateway",
                 role="Edge multi-provider caching, fallbacks & rate caps",
-                why="Centralizes logging, caching, retry fallbacks, and spend limits across all LLM providers at global edge latency.",
+                why="One-URL proxy with logging, caching, rate limiting, request retries and model fallback across providers.",
                 docs_url="https://developers.cloudflare.com/ai-gateway/",
-                case_url="https://blog.cloudflare.com/",
+                case_url="https://developers.cloudflare.com/ai-gateway/",
             ),
             dict(
                 id="litellm-proxy",
@@ -437,7 +437,7 @@ ARCHITECTURES = [
                 id="route-llm-berkeley",
                 company="LMSYS RouteLLM",
                 role="Learned strong-vs-weak model routing",
-                why="Demonstrated >2x cost reductions at >95% quality retention by routing easy prompts to small open/cheap models.",
+                why="Learned routers cut cost by over 2x in some cases without compromising response quality, by choosing between a strong and a weak model.",
                 docs_url="https://arxiv.org/abs/2406.18665",
                 case_url="https://lmsys.org/blog/2024-07-01-routellm/",
             ),
@@ -482,7 +482,7 @@ ARCHITECTURES = [
             "paired with audit tables logging blocked/repaired policy events."
         ),
         deployment_topology=(
-            "In-process schema validation + fast parallel guardrail classifiers (Constitutional/DeBERTa/small LLM <50ms) "
+            "In-process schema validation + fast parallel guardrail classifiers (small classifiers or a small LLM) "
             "+ strict CSP and HTML sanitization on the frontend."
         ),
         canonical_examples=[
@@ -498,7 +498,7 @@ ARCHITECTURES = [
                 id="xgrammar-mlc",
                 company="XGrammar (MLC / CMU)",
                 role="Zero-overhead CFG constrained decoding engine",
-                why="Integrated directly into vLLM and SGLang to guarantee 100% schema-valid tokens with sub-millisecond mask overhead.",
+                why="Co-designed with the inference engine to make grammar-constrained decoding near-zero overhead, with up to 100x faster grammar execution.",
                 docs_url="https://xgrammar.mlc.ai/",
                 case_url="https://arxiv.org/abs/2411.15100",
             ),
@@ -534,15 +534,15 @@ ARCHITECTURES = [
         name="Voice & Multimodal Realtime Pipelines (WebRTC / S2S)",
         category="multimodal-edge-solo",
         triad="production",
-        tagline="Stream audio, vision, and tool calls over WebRTC with <700ms turn-taking, barge-in interruption, and native speech models.",
+        tagline="Stream audio, vision, and tool calls over WebRTC with fast turn-taking, barge-in interruption, and native speech models.",
         core_thesis=(
-            "Human conversation breaks above ~800ms of silence or clumsy cutoffs. Production voice/multimodal systems replace "
+            "Conversation breaks when replies stall or the agent talks over the speaker. Production voice/multimodal systems replace "
             "request-response HTTP with persistent WebRTC media tracks, streaming VAD -> STT -> LLM -> TTS (or native speech-to-speech), "
             "instant barge-in cancellation, and asynchronous tool-call filler handling."
         ),
         request_lifecycle=[
             "1. Browser or SIP phone establishes a low-jitter WebRTC media connection (LiveKit / Daily) with echo cancellation.",
-            "2. Streaming Voice Activity Detection (Silero/Smart Turn) detects end-of-turn vs. brief mid-sentence pauses.",
+            "2. Streaming voice activity detection plus a turn-detection model separates a finished turn from a mid-sentence pause.",
             "3. Cascaded pipeline streams audio -> Deepgram/Whisper STT -> streaming LLM -> sentence-chunked Cartesia/ElevenLabs TTS (or native S2S).",
             "4. If the user speaks mid-response (barge-in), the pipeline flushes audio playback buffers and aborts the in-flight LLM stream immediately.",
             "5. Async tool calls (CRM lookup, calendar booking) run with brief conversational acknowledgments and strict timeouts.",
@@ -560,25 +560,25 @@ ARCHITECTURES = [
                 id="pipecat-daily",
                 company="Daily / Pipecat",
                 role="Open-source real-time voice & multimodal pipeline",
-                why="Powers thousands of production voice agents with modular WebRTC transport, smart turn-taking, and multi-vendor STT/LLM/TTS.",
+                why="Composable frame pipelines with WebRTC transports, handoff and fan-out between agents, and pluggable STT/LLM/TTS services.",
                 docs_url="https://github.com/pipecat-ai/pipecat",
-                case_url="https://voiceaiandvoiceagents.com/",
+                case_url="https://github.com/pipecat-ai/pipecat",
             ),
             dict(
                 id="livekit-agents",
                 company="LiveKit",
                 role="WebRTC media infrastructure & Agents framework",
-                why="Backbone behind OpenAI Realtime Voice and enterprise WebRTC voice/video AI agents at global scale.",
+                why="WebRTC transport, turn detection and telephony for voice agents, with an OpenAI Realtime integration.",
                 docs_url="https://docs.livekit.io/agents/",
-                case_url="https://blog.livekit.io/",
+                case_url="https://docs.livekit.io/agents/",
             ),
             dict(
                 id="elevenlabs-voice",
                 company="ElevenLabs",
                 role="Ultra-low-latency expressive TTS & conversational AI",
-                why="Pushed streaming TTS time-to-first-byte under ~100ms with realistic prosody across dozens of languages.",
-                docs_url="https://elevenlabs.io/docs/overview",
-                case_url="https://elevenlabs.io/blog",
+                why="Flash v2.5 streams speech at a published median latency of about 100 ms, at half the per-character price of the model it replaced.",
+                docs_url="https://elevenlabs.io/docs/models",
+                case_url="https://elevenlabs.io/docs/overview",
             ),
         ],
         when_founding_engineer=(
@@ -609,7 +609,7 @@ ARCHITECTURES = [
         core_thesis=(
             "Memory bandwidth dictates LLM decode speed. Combining FP8/NVFP4 or 4-bit GGUF quantization, PagedAttention/RadixAttention, "
             "speculative decoding, and disaggregated prefill/decode unlocks private offline execution on Apple Silicon/edge devices "
-            "and 3-10x lower unit cost at sustained GPU cluster utilization."
+            "and lower unit cost at sustained GPU cluster utilization."
         ),
         request_lifecycle=[
             "1. Edge/local client (`llama.cpp` / `mlx-lm` / Ollama / WebLLM) loads GGUF or MLX 4-bit weights into unified RAM/VRAM.",
@@ -631,9 +631,9 @@ ARCHITECTURES = [
                 id="vllm-pagedattention",
                 company="vLLM",
                 role="Industry-standard open-weight serving engine",
-                why="Eliminated KV-cache fragmentation via PagedAttention and supports continuous batching, FP8/NVFP4, and speculative decoding.",
+                why="Introduced PagedAttention to stop KV-cache fragmentation, and the serving stack adds continuous batching and quantized kernels.",
                 docs_url="https://docs.vllm.ai/",
-                case_url="https://blog.vllm.ai/",
+                case_url="https://arxiv.org/abs/2309.06180",
             ),
             dict(
                 id="sglang-radixattention",
@@ -647,20 +647,20 @@ ARCHITECTURES = [
                 id="llamacpp-mlx",
                 company="llama.cpp & Apple MLX",
                 role="Local CPU/Metal/edge inference engines",
-                why="Made running 7B-70B quantized reasoning and coding models offline on consumer laptops effortless.",
+                why="llama.cpp runs quantized GGUF models across CPU and GPU backends; MLX targets Apple Silicon natively.",
                 docs_url="https://github.com/ggml-org/llama.cpp",
                 case_url="https://github.com/ml-explore/mlx-lm",
             ),
         ],
         when_founding_engineer=(
             "Use local `mlx-lm`/`Ollama` for zero-cost privacy prototyping, and move to self-hosted vLLM/SGLang ONLY once steady API spend "
-            "exceeds ~$5k-10k/mo (or strict VPC/data-residency contracts require it) so idle GPUs don't burn your runway."
+            "exceeds the monthly cost of a GPU you would keep busy (or strict VPC/data-residency contracts require it) so idle GPUs don't burn your runway."
         ),
         failure_modes=[
-            "Renting dedicated 24/7 H100 nodes at 8% utilization — paying 5x MORE than serverless token APIs.",
+            "Renting dedicated GPUs around the clock at low utilization, paying more than serverless token APIs.",
             "Degrading accuracy silently by aggressive 2-bit/3-bit quantization without re-running your golden eval suite.",
             "Ignoring KV-cache memory growth at long contexts (32k-128k), causing OOM crashes or severe queuing stalls.",
-            "Missing hybrid burst failover to hosted APIs during sudden 10x traffic spikes.",
+            "Missing hybrid burst failover to hosted APIs during sudden traffic spikes.",
         ],
         topics=["local", "serve", "kvmem", "quant", "kernels", "gpuperf", "decode"],
         refs=[
@@ -678,13 +678,13 @@ ARCHITECTURES = [
         triad="production",
         tagline="One technical founder orchestrating spec-driven coding agents, automated support/ops agents, eval gates, and lean SaaS infra.",
         core_thesis=(
-            "A single AI-native founder in 2026 can ship and operate products that previously required a 6-10 person team — "
+            "A single AI-native founder in 2026 can ship and operate products that previously required a small team — "
             "by treating coding agents, customer-support RAG, outbound/content assistants, and CI eval gates as a tightly verified workforce "
             "under human architectural ownership, strict spend caps, and boring single-repo infra."
         ),
         request_lifecycle=[
             "1. Spec & Design: Founder writes a crisp 1-page RFC/spec + acceptance tests (`CLAUDE.md` / `AGENTS.md` + `SKILL.md` playbooks).",
-            "2. Parallel Implementation: 2-3 coding-agent sessions run in isolated Git worktrees (Orca ADE / Claude Code / Codex) against unit + E2E + eval suites.",
+            "2. Parallel Implementation: 2-3 coding-agent sessions run in isolated Git worktrees (Orca / Claude Code / Codex) against unit + E2E + eval suites.",
             "3. Human Security & Diff Gate: Founder reviews every security/auth/billing/migration line and merges only green CI + passing golden evals.",
             "4. Automated Product & Ops Agents: Scoped RAG support bot handles Tier-1 tickets, automated triage summarizes Sentry/Langfuse anomalies, Stripe handles billing.",
             "5. Weekly Founder Cadence: 1-hour trace error analysis -> update golden eval set -> ship cost-down or UX upgrade -> publish public build log.",
@@ -702,25 +702,17 @@ ARCHITECTURES = [
                 id="solo-sdd-skills",
                 company="Spec-Driven Solo Stack (Skills + Superpowers + Orca)",
                 role="Parallel worktree agentic software delivery",
-                why="Combines Socratic spec refinement, strict TDD verification loops, and isolated worktrees so 1 engineer ships safely at team speed.",
-                docs_url="https://github.com/mattpocock/skills",
-                case_url="https://www.orca-ade.com/",
-            ),
-            dict(
-                id="founder-reps-playbook",
-                company="01-AI Founder Reps (Rep 1 -> Rep 4)",
-                role="Time-boxed 0->1 AI shipping cadence",
-                why="Sequences micro-tool -> design-partner MVP -> eval-gated paid pilot -> 50% cost-down solvent v2 with real users from week 1.",
-                docs_url="https://docs.anthropic.com/en/docs/claude-code/overview",
-                case_url="https://www.anthropic.com/engineering/claude-code-best-practices",
+                why="Runs Claude Code, Codex and other coding agents in parallel, each in its own worktree, so one engineer can review and merge independent changes.",
+                docs_url="https://orca.dev/",
+                case_url="https://github.com/stablyai/orca",
             ),
             dict(
                 id="linear-lean-craft",
-                company="Ultra-Lean High-Craft Teams (Linear / Midjourney / Cursor early)",
-                role="Tiny headcount, massive product leverage",
-                why="Proved small senior engineering teams armed with sharp scope, fast feedback loops, and AI tooling out-ship 100-person orgs.",
+                company="Linear (public method)",
+                role="Scoping and craft practices for small teams",
+                why="Publishes the practices Linear is built on: scope projects down, write issues not user stories, build with users and keep launching.",
                 docs_url="https://linear.app/method",
-                case_url="https://linear.app/blog",
+                case_url="https://linear.app/data/code-review",
             ),
         ],
         when_founding_engineer=(
@@ -736,6 +728,7 @@ ARCHITECTURES = [
         topics=["l-sdd-skills", "l-ai-stacks", "l-ade-worktrees", "coding", "supportagents", "bizauto", "cost", "flywheels"],
         refs=[
             ("Anthropic: Claude Code Best Practices", "https://www.anthropic.com/engineering/claude-code-best-practices"),
+            ("Orca: agent development environment", "https://orca.dev/"),
             ("Matt Pocock: Agent Skills", "https://github.com/mattpocock/skills"),
             ("Superpowers (obra)", "https://github.com/obra/superpowers"),
         ],

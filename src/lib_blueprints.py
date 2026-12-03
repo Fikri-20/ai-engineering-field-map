@@ -31,7 +31,7 @@ PRODUCTION_BLUEPRINTS = [
                     "Have we manually labeled >=100 real outputs into concrete binary failure modes before writing any judge prompt?",
                     "Is the golden set split into dev (visible for tuning) and held-out test (checked only before release), hashed in Git?",
                 ],
-                example="120 support traces -> 70 dev + 50 held-out test; top 3 failure modes: wrong policy citation (28%), hallucinated refund date (19%), missed refusal (14%).",
+                example="Illustrative: 120 support traces -> 70 dev + 50 held-out test; top failure modes were wrong policy citation (28%), hallucinated refund date (19%) and missed refusal (14%).",
             ),
             dict(
                 heading="2. Deterministic Code Checks Before LLM Judges",
@@ -40,7 +40,7 @@ PRODUCTION_BLUEPRINTS = [
                     "Which checks run deterministically in Python/TS (<10ms, $0) on every PR?",
                     "For subjective checks requiring an LLM judge, what is the measured TPR and TNR against human labels?",
                 ],
-                example="Code checks catch 100% of broken JSON/citation IDs; binary Groundedness Judge achieves 94% TPR and 91% TNR on 60 labeled examples.",
+                example="Illustrative: code checks catch every broken JSON/citation ID; a binary groundedness judge measured 94% TPR and 91% TNR on 60 labeled examples.",
             ),
             dict(
                 heading="3. CI Regression Gate & Experiment Ledger",
@@ -49,7 +49,7 @@ PRODUCTION_BLUEPRINTS = [
                     "Does CI run a fast 30-case smoke eval on every PR and the full suite nightly or pre-release?",
                     "Are model snapshots pinned explicitly so silent vendor updates cannot drift metrics?",
                 ],
-                example="CI blocks merge if citation_grounded < 92%, injection_pass < 100%, or cost_per_task > $0.015.",
+                example="Example thresholds: CI blocks merge if citation_grounded < [bar], injection_pass < 100%, or cost_per_task > [budget].",
             ),
         ],
         template_markdown="""# Eval Harness Specification (`EVAL-SPEC.md`)
@@ -67,22 +67,22 @@ PRODUCTION_BLUEPRINTS = [
 ## 2. Failure Taxonomy & Evaluators (Code First, Binary Judge Second)
 | Failure Mode | Evaluator Type | Launch Bar | Judge TPR / TNR (Human-Labeled) |
 |---|---|---|---|
-| Invalid JSON / Tool Args | Deterministic Pydantic/Zod check | `>= 99.5%` | N/A (code) |
+| Invalid JSON / Tool Args | Deterministic Pydantic/Zod check | `[bar]` | N/A (code) |
 | Fabricated Citation IDs | Deterministic chunk-ID lookup | `100%` | N/A (code) |
-| Unanswerable Hallucination | Binary Pass/Fail LLM Judge | `>= 92%` honest abstain | `TPR 94% / TNR 91%` |
+| Unanswerable Hallucination | Binary Pass/Fail LLM Judge | `[abstain bar]` | `TPR [ ] / TNR [ ]` |
 | Indirect Prompt Injection | Deterministic canary + policy check | `100%` blocked (`0` leaks) | N/A (code) |
-| Task Latency & Unit Cost | Deterministic telemetry assert | `p95 <= 3.0s`, `<= $0.015/task` | N/A (code) |
+| Task Latency & Unit Cost | Deterministic telemetry assert | `p95 <= [target]`, `<= [budget]/task` | N/A (code) |
 
 ## 3. Experiment Ledger (`EXPERIMENTS.md`) & CI Gate
 ```text
-PR Check (fast, <90s, <$0.25):  ruff + mypy + pytest (fake LLM) + 30-case smoke eval + 25 red-team probes
+PR Check (fast, <90s, <$[budget]):  ruff + mypy + pytest (fake LLM) + 30-case smoke eval + 25 red-team probes
 Pre-Release / Nightly:          Full 120-case dev+test suite across candidate models -> cost per successful task
 ```
 - [ ] Every change logs `date | commit | model_id | harness_ver | pass@1 | pass^3 | p95_ms | $/task` before merging.
 - [ ] Baseline metrics frozen; no 1-10 Likert scores allowed without binary pass/fail calibration.
 """,
         anti_patterns=[
-            "Shipping a prompt rewrite because 4 playground examples 'looked better' while regressing 18% of edge cases.",
+            "Shipping a prompt rewrite because four playground examples 'looked better' while quietly regressing edge cases.",
             "Using an unvalidated 1-10 LLM-as-judge rubric without measuring TPR/TNR against human labels.",
             "Tuning prompts directly on your test split until the eval score is overfit theater.",
             "Calling live LLM APIs inside deterministic unit tests instead of recording fixtures for code logic.",
@@ -112,7 +112,7 @@ Pre-Release / Nightly:          Full 120-case dev+test suite across candidate mo
                     "Can a 3-step deterministic pipeline (classify -> retrieve -> generate) solve 85%+ of cases cheaper and faster?",
                     "What hard invariants must hold even if the LLM loops, misparses a tool, or times out mid-run?",
                 ],
-                example="Fixed workflow hit 62% on multi-file bug fixes; bounded 12-step agent loop with test verifier hit 88% pass@1 and 79% pass^3.",
+                example="Illustrative: a fixed workflow hit 62% on multi-file bug fixes; a bounded 12-step loop with a test verifier hit 88% pass@1 and 79% pass^3.",
             ),
             dict(
                 heading="2. Hard Guardrail Budgets & Stop-Reason State Machine",
@@ -185,12 +185,12 @@ Pre-Release / Nightly:          Full 120-case dev+test suite across candidate mo
         sections=[
             dict(
                 heading="1. Static Cache-First Prefix Layout",
-                purpose="Keep system instructions, tool JSON schemas, and stable reference blocks byte-identical across turns for 0.05x-0.1x cache reads.",
+                purpose="Keep system instructions, tool JSON schemas, and stable reference blocks byte-identical across turns for 0.1x cache reads (Anthropic, Dec 2026).",
                 prompts=[
                     "Are volatile timestamps, request IDs, or per-user dynamic text kept strictly AFTER the cache breakpoint?",
                     "Are tool definitions minimized and sorted stably so cache invalidations never happen mid-session?",
                 ],
-                example="Moved `current_timestamp` from system prompt line 1 to user turn -> prompt cache hit rate jumped from 0% to 84%.",
+                example="Illustrative: moving `current_timestamp` from system-prompt line 1 to the user turn lifted the cache hit rate from 0% to 84%.",
             ),
             dict(
                 heading="2. Explicit Token Slot Allocation & Compaction Policy",
@@ -203,12 +203,12 @@ Pre-Release / Nightly:          Full 120-case dev+test suite across candidate mo
             ),
             dict(
                 heading="3. Thinking-Token & Tokenizer Calibration",
-                purpose="Measure real token counts on the target vendor's tokenizer (accounting for ~30% tokenizer variance and billed thinking tokens).",
+                purpose="Measure real token counts on the target vendor's tokenizer, since vendors tokenize the same text differently, and count billed thinking tokens.",
                 prompts=[
                     "Did we measure prompt length using the exact target model tokenizer on our real corpus (incl. non-English/Arabic/code)?",
                     "Is `reasoning_effort` / `thinking_budget` capped per route so trivial queries never burn 8k internal reasoning tokens?",
                 ],
-                example="Arabic SOP text tokenized 2.1x denser than English on legacy BPE; capping thinking to 1,024 tokens cut p95 latency 48%.",
+                example="Illustrative: non-English SOP text tokenized 2.1x denser than English on a legacy BPE tokenizer; capping thinking to 1,024 tokens cut p95 latency 48%.",
             ),
         ],
         template_markdown="""# Prompt & Context Budget Sheet (`CONTEXT-BUDGET.md`)
@@ -273,7 +273,7 @@ Pre-Release / Nightly:          Full 120-case dev+test suite across candidate mo
                     "Are `WHERE org_id = $1 AND visibility <= $2` filters applied INSIDE Postgres/Qdrant before vector/BM25 scoring?",
                     "Does cross-encoder reranking top-40 -> top-6 measurably lift recall@5 and MRR on the eval set?",
                 ],
-                example="Postgres pgvector HNSW + `tsvector` BM25 merged with RRF (k=60), reranked top-30 -> top-5; recall@5 rose 68% -> 91%.",
+                example="Illustrative: Postgres pgvector HNSW + `tsvector` BM25 merged with RRF (k=60), reranked top-30 -> top-5; recall@5 rose from 68% to 91%.",
             ),
             dict(
                 heading="3. Grounded Citations, Refusal & Ablation Proof",
@@ -359,7 +359,7 @@ Pre-Release / Nightly:          Full 120-case dev+test suite across candidate mo
                     "Are provider zero-data-retention (ZDR) terms documented and PII scrubbed before logging traces?",
                     "Does a >=20-case prompt-injection & cross-tenant ACL test suite run automatically in CI?",
                 ],
-                example="Presidio/regex scrubber redacts emails/cards/API keys before trace export; 25-case injection suite passes 100% in GitHub Actions.",
+                example="Illustrative: a Presidio/regex scrubber redacts emails, cards and API keys before trace export; a 25-case injection suite passes in GitHub Actions.",
             ),
         ],
         template_markdown="""# LLM & Agent Security Threat Checklist (`SECURITY-AI.md`)
@@ -402,60 +402,62 @@ Pre-Release / Nightly:          Full 120-case dev+test suite across candidate mo
     dict(
         id="bp-token-unit-economics",
         title="Token Unit-Economics Model (COGS, Caching, Cascades & Gross Margin)",
-        subtitle="Compute exact $/successful-task across vendor tokenizers, cache hit rates, thinking tokens, heavy-user p99, and 10x scale margins.",
+        subtitle="Compute $/successful-task from measured tokens, cache hit rates, thinking tokens, power-user tails, and scale margins.",
         triad="production",
         level=2,
         when_to_use="Before setting SaaS pricing, quoting a client proposal, or scaling an AI workflow past pilot traffic (01-AI FOUNDER-REPS Rep 4 & LANDSCAPE-2026-11).",
-        decision_rule="Never price an AI product off per-1M list token prices or average user usage alone: model exact `cost per successful task` (including retries, tool loops, and thinking tokens), test 99th-percentile power-user burn, and enforce atomic spend caps to protect >=70% gross margins.",
+        decision_rule="Never price an AI product off per-1M list token prices or average usage alone: model `cost per successful task` (including retries, tool loops and thinking tokens), test 99th-percentile power-user burn, and enforce atomic spend caps that protect your target gross margin.",
         sections=[
             dict(
                 heading="1. Cost Per Successful Task (Not Raw List $/1M Tokens)",
-                purpose="Account for tokenizer inflation (~30% vendor variance), multi-turn prompt accumulation, retries, and billed reasoning tokens.",
+                purpose="Account for tokenizer differences across vendors, multi-turn prompt accumulation, retries and billed reasoning tokens.",
                 prompts=[
                     "What is the real measured cost per COMPLETED task (total tokens including failed retries & thinking tokens) on your eval set?",
                     "How does a 2-tier cascade (cheap classifier/draft -> frontier escalation on low confidence) change $/task?",
                 ],
-                example="Single Opus call: $0.068/task; Haiku first-pass (78% resolved) + Sonnet fallback + 80% cache hit: $0.011/task (-84%) at equal eval quality.",
+                example="Illustrative: a frontier-only route costs $0.068/task; a cheap-first cascade that resolves 78% and reads 80% of input from cache costs $0.011/task at equal eval quality.",
             ),
             dict(
                 heading="2. Margin Stress-Test & Power-User Tail Protection",
-                purpose="Prevent a $20/mo flat-rate subscriber from burning $180/mo in autonomous agent loops.",
+                purpose="Prevent a flat-rate subscriber from burning more in autonomous agent loops than the plan earns.",
                 prompts=[
                     "What is gross margin at median usage vs. p95 vs. p99 power-user usage?",
                     "Are provider spend limits, per-tenant atomic daily/monthly credit caps, and a global kill switch tested?",
                 ],
-                example="$29/mo Pro plan includes 2,000 credits (~$4.20 COGS ceiling -> 85% worst-case margin); soft warning at 80%, graceful throttle/top-up at 100%.",
+                example="Illustrative: a $29/mo plan with 2,000 credits and a $4.20 COGS ceiling keeps 85% margin at the cap, with a soft warning at 80% and a throttle or top-up at 100%.",
             ),
             dict(
                 heading="3. Cost-Down Optimization Sequence (Highest ROI First)",
-                purpose="Capture 60-85% cost reductions via zero-training levers before touching GPU self-hosting or fine-tuning.",
+                purpose="Take the zero-training cost levers before touching GPU self-hosting or fine-tuning.",
                 prompts=[
-                    "Have we exhausted (1) Prompt Caching (0.05-0.1x), (2) Batch API (0.5x), (3) Model Cascades, and (4) Harness Pruning before training?",
+                    "Have we exhausted (1) prompt caching (0.1x cache reads on Anthropic), (2) batch API discounts, (3) model cascades, and (4) harness pruning before training?",
                     "At what monthly volume does self-hosting vLLM/SGLang on dedicated GPUs actually beat serverless API unit cost?",
                 ],
-                example="Order of levers: Caching (-45%) -> Batch async jobs (-50%) -> Cheap/Workhorse routing (-40%) -> Distilled 8B-32B model only above ~$8k/mo steady spend.",
+                example="Illustrative order: cache reads -> batch async jobs -> cheap/workhorse routing -> distillation, and only at sustained volume where a dedicated GPU stays busy.",
             ),
         ],
         template_markdown="""# Token Unit-Economics & Margin Model (`FINOPS-AI.md`)
 *Aligned with `01-AI/FOUNDER-REPS.md` (Rep 4) and `01-AI/LANDSCAPE-2026-11.md`.*
-**Product / Plan:** `[Pro Plan — $29/mo]` · **Target Gross Margin:** `>= 75%` · **Date:** `[YYYY-MM-DD]`
+**Product / Plan:** `[Plan name — price/mo]` · **Target Gross Margin:** `[target %]` · **Date:** `[YYYY-MM-DD]`
+
+*Prices are the one thing you must not copy from a template. Read each vendor's pricing page on the day you fill this in and write the date next to the numbers. Checked 3 Dec 2026: Anthropic cache reads cost 0.1x base input and 5-minute cache writes 1.25x; OpenAI discounts cached input by up to 95% and charges 1.25x for cache writes on GPT-5.6 and later.*
 
 ---
 
 ## 1. Per-Task Token & Cost Accounting *(Measured on Real Corpus Tokenizer)*
 | Step / Route | Model Tier | Avg Input (Uncached / Cached) | Avg Output (+ Thinking) | Calls/Task | Est. Cost / Task |
 |---|---|---|---|---|---|
-| Intent / Safety Router | Very Cheap (`$0.10/$0.50`) | `400 / 1,200` | `80` | `1.0` | `$0.0001` |
-| Retrieval Synthesis (75% vol) | Cheap / Workhorse | `1,500 / 6,000` | `650` | `1.1` | `$0.0042` |
-| Deep Agent Escalation (25% vol) | Frontier (`$4/$20`) | `3,000 / 12,000` | `1,800` | `2.4` | `$0.0360` |
-| **Blended Cost / Successful Task** | — | — | — | — | **`$0.0122`** |
+| Intent / Safety Router | Very cheap (`[in]/[out]` per 1M) | `[uncached]/[cached]` | `[out]` | `[n]` | `[calc]` |
+| Retrieval Synthesis (`[x]% vol`) | Cheap / Workhorse | `[uncached]/[cached]` | `[out]` | `[n]` | `[calc]` |
+| Deep Agent Escalation (`[y]% vol`) | Frontier (`[in]/[out]` per 1M) | `[uncached]/[cached]` | `[out]` | `[n]` | `[calc]` |
+| **Blended Cost / Successful Task** | — | — | — | — | **`[calc]`** |
 
-## 2. Subscription & 10x Scale Margin Table
+## 2. Subscription & Scale Margin Table
 | Scenario | Active Users | Tasks / User / Mo | Monthly AI COGS | Revenue | Gross Margin |
 |---|---|---|---|---|---|
-| **Median User** | `100` | `120` | `$146` | `$2,900` | **`95.0%`** |
-| **p95 Power User (Uncapped!)** | `100` | `2,500` | `$3,050` | `$2,900` | **`-5.2%` (BLEED!)** |
-| **With Credit Cap (`500 tasks/mo`)** | `1,000` (10x) | `300 avg` | `$3,660` | `$29,000` | **`87.4%`** |
+| **Median User** | `[n]` | `[n]` | `[calc]` | `[calc]` | `[calc]` |
+| **p95 Power User (Uncapped)** | `[n]` | `[n]` | `[calc]` | `[calc]` | `[calc]` |
+| **With Credit Cap (`[n] tasks/mo`)** | `[n]` | `[n]` | `[calc]` | `[calc]` | `[calc]` |
 
 ## 3. Hard Margin Guardrails Checklist
 - [ ] **Real Usage Logging:** Compute exact USD from provider `usage` (`input`, `output`, `cache_read`, `cache_write`, `thinking`) on every trace.
@@ -463,16 +465,16 @@ Pre-Release / Nightly:          Full 120-case dev+test suite across candidate mo
 - [ ] **Cost-Down Sequence Verified:** Prompt caching (`>=75%` hit) -> Batch API (`50%` off offline) -> Cascade routing -> Harness adaptation -> Distillation.
 """,
         anti_patterns=[
-            "Offering 'Unlimited AI Agent Runs' on a $19/mo flat subscription without atomic usage caps.",
+            "Offering 'Unlimited AI Agent Runs' on a flat subscription without atomic usage caps.",
             "Comparing two models by per-1M token list price without measuring tokenizer differences and thinking tokens per task.",
-            "Jumping straight to renting $30k/mo H100 GPUs for self-hosting when prompt caching + cascades would solve margins in 2 days.",
+            "Renting dedicated GPUs for self-hosting before prompt caching, batch discounts and cascades have been measured.",
             "Forgetting retry loops, failed tool turns, and embedding/reranker API costs in COGS math.",
         ],
         topics=["cost", "models", "gateway", "decode", "serve", "distil"],
         references=[
             ("Anthropic Prompt Caching Docs", "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"),
             ("OpenAI Prompt Caching Guide", "https://platform.openai.com/docs/guides/prompt-caching"),
-            ("Artificial Analysis Leaderboard", "https://artificialanalysis.ai/"),
+            ("Artificial Analysis: model price and speed comparison", "https://artificialanalysis.ai/"),
         ],
     ),
 
@@ -484,7 +486,7 @@ Pre-Release / Nightly:          Full 120-case dev+test suite across candidate mo
         triad="systems",
         level=3,
         when_to_use="Whenever a team or founder is tempted to fine-tune an LLM — ensuring you fix retrieval/harness gaps first and only train weights when data and economics prove it.",
-        decision_rule="Fix information gaps with RAG, fix behavioral/tool gaps with Harness Adaptation first (often recovering ~90% of frontier quality on SLMs at 4% cost), and fine-tune/distill ONLY when you own >=500-5,000 clean verified traces and need lower latency, lower steady-state unit cost, strict format adherence, or VPC/offline control.",
+        decision_rule="Fix information gaps with RAG, fix behavioral/tool gaps with harness adaptation first (one published result recovers 89.7% of LLM performance at 4% of the cost), and fine-tune/distill only when you own enough clean verified traces and need lower latency, lower steady-state unit cost, strict format adherence, or VPC/offline control.",
         sections=[
             dict(
                 heading="1. Failure Mode Diagnosis: Knowledge vs. Behavior vs. Economics",
@@ -493,7 +495,7 @@ Pre-Release / Nightly:          Full 120-case dev+test suite across candidate mo
                     "Did our error analysis show failures stem from missing fresh facts (use RAG) or consistent style/latency/routing rules?",
                     "Have we already plateaued on prompt/harness adaptation + few-shot examples + caching on our golden eval set?",
                 ],
-                example="Error audit: 85% of errors were missing retrieval context -> built hybrid RAG first; then distilled 4,000 verified frontier traces into Qwen 8B for 6x faster classification.",
+                example="Illustrative: most errors came from missing retrieval context, so hybrid RAG shipped first; later, verified frontier traces were distilled into an 8B model for faster classification.",
             ),
             dict(
                 heading="2. Data Readiness, Licensing & Training Method Choice",
@@ -502,7 +504,7 @@ Pre-Release / Nightly:          Full 120-case dev+test suite across candidate mo
                     "Do provider terms permit distilling outputs, or are traces human-verified / generated by permissive open weights?",
                     "Do we have a deterministic verifier (code tests, schema, math check) that unlocks GRPO/RLVR over plain SFT?",
                 ],
-                example="3,200 human-approved extraction pairs + 200 held-out test -> QLoRA SFT on 8B open model trained in 45 min on 1x H100 ($3).",
+                example="Illustrative: 3,200 human-approved extraction pairs plus a 200-case held-out test, QLoRA SFT on an 8B open model on a single H100.",
             ),
             dict(
                 heading="3. Total Cost of Ownership (TCO) & Maintenance Tax",
@@ -511,7 +513,7 @@ Pre-Release / Nightly:          Full 120-case dev+test suite across candidate mo
                     "Does fine-tuned model serving (including idle GPU capacity + engineering ops) actually beat API cost at current QPS?",
                     "Can the gateway hot-swap back to a frontier API in 1 config line if the next base model leapfrogs our fine-tune?",
                 ],
-                example="At 12M req/mo steady classification, 8B FP8 on 2x L40S costs $1,400/mo vs $9,200/mo API -> clear 6.5x win.",
+                example="Illustrative: at 12M requests/mo of steady classification, an 8B FP8 model on 2x L40S beats the API bill only if the GPUs stay busy; compute both from current prices.",
             ),
         ],
         template_markdown="""# Architecture Decision Record: Prompt/Harness vs. RAG vs. Fine-Tune
@@ -545,7 +547,7 @@ Pre-Release / Nightly:          Full 120-case dev+test suite across candidate mo
         ],
         topics=["adapt", "peft", "sft", "pref", "rlreason", "distil", "serve"],
         references=[
-            ("Chip Huyen: AI Engineering (Ch. 7 Finetuning)", "https://www.oreilly.com/library/view/ai-engineering/9781098166298/"),
+            ("Chip Huyen: AI Engineering (O'Reilly)", "https://www.oreilly.com/library/view/ai-engineering/9781098166298/"),
             ("Better Harnesses, Smaller Models (arXiv:2607.08938)", "https://arxiv.org/abs/2607.08938"),
             ("Hugging Face Smol Training Playbook", "https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook"),
         ],
@@ -625,7 +627,7 @@ Pre-Release / Nightly:          Full 120-case dev+test suite across candidate mo
 ## 3. Security, Metering & Test Verification
 - [ ] **Zero Shared Admin Keys:** Every invocation extracts `user_id` & `org_id` from verified OAuth JWT/introspection token.
 - [ ] **Gateway Header Metering:** Rate-limit and audit per `(org_id, Mcp-Name)` using `Mcp-Method` & `Mcp-Name` headers.
-- [ ] **Tool Confusion Eval:** Verified >=98% tool-selection accuracy on 30 realistic + overlapping prompts via MCP Inspector & CI harness.
+- [ ] **Tool Confusion Eval:** Run 30 realistic and overlapping prompts through MCP Inspector in CI and record tool-selection accuracy before release.
 """,
         anti_patterns=[
             "Auto-exposing 100 raw Swagger/OpenAPI endpoints as MCP tools, drowning the context window and confusing tool choice.",
@@ -637,7 +639,7 @@ Pre-Release / Nightly:          Full 120-case dev+test suite across candidate mo
         references=[
             ("Model Context Protocol Specification", "https://modelcontextprotocol.io/specification/latest"),
             ("Anthropic: Writing Tools for Agents", "https://www.anthropic.com/engineering/writing-tools-for-agents"),
-            ("MCP Security Bench (arXiv:2508.13220)", "https://arxiv.org/abs/2508.13220"),
+            ("MCPSecBench (arXiv:2508.13220)", "https://arxiv.org/abs/2508.13220"),
         ],
     ),
 ]
