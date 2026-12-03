@@ -284,7 +284,7 @@ TOPICS += [
           pre=["agents", "asr", "tts"], core=["voiceagents-tutorial-2026", "tauvoice-2026", "dsm-2025"],
           more=["fdbench-2025", "fdbenchv2-2025"],
           now="Production voice agents are still cascaded (STT → LLM → TTS), not speech-to-speech (Latent Space operators' panel, Aug 2026). The Voice AI Primer sets 1,500 ms voice-to-voice as the ceiling; good stacks reach 500–800 ms. "
-              "Open turn-taking models now ship (Pipecat Smart Turn v3.2, LiveKit's turn detector). On τ-Voice, voice agents keep only 30–45% of text-agent task success.",
+              "Open turn-taking models now ship (Pipecat Smart Turn v3.2, LiveKit's turn detector). On τ-Voice, voice agents retain only 30–45% of their text capability.",
           res=[("voiceprimer", "Ch. 4–5 · the loop, latency, turn detection, interruptions", "The textbook for this topic; free"),
                ("voiceprimer", "Voice AI evals chapter", "Simulated callers, repeated trials, LLM judge"),
                ("pipecat", "Learn guide · frames, processors, pipelines", "Write the first agent in a day"),
@@ -809,7 +809,7 @@ TOPICS += [
           know="You can shortlist from a leaderboard, run your own 30-item eval across four models, price it as $ per successful task, and check the licence before you commit.",
           pre=["r-prompt", "judge"], core=["llama3-2024", "qwen3-2025", "gptoss-2025"],
           more=["gemma4-2026", "kimik3-2026", "frugalgpt-2023", "routellm-2024"],
-          now="Artificial Analysis index (Nov 2026): Claude Fable 5.2 65, GPT-6.2 Astra 62, Gemini 4 Neon 61; the best open-weight model, Kimi K3.1 Pro, scores 46. Cost per task spans $26.54 to $1.01 among top models. "
+          now="Artificial Analysis index (Dec 2026): Claude Fable 5.2 65, GPT-6.2 Astra 62, Gemini 4 Neon 62; the best open-weight model, Kimi K3.1 Pro, scores 47. Cost per task spans $26.54 to $1.01 among top models. "
               "OpenRouter, Oct 2026: open weights carry over 70% of tokens but about a quarter of paid spend ($0.084 vs $0.52 per 1M tokens). Open models are a cost lever, not a free switch. Read the licence on the model card.",
           res=[("leaderboards", "Artificial Analysis · model leaderboard, open-weights filter", "Shortlist by intelligence, cost per task and licence; never decide from it", "https://artificialanalysis.ai/leaderboards/models"),
                ("openrouter-data", "OpenRouter · monthly data recap (Oct 2026)", "What practitioners actually route to, by task, and the price gap", "https://openrouter.ai/data/october-2026"),
