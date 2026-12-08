@@ -928,6 +928,15 @@ data = dict(
     ),
 )
 
+_hub_cl_path = ROOT.parent / "field-atlases-hub" / "crosslinks.json"
+_local_cl_path = HERE / "crosslinks.json"
+if _hub_cl_path.is_file():
+    _cl_slice = json.loads(_hub_cl_path.read_text(encoding="utf-8")).get(ROOT.name, {})
+    _local_cl_path.write_text(json.dumps(_cl_slice, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+else:
+    _cl_slice = json.loads(_local_cl_path.read_text(encoding="utf-8")) if _local_cl_path.is_file() else {}
+data["crosslinks"] = _cl_slice
+
 manifest = manifest_writer.build_manifest(
     version=VERSION,
     updated=m.UPDATED,

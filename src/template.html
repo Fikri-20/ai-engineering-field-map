@@ -432,6 +432,14 @@ ol.syl li{margin:0 0 3px;break-inside:avoid}
 .rel{display:flex;flex-wrap:wrap;gap:5px}
 .rel button{border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer;border-left-width:1px}
 .rel button:hover{border-color:var(--ink3);border-left-color:var(--c)}
+.seealso{display:flex;flex-direction:column;gap:6px}
+.seealso a{display:block;border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:var(--r-md,8px);padding:7px 10px;text-decoration:none;transition:border-color .15s,background .15s}
+.seealso a:hover{border-color:var(--ink3);background:color-mix(in srgb,var(--ink) 3%,var(--bg))}
+.seealso a:focus-visible{outline:2px solid var(--hl,var(--ink));outline-offset:2px;border-color:var(--ink)}
+.seealso .sa-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.seealso .sa-name{font-weight:600;font-size:13px;color:var(--ink)}
+.seealso .sa-atlas{font-size:11px;font-weight:600;color:var(--ink3);white-space:nowrap}
+.seealso .sa-why{font-size:12px;color:var(--ink2);margin-top:2px;line-height:1.35}
 .paper{margin:0 0 9px;padding-left:16px;position:relative}
 .paper:before{content:"";position:absolute;left:2px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--line2)}
 .paper.core:before{content:"★";background:none;color:var(--ink);top:-1px;left:0;font-size:12px;width:auto;height:auto}
@@ -3065,6 +3073,12 @@ document.addEventListener("keydown", e => {
   if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); openGlobalModal(); }
 });
 const paperHTML = k => { const p = D.papers[k]; return `<a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.t)}</a> <span class="by">— ${esc(p.a)}, ${p.y}${p.h ? ` · ⏱ ${fmtH(p.h[0])}` : ""}</span> <button class="tlb" data-paper="${k}" title="Lineage and details">details</button><button class="tlb" data-tl="${k}" title="Show on the timeline">◷ timeline</button><div class="why">${esc(p.w)}</div>`; };
+const ATLAS_LABELS = {"ai-engineering-field-map":"AI Engineering","business-field-map":"Business","economics-field-map":"Economics","product-management-field-map":"Product Management","product-design-field-map":"Product Design","mobile-engineering-field-map":"Mobile Engineering","gtm-revenue-field-map":"GTM & Revenue","self-mastery-field-map":"Self-Mastery","web-engineering-field-map":"Web Engineering","devops-platform-field-map":"DevOps & Platform","data-engineering-field-map":"Data Engineering"};
+const seeAlsoHTML = id => {
+  const rows = (D.crosslinks && D.crosslinks[id]) || [];
+  if (!rows.length) return "";
+  return `<h4>See also in other atlases</h4><div class="seealso">${rows.map(x => `<a href="https://fikri-20.github.io/${encodeURIComponent(x.atlas)}/#map/topic/${encodeURIComponent(x.topic_id)}" target="_blank" rel="noopener"><div class="sa-top"><span class="sa-name">${esc(x.name)}</span><span class="sa-atlas">${esc(ATLAS_LABELS[x.atlas] || x.atlas)} ↗</span></div><div class="sa-why">${esc(x.why)}</div></a>`).join("")}</div>`;
+};
 const relBtns = ids => ids.length ? `<div class="rel">${ids.map(i => `<button style="--c:var(--${T[i].dom})" data-go="${i}">${esc(T[i].name)}</button>`).join("")}</div>` : `<span style="color:var(--ink3)">—</span>`;
 const srcMeta = s => s.type === "course" ? s.uni : s.type === "book" ? (s.by || "") : grpName(s);
 function renderTopic(id) {
@@ -3084,6 +3098,7 @@ function renderTopic(id) {
     ${t.unit ? `<div class="know" style="--c:var(--ladder);margin-top:8px"><b>The unit you engineer:</b> ${esc(t.unit)}</div>` : ""}
     ${t.now ? `<div class="nowbox"><b>Now · Dec 2026.</b> ${esc(t.now)}</div>` : ""}
     <h4>Needs</h4>${relBtns(t.pre)}<h4>Unlocks</h4>${relBtns(t.post_)}
+    ${seeAlsoHTML(id)}
     ${relArch.length ? `<h4>${ico("opmodels")}AI Architectures</h4><div class="rel">${relArch.map(m => `<button style="--c:${triadColor(m.triad)}" data-om="${m.id}">${esc(m.name)}</button>`).join("")}</div>` : ""}
     ${relCases.length ? `<h4>${ico("cases")}Case Studies &amp; Postmortems</h4><div class="rel">${relCases.map(c => `<button style="--c:${triadColor(c.triad)}" data-cs="${c.id}">${esc(c.company)}: ${esc(c.title)}</button>`).join("")}</div>` : ""}
     ${(relTech.length || relDec.length) ? `<h4>${ico("playbooks")}Playbooks &amp; Decisions</h4><div class="rel">${relTech.map(tc => `<button style="--c:${triadColor(tc.triad)}" data-tc="${tc.id}">${esc(tc.name)}</button>`).join("")}${relDec.map(dp => `<button style="--c:${triadColor(dp.triad)}" data-dec="${dp.id}">Decision: ${esc(dp.name)}</button>`).join("")}</div>` : ""}

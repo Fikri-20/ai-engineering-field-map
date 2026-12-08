@@ -1,0 +1,330 @@
+{
+  "causal": [
+    {
+      "atlas": "product-management-field-map",
+      "topic_id": "causal",
+      "name": "Causal inference beyond the A/B test",
+      "why": "Quasi-experiments and causal inference beyond A/B tests."
+    },
+    {
+      "atlas": "economics-field-map",
+      "topic_id": "potential-outcomes",
+      "name": "Potential outcomes & selection bias",
+      "why": "Potential outcomes framework and selection bias."
+    }
+  ],
+  "timeseries": [
+    {
+      "atlas": "economics-field-map",
+      "topic_id": "time-series-var",
+      "name": "Time series: ARIMA, VAR & unit roots",
+      "why": "ARIMA, vector autoregressions, and unit-root econometrics."
+    }
+  ],
+  "l-sdd-skills": [
+    {
+      "atlas": "self-mastery-field-map",
+      "topic_id": "agent-specs-writing",
+      "name": "Writing Unambiguous Agent Specs",
+      "why": "Writing unambiguous specs and constraints for AI agents."
+    },
+    {
+      "atlas": "product-management-field-map",
+      "topic_id": "evals-as-prd",
+      "name": "Evals-as-PRD & executable specs",
+      "why": "Using evals and executable specs as modern PRDs."
+    }
+  ],
+  "l-ai-stacks": [
+    {
+      "atlas": "product-design-field-map",
+      "topic_id": "code-native-design",
+      "name": "Code-native design tools, Figma Make, Code Layers & AI prototyping",
+      "why": "Code-native prototyping, Figma Make, and Code Layers."
+    },
+    {
+      "atlas": "product-design-field-map",
+      "topic_id": "figma-mcp-code-connect",
+      "name": "Figma Dev Mode, Code Connect & Figma MCP server parity",
+      "why": "Figma Dev Mode, Code Connect, and Figma MCP parity."
+    }
+  ],
+  "ingest": [
+    {
+      "atlas": "data-engineering-field-map",
+      "topic_id": "vector-databases",
+      "name": "Vector search & vector databases",
+      "why": "Vector indexing, ANN search, and hybrid storage."
+    },
+    {
+      "atlas": "web-engineering-field-map",
+      "topic_id": "search",
+      "name": "Search: FTS, inverted & vector index",
+      "why": "Full-text, inverted, and vector search in web backends."
+    }
+  ],
+  "rag": [
+    {
+      "atlas": "data-engineering-field-map",
+      "topic_id": "rag-pipelines",
+      "name": "RAG data pipelines",
+      "why": "Ingestion, refresh, and data pipelines for RAG."
+    },
+    {
+      "atlas": "web-engineering-field-map",
+      "topic_id": "ai-rag-evals",
+      "name": "RAG, pgvector HNSW & CI eval gates",
+      "why": "pgvector HNSW search and CI evaluation gates for RAG."
+    }
+  ],
+  "text2sql": [
+    {
+      "atlas": "data-engineering-field-map",
+      "topic_id": "text-to-sql",
+      "name": "Text-to-SQL & natural-language BI",
+      "why": "Semantic layers and reliable natural-language BI."
+    }
+  ],
+  "workflows": [
+    {
+      "atlas": "web-engineering-field-map",
+      "topic_id": "queues",
+      "name": "Queues, jobs & durable workflows",
+      "why": "Background queues, retries, and durable execution engines."
+    },
+    {
+      "atlas": "self-mastery-field-map",
+      "topic_id": "agent-leverage-loop",
+      "name": "Human-in-the-Loop Agent Workflow",
+      "why": "Personal human-in-the-loop workflows for agent leverage."
+    }
+  ],
+  "protocols": [
+    {
+      "atlas": "web-engineering-field-map",
+      "topic_id": "mcp-agents",
+      "name": "MCP servers, tool use & web agents",
+      "why": "Building MCP servers and tool integrations for web apps."
+    },
+    {
+      "atlas": "devops-platform-field-map",
+      "topic_id": "platform-agents",
+      "name": "AI agents & MCP on the platform",
+      "why": "Exposing internal platform tools via MCP to agents."
+    },
+    {
+      "atlas": "data-engineering-field-map",
+      "topic_id": "agents-over-data",
+      "name": "AI agents over data & MCP",
+      "why": "Safe MCP and agent access over governed data assets."
+    }
+  ],
+  "s2s": [
+    {
+      "atlas": "product-design-field-map",
+      "topic_id": "voice-multimodal-ui",
+      "name": "Voice-first, full-duplex audio & multimodal ambient interfaces",
+      "why": "Voice-first, audio, and ambient multimodal UI design."
+    },
+    {
+      "atlas": "mobile-engineering-field-map",
+      "topic_id": "voice-multimodal-ai",
+      "name": "Voice, Camera & Live Multimodal AI",
+      "why": "Live camera, audio, and multimodal AI on mobile."
+    }
+  ],
+  "aiux": [
+    {
+      "atlas": "product-management-field-map",
+      "topic_id": "ai-ux",
+      "name": "AI UX: trust, control & failure",
+      "why": "Designing AI control, transparency, and graceful failure."
+    },
+    {
+      "atlas": "product-design-field-map",
+      "topic_id": "ai-trust-calibration",
+      "name": "Streaming citations, uncertainty, refusal & trust calibration",
+      "why": "Streaming citations, uncertainty cues, and refusal UX."
+    },
+    {
+      "atlas": "mobile-engineering-field-map",
+      "topic_id": "llm-features",
+      "name": "Mobile LLM UX: Streaming & Gateways",
+      "why": "Streaming responses and AI gateways in mobile apps."
+    },
+    {
+      "atlas": "web-engineering-field-map",
+      "topic_id": "ai-features",
+      "name": "AI features: LLM APIs & streaming",
+      "why": "Integrating LLM APIs, streaming UI, and tool calls."
+    }
+  ],
+  "flywheels": [
+    {
+      "atlas": "data-engineering-field-map",
+      "topic_id": "eval-flywheels",
+      "name": "Eval sets & data flywheels",
+      "why": "Curating golden datasets and continuous eval flywheels."
+    },
+    {
+      "atlas": "product-management-field-map",
+      "topic_id": "evals",
+      "name": "Evals for product managers",
+      "why": "Designing product evals to measure AI feature quality."
+    }
+  ],
+  "coding": [
+    {
+      "atlas": "web-engineering-field-map",
+      "topic_id": "ai-coding",
+      "name": "AI coding agents in web development",
+      "why": "Using AI coding agents safely in web codebases."
+    },
+    {
+      "atlas": "mobile-engineering-field-map",
+      "topic_id": "ai-coding",
+      "name": "AI Coding Agents & Diff Ownership",
+      "why": "AI coding workflows and diff ownership in mobile repos."
+    }
+  ],
+  "devopsagents": [
+    {
+      "atlas": "devops-platform-field-map",
+      "topic_id": "agents-in-ci",
+      "name": "AI agents in CI & code review",
+      "why": "Integrating AI review and triage agents into CI pipelines."
+    },
+    {
+      "atlas": "devops-platform-field-map",
+      "topic_id": "ai-sre-agents",
+      "name": "AI SRE agents & incident automation",
+      "why": "AI SRE agents for automated incident investigation."
+    }
+  ],
+  "roboticsapps": [
+    {
+      "atlas": "mobile-engineering-field-map",
+      "topic_id": "xr",
+      "name": "Spatial Mobile: visionOS & XR",
+      "why": "Spatial computing on visionOS and mobile XR."
+    }
+  ],
+  "agentecon": [
+    {
+      "atlas": "product-management-field-map",
+      "topic_id": "agent-users",
+      "name": "Designing for agent users: MCP & agentic commerce",
+      "why": "Designing products and MCP surfaces for agent users."
+    },
+    {
+      "atlas": "product-design-field-map",
+      "topic_id": "ai-assistant-apps",
+      "name": "Apps inside AI assistants: MCP Apps & ChatGPT Apps SDK",
+      "why": "Interactive app surfaces inside AI assistants and MCP Apps."
+    }
+  ],
+  "agenteval": [
+    {
+      "atlas": "product-management-field-map",
+      "topic_id": "agent-reliability",
+      "name": "Agent reliability, guardrails & limits",
+      "why": "Product guardrails, budgets, and agent reliability SLAs."
+    }
+  ],
+  "inject": [
+    {
+      "atlas": "web-engineering-field-map",
+      "topic_id": "ai-web-sec",
+      "name": "Prompt injection & LLM app security",
+      "why": "Defending web LLM apps against prompt injection and leaks."
+    },
+    {
+      "atlas": "product-design-field-map",
+      "topic_id": "ai-evals-safety",
+      "name": "AI behavior specs, prompt injection UI defense & golden evals",
+      "why": "Behavior specs, UI injection defenses, and golden evals."
+    },
+    {
+      "atlas": "mobile-engineering-field-map",
+      "topic_id": "mobile-ai-evals",
+      "name": "Mobile AI Evals & Injection Defense",
+      "why": "On-device and mobile AI evals and injection defense."
+    }
+  ],
+  "guard": [
+    {
+      "atlas": "product-management-field-map",
+      "topic_id": "trust-safety",
+      "name": "Trust & safety",
+      "why": "Platform trust, abuse prevention, and safety policy."
+    },
+    {
+      "atlas": "product-design-field-map",
+      "topic_id": "marketplace-trust",
+      "name": "Trust & safety, KYC, double-blind reviews & price clarity",
+      "why": "UX trust signals, KYC flows, and transparent reviews."
+    }
+  ],
+  "obs": [
+    {
+      "atlas": "devops-platform-field-map",
+      "topic_id": "obs-foundations",
+      "name": "Monitoring vs observability",
+      "why": "Monitoring versus high-cardinality observability."
+    },
+    {
+      "atlas": "web-engineering-field-map",
+      "topic_id": "observability",
+      "name": "Observability: logs, metrics, traces",
+      "why": "Correlating logs, metrics, and distributed traces."
+    },
+    {
+      "atlas": "data-engineering-field-map",
+      "topic_id": "data-observability",
+      "name": "Data observability & anomaly checks",
+      "why": "Freshness, volume, and schema anomaly observability."
+    }
+  ],
+  "cost": [
+    {
+      "atlas": "product-management-field-map",
+      "topic_id": "ai-unit-eco",
+      "name": "AI unit economics & heavy-user margins",
+      "why": "AI product unit economics and heavy-user margin risk."
+    },
+    {
+      "atlas": "business-field-map",
+      "topic_id": "gross-margin",
+      "name": "Gross Margin & AI Compute Costs",
+      "why": "Gross margin structure and AI compute cost pressure."
+    }
+  ],
+  "governance": [
+    {
+      "atlas": "product-management-field-map",
+      "topic_id": "regulation",
+      "name": "Product regulation: AI Act, DSA, DMA",
+      "why": "Product compliance under the EU AI Act, DSA, and DMA."
+    },
+    {
+      "atlas": "business-field-map",
+      "topic_id": "ai-regulation",
+      "name": "AI Rules: EU AI Act & Liability",
+      "why": "Startup liability and compliance under the EU AI Act."
+    },
+    {
+      "atlas": "data-engineering-field-map",
+      "topic_id": "eu-ai-act-data",
+      "name": "EU AI Act data duties & provenance",
+      "why": "Training-data provenance and EU AI Act data duties."
+    }
+  ],
+  "privacy": [
+    {
+      "atlas": "data-engineering-field-map",
+      "topic_id": "pii-masking",
+      "name": "PII, masking & encryption",
+      "why": "PII detection, masking, and column encryption."
+    }
+  ]
+}
