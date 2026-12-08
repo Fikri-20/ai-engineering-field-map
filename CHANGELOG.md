@@ -7,6 +7,11 @@ This project uses [Semantic Versioning](https://semver.org/):
 - **MINOR** (`4.Y.0` / `5.Y.0`) — new views, interactive canvas/UI features, topics, lineages, or batches of books/papers/resources
 - **PATCH** (`5.y.Z`) — bug fixes, link fixes, metadata updates, UI/CSS fixes, and wording improvements
 
+## [5.0.1] - 2026-12-09
+
+### Added
+- **Cross-atlas topic links (`src/crosslinks.json`, `src/build_map.py`, `src/template.html`):** Added a `"See also in other atlases"` block to the topic detail drawer with curated deep links (`#map/topic/<id>`) to overlapping topics across sibling field atlases.
+
 ## [5.0.0] - 2026-12-03
 
 Includes 4.6.0 (Build lens and Build view) and 4.7.0 (hours to finish), merged into the v5 work.
