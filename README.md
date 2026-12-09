@@ -5,14 +5,14 @@
 > *Beneficial knowledge (**ʿIlm Yuntafaʿu Bihi**), dedicated to my mother **Amal Abdelrazek (أمل عبدالرازق)** — may Allah have mercy on her, forgive her, and grant her Paradise.*
 
 [![Version](https://img.shields.io/badge/version-v5.1.0-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
-[![Live Atlas](https://img.shields.io/badge/live_atlas-Cloudflare_Pages-1baf7a)](https://ai-engineering-field-map.pages.dev/)
+[![Live Atlas](https://img.shields.io/badge/live_atlas-Cloudflare_Pages-1baf7a)](https://ai-field-map.pages.dev/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-5b6472)](LICENSE)
 
 An interactive, self-contained **13-view field atlas** of AI and AI engineering, for engineers who build with models and for solo founders. One offline page maps **131 topics** in **8 nested domains**, **729 papers** in **16 lineages** (every month of 2024–2026 has papers), **85 pioneers** with portraits, **429 courses** (**135 non-university** in 8 categories and **294 university** courses at 36 schools), **208 books and tutorials** (**106 covers**, 270 prerequisite edges), **306 guides and feeds**, **84 build exercises, 35 projects and 10 routes**, **10 AI system architectures**, a **30-company AI stack matrix**, **8 copyable blueprints**, **24 case studies**, **14 platform evolutions**, **28 techniques**, **14 decision playbooks**, **12 roadmap benchmarks** and **6 role tracks**. Every course, book and guide shows its hours to finish.
 
 Every topic carries a 2025–26 "now" note and meets the coverage floor of 3 papers, 1 course and 3 guides; 126 of 131 topics also have 2 or more books (five agent topics have no second real book yet).
 
-**[Open the live atlas](https://ai-engineering-field-map.pages.dev/)** ([GitHub Pages mirror](https://fikri-20.github.io/ai-engineering-field-map/)) · **[Read as Markdown (`RESOURCE-MAP.md`)](RESOURCE-MAP.md)** · **[Cross-atlas manifest (`atlas-manifest.json`)](atlas-manifest.json)** · **[Changelog](CHANGELOG.md)**
+**[Open the live atlas](https://ai-field-map.pages.dev/)** ([GitHub Pages mirror](https://fikri-20.github.io/ai-engineering-field-map/)) · **[Read as Markdown (`RESOURCE-MAP.md`)](RESOURCE-MAP.md)** · **[Cross-atlas manifest (`atlas-manifest.json`)](atlas-manifest.json)** · **[Changelog](CHANGELOG.md)**
 
 ---
 
