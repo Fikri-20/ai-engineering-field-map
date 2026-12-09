@@ -132,12 +132,14 @@ ai-engineering-field-map/
 
 ## Related atlases
 
-Browse all 11 maps in the **[Field Atlases Hub](https://fikri-20.github.io/field-atlases-hub/)**. Sibling atlases with direct topic overlap:
+Browse all 13 maps in the **[Field Atlases Hub](https://fikri-20.github.io/field-atlases-hub/)**. Sibling atlases with direct topic overlap:
 
 - **[Data Engineering Atlas](https://fikri-20.github.io/data-engineering-field-map/)** — Vector search, embedding and RAG data pipelines, LLM data prep (dedup, filtering, PII), eval sets and data flywheels, Text-to-SQL, and MCP over data.
 - **[DevOps & Platform Atlas](https://fikri-20.github.io/devops-platform-field-map/)** — Observing LLM apps and GenAI traces (OpenTelemetry), AIOps and AI SRE incident agents, AI agents in CI and code review, and MCP on the platform.
 - **[Mobile Engineering Atlas](https://fikri-20.github.io/mobile-engineering-field-map/)** — On-device AI (Gemini Nano, CoreML), edge RAG and quantization, mobile LLM streaming UX, mobile AI evals and prompt-injection defense, and multimodal voice/camera agents.
 - **[Business & Startup Atlas](https://fikri-20.github.io/business-field-map/)** — AI-native apps and agent companies, gross margins and AI compute costs, agents running company ops, AI search distribution, and EU AI Act rules.
+- **[Security & AppSec Atlas](https://fikri-20.github.io/security-field-map/)** — Prompt injection and agent/MCP tool authorization, RAG access-control isolation, OWASP LLM Top 10, model/weight supply-chain safety, and AI SecOps agents.
+- **[Game Development Atlas](https://fikri-20.github.io/game-development-field-map/)** — Neural world models and generative AI in games, generative audio/SFX, GPU roofline profiling, and runtime AI safety guardrails.
 
 ## License
 

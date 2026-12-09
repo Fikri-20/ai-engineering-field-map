@@ -7,6 +7,11 @@ This project uses [Semantic Versioning](https://semver.org/):
 - **MINOR** (`4.Y.0` / `5.Y.0`) — new views, interactive canvas/UI features, topics, lineages, or batches of books/papers/resources
 - **PATCH** (`5.y.Z`) — bug fixes, link fixes, metadata updates, UI/CSS fixes, and wording improvements
 
+## [5.0.2] - 2026-12-09
+
+### Changed
+- **Cross-atlas links (`src/crosslinks.json`, `src/template.html`, `README.md`):** Expanded `ATLAS_LABELS` and topic cross-links for the 13-atlas collection (adding Security & Game Development) and updated `README.md` related atlases.
+
 ## [5.0.1] - 2026-12-09
 
 ### Added
