@@ -6,7 +6,7 @@
 
 **A map, not a plan.** Large language models sit inside language models, inside deep learning, inside machine learning. LLM applications are built on top: the five-rung engineering ladder (prompt → context → harness → loop → graph), the Founding Engineer AI Workbench, and thirteen segmented application pools across four horizons — the core stack (model call, RAG, agents, voice, vision/audio/3D/avatars, product/UX), autonomous agent apps (coding/app builders/SRE, computer/browser/personal OS, research & multi-agent simulations), real-world verticals (enterprise ops, healthcare/legal/education/cybersecurity, data science/bio/formal verification), and emerging 2027+ applications (robotics & XR, playable neural worlds, agentic economies, continual/ephemeral software). Evaluation, safety, governance/privacy and operations cut across everything. Each topic lists its load-bearing papers, its state in December 2026, and the exact lecture, chapter or post that teaches it. The visual version — nested map, prerequisite graph, 1948–2026 timeline with monthly 2024–2026 cadence and lineages, dual-part university & non-university course catalogs, library with Dependency Canvas, **AI Architectures & Blueprint Vault**, **Case Studies, Failures & Evolutions**, **AI Playbooks, Decisions, Benchmarks & Role Tracks**, guides, and coverage matrix — is [index.html](index.html).
 
-> Version v5.0.2 · Checked 3 December 2026: 131 topics across 8 domains, 729 papers (16 lineages, 36/36 monthly cadence across 2024–2026), 85 pioneers (85 portraits), 429 courses (135 non-university across 8 categories + 294 university across 36 schools), 208 books, playbooks, guides & tutorials (124 free online, 106 covers, 270 dependency edges), 10 AI architecture families, 30 companies in the AI Stack Matrix, 8 production blueprints, 24 case studies & postmortems, 14 platform evolutions, 28 practical techniques, 14 decision playbooks, 12 roadmap benchmarks, 6 role mastery tracks, and 284 videos, essays, toolkits & feeds. Regenerate with `python3 src/build_map.py`.
+> Version v5.1.0 · Checked 3 December 2026: 131 topics across 8 domains, 729 papers (16 lineages, 36/36 monthly cadence across 2024–2026), 85 pioneers (85 portraits), 429 courses (135 non-university across 8 categories + 294 university across 36 schools), 208 books, playbooks, guides & tutorials (124 free online, 106 covers, 270 dependency edges), 10 AI architecture families, 30 companies in the AI Stack Matrix, 8 production blueprints, 24 case studies & postmortems, 14 platform evolutions, 28 practical techniques, 14 decision playbooks, 12 roadmap benchmarks, 6 role mastery tracks, and 306 videos, essays, toolkits & feeds. Regenerate with `python3 src/build_map.py`.
 
 ## How to read it
 
@@ -558,6 +558,8 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[Double Descent](https://mlu-explain.github.io/double-descent/)** · Model-size sweeps beyond zero training error — What to expect when you keep scaling past overfitting
 - *Open courses & repos*
   - **[Ng specializations](https://www.deeplearning.ai/courses/machine-learning-specialization/)** · ML Specialization · advice for applying machine learning — Bias, variance and what to try next
+  - **[ML Crash Course](https://developers.google.com/machine-learning/crash-course)** · Data · datasets, generalization and overfitting — Train, validation and test splits with exercises
+  - **[ML Zoomcamp](https://github.com/DataTalksClub/machine-learning-zoomcamp)** · Module 4 · evaluation metrics for classification — Metrics chosen and computed by hand
 
 ### ML · Supervised learning
 
@@ -607,6 +609,8 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[Logistic Regression](https://mlu-explain.github.io/logistic-regression/)** · Whole article · sigmoid, log loss and the decision boundary — A classifier you can still read coefficients from
 - *Open courses & repos*
   - **[scikit-learn · Linear Models](https://scikit-learn.org/stable/modules/linear_model.html)** · Sections 1.1.1–1.1.11 · OLS, ridge, lasso, elastic net, logistic — The objectives and the API in the same place
+  - **[ML for Beginners](https://github.com/microsoft/ML-For-Beginners)** · Lessons 5–8 · regression on pumpkin prices — Linear and logistic regression done by hand in notebooks
+  - **[ML Crash Course](https://developers.google.com/machine-learning/crash-course)** · ML Models · linear regression, logistic regression, classification — The fastest interactive route to the basic models
 
 #### Kernels, SVMs & Gaussian processes  ·  Working
 
@@ -716,6 +720,8 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[StatQuest](https://statquest.org/video-index/)** · Regression, trees, random forests, gradient boosting and XGBoost videos — Each algorithm worked by hand
 - *Open courses & repos*
   - **[Ng specializations](https://www.deeplearning.ai/courses/machine-learning-specialization/)** · ML Specialization · courses 1–2 — Regression, classification and trees for beginners
+  - **[ML for Beginners](https://github.com/microsoft/ML-For-Beginners)** · Lessons 10–13 · classification on cuisine data — Several classifiers compared on one dataset
+  - **[ML Zoomcamp](https://github.com/DataTalksClub/machine-learning-zoomcamp)** · Module 6 · decision trees and ensemble learning — Tree models trained and tuned on a real problem
   - **[Deep-ML problems](https://www.deep-ml.com/problems)** · Problems 20, 38, 138 — Decision tree, AdaBoost and Gini split as tiny katas.
 - *Essays & practitioner shelves*
   - **[Eugene Yan patterns](https://eugeneyan.com/writing/llm-patterns/)** · When to use a classifier instead — The classifier-vs-LLM decision
@@ -753,6 +759,9 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[scikit-learn · Feature Selection](https://scikit-learn.org/stable/modules/feature_selection.html)** · Whole chapter · filter, wrapper and embedded selection — How to select without leaking the test set
   - **[scikit-learn · Permutation Importance](https://scikit-learn.org/stable/modules/permutation_importance.html)** · Whole chapter · the method, the pitfalls and the API — An importance score you can defend
   - **[SHAP](https://shap.readthedocs.io/en/latest/)** · Docs · TreeExplainer, KernelExplainer and the plots — Feature attributions with a stated game-theoretic meaning
+  - **[ML Crash Course](https://developers.google.com/machine-learning/crash-course)** · Data · working with numerical and categorical data — Feature handling taught before model choice
+- *Essays & practitioner shelves*
+  - **[Rules of Machine Learning](https://developers.google.com/machine-learning/guides/rules-of-ml)** · ML Phase II · feature engineering rules — Practical rules for which features to add and which to drop
 
 ### ML · Unsupervised & probabilistic
 
@@ -798,6 +807,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[Visualizing K-Means](https://www.naftaliharris.com/blog/visualizing-k-means-clustering/)** · The interactive demo · assignment and update steps — Why k-means is sensitive to where it starts
 - *Open courses & repos*
   - **[scikit-learn · Clustering](https://scikit-learn.org/stable/modules/clustering.html)** · Whole chapter · k-means, DBSCAN, hierarchical, spectral and their failure modes — One page that shows which method breaks where
+  - **[ML for Beginners](https://github.com/microsoft/ML-For-Beginners)** · Lessons 14–15 · clustering musical tastes — K-means with the plots that show when it fails
 
 #### Dimensionality reduction & manifolds  ·  Working
 
@@ -1066,6 +1076,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[Forecasting: Principles and Practice](https://otexts.com/fpp3/)** · Chapters 3–9 · decomposition, ETS, ARIMA and dynamic regression — The classical methods, with the diagnostics
   - **[Chronos](https://github.com/amazon-science/chronos-forecasting)** · README and inference examples · zero-shot forecasting — A foundation-model baseline before you fit ARIMA
   - **[TimesFM](https://github.com/google-research/timesfm)** · README · zero-shot and fine-tuned forecasting — What a pretrained forecaster does with no history
+  - **[ML for Beginners](https://github.com/microsoft/ML-For-Beginners)** · Lessons 21–23 · forecasting with ARIMA and SVR — A first forecast on power-usage data
 
 ## Deep Learning
 
@@ -1139,6 +1150,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[StatQuest](https://statquest.org/video-index/)** · Neural networks series · backpropagation step by step — Backprop with real numbers
 - *Open courses & repos*
   - **[Ng specializations](https://www.deeplearning.ai/courses/machine-learning-specialization/)** · Deep Learning Specialization · course 1 — A network and its gradients in NumPy
+  - **[A neural network from scratch](https://victorzhou.com/blog/intro-to-neural-networks/)** · Sections 3–4 · training a neural network — Backpropagation worked through on a network small enough to do by hand
   - **[Deep-ML problems](https://www.deep-ml.com/problems)** · Problems 25, 26, 219, 220 — Single-neuron backprop and softmax/CE derivatives with tests.
   - **[build-your-own-x](https://github.com/codecrafters-io/build-your-own-x)** · Build your own Neural Network — many-language from-scratch NN implementations
 - *Essays & practitioner shelves*
@@ -1220,6 +1232,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 - *Videos & visual guides*
   - **[Zero to Hero](https://karpathy.ai/zero-to-hero.html)** · makemore part 3 (activations, BatchNorm) — Diagnose a run by its statistics
   - **[Distill](https://distill.pub/)** · [Why Momentum Really Works](https://distill.pub/2017/momentum/) — Momentum explained with a model you can drag
+  - **[Neural Network Playground](https://playground.tensorflow.org/)** · Learning rate and regularisation controls — Watch a training run diverge, stall and recover
 - *Open courses & repos*
   - **[Ng specializations](https://www.deeplearning.ai/courses/machine-learning-specialization/)** · Deep Learning Specialization · course 2 — Initialisation, Adam and tuning
 - *Essays & practitioner shelves*
@@ -1331,6 +1344,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 - *Videos & visual guides*
   - **[3Blue1Brown](https://www.3blue1brown.com/topics/neural-networks)** · Neural networks series · gradient descent, backprop and convolutions — The visual intuition for each architectural block
   - **[Welch Labs](https://www.youtube.com/@WelchLabs)** · The moment we stopped understanding AI (AlexNet) — What a convolutional network learns, layer by layer
+  - **[Neural Network Playground](https://playground.tensorflow.org/)** · The whole playground · hidden layers and activations — Shows what depth and width buy on a problem you can see
 - *Open courses & repos*
   - **[fast.ai](https://course.fast.ai/)** · Part 1 — Top-down, train first
   - **[TorchLeet](https://github.com/Exorust/TorchLeet)** · Basic/Easy PyTorch problems — Forces fluency writing layers and training loops by hand.
@@ -1746,6 +1760,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[Illustrated (Alammar)](https://jalammar.github.io/)** · The Illustrated Word2vec — The geometric intuition
 - *Open courses & repos*
   - **[NLP Course | For You](https://lena-voita.github.io/nlp_course.html)** · Word Embeddings chapter — word2vec and GloVe with analysis
+  - **[Sentence Transformers docs](https://sbert.net/)** · Quickstart · Sentence Transformer — Compute and compare embeddings in a few lines
 - *Essays & practitioner shelves*
   - **[Hugging Face guides](https://huggingface.co/blog)** · MTEB · sentence-transformers — Choosing a real embedding model
 
@@ -2874,6 +2889,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[nanochat / autoresearch](https://github.com/karpathy/nanochat)** · Inference engine — In 300 lines
 - *Open courses & repos*
   - **[SGLang](https://docs.sglang.ai/)** · Docs · RadixAttention, prefix caching and constrained decoding — How reuse across requests changes latency
+  - **[ML Zoomcamp](https://github.com/DataTalksClub/machine-learning-zoomcamp)** · Modules 5, 9 and 10 · deploying models, serverless, Kubernetes — Classic model deployment before LLM serving
 - *Essays & practitioner shelves*
   - **[vLLM / SGLang docs](https://docs.vllm.ai)** · vLLM · SGLang · Dynamo docs — The real engines
   - **[vLLM and PagedAttention](https://blog.vllm.ai/2023/06/20/vllm.html)** · Whole post · KV-cache paging, batching and throughput — Why naive KV allocation wastes most of the GPU
@@ -2974,6 +2990,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[Zero to Hero](https://karpathy.ai/zero-to-hero.html)** · Let's build GPT (generate) — Sampling your own model
   - **[Transformer Explainer](https://poloclub.github.io/transformer-explainer/)** · Temperature, top-k and top-p sliders — Change sampling and watch the distribution move
 - *Open courses & repos*
+  - **[Outlines](https://github.com/dottxt-ai/outlines)** · Constraining the output during generation — A concrete use of controlling the decoding step
   - **[LeetGPU](https://leetgpu.com/challenges)** · Medium 60 top_p_sampling, 87 speculative_decoding_verification — The sampling and decoding hot path as kernels
 - *Blogs, podcasts & trackers*
   - **[Chip Huyen's blog](https://huyenchip.com/blog/)** · [Generation configurations: temperature, top-k, top-p and test-time compute](https://huyenchip.com/2024/01/16/sampling.html) — Sampling explained for application builders
@@ -3130,6 +3147,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[OpenAI Cookbook](https://cookbook.openai.com/)** · Model prompting guides — What changes between model generations
   - **[Microsoft for Beginners](https://github.com/microsoft/generative-ai-for-beginners)** · Generative AI lessons 4–5 · prompt engineering — Fundamentals with exercises
   - **[FSDL LLM Bootcamp](https://fullstackdeeplearning.com/llm-bootcamp/)** · Learn to Spell: Prompt Engineering — Prompts as programs, before the term was common
+  - **[Prompt Engineering Guide](https://www.promptingguide.ai/)** · Introduction and Prompting Techniques · zero-shot to ReAct — One page per technique with a worked prompt
 - *Essays & practitioner shelves*
   - **[Prompting shelf](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)** · Anthropic prompt-engineering guide — The vendor's own advice
   - **[Prompting shelf](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)** · [The Prompt Report (survey)](https://arxiv.org/abs/2406.06608) — The taxonomy
@@ -3448,6 +3466,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 - *Open courses & repos*
   - **[Anthropic courses](https://github.com/anthropics/courses)** · API fundamentals · tool use — Messages, parameters, streaming and tool calls
   - **[OpenAI Cookbook](https://cookbook.openai.com/)** · Structured outputs and function-calling recipes — Schemas and tool calls that validate
+  - **[Outlines](https://github.com/dottxt-ai/outlines)** · Structured generation to a schema — Structure enforced at generation time, not repaired afterwards
   - **[Vercel AI SDK](https://ai-sdk.dev/docs/introduction)** · Structured output · tool calls — Provider-neutral typed output
   - **[MCP build tutorials](https://modelcontextprotocol.io/docs/develop/build-server)** · tool schemas — tool input schemas derived from type hints and docstrings
 - *Essays & practitioner shelves*
@@ -3652,6 +3671,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[Pinecone Learning Center](https://www.pinecone.io/learn/)** · [Chunking Strategies · What is a Vector Database](https://www.pinecone.io/learn/chunking-strategies/) — Plain explainers
   - **[Vector database docs](https://github.com/pgvector/pgvector)** · [Index types, filters, quantisation, limits](https://qdrant.tech/documentation/) — The knobs you actually set
 - *Blogs, podcasts & trackers*
+  - **[ANN-Benchmarks](https://ann-benchmarks.com/)** · Results by algorithm and by dataset — Evidence for choosing a vector index, not a vendor claim
   - **[MTEB leaderboard](https://huggingface.co/spaces/mteb/leaderboard)** · MTEB Multilingual and your language tab — Shortlist an embedder
 
 #### Search & retrieval  ·  Core
@@ -3699,6 +3719,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 - *Open courses & repos*
   - **[Google × Kaggle intensives](https://www.kaggle.com/learn-guide/5-day-genai)** · Gen AI day 2 · embeddings and vector stores — Embeddings and ANN search as a white paper with labs
   - **[LLM Zoomcamp](https://github.com/DataTalksClub/llm-zoomcamp)** · Vector-search module — Hybrid search with evaluation
+  - **[Sentence Transformers docs](https://sbert.net/)** · Cross Encoder and Sparse Encoder sections — Rerankers and sparse retrieval in the same library
   - **[Qdrant Essentials](https://qdrant.tech/course/essentials/)** · Day 3 · hybrid search · Day 5 · multivectors — Sparse + dense with reranking
   - **[DeepLearning.AI · RAG course](https://www.deeplearning.ai/courses/retrieval-augmented-generation/)** · Module 2 · keyword, semantic and hybrid search — Search basics in the right order
   - **[build-your-own-x](https://github.com/codecrafters-io/build-your-own-x)** · Build your own Search Engine — TF-IDF and vector-space engines
@@ -3706,6 +3727,8 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[Anthropic engineering](https://www.anthropic.com/engineering)** · [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) — Hybrid + rerank, ablated
   - **[Jason Liu · RAG series](https://jxnl.co/writing/2025/09/11/rag-series-index/)** · [Low-Hanging Fruit for RAG Search](https://jxnl.co/writing/2024/05/11/low-hanging-fruit-for-rag-search/) — Date filters, hybrid search, quick wins
   - **[Stop Saying RAG Is Dead](https://hamel.dev/notes/llm/rag/not_dead.html)** · [Part 1 · I just retrieve documents · Part 4 · late interaction](https://hamel.dev/notes/llm/rag/p1-intro.html) — Why single vectors lose information
+- *Blogs, podcasts & trackers*
+  - **[ANN-Benchmarks](https://ann-benchmarks.com/)** · Recall versus speed trade-off plots — Shows what approximate search gives up for speed
 
 #### RAG pipelines  ·  Core
 
@@ -3868,6 +3891,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[Simple Guide to RAG](https://www.manning.com/books/a-simple-guide-to-retrieval-augmented-generation)** · Ch. 5 · evaluation metrics and benchmarks — Retrieval and generation metrics
 - *Open courses & repos*
   - **[LLM Zoomcamp](https://github.com/DataTalksClub/llm-zoomcamp)** · Evaluation module — Retrieval metrics on your own data
+  - **[Ragas](https://docs.ragas.io/en/stable/)** · Metrics and testset generation — A standard open toolkit for scoring a RAG pipeline
 - *Essays & practitioner shelves*
   - **[Hamel & Shankar evals](https://hamel.dev/blog/posts/evals-faq/)** · Evals FAQ · LLM-as-judge — Calibrate the judge before trusting faithfulness scores
   - **[Jason Liu · RAG series](https://jxnl.co/writing/2025/09/11/rag-series-index/)** · [Systematically Improving Your RAG · The Only 6 RAG Evaluations You Need](https://jxnl.co/writing/2024/05/22/systematically-improving-your-rag/) — Recall on synthetic questions, then segment failures
@@ -4043,6 +4067,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[OpenAI Cookbook](https://cookbook.openai.com/)** · Agents guides and Agents SDK examples — Handoffs, guardrails and tracing in practice
   - **[Google × Kaggle intensives](https://www.kaggle.com/learn-guide/5-day-genai)** · Agents day 1 · introduction to agents — Agent architectures in one white paper
   - **[Microsoft for Beginners](https://github.com/microsoft/generative-ai-for-beginners)** · AI Agents lessons 1–5 · design patterns, tool use — Patterns before frameworks
+  - **[AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners)** · Lessons 3, 4 and 7 · design patterns, tool use and planning — A free, runnable first pass over the agent loop
   - **[Ng · Agentic AI](https://www.deeplearning.ai/courses/agentic-ai/)** · Modules 1–3 · workflows, reflection, tool use — The patterns built by hand before any framework
   - **[Tiny Agents](https://huggingface.co/blog/tiny-agents)** · Agent class + exit tools — explicit loop termination and max-turn guards
 - *Essays & practitioner shelves*
@@ -4091,6 +4116,8 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[Microsoft for Beginners](https://github.com/microsoft/generative-ai-for-beginners)** · AI Agents for Beginners · framework lessons — The same lessons in several frameworks
   - **[Hugging Face courses](https://huggingface.co/learn)** · Agents Course · Unit 2 — smolagents, LlamaIndex and LangGraph side by side
   - **[TanStack AI (@tanstack/ai)](https://github.com/TanStack/ai)** · Provider-agnostic TypeScript agent loops & persistence — Framework-free across React, Vue, Svelte & Solid
+  - **[AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners)** · Lessons 2 and 14 · agentic frameworks and Microsoft Agent Framework — Compares frameworks before you commit to one
+  - **[Agent Development Kit](https://adk.dev/)** · Build Agents and Run Agents sections — One of the main vendor agent SDKs, read from its own docs
   - **[Ng · Agentic AI](https://www.deeplearning.ai/courses/agentic-ai/)** · Modules 2–3 with no framework — Build the patterns by hand first
   - **[LangChain Academy](https://academy.langchain.com/)** · Introduction to LangGraph · Introduction to Deep Agents — Runtime vs framework vs harness, from the maker
 - *Essays & practitioner shelves*
@@ -4131,6 +4158,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[Generative AI Design Patterns](https://www.oreilly.com/library/view/generative-ai-design/9798341622654/)** · Agentic and composition patterns — A pattern reference to consult as problems arise
 - *Open courses & repos*
   - **[Google × Kaggle intensives](https://www.kaggle.com/learn-guide/5-day-genai)** · Agents intensive · Prototype to Production whitepaper — Deployment, scaling, A2A
+  - **[Temporal 101](https://learn.temporal.io/courses/temporal_101/)** · Whole course · Workflows, Activities and recovery from failure — Hands-on durable execution, the base of long-running agents
   - **[Ng · Agentic AI](https://www.deeplearning.ai/courses/agentic-ai/)** · Modules 1 and 5 · agentic workflows — Ng's four patterns in one course
   - **[LangChain Academy](https://academy.langchain.com/)** · LangGraph course · persistence, memory, human-in-the-loop — Checkpoints and interrupts with notebooks
 - *Essays & practitioner shelves*
@@ -4176,6 +4204,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[AI Agents: Definitive Guide](https://github.com/Nicolepcx/ai-agents-the-definitive-guide)** · Ch. 3 · Advanced Planning, Reasoning, and Scalable Execution — Planners beyond ReAct
   - **[An Illustrated Guide to AI Agents](https://www.oreilly.com/library/view/-/9798341662681)** · Planning and reasoning chapters — Diagrams of reasoning-model agents
 - *Open courses & repos*
+  - **[Prompt Engineering Guide](https://www.promptingguide.ai/)** · Techniques · tree of thoughts, ReAct and Reflexion — The prompting patterns agent planners are built from
   - **[Ng · Agentic AI](https://www.deeplearning.ai/courses/agentic-ai/)** · Module 5 · planning and multi-agent — Planning from the person who named the pattern
 - *Essays & practitioner shelves*
   - **[Context-engineering shelf](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)** · [Manus · todo.md recitation](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus) — Rewriting the plan at the end of the context keeps goals in view
@@ -4267,6 +4296,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[DeepLearning.AI short courses](https://www.deeplearning.ai/courses/)** · MCP course (with Anthropic) — Build a server and a client
   - **[Anthropic courses](https://github.com/anthropics/courses)** · Academy · Model Context Protocol courses — MCP from the people who wrote it
   - **[Google × Kaggle intensives](https://www.kaggle.com/learn-guide/5-day-genai)** · Agents day 2 · tools and MCP — Tool design and interoperability
+  - **[MCP for Beginners](https://github.com/microsoft/mcp-for-beginners)** · Modules 01 and 03 · core concepts, first server, first client, transports — Build a server and a client in the language you already use
   - **[Tiny Agents](https://huggingface.co/blog/tiny-agents)** · McpClient section — shows an agent is a while loop on top of an MCP client
   - **[MCP build tutorials](https://modelcontextprotocol.io/docs/develop/build-server)** · Build server + build client — the two halves of the protocol, written end to end
 - *Essays & practitioner shelves*
@@ -4712,9 +4742,11 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[Huyen · Designing ML Systems](https://github.com/chiphuyen/dmls-book)** · Ch. 9 · Continual Learning and Test in Production — Feedback loops and retraining
 - *Open courses & repos*
   - **[Langfuse · human scores](https://langfuse.com/docs/scores/annotation)** · Docs · annotation queues, scores and trace review — Where human feedback enters the loop
+  - **[MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp)** · Modules 2–3 · experiment tracking, model registry, pipelines — The plumbing a feedback loop needs before it can retrain anything
 - *Essays & practitioner shelves*
   - **[Hamel & Shankar evals](https://hamel.dev/blog/posts/evals-faq/)** · Error analysis & eval flywheels — Turning production traces into living eval sets
   - **[People + AI Guidebook](https://pair.withgoogle.com/guidebook/)** · Feedback + Control chapter — Designing implicit and explicit user feedback
+  - **[Rules of Machine Learning](https://developers.google.com/machine-learning/guides/rules-of-ml)** · ML Phase I · your first pipeline — Get the pipeline and metrics right before the model
   - **[AlignEval](https://eugeneyan.com/writing/aligneval/)** · Optimize section — dev/test splits for prompt optimisation so the judge does not overfit
 
 ### Software & coding agents
@@ -4921,6 +4953,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[The lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)** · The browser-agent example — Why a browsing agent with a session cookie is the worst case
 - *Blogs, podcasts & trackers*
   - **[WebArena](https://webarena.dev/)** · Benchmark suite · self-hosted sites and task programs — Reproducible browser tasks instead of live-web demos
+  - **[Embrace The Red](https://embracethered.com/blog/)** · Posts on agents that read web content — What untrusted pages do to an agent with tools
 
 #### Personal, OS & ambient AI agents  ·  Working
 
@@ -4995,6 +5028,8 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[Designing Multi-Agent Systems](https://multiagentbook.com/)** · Ch. 7 · multi-agent — Orchestration from first principles
 - *Open courses & repos*
   - **[Microsoft for Beginners](https://github.com/microsoft/generative-ai-for-beginners)** · AI Agents lesson on multi-agent design — When more than one agent helps
+  - **[AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners)** · Lesson 8 · the multi-agent design pattern — When to split work across agents, with code
+  - **[Agent Development Kit](https://adk.dev/)** · Multi-agent systems in ADK — How a framework models agents that call agents
 - *Essays & practitioner shelves*
   - **[Anthropic engineering](https://www.anthropic.com/engineering)** · [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) — The case for
   - **[Agent harness shelf](https://github.com/humanlayer/12-factor-agents)** · [Cognition · Don't build multi-agents](https://cognition.ai/blog/dont-build-multi-agents) — The case against
@@ -5253,6 +5288,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 - *Open courses & repos*
   - **[Cybench](https://github.com/andyzorigin/cybench)** · Cybench benchmark — Real-world CTF and cybersecurity capability evaluation
   - **[Security Copilot docs](https://learn.microsoft.com/en-us/copilot/security/)** · Docs · promptbooks, plugins and data handling — How an incumbent ships an analyst copilot
+  - **[MITRE ATLAS](https://atlas.mitre.org/)** · Adversary techniques against AI systems — What an AI-aware SOC has to detect
 - *Essays & practitioner shelves*
   - **[Security shelf](https://genai.owasp.org/llm-top-10/)** · OWASP LLM Top 10 & threat modelling — Securing the AI systems themselves
   - **[OWASP · Agentic AI threats](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/)** · Whole document · agent identity, tool misuse and monitoring — A checklist for reviewing an agent deployment
@@ -5565,6 +5601,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[Anthropic courses](https://github.com/anthropics/courses)** · Prompt evaluations — Write a graded eval for a prompt
   - **[OpenAI Cookbook](https://cookbook.openai.com/)** · Evals recipes — Graders and eval runs as code
   - **[LLM Zoomcamp](https://github.com/DataTalksClub/llm-zoomcamp)** · Evaluation module — Retrieval metrics and LLM-as-judge on your own data
+  - **[DeepEval](https://github.com/confident-ai/deepeval)** · G-Eval and LLM-as-a-judge metrics — Puts judge-based checks into an ordinary test runner
   - **[Mastering LLMs (Parlance Labs)](https://parlance-labs.com/education/)** · Evals workshops — An early version of the evals method
   - **[build-your-own-x](https://github.com/codecrafters-io/build-your-own-x)** · Build your own AI Model · LLM Evaluation Harness — eval harness with rule-based and LLM judges
   - **[Inspect tutorial](https://inspect.aisi.org.uk/tutorial.html)** · Security Guide (model_graded_fact) + custom scorer — You write the grader, so you see where LLM-judging breaks.
@@ -5631,6 +5668,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[HF Agents Course (Tutorial)](https://huggingface.co/learn/agents-course/unit0/introduction)** · Unit 4 · GAIA agent evaluation capstone — Score your agent end to end on real multi-step tasks
 - *Open courses & repos*
   - **[Google × Kaggle intensives](https://www.kaggle.com/learn-guide/5-day-genai)** · Agents day 4 · agent quality — Logs, traces and judging an agent's work
+  - **[DeepEval](https://github.com/confident-ai/deepeval)** · The task-completion metric — A unit-test style check for agent runs
   - **[Ng · Agentic AI](https://www.deeplearning.ai/courses/agentic-ai/)** · Module 4 · evals and error analysis for agents — Look at traces before you add features
   - **[Inspect tutorial](https://inspect.aisi.org.uk/tutorial.html)** · InterCode CTF (react + bash/python in Docker) — Minimal sandboxed agent eval with message limits and retries.
 - *Essays & practitioner shelves*
@@ -5683,6 +5721,12 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 - *Books*
   - **[LLM Security Playbook](https://www.oreilly.com/library/view/the-developers-playbook/9781098162191/)** · Prompt injection and trust-boundary chapters — A threat model you can draw for your own app
   - **[AI Agents: Definitive Guide](https://github.com/Nicolepcx/ai-agents-the-definitive-guide)** · Ch. 12 · Threat Modeling for AI Agents — The agent-specific attack surface
+- *Open courses & repos*
+  - **[MCP for Beginners](https://github.com/microsoft/mcp-for-beginners)** · Module 02 · security in MCP — The protocol-level threats before you expose a tool
+  - **[AI Red Teaming Playground Labs](https://github.com/microsoft/AI-Red-Teaming-Playground-Labs)** · Labs 1–2, 6–8, 11–12 · direct and indirect prompt injection, metaprompt extraction — Attack a live bot instead of reading about attacks
+  - **[AI Red Teaming 101](https://learn.microsoft.com/en-us/security/ai-red-team/training)** · Part A · direct and indirect prompt injection, single- and multi-turn attacks — The attack techniques, each tied to a lab you can run
+  - **[PyRIT](https://github.com/microsoft/PyRIT)** · Automated scans and multi-turn attacks — Turns a manual jailbreak attempt into a repeatable test
+  - **[MITRE ATLAS](https://atlas.mitre.org/)** · The matrix of tactics and techniques — A shared vocabulary for threats to an AI system
 - *Essays & practitioner shelves*
   - **[Security shelf](https://genai.owasp.org/llm-top-10/)** · Willison · The lethal trifecta · OWASP Top 10 2026 — Risk and checklist
   - **[Many-shot Jailbreaking](https://www.anthropic.com/research/many-shot-jailbreaking)** · The attack setup and mitigations — A jailbreak that needs no prompt trick
@@ -5690,6 +5734,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[OWASP · Agentic AI threats](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/)** · Threats on memory poisoning and goal manipulation — Attacks that survive a prompt filter
 - *Blogs, podcasts & trackers*
   - **[Simon Willison](https://simonwillison.net/)** · [Prompt-injection series · the lethal trifecta](https://simonwillison.net/series/prompt-injection/) — The attack named, explained and tracked since 2022
+  - **[Embrace The Red](https://embracethered.com/blog/)** · The blog archive · exploit write-ups — Concrete attacks on shipped products, not hypotheticals
 
 #### Guardrails & safety training  ·  Working
 
@@ -5744,6 +5789,9 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 - *Open courses & repos*
   - **[ARENA](https://github.com/callummcdougall/ARENA_3.0)** · Chapter 3 · LLM evaluations for safety — Design an eval for a model's behaviour
   - **[BlueDot Impact](https://bluedot.org/)** · Technical AI safety syllabus — The research agenda, in reading order
+  - **[AI Red Teaming Playground Labs](https://github.com/microsoft/AI-Red-Teaming-Playground-Labs)** · Labs 9–10 · Crescendo attacks against guardrails — See how a multi-turn attack gets past a filter
+  - **[AI Red Teaming 101](https://learn.microsoft.com/en-us/security/ai-red-team/training)** · The mitigations and guardrails episode — What defenders can do and where it stops working
+  - **[PyRIT](https://github.com/microsoft/PyRIT)** · Scoring attack results against your own filters — A way to measure whether a guardrail change helped
 - *Essays & practitioner shelves*
   - **[Security shelf](https://genai.owasp.org/llm-top-10/)** · OWASP Top 10 2026 — What a filter addresses
   - **[Eugene Yan patterns](https://eugeneyan.com/writing/llm-patterns/)** · Patterns · guardrails — The pattern
@@ -5780,6 +5828,8 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
   - **[Hendrycks · AI Safety](https://www.aisafetybook.com/)** · Ch. 8 · Governance — Standards, treaties and access policy
   - **[AI Safety Atlas](https://ai-safety-atlas.com/)** · Ch. 4 · Governance — Compute governance and race dynamics
   - **[The Ethical Algorithm](https://www.amazon.com/dp/0190948205)** · The whole book · fairness, privacy and the limits of algorithmic decisions — Mechanisms behind the policy vocabulary
+- *Open courses & repos*
+  - **[MITRE ATLAS](https://atlas.mitre.org/)** · Using the knowledge base as a threat-model checklist — A reference auditors and security teams already recognise
 - *Essays & practitioner shelves*
   - **[NIST AI RMF & EU AI Act](https://www.nist.gov/itl/ai-risk-management-framework)** · NIST AI RMF & EU AI Act Explorer — The two primary governance frameworks engineers must map to
   - **[Provenance shelf (EU Code · C2PA)](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content)** · EU Code of Practice & C2PA — Mandatory provenance and marking obligations
@@ -5865,6 +5915,7 @@ Research frontier: multimodal & omni · diffusion LMs · world models & VLA · c
 - *Open courses & repos*
   - **[LLM Zoomcamp](https://github.com/DataTalksClub/llm-zoomcamp)** · Monitoring module — Dashboards and feedback for a live RAG app
   - **[FSDL LLM Bootcamp](https://fullstackdeeplearning.com/llm-bootcamp/)** · LLMOps — Choosing a model, testing, deploying and watching it
+  - **[MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp)** · Module 5 · model monitoring — Monitoring a model service with open tools
   - **[Vercel AI SDK](https://ai-sdk.dev/docs/introduction)** · OpenTelemetry package — Telemetry from the SDK
 - *Essays & practitioner shelves*
   - **[Observability shelf](https://opentelemetry.io/docs/specs/semconv/gen-ai/)** · OTel GenAI conventions · Langfuse — Traces with the right attributes
@@ -7662,6 +7713,7 @@ The picture before the maths: diagrams, annotated code and models you can poke.
 | [Maarten Grootendorst · A Visual Guide to Mixture of Experts](https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-mixture-of-experts) | Maarten Grootendorst · October 2024 | 5 h / 8 h (est.) | Mixture of experts | The gating section, then the shared-expert diagrams. |
 | [Maarten Grootendorst · A Visual Guide to Mamba and State Space Models](https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-mamba-and-state) | Maarten Grootendorst · February 2024 | 5 h / 8 h (est.) | Hybrid & sub-quadratic architectures | The selective-SSM section. |
 | [Anthropic · In-context Learning and Induction Heads](https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html) | Catherine Olsson and colleagues · 2022 | 7 h / 12 h (est.) | In-context learning & emergence | The section on the phase change during training. |
+| [TensorFlow · A Neural Network Playground](https://playground.tensorflow.org/) | Daniel Smilkov and Shan Carter · TensorFlow Playground | 2.5 h / 4 h (est.) | Optimisation & training stability · MLP, CNN, RNN & residual networks | Solve the spiral dataset with the fewest neurons you can. |
 
 ### Videos & visual guides · Lecture channels
 
@@ -7707,6 +7759,10 @@ Free courses on how models are built and trained.
 | [Hugging Face LLM Course · Chapter 3, fine-tuning a pretrained model](https://huggingface.co/learn/llm-course/chapter3/1) | Hugging Face · 2025 edition | 5 h / 8 h (est.) | Core NLP: extraction, QA & translation | The token-classification and QA sections. |
 | [Meta AI · fastText](https://fasttext.cc/) | Meta AI Research · 2016–2024 | 2.5 h / 4 h (est.) | Classical NLP, linguistics & lexical IR · Core NLP: extraction, QA & translation | The text-classification tutorial, then the word-vector one. |
 | [Hugging Face LLM Course · Tokenizers](https://huggingface.co/learn/llm-course/chapter2/4) | Hugging Face · 2025 edition | 2.5 h / 4 h (est.) | Tokenization | The section on fast tokenizers and offset mapping. |
+| [Microsoft · Machine Learning for Beginners](https://github.com/microsoft/ML-For-Beginners) | Microsoft · 2021–2026 | 2.5 h / 4 h (est.) | Linear & generalized linear models · Trees, ensembles & tabular ML · Clustering, mixture models & EM · Time series, state spaces & forecasting | Lessons 5–15 (regression, classification, clustering). Skip the history lessons if short on time. |
+| [Google · Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course) | Google · since 2018, refreshed edition | 2.5 h / 4 h (est.) | Model selection, calibration & eval · Linear & generalized linear models · Feature engineering & explainability | The ML Models and Data modules. Each module stands alone, so skip what you know. |
+| [DataTalks.Club · Machine Learning Zoomcamp](https://github.com/DataTalksClub/machine-learning-zoomcamp) | Alexey Grigorev and DataTalks.Club · 2020–2026 | 2.5 h / 4 h (est.) | Model selection, calibration & eval · Trees, ensembles & tabular ML · Serving: paging, batching & caching | Modules 1–6 and the midterm project. Do the project; it is the point of the course. |
+| [DataTalks.Club · MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp) | Cristian Martinez, Alexey Grigorev and Emeli Dral · 2021–2026 | 5 h / 8 h (est.) | Data flywheels & continuous feedback · Observability & tracing | Modules 2, 4 and 5 with the homework. |
 | 🆕 [Hugging Face · Audio Course](https://huggingface.co/learn/audio-course/) | Hugging Face · 2023 | 7 h / 25 h | Speech-to-text (ASR) · Text-to-speech & voice design | Units 5 and 6. |
 
 ### Open courses & repos · Building with LLMs
@@ -7763,6 +7819,15 @@ Free courses from the labs and platforms on prompts, retrieval, tools and agents
 | [Rudrabha et al. · Wav2Lip](https://github.com/Rudrabha/Wav2Lip) | Rudrabha Mukhopadhyay and colleagues · 2020 | 5 h / 8 h (est.) | Digital humans, avatars & live video | The inference script on a short clip. |
 | [Google · TensorFlow Recommenders](https://www.tensorflow.org/recommenders) | Google · 2020–2024 | 5 h / 8 h (est.) | Search, RecSys & AI commerce | The retrieval tutorial, end to end. |
 | [Langfuse · scores and annotation in the UI](https://langfuse.com/docs/scores/annotation) | Langfuse · 2024–2026 | 5 h / 8 h (est.) | Data flywheels & continuous feedback | The annotation-queue setup, then score one week of traces. |
+| [Microsoft · AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners) | Microsoft · 2024–2026 | 2.5 h / 4 h (est.) | Tool use & the agent loop · Agent frameworks & SDKs · Multi-agent systems | Lessons 1–8 in order, then lesson 10 (production) and lesson 18 (securing agents). |
+| [Microsoft · Model Context Protocol (MCP) for Beginners](https://github.com/microsoft/mcp-for-beginners) | Microsoft · 2025–2026 | 2.5 h / 4 h (est.) | Protocols & skills: MCP, A2A · Prompt injection & agent security | Modules 00–03 up to 3.9 (deployment). Take module 05 topics only when you need them. |
+| [DAIR.AI · Prompt Engineering Guide](https://www.promptingguide.ai/) | DAIR.AI · updated 2026 | 2.5 h / 4 h (est.) | Prompt engineering · Planning & reasoning in agents | Introduction, then the Techniques pages from zero-shot to ReAct. Use the rest as a lookup. |
+| [Ragas · evaluation framework docs](https://docs.ragas.io/en/stable/) | Ragas project · live docs | 5 h / 8 h (est.) | Evaluating RAG | The get-started page, then generate a small test set from your own documents. |
+| [Confident AI · DeepEval](https://github.com/confident-ai/deepeval) | Confident AI · 2023–2026 | 5 h / 8 h (est.) | Error analysis & LLM judges · Agent evaluation & reliability | Write three test cases for one prompt and run them in CI. |
+| [Sentence Transformers · documentation](https://sbert.net/) | Sentence Transformers project · live docs | 5 h / 8 h (est.) | Embeddings & vector spaces · Search & retrieval | Quickstart for the Sentence Transformer and the Cross Encoder, then the loss overview. |
+| [dottxt · Outlines](https://github.com/dottxt-ai/outlines) | dottxt · 2023–2026 | 5 h / 8 h (est.) | Decoding, sampling & speculation · Structured output & function calling | Constrain one prompt to a JSON schema and compare with parse-and-retry. |
+| [Temporal · Temporal 101: Introducing the Temporal Platform](https://learn.temporal.io/courses/temporal_101/) | Temporal · free · about 2 hours | 5 h / 8 h (est.) | Durable workflows & human-in-the-loop | Finish the course, then read the event history of one failed run. |
+| [Google · Agent Development Kit (ADK) docs](https://adk.dev/) | Google · live docs | 5 h / 8 h (est.) | Agent frameworks & SDKs · Multi-agent systems | The Build Agents section; build one agent with one tool. |
 | ★ 🆕 [DeepLearning.AI · Agentic AI (Andrew Ng)](https://www.deeplearning.ai/courses/agentic-ai/) | Andrew Ng · 2025–2026 | 7 h / 13 h | Tool use & the agent loop · Agent frameworks & SDKs · Durable workflows & human-in-the-loop · Planning & reasoning in agents · Agent evaluation & reliability | Modules 2–4 (reflection, tool use, practical tips). |
 | 🆕 [LangChain Academy · Introduction to LangGraph · Introduction to Deep Agents](https://academy.langchain.com/) | LangChain · 2024–2026 | 14 h / 40 h | Loop engineering · Agent frameworks & SDKs · Durable workflows & human-in-the-loop | Introduction to LangGraph, then Deep Agents. |
 | 🆕 [Pipecat · open-source framework for voice and multimodal agents (Daily)](https://docs.pipecat.ai/) | Daily and the Pipecat community · 2024–2026 | 8.5 h / 20 h | Real-time voice agents | The Learn guide, then the quickstart; build one agent. |
@@ -7813,6 +7878,9 @@ Hands-on programmes for looking inside models and making them safe.
 | ★ [ARENA · Alignment Research Engineer Accelerator](https://github.com/callummcdougall/ARENA_3.0) | Callum McDougall and the ARENA team · version 3.0, 2024–2026 | 16 h / 200 h | Reinforcement learning fundamentals · The Transformer · Mechanistic interpretability · Guardrails & safety training | Chapter 1, sections 1.1 and 1.2. |
 | [Neel Nanda · mechanistic interpretability guides](https://www.neelnanda.io/mechanistic-interpretability/getting-started) | Neel Nanda · 2022–2025 | 5.5 h / 40 h | Mechanistic interpretability | The getting-started guide, then the annotated paper list. |
 | [BlueDot Impact · AI safety courses](https://bluedot.org/) | BlueDot Impact · 2022–2026 | 40 h / 170 h | Mechanistic interpretability · Guardrails & safety training | The technical AI safety syllabus, as a reading list. |
+| [Microsoft Learn · AI Red Teaming 101 training series](https://learn.microsoft.com/en-us/security/ai-red-team/training) | Microsoft AI Red Team · July 2025 | 2.5 h / 4 h (est.) | Prompt injection & agent security · Guardrails & safety training | Episodes 1–6, then the PyRIT automation episodes with the playground labs open. |
+| [Microsoft · PyRIT (Python Risk Identification Tool)](https://github.com/microsoft/PyRIT) | Microsoft AI Red Team · 2023–2026 | 5 h / 8 h (est.) | Prompt injection & agent security · Guardrails & safety training | Run one automated scan against your own endpoint before reading the architecture docs. |
+| [MITRE ATLAS · Adversarial Threat Landscape for AI Systems](https://atlas.mitre.org/) | MITRE · live | 5 h / 8 h (est.) | Cybersecurity, SOC & vuln agents · Prompt injection & agent security · AI governance, regulation & audit | Browse the matrix once; come back to it when you write a threat model. |
 | 🆕 [Inspect: Tutorial (and the inspect_evals benchmark collection)](https://inspect.aisi.org.uk/tutorial.html) | UK AI Security Institute · Docs + GitHub, 2024–26 (actively maintained) | 16 h / 22 h | Benchmarks & contamination · Error analysis & LLM judges · Agent evaluation & reliability | Do Security Guide → HellaSwag → MATH-500 custom scorer → Capitals custom solver → InterCode CTF agent; stop once you can port one published benchmark into the style of github.com/UKGovernmentBEIS/inspect_evals. |
 | 🆕 [200 Concrete Open Problems in Mechanistic Interpretability](https://neelnanda.io/concrete-open-problems) | Neel Nanda · Alignment Forum sequence, 2022–23 | 22 h / 60 h (est.) | Mechanistic interpretability · In-context learning & emergence | Read the intro post, then pick one 'A'-difficulty problem from the toy-language-model or algorithmic-problems posts and finish it in a weekend; pair with Nanda's newer getting-started guide (existing 'nanda') for which areas are still live. |
 
@@ -7822,6 +7890,8 @@ Graded problem banks, kernel leaderboards and reproduction challenges: build one
 
 | Source | By · when | Time | Covers | Where to stop |
 | --- | --- | --- | --- | --- |
+| [Microsoft · AI Red Teaming Playground Labs](https://github.com/microsoft/AI-Red-Teaming-Playground-Labs) | Microsoft AI Red Team · Amanda Minnich and Gary Lopez · 2025 | 5 h / 8 h (est.) | Prompt injection & agent security · Guardrails & safety training | Labs 1, 2 and 6 by hand first; then the medium and hard versions. |
+| [Victor Zhou · Machine Learning for Beginners: An Introduction to Neural Networks](https://victorzhou.com/blog/intro-to-neural-networks/) | Victor Zhou · March 2019, updated January 2026 | 2.5 h / 4 h (est.) | Backprop & autograd | Type the final network yourself and check your gradients against the post. |
 | 🆕 [Deep-ML: ML & linear-algebra coding problems](https://www.deep-ml.com/problems) | Deep-ML team + open-source contributors · Web platform + open problem repo, 2024–26 | 20 h / 150 h | Linear algebra, calculus & optimization · Probability, information & loss · Trees, ensembles & tabular ML · Reinforcement learning fundamentals · Backprop & autograd · Generative: VAE, GAN, flows & diffusion · The Transformer · RL with verifiable rewards & reasoning | Start at problem 1 (matrix-vector product) and do the linear-algebra set (1–13, 27–28, 48, 57–58, 63); then ML (14–21, 38, 104–106, 138, 140, 173) and RL (122, 133, 142, 157, 158). Stop before the transformer problems—those belong to later stages. |
 | 🆕 [TensorTonic: ML coding problems (NumPy, PyTorch, JAX)](https://www.tensortonic.com/problems) | TensorTonic · Web platform, 2025–26 (free tier + Pro) | 110 h / 210 h | Linear algebra, calculus & optimization · Probability, information & loss · Deep RL: DQN, PPO & AlphaZero | Filter to Linear Algebra, Calculus, Probability and Statistics, Classical ML and RL; do the Easy/Medium problems in each, skip GPU and Transformer tracks here (other stages). |
 | 🆕 [TorchLeet: LeetCode for PyTorch](https://github.com/Exorust/TorchLeet) | Chandrahas Aroori · GitHub repo, 2025–26 | 35 h / 85 h | MLP, CNN, RNN & residual networks · The Transformer | Do the Basic and Easy sets, then the LLM set; skip the hints/AI tutor until you have tried each one. |
@@ -7902,6 +7972,7 @@ What people who ship these systems wrote down.
 | [OpenAI · Introducing Operator](https://openai.com/index/introducing-operator/) | OpenAI · January 2025 | 3 h (est.) | Personal, OS & ambient AI agents | The examples, then the safety section. |
 | [Eugene Yan · Improving Recommendation Systems and Search in the Age of LLMs](https://eugeneyan.com/writing/recsys-llm/) | Eugene Yan · 2025 | 3 h (est.) | Search, RecSys & AI commerce | The architecture section, then the training-data section. |
 | [Anthropic · Best practices for Claude Code](https://www.anthropic.com/engineering/claude-code-best-practices) | Anthropic · 2026 edition | 1.5 h / 2 h (est.) | Code review, QA & SRE/DevOps agents | The sections on checks and on CLAUDE.md. |
+| [Martin Zinkevich · Rules of Machine Learning: Best Practices for ML Engineering](https://developers.google.com/machine-learning/guides/rules-of-ml) | Martin Zinkevich · Google for Developers guide | 3 h (est.) | Feature engineering & explainability · Data flywheels & continuous feedback | Rules 1–15, then the feature engineering phase. |
 | 🆕 [OpenAI · A practical guide to building agents (PDF)](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) | OpenAI · April 2025 | 3.5 h (est.) | Tool use & the agent loop · Agent frameworks & SDKs · Guardrails & safety training | 'When should you build an agent?' and 'Guardrails'. |
 | ★ 🆕 [Thorsten Ball · How to Build an Agent (Amp)](https://ampcode.com/how-to-build-an-agent) | Thorsten Ball · April 2025 | 3.5 h (est.) | Tool use & the agent loop · Agent frameworks & SDKs · Coding-agent harnesses | Build it in your own language in one evening. |
 | 🆕 [Official docs · OpenAI Agents SDK · Claude Agent SDK · Google ADK · LangGraph & Deep Agents · Pydantic AI · Microsoft Agent Framework · Mastra · Vercel AI SDK](https://openai.github.io/openai-agents-python/) | The framework teams · 2025–2026 | 1.5 h / 8 h (est.) | Agent frameworks & SDKs · Durable workflows & human-in-the-loop · Planning & reasoning in agents · Protocols & skills: MCP, A2A | One framework's overview and agent-loop pages. Do not collect them. |
@@ -7959,6 +8030,7 @@ How to stay current without reading everything.
 | [Harvey · legal AI blog](https://www.harvey.ai/blog) | Harvey · 2024–2026 | ongoing | Legal, contract & compliance AI | The posts on evaluation and on citation grounding. |
 | [Sierra · blog](https://sierra.ai/blog) | Sierra · 2024–2026 | ongoing | Customer support & service agents | The posts on evaluation and escalation. |
 | [Glean · Work AI blog](https://www.glean.com/blog) | Glean · 2024–2026 | ongoing | Enterprise search & knowledge copilots | The posts on permissions and on the context layer. |
+| [Embrace The Red · wunderwuzzi's blog](https://embracethered.com/blog/) | wunderwuzzi · 2018–2026 | ongoing | Browser & web-automation agents · Prompt injection & agent security | Read the newest three posts, then search the archive for the product you ship on. |
 
 ### Blogs, podcasts & trackers · Podcasts & talks
 
@@ -7986,6 +8058,7 @@ Where the numbers are kept.
 | [WebArena · realistic web environments for agents](https://webarena.dev/) | CMU NLP and collaborators · 2023–2025 | ongoing | Browser & web-automation agents | The environment list, then the task set. |
 | [Spider 2.0 · enterprise text-to-SQL benchmark](https://spider2-sql.github.io/) | Yale and collaborators · 2024–2025 | ongoing | Text-to-SQL & structured data | The task categories, then the leaderboard. |
 | [Stanford HAI · The 2025 AI Index Report](https://hai.stanford.edu/ai-index/2025-ai-index-report) | Stanford Institute for Human-Centered AI · 2025 | ongoing | AI governance, regulation & audit | The technical-performance chapter, then the economy chapter. |
+| [ANN-Benchmarks](https://ann-benchmarks.com/) | Martin Aumueller, Erik Bernhardsson and Alec Faitfull · live | ongoing | Ingestion, chunking & vector databases · Search & retrieval | Read one recall versus queries-per-second plot for the index you use. |
 | 🆕 [Open ASR Leaderboard · Artificial Analysis speech-to-text and Speech Arena · TTS Arena](https://artificialanalysis.ai/text-to-speech/leaderboard) | Hugging Face · Artificial Analysis · live | ongoing | Speech-to-text (ASR) · Text-to-speech & voice design | Pick three candidates, then test them on your own audio. |
 | 🆕 [Hugging Face · MTEB / MMTEB leaderboard](https://huggingface.co/spaces/mteb/leaderboard) | MTEB community · live | ongoing | Ingestion, chunking & vector databases | Filter by your language and task; test the top five yourself. |
 | 🆕 [BIRD-SQL and Spider 2.0 leaderboards](https://bird-bench.github.io/) | BIRD team (HKU) and Spider 2.0 team · live | ongoing | Text-to-SQL & structured data | The top five and their dates, then the audit. |

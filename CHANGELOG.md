@@ -7,6 +7,17 @@ This project uses [Semantic Versioning](https://semver.org/):
 - **MINOR** (`4.Y.0` / `5.Y.0`) — new views, interactive canvas/UI features, topics, lineages, or batches of books/papers/resources
 - **PATCH** (`5.y.Z`) — bug fixes, link fixes, metadata updates, UI/CSS fixes, and wording improvements
 
+## [5.1.0] - 2026-12-09
+
+Independent review against roadmap.sh (ai-engineer, ai-agents, prompt-engineering, mlops, machine-learning, inference-engineering, ai-red-teaming) and build-your-own-x. The full critique and the proposed taxonomy changes are in `_reviews/ai-engineering-field-map.md` in the roadmaps workspace.
+
+### Added
+- **22 guides (`src/lib_v5_guides_b.py`):** each page was opened on 9 December 2026. Free beginner curricula (Microsoft AI Agents for Beginners, MCP for Beginners, ML for Beginners; Google Machine Learning Crash Course; DataTalks.Club ML Zoomcamp and MLOps Zoomcamp), hands-on security (Microsoft AI Red Teaming Playground Labs, AI Red Teaming 101, PyRIT, MITRE ATLAS, Embrace The Red), prompting and evaluation references (DAIR.AI Prompt Engineering Guide, Ragas, DeepEval), retrieval references (ANN-Benchmarks, Sentence Transformers docs), structured output (Outlines), durable execution (Temporal 101), agent SDK docs (Google ADK), and three foundations items (Rules of Machine Learning, TensorFlow Playground, Victor Zhou's neural network from scratch).
+
+### Changed
+- **Counts:** guides 284 → 306. Topics, papers, pioneers, courses and books are unchanged.
+- **`src/verify_links.py`, `VERSION`, `README.md`:** expected version and guide counts updated.
+
 ## [5.0.2] - 2026-12-09
 
 ### Changed
