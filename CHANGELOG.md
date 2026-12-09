@@ -7,6 +7,34 @@ This project uses [Semantic Versioning](https://semver.org/):
 - **MINOR** (`4.Y.0` / `5.Y.0`) — new views, interactive canvas/UI features, topics, lineages, or batches of books/papers/resources
 - **PATCH** (`5.y.Z`) — bug fixes, link fixes, metadata updates, UI/CSS fixes, and wording improvements
 
+## [5.2.0] - 2026-12-10
+
+Applies the critique and the 13 taxonomy proposals in the 9 December review (`_reviews/ai-engineering-field-map.md` in the roadmaps workspace). New data is in `src/lib_v52_review.py`. Every new page was opened on 9–10 December 2026 and every new arXiv id was checked against the arXiv API.
+
+### Added
+- **Five topics:** `pydata` Python, NumPy & data tooling (ML, core, no prerequisites; now a prerequisite of `linmodels` and `mlmodels`); `mlops` MLOps: tracking, registry & CI/CD (feeds `flywheels`); `fairness` Bias, fairness & responsible AI (feeds `governance`); `advml` Adversarial ML: poison, evade, steal (feeds `guard`); `capacity` GPU capacity, autoscaling & cold starts (after `serve`). Each meets the floor.
+- **24 papers:** NumPy, scikit-learn and its API paper, PyTorch; the MLOps definition paper, the MLOps interview study, deployment challenges; equality of opportunity, model cards, datasheets, two bias and fairness surveys; adversarial examples, FGSM, PGD adversarial training, model stealing through APIs, membership inference, BadNets, web-scale poisoning, stealing part of a production LM; ServerlessLLM, Llumnix, SpotServe, AlpaServe.
+- **5 books:** McKinney (Python for Data Analysis), VanderPlas (Python Data Science Handbook), Barocas, Hardt & Narayanan (Fairness and Machine Learning), Varshney (Trustworthy Machine Learning), Joseph et al. (Adversarial Machine Learning).
+- **15 guides:** NumPy and pandas getting-started docs, From Python to Numpy, Scientific Python Lectures, Google's MLOps levels, MLflow, DVC, Fairlearn, AIF360, NIST AI 100-2 E2025, the Kolter–Madry robustness tutorial, the Adversarial Robustness Toolbox, Modal's cold-start guide, llm-d, vLLM production stack.
+- **A second start path for application builders** (Books view and `RESOURCE-MAP.md`): AI Engineering → Prompt Engineering Guide → RAG course → Evals for AI Engineers → the AI agents book.
+- **Elective tier** for vertical application topics, with a filter chip, a legend entry and a dotted tile border.
+- **Background reading:** a topic can list older or general sources as background. They show in the drawer and the Markdown edition but do not count toward the floor.
+- **Topic and source aliases:** `topic_aliases` and `source_aliases` in the page data, and `topic_aliases` in `atlas-manifest.json`. Old deep links open the topic or source that replaced them.
+
+### Changed
+- **Prerequisites:** `r-prompt` has none (was `pretrainft`); `asr` → attention, seqmodel; `tts` → attention, genmodels; `cost` → models, gateway; `bandits` → mlmath; `inject` → r-prompt, apilayer; `judge` added to `rag` and `agents`.
+- **Merged topics** (old ids kept as aliases): `avatars` → `genmedia` (Image, video & avatar generation); `genworlds` → `worldmodels` (World models, VLAs & playable worlds); `agentecon` → `simulations` (Multi-agent economies & simulations); `evolvingapps` → `continual` (Continual learning & self-evolving apps). Papers, sources, now notes and hub cross-links moved to the surviving topic.
+- **Electives:** `bizauto`, `legalai`, `eduai`, `healthai`, `workplaceai`, `supportagents`, `recsysllm`.
+- **Background, not counted:** `thrun-probrob`, `lynch-park`, `gatech-cs6476` (roboticsapps); `prediction-machines`, `agrawal-power` (bizauto); `topol-deep-medicine` (healthai); `ashley-legal`, `susskind-lawyers` (legalai); `yu-deng-asr`, `oxford-deepnlp`, `ntu-dlhlp` (asr); `ntu-dlhlp` (tts); `nisan-agt` (simulations). `lerobot-repo` is now placed on `roboticsapps`.
+- **Removed placements:** `fsdl` from `r-prompt` and `rag`.
+- **Renamed:** course `cohort-mlzoomcamp` → `cohort-llmzoomcamp` (the entry is LLM Zoomcamp). The old id still resolves.
+- **`dlai-db-agent`:** notes that the Assistants API it uses was shut down on 26 August 2026 in favour of the Responses and Conversations APIs.
+- **`src/verify_links.py`:** expects 5.2.0; a merged baseline topic id passes when it aliases a live topic. **`src/.verify_cache.json`:** 49 entries for URLs and arXiv ids no longer in the data removed.
+- **Counts:** topics 131 → 132, papers 729 → 753, books 208 → 213, guides 306 → 321.
+
+### Not padded
+- `bizauto`, `healthai` and `legalai` now count 1, 1 and 0 books after their pre-LLM titles became background reading. With the five agent topics already short, 8 of 132 topics lack a second book.
+
 ## [5.1.0] - 2026-12-09
 
 Independent review against roadmap.sh (ai-engineer, ai-agents, prompt-engineering, mlops, machine-learning, inference-engineering, ai-red-teaming) and build-your-own-x. The full critique and the proposed taxonomy changes are in `_reviews/ai-engineering-field-map.md` in the roadmaps workspace.

@@ -16,3 +16,6 @@ Thumbs.db
 variants/
 promo-video/
 dist/
+
+# Worker logs
+_progress/
