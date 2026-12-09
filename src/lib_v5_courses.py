@@ -28,7 +28,7 @@ COURSES = [
        units=["Claude Code baseline", "Subagents and smaller models", "OpenCode plus OpenRouter", "Local models with LM Studio", "Cost and usage comparison"]),
     _P("dlai-db-agent", "p-coursera", "DeepLearning.AI × Microsoft", "Building Your Own Database Agent", "Adrian Gonzalez Sanchez", "Oct 2025 · 1 h 8 m", "https://www.deeplearning.ai/short-courses/building-your-own-database-agent/",
        "Builds an Azure OpenAI + LangChain agent that answers questions over CSV files and a SQL database, using function calling and the Assistants API to run the query.",
-       "The function-calling lesson is the important one: let the model call a checked query function, not write free-form SQL.",
+       "The function-calling lesson is the important one: let the model call a checked query function, not write free-form SQL. The course uses the Assistants API, which OpenAI shut down on 26 August 2026 in favour of the Responses and Conversations APIs; the function-calling pattern carries over.",
        [("text2sql", "Connecting to a SQL Database · Azure OpenAI Function Calling Feature", "Natural language to SQL through a typed query tool rather than raw SQL text")],
        level=1, video=True, pick=False, new=True, free=True, cat="vendor_academies", fmt="Short Course", triad="production",
        units=["Your first AI agent", "Querying a CSV in natural language", "Connecting to SQL", "Function calling for SQL", "Assistants API for SQL"]),
@@ -37,7 +37,7 @@ COURSES = [
     _P("heygen-academy", "p-heygen", "HeyGen Academy", "HeyGen Academy: AI Avatars, Digital Twins & Video Translation", "HeyGen", "Living tutorials, 2026", "https://www.heygen.com/academy",
        "Vendor tutorials for talking-head video: choosing a public avatar, recording a digital twin, generating an avatar from a photo, and dubbing with video translation.",
        "Watch the digital-twin and photo-avatar lessons together; consent and likeness rules decide what you may ship.",
-       [("avatars", "Avatars · digital twin, avatar from photos, generated looks", "How a talking-head presenter is created and driven from a script")],
+       [("genmedia", "Avatars · digital twin, avatar from photos, generated looks", "How a talking-head presenter is created and driven from a script")],
        level=1, video=True, pick=False, new=True, free=True, cat="vendor_academies", fmt="Vendor Academy", triad="production",
        units=["Avatar overview", "Create a digital twin", "Avatar from photos", "Generate looks", "Video translation"]),
     _P("hf-ml-3d", "p-hf", "Hugging Face · ML for 3D", "Machine Learning for 3D: Multi-view Diffusion, Splats & Meshes", "Dylan Ebert", "5 units + capstone, 2026", "https://huggingface.co/learn/ml-for-3d-course",
@@ -105,7 +105,7 @@ COURSES = [
     _P("coursera-agentic-commerce", "p-coursera", "Coursera · Digital Payments", "Digital Payment Systems and Agentic Commerce", "TSV Learning", "4 modules", "https://www.coursera.org/learn/digital-payment-systems-agentic-commerce",
        "Payment-infrastructure course whose last modules cover agentic commerce: agents that discover, negotiate and execute transactions under delegated payment authority, with multi-agent orchestration and security.",
        "Start at the Agentic Commerce module unless you need the payments background.",
-       [("agentecon", "Building the Agentic Commerce Ecosystem · Multi-Agent Payment Orchestration", "Agents that negotiate and transact under delegated payment authority")],
+       [("simulations", "Building the Agentic Commerce Ecosystem · Multi-Agent Payment Orchestration", "Agents that negotiate and transact under delegated payment authority")],
        level=2, video=True, pick=False, new=True, free=True, cat="coursera", fmt="MOOC", triad="production"),
 ]
 

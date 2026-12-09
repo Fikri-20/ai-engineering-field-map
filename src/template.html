@@ -243,11 +243,13 @@ input.search:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .tierbox{display:inline-block;width:16px;height:11px;border-radius:3px;border:1.5px solid var(--ink3)}
 .tierbox.working{border-width:1px}
 .tierbox.deep{border-style:dashed;border-width:1px}
+.tierbox.elective{border-style:dotted;border-width:1px}
 
 /* tiles */
 .tile{position:relative;background:var(--panel);border:1px solid var(--line2);border-top-width:1px;border-radius:8px;padding:7px 9px;cursor:pointer;transition:opacity .15s, transform .15s, box-shadow .15s;min-height:64px;display:flex;flex-direction:column;gap:4px;text-align:left}
 .tile.core{border-width:1.5px;border-color:color-mix(in srgb,var(--c) 55%,var(--line2))}
 .tile.deep{border-style:dashed;border-top-style:solid}
+.tile.elective{border-style:dotted;border-top-style:solid}
 .tile:hover,.tile.sel{box-shadow:0 0 0 2px var(--c),var(--shadow);transform:translateY(-1px)}
 .tile .tn{font-weight:650;font-size:13px;line-height:1.25;padding-right:26px}
 .tile .meta{display:flex;gap:7px;align-items:center;font-size:11px;color:var(--ink3);margin-top:auto;white-space:nowrap;flex-wrap:wrap}
@@ -994,6 +996,7 @@ input.search::placeholder{color:var(--ink3);opacity:1}
 .tile{border-color:color-mix(in srgb,var(--c) 26%,var(--line2));background:color-mix(in srgb,var(--c) 3%,var(--panel))}
 .tile.core{border-color:color-mix(in srgb,var(--c) 62%,var(--line2))}
 .tile.deep{border-style:dashed}
+.tile.elective{border-style:dotted}
 .tile .tn{font-size:13.5px;color:var(--ink)}
 .tile .meta{color:var(--ink2)}
 .rc{border-color:color-mix(in srgb,var(--c) 38%,var(--line))}
@@ -1999,6 +2002,7 @@ img.pio-av{border-radius:inherit}
         <button type="button" class="chip on" data-tier="core" title="Core · every AI engineer">Core</button>
         <button type="button" class="chip on" data-tier="working" title="Working · practitioner">Working</button>
         <button type="button" class="chip on" data-tier="deep" title="Deep · specialist">Deep</button>
+        <button type="button" class="chip on" data-tier="elective" title="Elective · pick the industries you work in">Elective</button>
       </div>
       <div class="grp" id="maptriad" role="group" aria-label="Lens"></div>
       <div class="mapctl-tools">
@@ -2289,7 +2293,7 @@ const GRP = {}; D.types.forEach(t => t.groups.forEach(g => GRP[t.id + ":" + g.id
 const grpName = s => (GRP[s.type + ":" + s.grp] || {}).name || s.grp;
 const DOMS = ["ml", "dl", "lm", "llm", "ladder", "app", "x", "front"];
 const color = id => getComputedStyle(document.documentElement).getPropertyValue("--" + id).trim();
-const TIER = {core: "Core", working: "Working", deep: "Deep"};
+const TIER = {core: "Core", working: "Working", deep: "Deep", elective: "Elective"};
 const LEVEL = ["", "Introductory", "Intermediate", "Advanced"];
 const stageName = t => t.stage && DOM[t.dom].stages ? (DOM[t.dom].stages.find(s => s[0] === t.stage) || [])[1] : t.group && DOM[t.dom].groups ? (DOM[t.dom].groups.find(g => g[0] === t.group) || [])[1] : null;
 const where = t => DOM[t.dom].name + (stageName(t) ? " · " + stageName(t) : "");
@@ -2308,7 +2312,7 @@ PIO.forEach(p => {
 // which topics each source covers, and its spread over the eight domains
 const SRC_TOPICS = {}, SRC_ITEMS = {}, COV = {};
 D.sources.forEach(s => { SRC_TOPICS[s.id] = []; SRC_ITEMS[s.id] = []; COV[s.id] = Object.fromEntries(DOMS.map(d => [d, 0])); });
-D.topics.forEach(t => t.res.forEach(r => {
+D.topics.forEach(t => t.res.concat(t.bg || []).forEach(r => {
   if (!SRC_TOPICS[r[0]]) return;
   SRC_ITEMS[r[0]].push({t, r});
   if (!SRC_TOPICS[r[0]].some(x => x.t === t)) { SRC_TOPICS[r[0]].push({t, r}); COV[r[0]][t.dom]++; }
@@ -2643,7 +2647,7 @@ map.appendChild(main);
 const xd = DOM.x, xc = el("div", {class: "xcol", style: "--c:var(--x)"});
 xc.appendChild(el("div", {class: "legend"}, `<div class="row"><span class="sw"></span>needs (prerequisite)</div>
 <div class="row"><span class="sw dash"></span>unlocks (builds on it)</div>
-<div class="row"><span class="tierbox"></span>Core <span class="tierbox working"></span>Working <span class="tierbox deep"></span>Deep</div>
+<div class="row"><span class="tierbox"></span>Core <span class="tierbox working"></span>Working <span class="tierbox deep"></span>Deep <span class="tierbox elective"></span>Elective</div>
 <div class="row">${ico("paper")}papers ${ico("course")}courses ${ico("book")}books ${ico("essay")}guides</div>
 <div class="row"><span class="nowb" style="position:static">NOW</span>changed recently</div>`));
 xc.appendChild(el("div", {class: "dh", style: "flex-direction:column;align-items:flex-start;gap:3px"}, `<span class="tag">CROSS-CUTS</span><span class="nm">${esc(xd.name)}</span><span class="q">${esc(xd.q)} These apply at every level, from a classifier to a graph of agents.</span>`));
@@ -2730,7 +2734,7 @@ function setLens(id) {
   $("#lensoff").onclick = () => setLens(null);
   applyTier();
 }
-const tiers = new Set(["core", "working", "deep"]);
+const tiers = new Set(["core", "working", "deep", "elective"]);
 $$("[data-tier]").forEach(b => b.onclick = () => { const k = b.dataset.tier; tiers.has(k) ? tiers.delete(k) : tiers.add(k); b.classList.toggle("on"); applyTier(); });
 function applyTier() {
   D.topics.forEach(t => { tileEl[t.id].style.display = tiers.has(t.tier) ? "" : "none"; });
@@ -3270,6 +3274,7 @@ function renderTopic(id) {
     ${t.core.map(k => `<div class="paper core">${paperHTML(k)}</div>`).join("")}
     ${t.more.map(k => `<div class="paper">${paperHTML(k)}</div>`).join("")}
     ${byType.map(([ty, rs]) => `<h4>${ico(ty.icon)}${esc(ty.name)} · ${rs.length}</h4><div class="res">${rs.map(resRow).join("")}</div>`).join("")}
+    ${(t.bg || []).length ? `<h4>Background reading · older or general context, not counted as this topic's sources</h4><div class="res">${t.bg.map(resRow).join("")}</div>` : ""}
     ${topicBuildHTML(id)}
     ${(wk || ch) ? `<h4>Where the curriculum practises it</h4><div class="cwk">${wk}${ch}</div>` : ""}`;
 }
@@ -4196,6 +4201,8 @@ function catalogue(kind) {
         const idle = !f.q && !f.level.size && !f.free && !f.isnew && !f.pick && !f.dom.size && !f.grp.size && !f.fmt.size && !f.triad.size && !f.time.size && !f.stageIds;
         top.innerHTML = idle ? `<div class="starts"><h3>If you read six</h3><p>One book per step, from the mathematics to shipping an application. Everything else on the shelves below is depth, living playbooks, or hands-on builds.</p>
           <div class="books path">${D.startpath.map(([lab, id], i) => (i ? '<span class="arr">→</span>' : "") + `<div class="step"><span>${esc(lab)}</span>${cover(S[id])}</div>`).join("")}</div></div>`
+          + (D.apppath && D.apppath.length ? `<div class="starts"><h3>If you build applications</h3><p>Start from a pre-trained model and an API call: one book, guide or course per step, from how AI apps work to agents. Come back for the model internals when you need them.</p>
+          <div class="books path">${D.apppath.map(([lab, id], i) => (i ? '<span class="arr">→</span>' : "") + `<div class="step"><span>${esc(lab)}</span>${cover(S[id])}</div>`).join("")}</div></div>` : "")
           + (D.buildpath && D.buildpath.length ? `<div class="starts"><h3>If you build six from scratch</h3><p>Six hands-on GitHub repos &amp; puzzles — from tensor broadcasting and Llama 3 to GPU Triton kernels, modded-nanogpt, GRPO, and nano-vLLM.</p>
           <div class="books path">${D.buildpath.map(([lab, id], i) => (i ? '<span class="arr">→</span>' : "") + `<div class="step"><span>${esc(lab)}</span>${cover(S[id])}</div>`).join("")}</div></div>` : "") : "";
       }
@@ -4574,7 +4581,7 @@ function renderTriadPhilosophy(container, phil, opts = {}) {
     }
     if (kind === "topic") {
       const t = obj, np = t.core.length + t.more.length;
-      const tierShort = t.tier === "core" ? "Core" : t.tier === "working" ? "Work" : "Deep";
+      const tierShort = t.tier === "core" ? "Core" : t.tier === "working" ? "Work" : t.tier === "elective" ? "Elec" : "Deep";
       const meta = `<span>${np} paper${np === 1 ? "" : "s"} · ${t.res.length} source${t.res.length === 1 ? "" : "s"}</span>${t.now ? `<span class="ph-chip now">2026</span>` : ""}`;
       return itemShell("topic", t.id, t.dom, thumbToken(t.dom, `<b>${esc(DOM[t.dom].short)}</b>`, tierShort), t.name, meta, item.note);
     }
@@ -7239,7 +7246,7 @@ const G = (() => {
   const nodes = [], links = [], byKey = {};
   const rng = key => { let h = 2166136261; for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 16777619); return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; };
   const add = (key, kind, id, dom, label, extra) => { const n = Object.assign({key, kind, id, dom, label, x: 0, y: 0, vx: 0, vy: 0, fx: null, fy: null, nb: new Set(), placed: false, rnd: rng(key)}, extra); nodes.push(n); byKey[key] = n; return n; };
-  D.topics.forEach(t => add("t:" + t.id, "topic", t.id, t.dom, t.name, {tier: t.tier, triad: t.triad, r: {core: 12, working: 9.5, deep: 7.5}[t.tier], ch: 1300}));
+  D.topics.forEach(t => add("t:" + t.id, "topic", t.id, t.dom, t.name, {tier: t.tier, triad: t.triad, r: {core: 12, working: 9.5, deep: 7.5, elective: 7.5}[t.tier], ch: 1300}));
   Object.keys(D.papers).forEach(k => { const h = D.home[k]; if (h && T[h[0]]) add("p:" + k, "paper", k, T[h[0]].dom, D.short[k] || D.papers[k].t, {triad: D.papers[k].triad, r: h[1] ? 5.5 : 4.3, ty: "paper", core: h[1], ch: 110}); });
   D.sources.forEach(s => add("s:" + s.id, "source", s.id, s.dom, s.name, {triad: s.triad, r: 5.5, ty: s.type, ch: 160}));
   const link = (a, b, kind) => { const s = byKey[a], t = byKey[b]; if (!s || !t || s.nb.has(t)) return; links.push({s, t, kind}); s.nb.add(t); t.nb.add(s); };
@@ -7250,7 +7257,7 @@ const G = (() => {
   });
 
   const initMini = window.innerWidth > 760;
-  const st = {layout: "cluster", show: new Set(), tiers: new Set(["core", "working", "deep"]), doms: new Set(DOMS), q: "", hover: null, sel: null,
+  const st = {layout: "cluster", show: new Set(), tiers: new Set(["core", "working", "deep", "elective"]), doms: new Set(DOMS), q: "", hover: null, sel: null,
               lens: null, k: 1, tx: 0, ty: 0, W: 800, H: 600, alpha: 0, tween: null, built: false,
               tool: "select", spacePan: false, opts: {hideBgEdges: false, minimap: initMini}, lastPct: ""};
   let vis = [], vlinks = [], anchor = {}, flow = null, cv, ctx, wrap, miniCv, miniCtx, pctBtn, popEl, optBtn, raf = 0, drag = null;
@@ -7307,7 +7314,7 @@ const G = (() => {
       bands.push({d, y0: y, h, cells});
       y += h + 16;
     });
-    const tierOrd = {core: 0, working: 1, deep: 2};
+    const tierOrd = {core: 0, working: 1, deep: 2, elective: 3};
     for (let c = 0; c <= maxD; c++) bands.forEach(b => {
       const cell = b.cells[c];
       if (!cell) return;
@@ -8656,7 +8663,8 @@ const openBuildFrom = (mode, topic, focus) => {
 
 // start + hashchange: honour #view, #view/kind/id across all 13 drawer kinds
 function applyHash() {
-  const [v, kind, ...rest] = decodeURIComponent(location.hash.slice(1)).split("/"), id = rest.join("/");
+  const [v, kind, ...rest] = decodeURIComponent(location.hash.slice(1)).split("/"), id0 = rest.join("/");
+  const id = kind === "topic" ? ((D.topic_aliases || {})[id0] || id0) : kind === "source" ? ((D.source_aliases || {})[id0] || id0) : id0;  // merged or renamed ids keep old links working
   showView(v || "home", true);
   if (!kind && $("#drawer").classList.contains("on")) closeDrawer();  // a plain #view link closes an open drawer
   if (kind === "topic" && T[id]) nav("topic", id);

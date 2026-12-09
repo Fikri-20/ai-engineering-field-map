@@ -25,7 +25,7 @@ CROSS_LINKS = {
         "title": "Product Design Field Atlas",
         "bridges": [
             {"from_topics": ["aiux", "appbuilders", "l-ai-stacks"], "to_focus": "Streaming generative UI, progressive disclosure, confidence/citation UX & human-in-the-loop states"},
-            {"from_topics": ["voiceagents", "visionapps", "avatars"], "to_focus": "Multimodal & voice interaction design, barge-in cues, and latency perception"},
+            {"from_topics": ["voiceagents", "visionapps", "genmedia"], "to_focus": "Multimodal & voice interaction design, barge-in cues, and latency perception"},
         ],
     },
     "web": {
@@ -65,7 +65,7 @@ CROSS_LINKS = {
         "atlas": "business-field-map",
         "title": "Business & Strategy Field Atlas",
         "bridges": [
-            {"from_topics": ["cost", "agentecon", "flywheels"], "to_focus": "Token unit economics, 75%+ gross-margin guardrails, data-flywheel moats & one-man AI company leverage"},
+            {"from_topics": ["cost", "simulations", "flywheels"], "to_focus": "Token unit economics, 75%+ gross-margin guardrails, data-flywheel moats & one-man AI company leverage"},
             {"from_topics": ["models", "serve", "adapt"], "to_focus": "Cloud API vs. self-hosted GPU CapEx/OpEx TCO and vendor-lock-in risk"},
         ],
     },

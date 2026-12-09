@@ -58,14 +58,6 @@ TOPICS += [
           now="Open 3D generators (TRELLIS, Hunyuan3D 2.0) produce textured meshes and Gaussian splats in seconds, while music/SFX models (Suno, Udio, AudioCraft) ship in creator tools under active music-licensing disputes.",
           res=[("audio3d-shelf", "AudioCraft & TRELLIS repos", "Open music/SFX and structured 3D asset generation"),
                ("comfyui", "3D and audio node workflows", "Running local pipelines behind an API")]),
-    topic(id="avatars", dom="app", group="media", name="Digital humans, avatars & live video", tier="deep",
-          q="How do apps drive photorealistic talking avatars, live video dubbing and interactive video characters in real time?",
-          know="You can explain audio-driven portrait animation, stitching/retargeting vs diffusion vs Gaussian-splatting avatars, and the consent/watermarking duties.",
-          pre=["genmedia", "tts"], core=["liveportrait-2024", "hallo-2024"],
-          more=["egstalker-2025"],
-          now="Real-time talking avatars combine streaming TTS with motion-field or Gaussian-splatting renderers (HeyGen, LivePortrait, EGSTalker) at sub-second latency; EU AI Act Article 50 mandates deepfake disclosure.",
-          res=[("avatar-shelf", "LivePortrait repo", "Fast stitching and retargeting for portrait animation"),
-               ("euprov", "EU Code of Practice · deepfake labelling", "Disclosure rules for synthetic video and avatars")]),
 
     # --- Product, UX & growth pool (+2) ---
     topic(id="recsysllm", dom="app", group="product", name="Search, RecSys & AI commerce", tier="working",
@@ -235,30 +227,6 @@ TOPICS += [
           now="Open robotics stacks (LeRobot, OpenVLA, π0.7) are moving dexterous manipulation from single-task labs into warehouse and factory pilots, while lightweight smart glasses bring always-on egocentric vision assistants.",
           res=[("robotics-shelf", "Hugging Face LeRobot & OpenVLA", "Open datasets, policies and VLA training stacks for real robots"),
                ("cs25", "Stanford CS25 · Robotics & world-model talks", "The underlying action and simulation architectures")]),
-    topic(id="genworlds", dom="app", group="future", name="Playable neural worlds & AI games", tier="deep",
-          q="What happens when a neural world model renders interactive, physics-consistent 3D worlds and persistent NPCs in real time?",
-          know="You can contrast frame-by-frame neural game engines (GameNGen, Genie, DIAMOND) with hybrid 3D-asset + LLM-NPC architectures, and identify memory consistency and latency bottlenecks.",
-          pre=["worldmodels", "genmedia"], core=["genie-2024", "gamengen-2024"],
-          more=["diamond-2024", "cosmosinteractive-2026"],
-          now="Interactive world models (Genie 2, Cosmos Interactive, World Labs) generate playable 3D scenes from a prompt or image; long-horizon spatial consistency and sub-50ms interactivity are the active engineering frontier.",
-          res=[("worlds-shelf", "DeepMind Genie 2 overview", "Action-controllable 3D foundation world models"),
-               ("audio3d-shelf", "TRELLIS & AudioCraft", "The hybrid 3D-asset + audio path shipping in games today")]),
-    topic(id="agentecon", dom="app", group="future", name="Agentic commerce & autonomous orgs", tier="deep",
-          q="What infrastructure is needed when agents negotiate, transact, hold budgets and coordinate across company boundaries?",
-          know="You can specify cryptographic agent identity, delegated spending limits, payment/checkout protocols and liability boundaries — and spot emergent failure modes in interacting agent markets.",
-          pre=["protocols", "multiagent", "governance"], core=["virtualecon-2025", "agenticecon-2025"],
-          more=["sciecon-2026"],
-          now="Early standards for agentic payments and commerce (AP2, ACP, x402) and verifiable agent credentials are emerging; researchers warn that uncoordinated agent markets risk flash crashes, collusion and Sybil abuse.",
-          res=[("agentprac", "MCP & A2A inter-agent protocols", "The discovery and messaging layer beneath agent economies"),
-               ("governance-shelf", "Accountability & delegated authority", "Who is liable when an autonomous agent signs a transaction")]),
-    topic(id="evolvingapps", dom="app", group="future", name="Continual-learning & ephemeral software", tier="deep",
-          q="What changes when apps adapt their skills and weights continuously from your usage — or synthesise disposable UIs on the fly?",
-          know="You can contrast memory-driven self-evolving harnesses with test-time weight adaptation, and evaluate when just-in-time ephemeral micro-apps beat static software.",
-          pre=["continual", "aiux", "deepresearch"], core=["selfevolving-2026", "memcontinual-2026"],
-          more=["dgm-2025", "genif-2025"],
-          now="Self-evolving harnesses rewrite their own skills, tools and prompts from past trajectories, while generative-interface prototypes point toward ephemeral apps synthesized per task and discarded afterward.",
-          res=[("genuishelf", "AG-UI & MCP Apps", "Today's runtime bridge toward dynamic, agent-generated interfaces"),
-               ("cs329a", "Stanford CS329A · Self-improving agents", "Algorithms for agents that improve from experience")]),
 ]
 
 # =============================================================================
@@ -312,11 +280,11 @@ PAPERS += [
      "Two-stage open shape + texture diffusion pipeline for production-grade 3D assets."),
 
     # avatars
-    ("liveportrait-2024", "avatars", "core", "LivePortrait: Efficient Portrait Animation with Stitching and Retargeting Control", "Jianzhu Guo et al.", 2024, 7, "2407.03168",
+    ("liveportrait-2024", "genmedia", "more", "LivePortrait: Efficient Portrait Animation with Stitching and Retargeting Control", "Jianzhu Guo et al.", 2024, 7, "2407.03168",
      "Fast implicit-keypoint portrait animation with precise gaze/lip retargeting, widely used in real-time avatar pipelines."),
-    ("hallo-2024", "avatars", "core", "Hallo: Hierarchical Audio-Driven Visual Synthesis for Portrait Image Animation", "Mingwang Xu et al.", 2024, 6, "2406.08801",
+    ("hallo-2024", "genmedia", "more", "Hallo: Hierarchical Audio-Driven Visual Synthesis for Portrait Image Animation", "Mingwang Xu et al.", 2024, 6, "2406.08801",
      "Diffusion-based audio-to-portrait synthesis with hierarchical lip, expression and pose control."),
-    ("egstalker-2025", "avatars", "more", "EGSTalker: Real-Time Audio-Driven Talking Head Generation with Efficient Gaussian Deformation", "Tianheng Zhu et al.", 2025, 10, "2510.08587",
+    ("egstalker-2025", "genmedia", "more", "EGSTalker: Real-Time Audio-Driven Talking Head Generation with Efficient Gaussian Deformation", "Tianheng Zhu et al.", 2025, 10, "2510.08587",
      "3D Gaussian splatting talking-head renderer achieving real-time lip-synced video avatars."),
 
     # recsysllm
@@ -448,23 +416,23 @@ PAPERS += [
      "Foundational first-person video dataset for always-on smart-glasses assistants: episodic memory, hand-object and forecasting."),
 
     # genworlds
-    ("gamengen-2024", "genworlds", "core", "Diffusion Models Are Real-Time Game Engines", "Dani Valevski et al.", 2024, 8, "2408.14837",
+    ("gamengen-2024", "worldmodels", "more", "Diffusion Models Are Real-Time Game Engines", "Dani Valevski et al.", 2024, 8, "2408.14837",
      "First real-time neural game engine (20+ fps DOOM) powered entirely by an action-conditioned diffusion model."),
-    ("diamond-2024", "genworlds", "more", "Diffusion for World Modeling: Visual Details Matter in Atari", "Eloi Alonso et al.", 2024, 5, "2405.12399",
+    ("diamond-2024", "worldmodels", "more", "Diffusion for World Modeling: Visual Details Matter in Atari", "Eloi Alonso et al.", 2024, 5, "2405.12399",
      "Shows diffusion world models preserve crisp visual details that discrete token world models blur away."),
 
     # agentecon
-    ("virtualecon-2025", "agentecon", "core", "Virtual Agent Economies", "Nenad Tomasev et al.", 2025, 9, "2509.10147",
+    ("virtualecon-2025", "simulations", "more", "Virtual Agent Economies", "Nenad Tomasev et al.", 2025, 9, "2509.10147",
      "DeepMind framework analysing sandboxed vs open agent economies, systemic market risks, trust and governance."),
-    ("agenticecon-2025", "agentecon", "core", "The Agentic Economy", "David M. Rothschild et al.", 2025, 5, "2505.15799",
+    ("agenticecon-2025", "simulations", "more", "The Agentic Economy", "David M. Rothschild et al.", 2025, 5, "2505.15799",
      "Economic analysis of how autonomous shopping, negotiation and service agents reshape markets and platform power."),
-    ("sciecon-2026", "agentecon", "more", "Agentic Economies for Autonomous Scientific Discovery", "Nenad Tomasev et al.", 2026, 9, "2609.31562",
+    ("sciecon-2026", "simulations", "more", "Agentic Economies for Autonomous Scientific Discovery", "Nenad Tomasev et al.", 2026, 9, "2609.31562",
      "Incentive-compatible markets and verification protocols for networks of autonomous research agents."),
 
     # evolvingapps
-    ("selfevolving-2026", "evolvingapps", "core", "Self-Evolving Agent Harness", "Chuyang Wei et al.", 2026, 10, "2610.18813",
+    ("selfevolving-2026", "continual", "more", "Self-Evolving Agent Harness", "Chuyang Wei et al.", 2026, 10, "2610.18813",
      "Harnesses that automatically inspect failure trajectories and evolve their own prompts, tools and workflows."),
-    ("memcontinual-2026", "evolvingapps", "core", "Memory-Centric Continual Learning for AI Agents", "Dongfang Li et al.", 2026, 10, "2610.29357",
+    ("memcontinual-2026", "continual", "more", "Memory-Centric Continual Learning for AI Agents", "Dongfang Li et al.", 2026, 10, "2610.29357",
      "Bridges episodic experience memory and parametric updates so deployed agents accumulate skills over time."),
 
     # governance (x/gov)
@@ -539,7 +507,7 @@ GUIDES += [
       "https://github.com/KwaiVGI/LivePortrait",
       "Fast open portrait-animation engine with eye/lip retargeting and stitching control; the practical starting point for real-time talking avatars.",
       "Inspect the inference pipeline and retargeting controls.",
-      [("avatars", "LivePortrait pipeline", "Real-time expression and lip-sync animation")], level=2, new=True),
+      [("genmedia", "LivePortrait pipeline", "Real-time expression and lip-sync animation")], level=2, new=True),
     G("appbuilder-shelf", "open", "build", "bolt.diy", "StackBlitz community · bolt.diy", "bolt.diy contributors", "2024–2026",
       "https://github.com/stackblitz-labs/bolt.diy",
       "Open-source full-stack prompt-to-app builder running WebContainers in the browser with live preview, terminal output feedback and multi-provider LLM routing.",
@@ -615,7 +583,7 @@ GUIDES += [
       "https://deepmind.google/discover/blog/genie-2-a-large-scale-foundation-world-model/",
       "Interactive 3D playable worlds generated from a single prompt image with physics, object permanence and action control.",
       "Read the capabilities and current memory-horizon limitations.",
-      [("genworlds", "Genie 2 technical overview", "Action-controllable neural world generation")], level=2, new=True),
+      [("worldmodels", "Genie 2 technical overview", "Action-controllable neural world generation")], level=2, new=True),
     G("governance-shelf", "essay", "prac", "NIST AI RMF & EU AI Act", "NIST · AI Risk Management Framework · EU AI Act Explorer", "NIST; Future of Life Institute", "2023–2026",
       "https://www.nist.gov/itl/ai-risk-management-framework",
       "NIST AI RMF (Govern, Map, Measure, Manage) is the standard enterprise risk playbook; the EU AI Act Explorer maps risk tiers and August 2026 transparency duties.",
@@ -714,7 +682,7 @@ ROUTE["frontier"] = [
     ("audiogen", "o", "skim", 2, "Microsoft TRELLIS + Meta AudioCraft",
      "https://github.com/microsoft/TRELLIS",
      "Know the state of text-to-music/SFX and image-to-3D meshes/splats; build only if shipping creative or spatial media."),
-    ("avatars", "o", "skim", 2, "LivePortrait + EU AI Act Article 50",
+    ("genmedia", "o", "skim", 2, "LivePortrait + EU AI Act Article 50",
      "https://github.com/KwaiVGI/LivePortrait",
      "Know real-time lip-sync/portrait animation pipelines and mandatory deepfake disclosure rules."),
     ("simulations", "o", "skim", 2, "Park et al. 1,000-person simulation paper",
@@ -726,13 +694,13 @@ ROUTE["frontier"] = [
     ("roboticsapps", "o", "skim", 3, "Hugging Face LeRobot + OpenVLA",
      "https://github.com/huggingface/lerobot",
      "Know how VLAs, teleop data and egocentric smart-glasses perception move agents into physical space."),
-    ("genworlds", "o", "skim", 2, "DeepMind Genie 2 + GameNGen",
+    ("worldmodels", "o", "skim", 2, "DeepMind Genie 2 + GameNGen",
      "https://deepmind.google/discover/blog/genie-2-a-large-scale-foundation-world-model/",
      "Follow playable neural worlds and their spatial-memory limits; hybrid 3D + LLM-NPC ships first."),
-    ("agentecon", "o", "skim", 2, "Virtual Agent Economies (DeepMind)",
+    ("simulations", "o", "skim", 2, "Virtual Agent Economies (DeepMind)",
      "https://arxiv.org/abs/2509.10147",
      "Track delegated wallets, agent identity and multi-org market failure modes before letting agents spend money."),
-    ("evolvingapps", "o", "skim", 2, "Self-Evolving Agent Harness + AG-UI",
+    ("continual", "o", "skim", 2, "Self-Evolving Agent Harness + AG-UI",
      "https://arxiv.org/abs/2610.18813",
      "Watch harnesses that rewrite their own skills and ephemeral UIs synthesized on demand for one task."),
 ]
@@ -744,7 +712,7 @@ ORDER = [
     "ingest", "retrieval", "rag", "agenticrag", "rageval", "graphrag", "text2sql", "docai",
     "agents", "frameworks", "workflows", "planning", "memory", "protocols", "sandboxes",
     "voiceagents", "asr", "tts", "s2s",
-    "visionapps", "genmedia", "audiogen", "avatars",
+    "visionapps", "genmedia", "audiogen",
     "aiux", "recsysllm", "flywheels",
     # Band 2: Autonomous agent apps
     "coding", "codeeval", "appbuilders", "devopsagents",
@@ -755,5 +723,5 @@ ORDER = [
     "healthai", "legalai", "eduai", "secopsai",
     "datascienceai", "bioscienceai", "formalai",
     # Band 4: Emerging & future AI applications (2027+)
-    "roboticsapps", "genworlds", "agentecon", "evolvingapps",
+    "roboticsapps",
 ]

@@ -310,7 +310,7 @@ COMPANY_MATRIX = [
         "Hosted Stripe API; usage-based billing lets products charge for AI features",
         "Give agents scoped, sandboxed payment tools and metered billing, never raw card access.",
         "https://docs.stripe.com/agents",
-        ["agentecon", "protocols", "bizauto", "guard"],
+        ["simulations", "protocols", "bizauto", "guard"],
         [("Agents and AI on Stripe (docs)", "https://docs.stripe.com/agents")]),
     _co("duolingo-max", "Duolingo (Max & Roleplay)", "voice-multimodal-realtime", "production",
         "GPT-4 for the Max conversational features (launched March 2023)",

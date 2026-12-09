@@ -58,6 +58,7 @@ import lib_v5_guides  # noqa: E402
 import lib_v5_courses  # noqa: E402
 import lib_v5_now  # noqa: E402
 import lib_v5_pioneers  # noqa: E402
+import lib_v52_review as _rv  # noqa: E402  (v5.2: review critique applied, Dec 2026)
 
 ARABIC_DEDICATION_MD = (
     "> **علم ينتفع به، أحتسبه في ميزان حسنات أمي** — اللهم ارحم أمل عبدالرازق واغفر لها، "
@@ -94,6 +95,34 @@ for _ed_map in (lib_apps.EDITS, lib_apps_v7.EDITS):
         _t["res"] = list(_t["res"]) + list(_ed.get("res", []))
         if _ed.get("now"):
             _t["now"] = (_t["now"] + " " if _t["now"] else "") + _ed["now"]
+# ---- v5.2 review overlay: new topics, merges (aliases), prerequisites, tiers, lenses ----
+m.TOPICS.extend(_rv.TOPICS)
+lib_foundations.STAGE_TOPIC_ORDER["ml"].insert(0, "pydata")
+_tix = {t["id"]: t for t in m.TOPICS}
+for _old, _new in _rv.ALIASES.items():
+    if _old in _tix or _new not in _tix:
+        sys.exit(f"lib_v52_review.ALIASES: {_old} must be gone and {_new} must exist")
+for _tid, _mg in _rv.MERGE.items():
+    _t = _tix[_tid]
+    for _k in ("name", "q", "know"):
+        if _k in _mg:
+            _t[_k] = _mg[_k]
+    _t["more"] = list(_t["more"]) + [k for k in _mg.get("more_add", []) if k not in list(_t["core"]) + list(_t["more"])]
+    _t["pre"] = list(_t["pre"]) + [q for q in _mg.get("pre_add", []) if q not in _t["pre"]]
+    _t["res"] = list(_t["res"]) + [r for r in _mg.get("res_add", []) if not any(x[0] == r[0] for x in _t["res"])]
+    if _mg.get("now_add"):
+        _t["now"] = (_t["now"] + " " if _t["now"] else "") + _mg["now_add"]
+for _tid, _pre in _rv.PRE_SET.items():
+    _tix[_tid]["pre"] = list(_pre)
+for _tid, _add in _rv.PRE_ADD.items():
+    _tix[_tid]["pre"] = list(_tix[_tid]["pre"]) + [q for q in _add if q not in _tix[_tid]["pre"]]
+for _tid, _rows in _rv.RES_ADD.items():
+    _tix[_tid]["res"] = list(_tix[_tid]["res"]) + [r for r in _rows if not any(x[0] == r[0] for x in _tix[_tid]["res"])]
+for _tid, _tier in _rv.TIER_SET.items():
+    _tix[_tid]["tier"] = _tier
+for _tid, (_sid, _pil, _note) in _rv.TRIAD.items():
+    _st = next(x for x in lib_triad.TOPICS_PHILOSOPHY["stages"] if x["id"] == _sid)
+    _st["triad"][_pil].append(dict(id=_tid, note=_note))
 # Sort ML, DL, LM by stage topic order and App by v7 order
 for _dom_id, _ord in lib_foundations.STAGE_TOPIC_ORDER.items():
     _sub = [t for t in m.TOPICS if t["dom"] == _dom_id]
@@ -108,7 +137,7 @@ _first = m.TOPICS.index(_app[0])
 _rest = [t for t in m.TOPICS if t["dom"] != "app"]
 _app.sort(key=lambda t: _rank.get(t["id"], len(_rank)))
 m.TOPICS[:] = _rest[:_first] + _app + _rest[_first:]
-lib_papers.V4_PAPERS += lib_foundations.FOUNDATION_PAPERS + lib_apps.PAPERS + lib_apps_v7.PAPERS + lib_v5_now.PAPERS
+lib_papers.V4_PAPERS += lib_foundations.FOUNDATION_PAPERS + lib_apps.PAPERS + lib_apps_v7.PAPERS + lib_v5_now.PAPERS + _rv.PAPERS
 # ---- v5.0 overlays: now notes, books, guides, courses, pioneers ----------------
 for _tid, _now in lib_v5_now.NOW.items():
     _t = next((t for t in m.TOPICS if t["id"] == _tid), None)
@@ -128,7 +157,9 @@ _V5_EXTRA_COVERS = {}
 for _src_map in (lib_v5_books.EXTRA_COVERS, lib_v5_guides.EXTRA_COVERS, lib_v5_courses.EXTRA_COVERS):
     for _sid, _covs in _src_map.items():
         _V5_EXTRA_COVERS.setdefault(_sid, []).extend(_covs)
-lib_guides.GUIDES += lib_apps.GUIDES + lib_apps_v7.GUIDES
+lib_guides.GUIDES += lib_apps.GUIDES + lib_apps_v7.GUIDES + _rv.GUIDES
+lib_books.BOOKS += _rv.BOOKS
+lib_triad.GUIDE_LENS_EXTRA.update(_rv.GUIDE_LENS)
 lib_books.BOOKS += lib_apps.BOOKS
 lib_courses.COURSES += lib_apps.COURSES + lib_uni_catalog.COURSES + lib_v5_courses.COURSES
 _course_by_id = {c["id"]: c for c in lib_courses.COURSES}
@@ -141,6 +172,7 @@ lib_guides.GUIDES += lib_build_sources.GUIDES
 lib_books.BOOKS += lib_build_sources.BOOKS
 lib_courses.COURSES += lib_build_sources.COURSES
 lib_book_deps.BOOK_DEPS += lib_build_sources.BOOK_DEPS
+lib_book_deps.BOOK_DEPS += _rv.BOOK_DEPS
 
 topics = m.TOPICS
 by_id = {}
@@ -325,6 +357,10 @@ for s in sources:
             errors.append(f"{s['id']}: covers unknown topic {cov[0]}")
         elif not any(r[0] == s["id"] for r in by_id[cov[0]]["res"]):
             by_id[cov[0]]["res"].append((s["id"],) + tuple(cov[1:]))
+for _tid, _sids in _rv.DROP_RES.items():  # v5.2 review: stale or off-topic placements
+    _miss = [x for x in _sids if not any(r[0] == x for r in by_id[_tid]["res"])]
+    errors += [f"DROP_RES {_tid}: {x} is not placed there" for x in _miss]
+    by_id[_tid]["res"] = [r for r in by_id[_tid]["res"] if r[0] not in _sids]
 
 # ---- school profiles: what each university focuses on --------------------------
 def _norm_code(x):
@@ -357,6 +393,7 @@ for t in topics:
     errors += [f"{t['id']}: unknown source: {r[0]}" for r in t["res"] if r[0] not in src_by_id]
 errors += [f"start path: unknown book {b}" for _, b in lib_books.START_PATH if b not in src_by_id]
 errors += [f"build path: unknown book {b}" for _, b in lib_books.BUILD_PATH if b not in src_by_id]
+errors += [f"app path: unknown source {b}" for _, b in _rv.APP_PATH if b not in src_by_id]
 if errors:
     sys.exit("\n".join(errors))
 
@@ -367,6 +404,13 @@ covered = {s["id"]: [t for t in topics if any(r[0] == s["id"] for r in t["res"])
 unplaced = [sid for sid, ts in covered.items() if not ts]
 if unplaced:
     sys.exit("sources that no topic cites: " + ", ".join(unplaced))
+for t in topics:  # v5.2 review: background reading stays visible but does not count toward the floor
+    _bg = set(_rv.BACKGROUND.get(t["id"], []))
+    _miss = _bg - {r[0] for r in t["res"]}
+    if _miss:
+        sys.exit(f"BACKGROUND {t['id']}: not placed there: {sorted(_miss)}")
+    t["bg"] = [r for r in t["res"] if r[0] in _bg]
+    t["res"] = [r for r in t["res"] if r[0] not in _bg]
 for s in sources:  # a source's colour is the domain it covers most
     if not s.get("dom"):
         n = Counter(t["dom"] for t in covered[s["id"]])
@@ -891,6 +935,9 @@ data = dict(
     sources=sources,
     startpath=[list(x) for x in lib_books.START_PATH],
     buildpath=[list(x) for x in lib_books.BUILD_PATH],
+    apppath=[list(x) for x in _rv.APP_PATH],
+    topic_aliases=dict(_rv.ALIASES),
+    source_aliases=dict(_rv.SOURCE_ALIASES),
     book_formats=[list(x) for x in lib_books.FORMATS],
     book_deps=[list(x) for x in lib_book_deps.BOOK_DEPS],
     book_philosophy=PHIL["books"],
@@ -935,6 +982,10 @@ if _hub_cl_path.is_file():
     _local_cl_path.write_text(json.dumps(_cl_slice, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 else:
     _cl_slice = json.loads(_local_cl_path.read_text(encoding="utf-8")) if _local_cl_path.is_file() else {}
+for _old, _new in _rv.ALIASES.items():  # hub rows keyed by a merged topic now show on the survivor
+    _rows = _cl_slice.pop(_old, [])
+    _have = {(x.get("atlas"), x.get("topic_id")) for x in _cl_slice.get(_new, [])}
+    _cl_slice.setdefault(_new, []).extend(x for x in _rows if (x.get("atlas"), x.get("topic_id")) not in _have) if _rows else None
 data["crosslinks"] = _cl_slice
 
 manifest = manifest_writer.build_manifest(
@@ -953,6 +1004,7 @@ manifest = manifest_writer.build_manifest(
     papers_count=len(papers),
     pioneers_count=len(pioneers),
 )
+manifest["topic_aliases"] = dict(_rv.ALIASES)  # v5.2: merged topic ids and the topic that absorbed them
 manifest_writer.write_atlas_manifest(ROOT / "atlas-manifest.json", manifest)
 
 template = (HERE / "template.html").read_text()
@@ -962,7 +1014,7 @@ html = template.replace("/*__DATA__*/null", json.dumps(data, ensure_ascii=False)
 # ---------------------------------------------------------------------------
 # Markdown version
 # ---------------------------------------------------------------------------
-TIER = {"core": "Core", "working": "Working", "deep": "Deep"}
+TIER = {"core": "Core", "working": "Working", "deep": "Deep", "elective": "Elective"}
 
 
 def plink(k):
@@ -1253,6 +1305,11 @@ for head, lvl, intro, ts in SECTIONS:
                 s = src_by_id[r[0]]
                 part = f"[{r[1]}]({r[3]})" if len(r) > 3 else r[1]
                 w(f"  - **[{s['name']}]({s['url']})** · {part} — {r[2]}")
+        if t.get("bg"):
+            w("- *Background reading (older or general context, not counted as this topic's sources)*")
+            for r in t["bg"]:
+                s = src_by_id[r[0]]
+                w(f"  - [{s['name']}]({s['url']}) · {r[1]}")
         w("")
         bits = []
         if data["weekdirs"] and t["wk"]:
@@ -1392,6 +1449,8 @@ w(f"{len(of_type('book'))} books, living playbooks, guides, repo tutorials and p
   f"{n_free} are free online, legally, at the link (marked **free**). ★ = start here · 🆕 = published or newly revised in 2025–26. **Time** = hours for the recommended part / the whole thing (est. = no published length, so a rule-based estimate).")
 w("")
 w("**If you read six:** " + " → ".join(f"{lab}: [{src_by_id[b]['title']}]({src_by_id[b]['url']})" for lab, b in lib_books.START_PATH) + ".")
+w("")
+w("**If you build applications:** " + " → ".join(f"{lab}: [{src_by_id[b].get('title') or src_by_id[b].get('full') or src_by_id[b]['name']}]({src_by_id[b]['url']})" for lab, b in _rv.APP_PATH) + ".")
 w("")
 w("**If you build six from scratch:** " + " → ".join(f"{lab}: [{src_by_id[b]['title']}]({src_by_id[b]['url']})" for lab, b in lib_books.BUILD_PATH) + ".")
 w("")

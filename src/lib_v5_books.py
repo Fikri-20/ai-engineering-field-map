@@ -66,13 +66,13 @@ BOOKS = [
       "http://pcgbook.com/",
       "How game content gets generated: search-based, grammar-based, cellular automata and machine-learning methods for levels, worlds, rules and narrative.",
       "Ch. 1–3 for the taxonomy, then the chapter matching the content type you generate.",
-      [("genworlds", "The whole book · levels, worlds, rules and narrative generation", "The methods behind playable generated worlds")],
+      [("worldmodels", "The whole book · levels, worlds, rules and narrative generation", "The methods behind playable generated worlds")],
       level=2, free=True, new=True, name="PCG in Games"),
     B("yannakakis-games", "dl", "front", "Artificial Intelligence and Games", "Yannakakis & Togelius", "Springer, 2nd ed., 2025",
       "https://link.springer.com/book/10.1007/978-3-031-83346-5",
       "Games as AI's testbed: playing, generating content, modelling players and testing games, with the second edition (2025) revising the field's move to learned and generated content.",
       "Part II (playing) and Part III (generating) are the two halves most engineers need.",
-      [("genworlds", "The whole book · game playing, content generation and player modelling", "The academic map of AI for games")],
+      [("worldmodels", "The whole book · game playing, content generation and player modelling", "The academic map of AI for games")],
       level=2, new=True, name="AI and Games"),
 
     # ── NLP, speech & language ──────────────────────────────────────────────
@@ -180,8 +180,7 @@ BOOKS = [
       "https://doi.org/10.1007/978-3-031-01575-5",
       "The continual-learning survey: catastrophic forgetting, regularization and rehearsal methods, task-incremental and domain-incremental settings, and open problems.",
       "Read the method chapters as a taxonomy; the evaluation chapter explains why numbers are hard to compare.",
-      [("continual", "The whole book · forgetting, regularization, rehearsal and evaluation", "The standard map of continual learning"),
-       ("evolvingapps", "The whole book · models that keep learning after deployment", "What it takes for a model to update without a full retrain")],
+      [("continual", "The whole book · forgetting, regularization, rehearsal and evaluation", "The standard map of continual learning")],
       level=3, new=True, name="Lifelong ML"),
     # ── Security, privacy & governance ──────────────────────────────────────
     B("dwork-roth", "safety", "x", "The Algorithmic Foundations of Differential Privacy", "Cynthia Dwork & Aaron Roth", "Foundations and Trends in Theoretical Computer Science, 2014 (free PDF)",
@@ -209,14 +208,13 @@ BOOKS = [
       "https://www.masfoundations.org/",
       "The standard multiagent textbook: distributed constraint problems, auctions, voting, mechanism design, learning in games and communication protocols.",
       "Part II (strategic) and Part III (elective) are the two halves agent builders use.",
-      [("simulations", "The whole book · multiagent systems, protocols and social choice", "The formal vocabulary for agent societies"),
-       ("agentecon", "The chapters on auctions, voting and mechanism design", "The economics of interacting agents")],
+      [("simulations", "The whole book · multiagent systems, protocols, social choice, auctions and mechanism design", "The formal vocabulary for agent societies and agent markets")],
       level=3, free=True, new=True, name="Shoham & Leyton-Brown · MAS"),
     B("nisan-agt", "agents", "front", "Algorithmic Game Theory", "Nisan, Roughgarden, Tardos & Vazirani (eds.)", "Cambridge University Press, 2007",
       "https://doi.org/10.1017/cbo9780511800481",
       "The algorithmic side of game theory: equilibria and their computation, auctions, mechanism design, price of anarchy and algorithmic pricing.",
       "Read the mechanism-design and auction chapters for agent marketplaces.",
-      [("agentecon", "The whole book · equilibria, auctions and mechanism design", "The theory behind agent marketplaces and pricing")],
+      [("simulations", "The whole book · equilibria, auctions and mechanism design", "The theory behind agent marketplaces and pricing")],
       level=3, new=True, name="Algorithmic Game Theory"),
 
     # ── Security, speech & specialist applications ──────────────────────────
@@ -243,14 +241,14 @@ BOOKS = [
       "https://books.google.com/books?vid=ISBN9781350338517",
       "A linguist's study of embodied conversation in virtual worlds: how avatars, gesture and voice change what online communication can be.",
       "Read the chapters on avatar and gesture; they are the ones that bear on digital humans.",
-      [("avatars", "The whole book · embodied conversation, avatars and gesture", "What a digital human has to get right beyond the face")],
+      [("genmedia", "The whole book · embodied conversation, avatars and gesture", "What a digital human has to get right beyond the face")],
       level=1, new=True, name="Conversing in the Metaverse"),
 
     B("badler-digital-human", "aie", "app", "On Raising a Digital Human: A Personal Evolution", "Norman I. Badler", "Springer, 2024",
       "https://link.springer.com/book/10.1007/978-3-031-63945-6",
       "A virtual-human researcher's account of building believable digital people: bodies, faces, gestures, animation and the interaction problems that remain.",
       "Read it for the animation and behaviour side, not for model architectures.",
-      [("avatars", "The whole book · building believable digital humans", "Decades of virtual-human work behind today's avatar pipelines")],
+      [("genmedia", "The whole book · building believable digital humans", "Decades of virtual-human work behind today's avatar pipelines")],
       level=2, new=True, name="On Raising a Digital Human"),
 
     # ── Robotics & embodied agents ──────────────────────────────────────────
@@ -284,7 +282,7 @@ EXTRA_COVERS = {
     "aima": [
         ("planning", "Ch. 11 · Automated Planning", "Classical planning before LLM planners"),
         ("timeseries", "Ch. 14 · Probabilistic Reasoning over Time", "HMMs and Kalman filters for sequential state"),
-        ("genworlds", "Ch. 5 · Adversarial Search and Games", "Game trees and MCTS behind game-playing AI"),
+        ("worldmodels", "Ch. 5 · Adversarial Search and Games", "Game trees and MCTS behind game-playing AI"),
         ("roboticsapps", "Ch. 26 · Robotics", "Perception, planning and control in one chapter"),
     ],
     # ── Sutton & Barto (2nd ed.) ────────────────────────────────────────────
@@ -367,7 +365,7 @@ EXTRA_COVERS = {
         ("voiceagents", "Ch. 6 · Interaction · voice and asynchronous systems", "Voice as an interaction channel"),
         ("s2s", "Ch. 6 · Interaction · real-time voice", "Full-duplex voice interaction"),
         ("personalagents", "Ch. 3 · User Memory & Knowledge Bases", "Cross-session user memory"),
-        ("evolvingapps", "Ch. 9 · Continual Evolution of Agents", "Agents that update from their own trajectories"),
+        ("continual", "Ch. 9 · Continual Evolution of Agents", "Agents that update from their own trajectories"),
     ],
     # ── Hendrycks, AI Safety, Ethics, and Society ────────────────────────────
     "hendrycks": [

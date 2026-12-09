@@ -190,16 +190,16 @@ def run_integrity() -> int:
         errors.append("Missing VERSION file")
     else:
         ver = ver_path.read_text(encoding="utf-8").strip()
-        if ver != "5.1.0":
-            errors.append(f"VERSION is '{ver}', expected '5.1.0'")
+        if ver != "5.2.0":
+            errors.append(f"VERSION is '{ver}', expected '5.2.0'")
 
     # 2. Load built index.html JSON payload + baseline v4.5 IDs
     D = _extract_index_data()
     if D is None:
         print("FATAL: index.html missing or unreadable payload; run python3 -W error src/build_map.py first", file=sys.stderr)
         return 1
-    if D.get("version") != "v5.1.0":
-        errors.append(f"index.html payload version is {D.get('version')!r}, expected 'v5.1.0'")
+    if D.get("version") != "v5.2.0":
+        errors.append(f"index.html payload version is {D.get('version')!r}, expected 'v5.2.0'")
 
     if not BASELINE_FILE.is_file():
         errors.append("Missing src/baseline_v45.json")
@@ -232,6 +232,12 @@ def run_integrity() -> int:
         ("guides", set(guides), "guides"),
     ]:
         missing = set(base.get(key, [])) - cur_set
+        if key == "topics":  # v5.2: a merged topic id stays valid as an alias of a live survivor
+            ali = D.get("topic_aliases", {})
+            bad_ali = {a for a in missing if a in ali and ali[a] not in topics}
+            if bad_ali:
+                errors.append(f"Topic aliases point to missing survivors: {sorted(bad_ali)}")
+            missing = {a for a in missing if a not in ali}
         if missing:
             errors.append(f"Missing v4.5 baseline {label} ({len(missing)}): {sorted(missing)[:10]}")
 
@@ -347,8 +353,8 @@ def run_integrity() -> int:
         for rk in req_keys:
             if rk not in man:
                 errors.append(f"atlas-manifest.json missing key '{rk}'")
-        if man.get("version") != "v5.1.0":
-            errors.append(f"atlas-manifest.json version={man.get('version')!r}, expected 'v5.1.0'")
+        if man.get("version") != "v5.2.0":
+            errors.append(f"atlas-manifest.json version={man.get('version')!r}, expected 'v5.2.0'")
         bad_links = [t["id"] for t in man.get("topics", []) if t.get("url") != f"#map/topic/{t['id']}"]
         if bad_links:
             errors.append(f"atlas-manifest.json topics with invalid deep links: {bad_links[:5]}")

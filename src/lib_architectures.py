@@ -591,7 +591,7 @@ ARCHITECTURES = [
             "Silent 5-second dead air while an un-streamed tool call hits a slow CRM API.",
             "Skipping real audio/noisy-transcript evals (background noise, accents, Arabic/English code-switching).",
         ],
-        topics=["voiceagents", "asr", "tts", "s2s", "visionapps", "multimodal", "avatars"],
+        topics=["voiceagents", "asr", "tts", "s2s", "visionapps", "multimodal", "genmedia"],
         refs=[
             ("Voice AI & Voice Agents Illustrated Primer", "https://voiceaiandvoiceagents.com/"),
             ("Pipecat Open Source", "https://github.com/pipecat-ai/pipecat"),

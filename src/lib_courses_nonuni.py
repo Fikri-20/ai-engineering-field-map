@@ -429,7 +429,7 @@ EXTRA_NON_UNI_COURSES = [
        [("obs", "Testing ML code, data and models in CI", "Software-engineering discipline applied to ML pipelines"),
         ("flywheels", "Iterative production monitoring & retraining loops", "Closing the loop from prod logs back to datasets")],
        level=2, video=False, pick=True, new=False, free=True, cat="cohorts", fmt="Open Curriculum", triad="production"),
-    _P("cohort-mlzoomcamp", "p-cohort", "DataTalks.Club", "LLM Zoomcamp (Free Practical RAG, Agents & Evals Cohort)", "Alexey Grigorev & Community", "Annual cohort, 2026", "https://github.com/DataTalksClub/llm-zoomcamp",
+    _P("cohort-llmzoomcamp", "p-cohort", "DataTalks.Club", "LLM Zoomcamp (Free Practical RAG, Agents & Evals Cohort)", "Alexey Grigorev & Community", "Annual cohort, 2026", "https://github.com/DataTalksClub/llm-zoomcamp",
        "Free community cohort taking engineers through real-world hybrid search (Elasticsearch/Qdrant), ingestion, RAG evaluation, monitoring dashboards, and a graded capstone project.",
        "Follow the agentic RAG, evaluation and monitoring modules (01, 04, 05) and ship the capstone.",
        [("rag", "Production RAG build with hybrid search & evaluation", "Community-tested project curriculum"),

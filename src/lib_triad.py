@@ -954,8 +954,6 @@ TOPICS_PHILOSOPHY = {
                 {"id": "multimodal", "note": "Unified vision-language and native omni-modal architectures bridging pixels, audio, and text."},
                 {"id": "genmedia", "note": "Shipping image and video generation and instruction-based editing pipelines in products."},
                 {"id": "audiogen", "note": "Music synthesis, neural audio codecs, and 3D/spatial asset generation."},
-                {"id": "avatars", "note": "Real-time portrait animation and audio-driven digital human video pipelines."},
-                {"id": "genworlds", "note": "Interactive action-conditioned playable neural worlds and AI-native games."},
             ],
         },
         "llm-reason": {
@@ -1019,7 +1017,6 @@ TOPICS_PHILOSOPHY = {
                 {"id": "rageval", "note": "Measuring retrieval recall, faithfulness, and context relevance with domain-specific golden sets."},
                 {"id": "codeeval", "note": "Verifiable repo-level evaluation harnesses (SWE-bench Pro, Terminal-Bench) for coding agents."},
                 {"id": "autoresearch", "note": "Closed-loop hypothesis generation, experimental verification, and open-ended automated discovery."},
-                {"id": "agentecon", "note": "Mechanism design, trust, and market dynamics for autonomous economic agents."},
             ],
             "production": [
                 {"id": "l-sdd-skills", "note": "Building software with AI via specs, ADRs, and progressive-disclosure SKILL.md playbooks (mattpocock/skills, Superpowers)."},
@@ -1063,7 +1060,6 @@ TOPICS_PHILOSOPHY = {
                 {"id": "secopsai", "note": "Autonomous SOC triage, vulnerability discovery, and defensive security agents."},
                 {"id": "bioscienceai", "note": "Protein folding, chemistry tool-agents, and automated lab-discovery pipelines."},
                 {"id": "roboticsapps", "note": "Embodied manipulation, VLA policies, and spatial/XR assistants."},
-                {"id": "evolvingapps", "note": "Self-evolving harnesses and continual-memory software that adapts after deployment."},
             ],
         },
     }),

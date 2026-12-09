@@ -1041,7 +1041,7 @@ COURSES = [
       "The generative-model series (lectures 5–9).",
       [("genmodels", "Generative Models I–V · VAEs to diffusion", "A full generative-model sequence"),
        ("cvarchs", "CNN and RNN lectures", "Perception-focused"),
-       ("genworlds", "Implicit surfaces and NeRF lecture", "Neural 3D representations")],
+       ("worldmodels", "Implicit surfaces and NeRF lecture", "Neural 3D representations")],
       level=3, 
       units=["Training neural networks", "CNNs & RNNs", "VAEs & autoregressive models", "GANs & normalising flows", "Diffusion & foundation models", "Human body models", "Egocentric vision", "Implicit surfaces & NeRFs"]),
     C("eth-pai", "eth", "263-5210", "Probabilistic Artificial Intelligence", "Andreas Krause", "Fall 2025", "https://las.inf.ethz.ch/teaching/pai-f25",
