@@ -1051,6 +1051,8 @@ input.search::placeholder{color:var(--ink3);opacity:1}
 .pctl-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .pctl-find{display:flex;align-items:center}
 .pctl-find .search{width:205px;padding:5px 10px;font-size:12.5px}
+.pctl-find.wide .search{width:270px}
+.pctl-count{font:500 12px var(--mono);color:var(--ink3);white-space:nowrap;margin-left:4px}
 .pctl-tog{padding:5px 11px;font-size:12.5px;gap:6px}
 .pctl-tog.has-active{border-color:color-mix(in srgb,var(--llm) 55%,var(--line2))}
 .pctl-badge{display:none;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 5px;border-radius:999px;font:700 10.5px/1 var(--mono);background:color-mix(in srgb,var(--llm) 18%,transparent);color:var(--ink)}
@@ -2115,17 +2117,28 @@ img.pio-av{border-radius:inherit}
 <!--graph:html-->
 <!-- GRAPH -->
 <section class="view" id="v-graph">
-  <div class="bar">
-    <div class="grp"><span class="lab">Layout</span><button type="button" class="chip on" data-gl="cluster">Clusters by domain</button><button type="button" class="chip" data-gl="flow">Learning flow</button></div>
-    <div class="grp" id="gshow"></div>
+  <div class="pctl" id="gctl">
+    <div class="pctl-row">
+      <div class="grp pctl-views"><span class="lab">Layout</span><button type="button" class="chip on" data-gl="cluster">Clusters by domain</button><button type="button" class="chip" data-gl="flow">Learning flow</button></div>
+      <div class="pctl-tools">
+        <div class="pctl-find"><input class="search" id="gq" placeholder="Light up nodes… (Enter)"></div>
+        <button type="button" class="mapctl-tog pctl-tog" data-ftog="show" aria-expanded="false">Add nodes<span class="pctl-badge"></span></button>
+        <button type="button" class="mapctl-tog pctl-tog" data-ftog="filters" aria-expanded="false">Filters<span class="pctl-badge"></span></button>
+      </div>
+    </div>
+    <div class="pctl-active" data-factive></div>
+    <div class="pctl-drawer" data-fpan="show">
+      <div class="bar pdrawer-bar" style="padding:8px 12px"><div class="grp" id="gshow"></div></div>
+    </div>
+    <div class="pctl-drawer" data-fpan="filters">
+      <div class="bar pdrawer-bar" style="padding:8px 12px">
+        <div class="grp" id="gdoms"></div>
+        <div class="grp" id="gtiers"></div>
+        <div class="grp" id="gtriad"></div>
+      </div>
+    </div>
   </div>
-  <div class="bar" style="padding:7px 12px">
-    <div class="grp" id="gdoms"></div>
-    <div class="grp" id="gtiers"></div>
-    <div class="grp" id="gtriad"></div>
-    <div class="grp"><span class="lab">Find</span><input class="search" id="gq" placeholder="light up nodes… (Enter opens)"></div>
-  </div>
-  <div class="hint">Arrows run from what a topic <b>needs</b> to what it <b>unlocks</b>. Drag to pan, scroll to zoom, drag a node to move it; double-click empty space to fit. <b>Click a topic</b> to light up everything you must learn first. <b>Learning flow</b> lays it out left to right by how much comes before.</div>
+  <div class="hint tl-hint">Arrows run from what a topic <b>needs</b> to what it <b>unlocks</b>. Drag to pan, scroll to zoom, drag a node to move it; double-click empty space to fit. <b>Click a topic</b> to light up everything you must learn first. <b>Learning flow</b> lays it out left to right by how much comes before.</div>
   <div class="gwrap" id="gwrap">
     <div class="bc-lens-banner" id="glensbanner" style="display:none"></div>
     <canvas id="gcv" aria-label="Graph of topics and their prerequisites"></canvas>
@@ -2170,8 +2183,19 @@ img.pio-av{border-radius:inherit}
 <!--/graph:html-->
 <!-- MATRIX -->
 <section class="view" id="v-matrix">
-  <div class="bar"><div class="grp" id="mxtypes"><span class="lab">Rows</span></div><div class="grp" id="mxtriad"></div></div>
-  <div class="hint">Rows are sources; columns are the map's topics, grouped by domain. A dot means the source teaches that topic: hover over it to see which part. Click a source name for its details, or a dot to open the topic. The bottom row counts how many of the listed sources teach each topic.</div>
+  <div class="pctl" id="mxctl">
+    <div class="pctl-row">
+      <div class="grp pctl-views" id="mxtypes"><span class="lab">Rows</span></div>
+      <div class="pctl-tools">
+        <button type="button" class="mapctl-tog pctl-tog" data-ftog="lens" aria-expanded="false">Lens<span class="pctl-badge"></span></button>
+      </div>
+    </div>
+    <div class="pctl-active" data-factive></div>
+    <div class="pctl-drawer" data-fpan="lens">
+      <div class="bar pdrawer-bar" style="padding:8px 12px"><div class="grp" id="mxtriad"></div></div>
+    </div>
+  </div>
+  <div class="hint tl-hint">Rows are sources; columns are the map's topics, grouped by domain. A dot means the source teaches that topic: hover over it to see which part. Click a source name for its details, or a dot to open the topic. The bottom row counts how many of the listed sources teach each topic.</div>
   <div class="mx-wrap"><table class="mx" id="mx"></table></div>
 </section>
   </div>
@@ -2313,6 +2337,49 @@ const triadPillHTML = id => {
 const triadChipsHTML = (attr, active, counts, allLabel = "All") => `<span class="lab">Lens</span>`
   + `<button type="button" class="chip${!active || active === "all" ? " on" : ""}" ${attr}="all">${esc(allLabel)}</button>`
   + TRIAD_PILLARS.map(p => `<button type="button" class="chip tl${active === p.id ? " on" : ""}" ${attr}="${p.id}" style="--tc:${p.color}" title="${esc(p.name)} — ${esc(p.short)}"><i class="tdot"></i>${esc(p.name)}${counts && counts[p.id] != null ? ` <span class="n">${counts[p.id]}</span>` : ""}</button>`).join("");
+
+// Shared collapsible filter-drawer controller (accordion toggles + live badges + active pills)
+const _fctlOpen = {};
+function wireFctl(scope, key) {
+  if (!scope) return {sync: () => {}, setBadge: () => {}, setActive: () => {}, close: () => {}};
+  const apply = () => {
+    const cur = _fctlOpen[key] || null;
+    scope.querySelectorAll("[data-ftog]").forEach(btn => {
+      const id = btn.dataset.ftog, open = cur === id;
+      btn.setAttribute("aria-expanded", String(open));
+      const pan = scope.querySelector(`[data-fpan="${id}"]`);
+      if (pan) pan.classList.toggle("is-open", open);
+    });
+  };
+  scope.querySelectorAll("[data-ftog]").forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.ftog;
+      _fctlOpen[key] = _fctlOpen[key] === id ? null : id;
+      apply();
+    };
+  });
+  apply();
+  const setBadge = (id, cnt) => {
+    const btn = scope.querySelector(`[data-ftog="${id}"]`);
+    const b = btn && btn.querySelector(".pctl-badge");
+    if (b) { b.textContent = cnt ? String(cnt) : ""; b.classList.toggle("on", !!cnt); }
+    if (btn) btn.classList.toggle("has-active", !!cnt);
+  };
+  const setActive = (pills, onClearOne, onReset) => {
+    const el = scope.querySelector("[data-factive]");
+    if (!el) return;
+    if (!pills.length) { el.classList.remove("on"); el.innerHTML = ""; return; }
+    el.classList.add("on");
+    el.innerHTML = `<span class="lab">Active</span>` +
+      pills.map(p => `<button type="button" class="pctl-pill" data-fclr="${esc(p.k)}" title="Clear ${esc(p.lab)}">${esc(p.lab)} <span class="x">✕</span></button>`).join("") +
+      `<button type="button" class="pctl-reset" data-freset>Reset all</button>`;
+    el.querySelectorAll("[data-fclr]").forEach(b => b.onclick = () => onClearOne(b.dataset.fclr));
+    const r = el.querySelector("[data-freset]");
+    if (r) r.onclick = onReset;
+  };
+  const close = () => { _fctlOpen[key] = null; apply(); };
+  return {sync: apply, setBadge, setActive, close};
+}
 
 // ---------- v5.0.0 LOOKUPS: ARCHITECTURES, CASE STUDIES, PLAYBOOKS, NON-UNI TAXONOMY ----------
 const OM = D.architectures || {categories: [], models: [], companies: [], blueprints: []};
@@ -2972,21 +3039,35 @@ function buildPioneers() {
     </div>
     <div id="pio-phil" style="display:none"></div>
     <div id="pio-gridwrap">
-    <div class="bar">
-      <div class="grp"><span class="lab">Category</span>
-        <button class="chip on" data-pcat="all">All <span class="n">${PIO.length}</span></button>
-        ${PIO_CATS.map(([cid, cnm]) => `<button class="chip dc" data-pcat="${cid}" style="--c:var(--${cid})">${esc(DOM[cid].short)} · ${esc(cnm.split("&")[0].trim())} <span class="n">${(DOM_PIONEERS[cid] || []).length}</span></button>`).join("")}
+    <div class="pctl" data-pioctl>
+      <div class="pctl-row">
+        <div class="pctl-find wide"><input class="search" id="pioq" placeholder="Filter name, paper, breakthrough, affiliation…"></div>
+        <div class="pctl-tools">
+          <button type="button" class="mapctl-tog pctl-tog" data-ftog="cats" aria-expanded="false">Categories<span class="pctl-badge"></span></button>
+          <button type="button" class="mapctl-tog pctl-tog" data-ftog="filters" aria-expanded="false">Filters<span class="pctl-badge"></span></button>
+          <span class="pctl-count" id="piocnt"></span>
+        </div>
+      </div>
+      <div class="pctl-active" data-factive></div>
+      <div class="pctl-drawer" data-fpan="cats">
+        <div class="bar pdrawer-bar" style="padding:8px 12px">
+          <div class="grp"><span class="lab">Category</span>
+            <button class="chip on" data-pcat="all">All <span class="n">${PIO.length}</span></button>
+            ${PIO_CATS.map(([cid, cnm]) => `<button class="chip dc" data-pcat="${cid}" style="--c:var(--${cid})">${esc(DOM[cid].short)} · ${esc(cnm.split("&")[0].trim())} <span class="n">${(DOM_PIONEERS[cid] || []).length}</span></button>`).join("")}
+          </div>
+        </div>
+      </div>
+      <div class="pctl-drawer" data-fpan="filters">
+        <div class="bar pdrawer-bar" style="padding:8px 12px">
+          <div class="grp" id="piolens">${triadChipsHTML("data-plens", "all", lensCnts)}</div>
+          <div class="grp"><button class="chip" id="pioaw">🏆 Turing / Nobel / awards</button><button class="chip" id="piopap">📄 With Atlas papers <span class="n">${withPapers}</span></button></div>
+        </div>
       </div>
     </div>
-    <div class="bar" style="padding:7px 12px">
-      <div class="grp" id="piolens">${triadChipsHTML("data-plens", "all", lensCnts)}</div>
-      <div class="grp"><span class="lab">Find</span><input class="search" id="pioq" placeholder="name, paper, breakthrough, affiliation…"></div>
-      <div class="grp"><button class="chip" id="pioaw">🏆 Turing / Nobel / awards</button><button class="chip" id="piopap">📄 With Atlas papers <span class="n">${withPapers}</span></button></div>
-      <span class="count" id="piocnt"></span>
-    </div>
-    <div class="hint">Acknowledging the researchers, authors, and engineers whose ideas built each layer of the Atlas — with portraits, verified social &amp; academic links (X, GitHub, Google Scholar, web), and clickable landmark research papers. Click any paper chip to inspect it, or click a card for full details.</div>
+    <div class="hint tl-hint">Acknowledging the researchers, authors, and engineers whose ideas built each layer of the Atlas — with portraits, verified social &amp; academic links (X, GitHub, Google Scholar, web), and clickable landmark research papers. Click any paper chip to inspect it, or click a card for full details.</div>
     <div id="piobody"></div>
     </div>`;
+  const pioFctl = wireFctl(v.querySelector("[data-pioctl]"), "pioneers");
   const philEl = $("#pio-phil"), gridEl = $("#pio-gridwrap");
   const setPioMode = (m, initialLens) => {
     pioMode = m;
@@ -3037,6 +3118,18 @@ function buildPioneers() {
     v.querySelectorAll("[data-plens]").forEach(b => b.classList.toggle("on", b.dataset.plens === lensF));
     $("#pioaw").classList.toggle("on", awOnly);
     $("#piopap").classList.toggle("on", papOnly);
+    pioFctl.setBadge("cats", catF !== "all" ? 1 : 0);
+    pioFctl.setBadge("filters", (lensF !== "all" ? 1 : 0) + (awOnly ? 1 : 0) + (papOnly ? 1 : 0));
+    const pioPills = [];
+    if (catF !== "all") pioPills.push({k: "cat", lab: DOM[catF]?.short || catF});
+    if (lensF !== "all") pioPills.push({k: "lens", lab: "Lens: " + (TRIAD_BY_ID[lensF]?.name || lensF)});
+    if (awOnly) pioPills.push({k: "aw", lab: "🏆 Awards"});
+    if (papOnly) pioPills.push({k: "pap", lab: "📄 With Atlas papers"});
+    if (q.trim()) pioPills.push({k: "q", lab: `“${q.trim()}”`});
+    pioFctl.setActive(pioPills, k => {
+      if (k === "cat") catF = "all"; else if (k === "lens") lensF = "all"; else if (k === "aw") awOnly = false; else if (k === "pap") papOnly = false; else if (k === "q") { q = ""; $("#pioq").value = ""; }
+      draw();
+    }, () => { catF = "all"; lensF = "all"; awOnly = false; papOnly = false; q = ""; $("#pioq").value = ""; draw(); });
     const html = PIO_CATS.map(([cid, cnm, cdesc]) => {
       const list = shown.filter(p => p.dom === cid);
       if (!list.length) return "";
@@ -3835,9 +3928,20 @@ function renderSchools(el) {
     el.innerHTML = `<div class="sch-head">
         <h3>What each school focuses on</h3>
         <p>${schools.length} universities, ${nCourses} courses. Each bar shows how a school's courses spread over the eight parts of the map, so you can see at a glance which schools teach foundations, which teach LLM systems, and which teach applications. Click a school to jump to its profile, then any course to see the topics it covers.</p>
-        <div class="sch-ctl">
-          <div class="grp"><span class="lab">Region</span>${REG.map(([id, nm]) => `<button type="button" class="chip${st.reg === id ? " on" : ""}" data-reg="${id}">${esc(nm)} <span class="n">${id === "all" ? schools.length : schools.filter(sc => sc.region === id).length}</span></button>`).join("")}</div>
-          <div class="grp"><span class="lab">Rank by</span><button type="button" class="chip${st.rank === "count" ? " on" : ""}" data-rank="count">Most courses</button><button type="button" class="chip${st.rank === "az" ? " on" : ""}" data-rank="az">A–Z</button>${DOMS.map(d => `<button type="button" class="chip dc${st.rank === d ? " on" : ""}" data-rank="${d}" style="--c:var(--${d})" title="Schools with the most courses teaching ${esc(DOM[d].name)}">${esc(DOM[d].short)}</button>`).join("")}</div>
+        <div class="pctl" data-schctl>
+          <div class="pctl-row">
+            <div class="pctl-tools">
+              <button type="button" class="mapctl-tog pctl-tog" data-ftog="filters" aria-expanded="false">Filter &amp; Rank<span class="pctl-badge"></span></button>
+              <span class="pctl-count">${xs.length} of ${schools.length} schools</span>
+            </div>
+          </div>
+          <div class="pctl-active" data-factive></div>
+          <div class="pctl-drawer" data-fpan="filters">
+            <div class="bar pdrawer-bar sch-ctl">
+              <div class="grp"><span class="lab">Region</span>${REG.map(([id, nm]) => `<button type="button" class="chip${st.reg === id ? " on" : ""}" data-reg="${id}">${esc(nm)} <span class="n">${id === "all" ? schools.length : schools.filter(sc => sc.region === id).length}</span></button>`).join("")}</div>
+              <div class="grp"><span class="lab">Rank by</span><button type="button" class="chip${st.rank === "count" ? " on" : ""}" data-rank="count">Most courses</button><button type="button" class="chip${st.rank === "az" ? " on" : ""}" data-rank="az">A–Z</button>${DOMS.map(d => `<button type="button" class="chip dc${st.rank === d ? " on" : ""}" data-rank="${d}" style="--c:var(--${d})" title="Schools with the most courses teaching ${esc(DOM[d].name)}">${esc(DOM[d].short)}</button>`).join("")}</div>
+            </div>
+          </div>
         </div>
         <div class="sch-cmp"><span class="h">School</span><span class="h" style="text-align:right">${st.rank !== "count" && st.rank !== "az" ? esc(DOM[st.rank].short) : "N"}</span><span class="h">Focus fingerprint</span><span class="h tg">Known for</span>
           ${xs.map(sc => `<button type="button" class="nm" data-jump="${sc.id}" title="Jump to ${esc(sc.name)}">${esc(sc.name)}</button><span class="n">${st.rank !== "count" && st.rank !== "az" ? sc.dc[st.rank] + "/" + sc.cs.length : sc.cs.length}</span>${focusBar(sc)}<span class="tags">${esc((sc.p.strengths || []).slice(0, 3).join(" · "))}</span>`).join("")}
@@ -3845,6 +3949,12 @@ function renderSchools(el) {
         <div class="fkey" style="margin-top:10px">${DOMS.map(d => `<span><i style="--c:var(--${d})"></i>${esc(DOM[d].name)}</span>`).join("")}</div>
       </div>
       <div class="sch-list">${xs.map(panel).join("")}</div>`;
+    const schFctl = wireFctl(el.querySelector("[data-schctl]"), "schools");
+    const schPills = [];
+    if (st.reg !== "all") schPills.push({k: "reg", lab: (REG.find(r => r[0] === st.reg) || [])[1] || st.reg});
+    if (st.rank !== "count") schPills.push({k: "rank", lab: "Rank: " + (st.rank === "az" ? "A–Z" : (DOM[st.rank]?.short || st.rank))});
+    schFctl.setBadge("filters", schPills.length);
+    schFctl.setActive(schPills, k => { if (k === "reg") st.reg = "all"; else st.rank = "count"; draw(); }, () => { st.reg = "all"; st.rank = "count"; draw(); });
     el.querySelectorAll("[data-reg]").forEach(b => b.onclick = () => { st.reg = b.dataset.reg; draw(); });
     el.querySelectorAll("[data-rank]").forEach(b => b.onclick = () => { st.rank = b.dataset.rank; draw(); });
     el.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => focusSchool(b.dataset.jump));
@@ -3899,31 +4009,48 @@ function catalogue(kind) {
     ${isCourse ? `<div data-cschools style="display:none"></div>` : ""}
     ${isBook ? `<div data-ccanvas style="display:none"></div>` : ""}
     <div data-cbrowse>
-      ${isCourse && nuniCats.length ? `<div class="bar" data-cnonunibar style="padding:7px 12px">
-        <div class="grp"><span class="lab">Non-Uni Category</span>
-          <button class="chip on" data-f="nonuniCat" data-val="all">All non-uni <span class="n">${nonUniAll.length}</span></button>
-          ${nuniCats.map(c => `<button class="chip dc" data-f="nonuniCat" data-val="${c.id}" style="--c:${c.color}">${esc(c.short)} <span class="n">${nonUniAll.filter(s => s.cat === c.id).length}</span></button>`).join("")}
+      <div class="pctl" data-catctl>
+        <div class="pctl-row">
+          <div class="pctl-find wide">
+            <input class="search" data-f="q" placeholder="${isBook ? "Filter title, author, format…" : isCourse ? "Filter course, YouTube, Coursera, Anthropic, Stanford…" : "Filter name, author…"}">
+          </div>
+          <div class="pctl-tools">
+            <button type="button" class="mapctl-tog pctl-tog" data-ftog="filters" aria-expanded="false">Filters<span class="pctl-badge"></span></button>
+            ${isCourse && nuniCats.length ? `<button type="button" class="mapctl-tog pctl-tog" data-ftog="nonuni" data-cnonunitog aria-expanded="false">Categories<span class="pctl-badge"></span></button>` : ""}
+            ${isBook ? `<button type="button" class="mapctl-tog pctl-tog" data-ftog="fmt" aria-expanded="false">Format<span class="pctl-badge"></span></button>` : ""}
+            ${isCourse ? "" : `<button type="button" class="mapctl-tog pctl-tog" data-ftog="grp" aria-expanded="false">${isBook ? "Shelves" : "Kind"}<span class="pctl-badge"></span></button>`}
+            <span class="pctl-count" data-count></span>
+          </div>
         </div>
-        <span class="count" data-count></span>
-      </div>` : ""}
-      <div class="bar">
-        <div class="grp"><span class="lab">Find</span><input class="search" data-f="q" placeholder="${isBook ? "title, author, format…" : isCourse ? "course, YouTube, Coursera, Anthropic, Stanford…" : "name, author…"}"></div>
-        <div class="grp">${triadChipsHTML('data-f="triad" data-val', "all", triadCounts)}</div>
-        <div class="grp"><span class="lab">Level</span>${[1, 2, 3].map(i => `<button class="chip" data-f="level" data-val="${i}">${lv(i)} ${LEVEL[i]}</button>`).join("")}</div>
-        <div class="grp">${isBook ? `<button class="chip" data-f="free">Free online</button>` : ""}${isCourse ? `<button class="chip" data-f="video">${ico("video")}Public videos</button><button class="chip" data-f="free">Free</button><button class="chip" data-f="paid">Paid</button>` : ""}<button class="chip" data-f="pick">★ Start here</button><button class="chip" data-f="isnew">New 2025–26</button></div>
-        <div class="grp"><span class="lab" title="Hours for the recommended part of each resource">Time</span>${TIME_BANDS.map(([id, nm]) => `<button class="chip" data-f="time" data-val="${id}">${nm} <span class="n">${all.filter(s => inBand(s, id)).length}</span></button>`).join("")}</div>
-        <div class="grp"><span class="lab">Covers</span>${DOMS.map(d => `<button class="chip dc" data-f="dom" data-val="${d}" style="--c:var(--${d})">${esc(DOM[d].short)}</button>`).join("")}</div>
-        ${isCourse ? "" : `<span class="count" data-count></span>`}
+        <div class="pctl-active" data-factive></div>
+        <div class="pctl-drawer" data-fpan="filters">
+          <div class="bar pdrawer-bar" style="padding:8px 12px">
+            <div class="grp">${triadChipsHTML('data-f="triad" data-val', "all", triadCounts)}</div>
+            <div class="grp"><span class="lab">Level</span>${[1, 2, 3].map(i => `<button class="chip" data-f="level" data-val="${i}">${lv(i)} ${LEVEL[i]}</button>`).join("")}</div>
+            <div class="grp">${isBook ? `<button class="chip" data-f="free">Free online</button>` : ""}${isCourse ? `<button class="chip" data-f="video">${ico("video")}Public videos</button><button class="chip" data-f="free">Free</button><button class="chip" data-f="paid">Paid</button>` : ""}<button class="chip" data-f="pick">★ Start here</button><button class="chip" data-f="isnew">New 2025–26</button></div>
+            <div class="grp"><span class="lab" title="Hours for the recommended part of each resource">Time</span>${TIME_BANDS.map(([id, nm]) => `<button class="chip" data-f="time" data-val="${id}">${nm} <span class="n">${all.filter(s => inBand(s, id)).length}</span></button>`).join("")}</div>
+            <div class="grp"><span class="lab">Covers</span>${DOMS.map(d => `<button class="chip dc" data-f="dom" data-val="${d}" style="--c:var(--${d})">${esc(DOM[d].short)}</button>`).join("")}</div>
+          </div>
+        </div>
+        ${isCourse && nuniCats.length ? `<div class="pctl-drawer" data-fpan="nonuni">
+          <div class="bar pdrawer-bar" data-cnonunibar style="padding:8px 12px">
+            <div class="grp"><span class="lab">Non-Uni Category</span>
+              <button class="chip on" data-f="nonuniCat" data-val="all">All non-uni <span class="n">${nonUniAll.length}</span></button>
+              ${nuniCats.map(c => `<button class="chip dc" data-f="nonuniCat" data-val="${c.id}" style="--c:${c.color}">${esc(c.short)} <span class="n">${nonUniAll.filter(s => s.cat === c.id).length}</span></button>`).join("")}
+            </div>
+          </div>
+        </div>` : ""}
+        ${isBook ? `<div class="pctl-drawer" data-fpan="fmt"><div class="bar pdrawer-bar" style="padding:8px 12px"><div class="grp"><span class="lab">Format</span>${(D.book_formats || []).map(([id, nm]) => `<button class="chip" data-f="fmt" data-val="${id}">${esc(nm)} <span class="n">${all.filter(s => (s.fmt || "book") === id).length}</span></button>`).join("")}</div></div></div>` : ""}
+        ${isCourse ? "" : `<div class="pctl-drawer" data-fpan="grp"><div class="bar pdrawer-bar" style="padding:8px 12px"><div class="grp"><span class="lab">${isBook ? "Shelf" : "Kind"}</span>${groupsOf().map(g => `<button class="chip" data-f="grp" data-val="${g.id}">${esc(g.name)} <span class="n">${all.filter(s => s.grp === g.id).length}</span></button>`).join("")}</div></div></div>`}
       </div>
-      ${isBook ? `<div class="bar" style="padding:7px 12px"><div class="grp"><span class="lab">Format</span>${(D.book_formats || []).map(([id, nm]) => `<button class="chip" data-f="fmt" data-val="${id}">${esc(nm)} <span class="n">${all.filter(s => (s.fmt || "book") === id).length}</span></button>`).join("")}</div></div>` : ""}
-      ${isCourse ? "" : `<div class="bar" style="padding:7px 12px"><div class="grp"><span class="lab">${isBook ? "Shelf" : "Kind"}</span>${groupsOf().map(g => `<button class="chip" data-f="grp" data-val="${g.id}">${esc(g.name)} <span class="n">${all.filter(s => s.grp === g.id).length}</span></button>`).join("")}</div></div>`}
       <div class="map-triad-banner" data-catstage></div>
-      <div class="hint">${stripKey()}</div>
+      <div class="hint tl-hint">${stripKey()}</div>
       ${isCourse ? `<div data-nunitop></div><div data-nunibody></div>` : ""}
       <div data-top></div><div data-body></div>
     </div>`;
   const flowEl = root.querySelector("[data-cflow]"), browseEl = root.querySelector("[data-cbrowse]"), canvasEl = root.querySelector("[data-ccanvas]"), philEl = root.querySelector("[data-cphil]"), schoolsEl = root.querySelector("[data-cschools]"), stageBanner = root.querySelector("[data-catstage]");
-  const body = root.querySelector("[data-body]"), top = root.querySelector("[data-top]"), nuniTop = root.querySelector("[data-nunitop]"), nuniBody = root.querySelector("[data-nunibody]"), nuniBar = root.querySelector("[data-cnonunibar]");
+  const body = root.querySelector("[data-body]"), top = root.querySelector("[data-top]"), nuniTop = root.querySelector("[data-nunitop]"), nuniBody = root.querySelector("[data-nunibody]"), nuniBar = root.querySelector("[data-cnonunibar]"), nuniTog = root.querySelector("[data-cnonunitog]");
+  const catFctl = wireFctl(root.querySelector("[data-catctl]"), "cat-" + kind);
   renderFlow(flowEl, buildCatalogueFlow(kind, all));
   let bookCanvas = null, philBuilt = false, schoolsBuilt = false;
   const setMode = (m, initialLens) => {
@@ -4003,6 +4130,31 @@ function catalogue(kind) {
     const cntEl = root.querySelector("[data-count]");
     if (cntEl) cntEl.textContent = shown.length === pool.length ? `${shown.length} ${cfg.noun}` : `${shown.length} of ${pool.length} ${cfg.noun}`;
     root.querySelectorAll("button[data-f]").forEach(b => { const k = b.dataset.f, v = b.dataset.val; b.classList.toggle("on", k === "level" ? f.level.has(+v) : f[k] instanceof Set ? (v === "all" || v === "" ? !f[k].size : f[k].has(v)) : v !== undefined ? f[k] === v : !!f[k]); });
+    const fBadge = f.triad.size + f.level.size + (f.free ? 1 : 0) + (f.paid ? 1 : 0) + (f.video ? 1 : 0) + (f.pick ? 1 : 0) + (f.isnew ? 1 : 0) + f.time.size + f.dom.size;
+    catFctl.setBadge("filters", fBadge);
+    if (isCourse) catFctl.setBadge("nonuni", f.nonuniCat.size);
+    if (isBook) catFctl.setBadge("fmt", f.fmt.size);
+    if (!isCourse) catFctl.setBadge("grp", f.grp.size);
+    const pills = [];
+    if (f.triad.size) pills.push({k: "triad", lab: "Lens: " + [...f.triad].map(id => TRIAD_BY_ID[id]?.name || id).join(", ")});
+    if (f.level.size) pills.push({k: "level", lab: [...f.level].map(i => LEVEL[i]).join(", ")});
+    if (f.free) pills.push({k: "free", lab: isBook ? "Free online" : "Free"});
+    if (f.paid) pills.push({k: "paid", lab: "Paid"});
+    if (f.video) pills.push({k: "video", lab: "Public videos"});
+    if (f.pick) pills.push({k: "pick", lab: "★ Start here"});
+    if (f.isnew) pills.push({k: "isnew", lab: "New 2025–26"});
+    if (f.time.size) pills.push({k: "time", lab: [...f.time].map(id => (TIME_BANDS.find(t => t[0] === id) || [])[1] || id).join(", ")});
+    if (f.dom.size) pills.push({k: "dom", lab: "Covers: " + [...f.dom].map(d => DOM[d]?.short || d).join(", ")});
+    if (f.fmt.size) pills.push({k: "fmt", lab: [...f.fmt].map(id => FMT[id] || id).join(", ")});
+    if (f.grp.size) pills.push({k: "grp", lab: [...f.grp].map(id => { const g = groupsOf().find(x => x.id === id); return g ? g.name : id; }).slice(0, 2).join(", ") + (f.grp.size > 2 ? ` +${f.grp.size - 2}` : "")});
+    if (f.nonuniCat.size) pills.push({k: "nonuniCat", lab: [...f.nonuniCat].map(id => NUNI_BY_ID[id]?.short || id).join(", ")});
+    if (f.q) pills.push({k: "q", lab: `“${f.q}”`});
+    catFctl.setActive(pills, k => {
+      if (k === "q") { f.q = ""; root.querySelector('[data-f="q"]').value = ""; }
+      else if (f[k] instanceof Set) f[k].clear();
+      else f[k] = false;
+      draw();
+    }, clear);
     if (stageBanner) {
       if (f.stageIds) {
         stageBanner.style.setProperty("--tc", f.stageIds.color);
@@ -4013,7 +4165,8 @@ function catalogue(kind) {
     }
     const cardCtx = (f.dom.size || f.triad.size || (f.q && f.q.length >= 2)) ? {dom: [...f.dom], triad: [...f.triad], q: f.q} : null;
     if (isCourse) {
-      if (nuniBar) nuniBar.style.display = mode === "uni" ? "none" : "";
+      if (nuniTog) nuniTog.style.display = mode === "uni" ? "none" : "";
+      if (mode === "uni" && _fctlOpen["cat-" + kind] === "nonuni") catFctl.close();
       const nonUniShown = shown.filter(s => s.kind === "thirdparty");
       const uniShown = shown.filter(s => s.kind !== "thirdparty");
       const showNonUni = mode !== "uni" && !f.grp.size && (mode === "nonuni" || !f.q || nonUniShown.length > 0);
@@ -4113,12 +4266,23 @@ function catalogue(kind) {
 function buildOperatingModels() {
   const root = $("#opmroot"); if (!root) return;
   let catF = "all", triadF = "all", q = "";
-  root.innerHTML = `<div class="bar">
-      <div class="grp"><span class="lab">Category</span><button class="chip on" data-omcat="all">All <span class="n">${(OM.models || []).length}</span></button>${(OM.categories || []).map(([cid, cnm]) => `<button class="chip" data-omcat="${cid}">${esc(cnm)}</button>`).join("")}</div>
-      <div class="grp"><span class="lab">Triad</span><button class="chip on" data-omtr="all">All</button>${TRIAD_PILLARS.map(p => `<button class="triad-pill" data-omtr="${p.id}" style="--tc:${p.color}"><i></i>${esc(p.name)}</button>`).join("")}</div>
-      <div class="grp"><span class="lab">Find</span><input class="search" id="omq" placeholder="RAG, MCP, vLLM, Anthropic, Cursor, blueprint…"></div>
-      <span class="count" id="omcnt"></span>
+  root.innerHTML = `<div class="pctl" data-omctl>
+      <div class="pctl-row">
+        <div class="pctl-find wide"><input class="search" id="omq" placeholder="Filter RAG, MCP, vLLM, Anthropic, Cursor, blueprint…"></div>
+        <div class="pctl-tools">
+          <button type="button" class="mapctl-tog pctl-tog" data-ftog="filters" aria-expanded="false">Filters<span class="pctl-badge"></span></button>
+          <span class="pctl-count" id="omcnt"></span>
+        </div>
+      </div>
+      <div class="pctl-active" data-factive></div>
+      <div class="pctl-drawer" data-fpan="filters">
+        <div class="bar pdrawer-bar" style="padding:8px 12px">
+          <div class="grp"><span class="lab">Category</span><button class="chip on" data-omcat="all">All <span class="n">${(OM.models || []).length}</span></button>${(OM.categories || []).map(([cid, cnm]) => `<button class="chip" data-omcat="${cid}">${esc(cnm)}</button>`).join("")}</div>
+          <div class="grp"><span class="lab">Triad</span><button class="chip on" data-omtr="all">All</button>${TRIAD_PILLARS.map(p => `<button class="triad-pill" data-omtr="${p.id}" style="--tc:${p.color}"><i></i>${esc(p.name)}</button>`).join("")}</div>
+        </div>
+      </div>
     </div><div id="ombody"></div>`;
+  const omFctl = wireFctl(root.querySelector("[data-omctl]"), "opmodels");
   function draw() {
     const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const matchW = hay => !words.length || words.every(w => hay.toLowerCase().includes(w));
@@ -4128,6 +4292,12 @@ function buildOperatingModels() {
     root.querySelectorAll("[data-omcat]").forEach(b => b.classList.toggle("on", b.dataset.omcat === catF));
     root.querySelectorAll("[data-omtr]").forEach(b => b.classList.toggle("on", b.dataset.omtr === triadF));
     $("#omcnt").textContent = `${models.length} architectures · ${cos.length} companies · ${bps.length} blueprints`;
+    omFctl.setBadge("filters", (catF !== "all" ? 1 : 0) + (triadF !== "all" ? 1 : 0));
+    const omPills = [];
+    if (catF !== "all") omPills.push({k: "cat", lab: OM_CAT_BY_ID[catF]?.name || catF});
+    if (triadF !== "all") omPills.push({k: "tr", lab: "Lens: " + (TRIAD_BY_ID[triadF]?.name || triadF)});
+    if (q.trim()) omPills.push({k: "q", lab: `“${q.trim()}”`});
+    omFctl.setActive(omPills, k => { if (k === "cat") catF = "all"; else if (k === "tr") triadF = "all"; else if (k === "q") { q = ""; $("#omq").value = ""; } draw(); }, () => { catF = "all"; triadF = "all"; q = ""; $("#omq").value = ""; draw(); });
     $("#ombody").innerHTML = `
       <h3 class="om-sec-h">1. Canonical AI System Families <small>${models.length} architectures</small></h3>
       <p class="om-sec-d">Side-by-side comparison of production AI architectures — from RAG, Hybrid Search, MCP Tool-Use &amp; Multi-Agent Orchestration to Eval-Driven LLMOps, Model Routing, Guardrails, Voice Realtime, Local Edge, and Solo Founder AI Workforce.</p>
@@ -4168,13 +4338,24 @@ function buildOperatingModels() {
 function buildCaseStudies() {
   const root = $("#csroot"); if (!root) return;
   let catF = "all", outF = "all", triadF = "all", q = "";
-  root.innerHTML = `<div class="bar">
-      <div class="grp"><span class="lab">Category</span><button class="chip on" data-cscat="all">All <span class="n">${(CS_DATA.studies || []).length}</span></button>${(CS_DATA.categories || []).map(([cid, cnm]) => `<button class="chip" data-cscat="${cid}">${esc(cnm)}</button>`).join("")}</div>
-      <div class="grp"><span class="lab">Outcome</span><button class="chip on" data-csout="all">All</button><button class="chip" data-csout="win">Win / Breakout</button><button class="chip" data-csout="migration">Migration / Pivot</button><button class="chip" data-csout="outage">Failure / Postmortem</button></div>
-      <div class="grp"><span class="lab">Triad</span><button class="chip on" data-cstr="all">All</button>${TRIAD_PILLARS.map(p => `<button class="triad-pill" data-cstr="${p.id}" style="--tc:${p.color}"><i></i>${esc(p.name)}</button>`).join("")}</div>
-      <div class="grp"><span class="lab">Find</span><input class="search" id="csq" placeholder="hallucination, injection, Cursor, DeepSeek, MCP…"></div>
-      <span class="count" id="cscnt"></span>
+  root.innerHTML = `<div class="pctl" data-csctl>
+      <div class="pctl-row">
+        <div class="pctl-find wide"><input class="search" id="csq" placeholder="Filter hallucination, injection, Cursor, DeepSeek, MCP…"></div>
+        <div class="pctl-tools">
+          <button type="button" class="mapctl-tog pctl-tog" data-ftog="filters" aria-expanded="false">Filters<span class="pctl-badge"></span></button>
+          <span class="pctl-count" id="cscnt"></span>
+        </div>
+      </div>
+      <div class="pctl-active" data-factive></div>
+      <div class="pctl-drawer" data-fpan="filters">
+        <div class="bar pdrawer-bar" style="padding:8px 12px">
+          <div class="grp"><span class="lab">Category</span><button class="chip on" data-cscat="all">All <span class="n">${(CS_DATA.studies || []).length}</span></button>${(CS_DATA.categories || []).map(([cid, cnm]) => `<button class="chip" data-cscat="${cid}">${esc(cnm)}</button>`).join("")}</div>
+          <div class="grp"><span class="lab">Outcome</span><button class="chip on" data-csout="all">All</button><button class="chip" data-csout="win">Win / Breakout</button><button class="chip" data-csout="migration">Migration / Pivot</button><button class="chip" data-csout="outage">Failure / Postmortem</button></div>
+          <div class="grp"><span class="lab">Triad</span><button class="chip on" data-cstr="all">All</button>${TRIAD_PILLARS.map(p => `<button class="triad-pill" data-cstr="${p.id}" style="--tc:${p.color}"><i></i>${esc(p.name)}</button>`).join("")}</div>
+        </div>
+      </div>
     </div><div id="csbody"></div>`;
+  const csFctl = wireFctl(root.querySelector("[data-csctl]"), "cases");
   function draw() {
     const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const matchW = hay => !words.length || words.every(w => hay.toLowerCase().includes(w));
@@ -4185,6 +4366,13 @@ function buildCaseStudies() {
     root.querySelectorAll("[data-csout]").forEach(b => b.classList.toggle("on", b.dataset.csout === outF));
     root.querySelectorAll("[data-cstr]").forEach(b => b.classList.toggle("on", b.dataset.cstr === triadF));
     $("#cscnt").textContent = `${studies.length} case studies · ${lines.length} platform evolutions`;
+    csFctl.setBadge("filters", (catF !== "all" ? 1 : 0) + (outF !== "all" ? 1 : 0) + (triadF !== "all" ? 1 : 0));
+    const csPills = [];
+    if (catF !== "all") { const c = (CS_DATA.categories || []).find(x => x[0] === catF); csPills.push({k: "cat", lab: c ? c[1] : catF}); }
+    if (outF !== "all") csPills.push({k: "out", lab: {win: "Win / Breakout", migration: "Migration / Pivot", outage: "Failure / Postmortem"}[outF] || outF});
+    if (triadF !== "all") csPills.push({k: "tr", lab: "Lens: " + (TRIAD_BY_ID[triadF]?.name || triadF)});
+    if (q.trim()) csPills.push({k: "q", lab: `“${q.trim()}”`});
+    csFctl.setActive(csPills, k => { if (k === "cat") catF = "all"; else if (k === "out") outF = "all"; else if (k === "tr") triadF = "all"; else if (k === "q") { q = ""; $("#csq").value = ""; } draw(); }, () => { catF = "all"; outF = "all"; triadF = "all"; q = ""; $("#csq").value = ""; draw(); });
     $("#csbody").innerHTML = `
       <h3 class="om-sec-h">1. Real-World AI Engineering Case Studies &amp; Failure Postmortems <small>${studies.length} cases</small></h3>
       <div class="cs-grid">${studies.map(c => `<article class="cs-card" style="--tc:${triadColor(c.triad)}">
@@ -4222,12 +4410,23 @@ function buildCaseStudies() {
 function buildPlaybooks() {
   const root = $("#pbroot"); if (!root) return;
   let phaseF = "all", triadF = "all", q = "";
-  root.innerHTML = `<div class="bar">
-      <div class="grp"><span class="lab">Phase</span><button class="chip on" data-pbph="all">All</button>${(PB_DATA.phases || []).map(([pid, pnm]) => `<button class="chip" data-pbph="${pid}">${esc(pnm)}</button>`).join("")}</div>
-      <div class="grp"><span class="lab">Triad</span><button class="chip on" data-pbtr="all">All</button>${TRIAD_PILLARS.map(p => `<button class="triad-pill" data-pbtr="${p.id}" style="--tc:${p.color}"><i></i>${esc(p.name)}</button>`).join("")}</div>
-      <div class="grp"><span class="lab">Find</span><input class="search" id="pbq" placeholder="solo founder, RAG, eval gate, margin, coding agent…"></div>
-      <span class="count" id="pbcnt"></span>
+  root.innerHTML = `<div class="pctl" data-pbctl>
+      <div class="pctl-row">
+        <div class="pctl-find wide"><input class="search" id="pbq" placeholder="Filter solo founder, RAG, eval gate, margin, coding agent…"></div>
+        <div class="pctl-tools">
+          <button type="button" class="mapctl-tog pctl-tog" data-ftog="filters" aria-expanded="false">Filters<span class="pctl-badge"></span></button>
+          <span class="pctl-count" id="pbcnt"></span>
+        </div>
+      </div>
+      <div class="pctl-active" data-factive></div>
+      <div class="pctl-drawer" data-fpan="filters">
+        <div class="bar pdrawer-bar" style="padding:8px 12px">
+          <div class="grp"><span class="lab">Phase</span><button class="chip on" data-pbph="all">All</button>${(PB_DATA.phases || []).map(([pid, pnm]) => `<button class="chip" data-pbph="${pid}">${esc(pnm)}</button>`).join("")}</div>
+          <div class="grp"><span class="lab">Triad</span><button class="chip on" data-pbtr="all">All</button>${TRIAD_PILLARS.map(p => `<button class="triad-pill" data-pbtr="${p.id}" style="--tc:${p.color}"><i></i>${esc(p.name)}</button>`).join("")}</div>
+        </div>
+      </div>
     </div><div id="pbbody"></div>`;
+  const pbFctl = wireFctl(root.querySelector("[data-pbctl]"), "playbooks");
   function draw() {
     const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const matchW = hay => !words.length || words.every(w => hay.toLowerCase().includes(w));
@@ -4238,6 +4437,12 @@ function buildPlaybooks() {
     root.querySelectorAll("[data-pbph]").forEach(b => b.classList.toggle("on", b.dataset.pbph === phaseF));
     root.querySelectorAll("[data-pbtr]").forEach(b => b.classList.toggle("on", b.dataset.pbtr === triadF));
     $("#pbcnt").textContent = `${tracks.length} tracks · ${techs.length} techniques · ${decs.length} decisions · ${bms.length} benchmarks`;
+    pbFctl.setBadge("filters", (phaseF !== "all" ? 1 : 0) + (triadF !== "all" ? 1 : 0));
+    const pbPills = [];
+    if (phaseF !== "all") pbPills.push({k: "ph", lab: PB_PHASE_BY_ID[phaseF]?.name || phaseF});
+    if (triadF !== "all") pbPills.push({k: "tr", lab: "Lens: " + (TRIAD_BY_ID[triadF]?.name || triadF)});
+    if (q.trim()) pbPills.push({k: "q", lab: `“${q.trim()}”`});
+    pbFctl.setActive(pbPills, k => { if (k === "ph") phaseF = "all"; else if (k === "tr") triadF = "all"; else if (k === "q") { q = ""; $("#pbq").value = ""; } draw(); }, () => { phaseF = "all"; triadF = "all"; q = ""; $("#pbq").value = ""; draw(); });
     $("#pbbody").innerHTML = `
       <h3 class="om-sec-h">1. Curated AI Role Mastery Tracks <small>${tracks.length} tracks</small></h3>
       <div class="pb-tracks">${tracks.map(r => `<article class="pb-track" style="--tc:${triadColor(r.triad)}">
@@ -4644,29 +4849,38 @@ function initBookCanvas(container, books) {
 
   const initMini = window.innerWidth > 760;
 
-  container.innerHTML = `<div class="bar">
-      <div class="grp"><span class="lab">Layout</span>
-        <button type="button" class="chip on" data-bcl="flow">Reading flow (DAG)</button>
-        <button type="button" class="chip" data-bcl="shelf">Shelf clusters</button>
+  container.innerHTML = `<div class="pctl" data-bcctl>
+      <div class="pctl-row">
+        <div class="grp pctl-views"><span class="lab">Layout</span>
+          <button type="button" class="chip on" data-bcl="flow">Reading flow (DAG)</button>
+          <button type="button" class="chip" data-bcl="shelf">Shelf clusters</button>
+        </div>
+        <div class="pctl-tools">
+          <div class="pctl-find">
+            <span class="c-search-wrap">
+              <input class="search" id="bcq" placeholder="title, author, shelf… (Enter)">
+              <span class="c-search-cnt" id="bcqcnt"></span>
+            </span>
+          </div>
+          <button type="button" class="mapctl-tog pctl-tog" data-ftog="filters" aria-expanded="false">Filters<span class="pctl-badge"></span></button>
+          <span class="pctl-count" id="bccnt"></span>
+        </div>
       </div>
-      <div class="grp"><span class="lab">Show</span>
-        <button type="button" class="chip on" data-bcf="all">All <span class="n">${books.length}</span></button>
-        <button type="button" class="chip" data-bcf="canon">★ Essential canon <span class="n">${canonSet.size}</span></button>
-        <button type="button" class="chip" data-bcf="books">Books only <span class="n">${nBooksOnly}</span></button>
-        <button type="button" class="chip" data-bcf="hands">Repos &amp; tutorials <span class="n">${nReposTuts}</span></button>
-        <button type="button" class="chip" data-bcf="free">Free online <span class="n">${nFree}</span></button>
+      <div class="pctl-drawer" data-fpan="filters">
+        <div class="bar pdrawer-bar" style="padding:8px 12px">
+          <div class="grp"><span class="lab">Show</span>
+            <button type="button" class="chip on" data-bcf="all">All <span class="n">${books.length}</span></button>
+            <button type="button" class="chip" data-bcf="canon">★ Essential canon <span class="n">${canonSet.size}</span></button>
+            <button type="button" class="chip" data-bcf="books">Books only <span class="n">${nBooksOnly}</span></button>
+            <button type="button" class="chip" data-bcf="hands">Repos &amp; tutorials <span class="n">${nReposTuts}</span></button>
+            <button type="button" class="chip" data-bcf="free">Free online <span class="n">${nFree}</span></button>
+          </div>
+          ${pillars.length ? `<div class="grp"><span class="lab">Lens</span>
+            <button type="button" class="chip on" data-bclens="all">All</button>
+            ${pillars.map(p => `<button type="button" class="chip dc" data-bclens="${p.id}" style="--c:${p.color}">${esc(p.name)} <span class="n">${pillarIds[p.id].length}</span></button>`).join("")}
+          </div>` : ""}
+        </div>
       </div>
-      ${pillars.length ? `<div class="grp"><span class="lab">Lens</span>
-        <button type="button" class="chip on" data-bclens="all">All</button>
-        ${pillars.map(p => `<button type="button" class="chip dc" data-bclens="${p.id}" style="--c:${p.color}">${esc(p.name)} <span class="n">${pillarIds[p.id].length}</span></button>`).join("")}
-      </div>` : ""}
-      <div class="grp"><span class="lab">Find</span>
-        <span class="c-search-wrap">
-          <input class="search" id="bcq" placeholder="title, author, shelf… (Enter cycles)">
-          <span class="c-search-cnt" id="bcqcnt"></span>
-        </span>
-      </div>
-      <span class="count" id="bccnt"></span>
     </div>
     <div class="c-hint-bar" id="bchint">
       <div class="c-hint-short"><b>Book Dependency Canvas</b> — click a book to trace prerequisites &amp; unlocks, double-click for drawer, scroll to zoom, hold <b>Space</b> to pan, or drag any card.</div>
@@ -4725,6 +4939,7 @@ function initBookCanvas(container, books) {
   const lensPill = $("#bclenspill"), lensDot = $("#bclensdot"), lensTxt = $("#bclenstxt");
   const pctBtn = $("#bczpct"), popEl = $("#bcpop"), optBtn = $("#bcoptbtn");
   const qEl = $("#bcq"), qCntEl = $("#bcqcnt");
+  const bcFctl = wireFctl(container.querySelector("[data-bcctl]"), "book-canvas");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const st = {
@@ -4841,6 +5056,7 @@ function initBookCanvas(container, books) {
     }
     if (st.sel && !visSet.has(st.sel.id)) selectNode(null);
     $("#bccnt").textContent = `${visNodes.length} books · ${visEdges.length} dependencies`;
+    bcFctl.setBadge("filters", (st.filt !== "all" ? 1 : 0) + (st.lens ? 1 : 0));
     syncSearchBadge();
     updateChain();
   }
@@ -6965,6 +7181,9 @@ function buildMatrix() {
       buildMatrix();
     });
   }
+  const mxFctl = wireFctl($("#mxctl"), "matrix");
+  mxFctl.setBadge("lens", mxTriad !== "all" ? 1 : 0);
+  mxFctl.setActive(mxTriad !== "all" ? [{k: "tr", lab: "Lens: " + (TRIAD_BY_ID[mxTriad]?.name || mxTriad)}] : [], () => { mxTriad = "all"; buildMatrix(); }, () => { mxTriad = "all"; buildMatrix(); });
   const blocks = [["ml", "ML", t => t.dom === "ml"], ["dl", "DL", t => t.dom === "dl"], ["lm", "LM", t => t.dom === "lm"],
     ...DOM.llm.stages.map(([sid]) => ["llm", {data: "Tokens", arch: "LLM arch.", pre: "Pretrain", post: "LLM post-training", inf: "LLM inference", inside: "Inside"}[sid], t => t.dom === "llm" && t.stage === sid]),
     ["ladder", "Ladder", t => t.dom === "ladder"], ...DOM.app.groups.map(([gid]) => ["app", ({call: "Call", rag: "RAG", agents: "Agents", voice: "Voice", media: "Media", product: "Product", coding: "Coding", computer: "OS/Web", multi: "Multi", enterprise: "Enterprise", vertical: "Verticals", science: "Science", future: "Future"}[gid] || gid), t => t.dom === "app" && t.group === gid]),
@@ -7538,19 +7757,47 @@ const G = (() => {
         }
       }
     };
+    const gFctl = wireFctl($("#gctl"), "graph");
+    const syncGraphBadges = () => {
+      gFctl.setBadge("show", st.show.size);
+      const fCnt = (st.doms.size < DOMS.length ? 1 : 0) + (st.tiers.size < 3 ? 1 : 0) + (st.lens ? 1 : 0);
+      gFctl.setBadge("filters", fCnt);
+      const gp = [];
+      if (st.show.size) gp.push({k: "show", lab: `+ ${st.show.size} node type${st.show.size === 1 ? "" : "s"}`});
+      if (st.doms.size < DOMS.length) gp.push({k: "doms", lab: `${st.doms.size}/${DOMS.length} domains`});
+      if (st.tiers.size < 3) gp.push({k: "tiers", lab: [...st.tiers].map(t => TIER[t] || t).join(", ")});
+      if (st.lens) gp.push({k: "lens", lab: st.lens.title});
+      if (st.q) gp.push({k: "q", lab: `“${st.q}”`});
+      gFctl.setActive(gp, k => {
+        if (k === "show") { st.show.clear(); $$("[data-gs]").forEach(b => b.classList.remove("on")); refilter(); }
+        else if (k === "doms") { DOMS.forEach(d => st.doms.add(d)); $$("[data-gd]").forEach(b => b.classList.add("on")); refilter(); }
+        else if (k === "tiers") { ["core", "working", "deep"].forEach(t => st.tiers.add(t)); $$("[data-gt]").forEach(b => b.classList.add("on")); refilter(); }
+        else if (k === "lens") applyLens(null);
+        else if (k === "q") { st.q = ""; $("#gq").value = ""; }
+        syncGraphBadges(); kick();
+      }, () => {
+        st.show.clear(); $$("[data-gs]").forEach(b => b.classList.remove("on"));
+        DOMS.forEach(d => st.doms.add(d)); $$("[data-gd]").forEach(b => b.classList.add("on"));
+        ["core", "working", "deep"].forEach(t => st.tiers.add(t)); $$("[data-gt]").forEach(b => b.classList.add("on"));
+        st.q = ""; $("#gq").value = "";
+        applyLens(null); refilter(); syncGraphBadges(); kick();
+      });
+    };
     function applyLens(opts) {
-      if (!opts) { st.lens = null; syncGraphLensUI(); kick(); return; }
+      if (!opts) { st.lens = null; syncGraphLensUI(); syncGraphBadges(); kick(); return; }
       st.lens = {title: opts.title, ids: new Set(opts.ids || []), color: opts.color || "#2a78d6", lensId: opts.lensId || ""};
       syncGraphLensUI();
+      syncGraphBadges();
       kick();
     }
     syncGraphLensUI();
+    syncGraphBadges();
     window._applyGraphLensInner = applyLens;
-    $$("[data-gs]").forEach(b => b.onclick = () => { const k = b.dataset.gs; st.show.has(k) ? st.show.delete(k) : st.show.add(k); b.classList.toggle("on"); refilter(); kick(); });
-    $$("[data-gd]").forEach(b => b.onclick = () => { const k = b.dataset.gd; st.doms.has(k) ? st.doms.delete(k) : st.doms.add(k); b.classList.toggle("on"); refilter(); kick(); });
-    $$("[data-gt]").forEach(b => b.onclick = () => { const k = b.dataset.gt; st.tiers.has(k) ? st.tiers.delete(k) : st.tiers.add(k); b.classList.toggle("on"); refilter(); kick(); });
+    $$("[data-gs]").forEach(b => b.onclick = () => { const k = b.dataset.gs; st.show.has(k) ? st.show.delete(k) : st.show.add(k); b.classList.toggle("on"); refilter(); syncGraphBadges(); kick(); });
+    $$("[data-gd]").forEach(b => b.onclick = () => { const k = b.dataset.gd; st.doms.has(k) ? st.doms.delete(k) : st.doms.add(k); b.classList.toggle("on"); refilter(); syncGraphBadges(); kick(); });
+    $$("[data-gt]").forEach(b => b.onclick = () => { const k = b.dataset.gt; st.tiers.has(k) ? st.tiers.delete(k) : st.tiers.add(k); b.classList.toggle("on"); refilter(); syncGraphBadges(); kick(); });
     $$("[data-gl]").forEach(b => b.onclick = () => setLayout(b.dataset.gl));
-    $("#gq").oninput = e => { st.q = e.target.value.trim().toLowerCase(); kick(); };
+    $("#gq").oninput = e => { st.q = e.target.value.trim().toLowerCase(); syncGraphBadges(); kick(); };
     $("#gq").onkeydown = e => { if (e.key === "Enter") { const n = vis.filter(matchQ).sort((a, b) => (b.kind === "topic") - (a.kind === "topic"))[0]; if (n) { center(n); open(n); } } };
     $$("[data-gz]").forEach(b => b.onclick = () => {
       const z = b.dataset.gz;
@@ -8326,10 +8573,20 @@ function buildBuildView() {
         </div>
         <div class="bv-sizes" role="group" aria-label="Size of build">${sizes.map(([id, nm, n, t, d]) => `<button type="button" class="bv-size${st.mode === id ? " on" : ""}" data-bvmode="${id}" aria-pressed="${st.mode === id}"><b>${n}</b><strong>${esc(nm)}</strong><em>${esc(t)}</em><small>${esc(d)}</small></button>`).join("")}</div>
       </header>
-      <div class="bar bv-bar">
-        <div class="grp"><span class="lab">Stage</span><button type="button" class="chip${st.stage === "all" ? " on" : ""}" data-bvstage="all">All</button>${STG.map(sg => `<button type="button" class="chip${st.stage === sg.id ? " on" : ""}" data-bvstage="${sg.id}" style="--c:var(--${sg.dom})" title="${esc(sg.title)}"><i class="sd"></i>${sg.num}. ${esc(sg.short || sg.title)} <span class="n">${stageCounts[sg.id]}</span></button>`).join("")}</div>
-        ${st.mode !== "routes" ? `<div class="grp"><span class="lab">Level</span>${[[0, "All"], [1, "Intro"], [2, "Intermediate"], [3, "Advanced"]].map(([v, l]) => `<button type="button" class="chip${st.level === v ? " on" : ""}" data-bvlevel="${v}">${l}</button>`).join("")}</div>` : ""}
-        <div class="grp"><span class="lab">Find</span><input class="search" id="bvq" placeholder="backprop, attention, BM25, kernel…" value="${esc(st.q)}" aria-label="Search builds"></div>
+      <div class="pctl" data-bvctl>
+        <div class="pctl-row">
+          <div class="pctl-find wide"><input class="search" id="bvq" placeholder="Filter backprop, attention, BM25, kernel…" value="${esc(st.q)}" aria-label="Search builds"></div>
+          <div class="pctl-tools">
+            <button type="button" class="mapctl-tog pctl-tog" data-ftog="filters" aria-expanded="false">Filters<span class="pctl-badge"></span></button>
+          </div>
+        </div>
+        <div class="pctl-active" data-factive></div>
+        <div class="pctl-drawer" data-fpan="filters">
+          <div class="bar pdrawer-bar bv-bar" style="padding:8px 12px">
+            <div class="grp"><span class="lab">Stage</span><button type="button" class="chip${st.stage === "all" ? " on" : ""}" data-bvstage="all">All</button>${STG.map(sg => `<button type="button" class="chip${st.stage === sg.id ? " on" : ""}" data-bvstage="${sg.id}" style="--c:var(--${sg.dom})" title="${esc(sg.title)}"><i class="sd"></i>${sg.num}. ${esc(sg.short || sg.title)} <span class="n">${stageCounts[sg.id]}</span></button>`).join("")}</div>
+            ${st.mode !== "routes" ? `<div class="grp"><span class="lab">Level</span>${[[0, "All"], [1, "Intro"], [2, "Intermediate"], [3, "Advanced"]].map(([v, l]) => `<button type="button" class="chip${st.level === v ? " on" : ""}" data-bvlevel="${v}">${l}</button>`).join("")}</div>` : ""}
+          </div>
+        </div>
       </div>
       ${st.topic && T[st.topic] ? `<div class="bv-active">Showing builds for <button type="button" data-bvtopic-clear>${esc(T[st.topic].name)} ✕</button></div>` : ""}
       <div id="bvbody">${body()}</div>
@@ -8349,11 +8606,24 @@ function buildBuildView() {
     }
   }
   function wire() {
+    const bvFctl = wireFctl(root.querySelector("[data-bvctl]"), "build");
+    const syncBvBadges = () => {
+      bvFctl.setBadge("filters", (st.stage !== "all" ? 1 : 0) + (st.level ? 1 : 0));
+      const bp = [];
+      if (st.stage !== "all") { const sg = STG_BY_ID[st.stage]; bp.push({k: "stage", lab: sg ? `${sg.num}. ${sg.short || sg.title}` : st.stage}); }
+      if (st.level) bp.push({k: "level", lab: ["", "Intro", "Intermediate", "Advanced"][st.level] || String(st.level)});
+      if (st.q) bp.push({k: "q", lab: `“${st.q}”`});
+      bvFctl.setActive(bp, k => {
+        if (k === "stage") st.stage = "all"; else if (k === "level") st.level = 0; else if (k === "q") st.q = "";
+        draw();
+      }, () => { st.stage = "all"; st.level = 0; st.q = ""; draw(); });
+    };
+    syncBvBadges();
     root.querySelectorAll("[data-bvmode]").forEach(b => b.onclick = () => { st.mode = b.dataset.bvmode; if (st.mode === "routes") st.level = 0; draw(); });
     root.querySelectorAll("[data-bvstage]").forEach(b => b.onclick = () => { st.stage = st.stage === b.dataset.bvstage ? "all" : b.dataset.bvstage; draw(); });
     root.querySelectorAll("[data-bvlevel]").forEach(b => b.onclick = () => { const v = +b.dataset.bvlevel; st.level = st.level === v ? 0 : v; draw(); });
     const tc = root.querySelector("[data-bvtopic-clear]"); if (tc) tc.onclick = () => { st.topic = null; draw(); };
-    const qi = $("#bvq"); if (qi) qi.oninput = () => { st.q = qi.value.trim().toLowerCase(); redrawBody(); };
+    const qi = $("#bvq"); if (qi) qi.oninput = () => { st.q = qi.value.trim().toLowerCase(); syncBvBadges(); redrawBody(); };
     const openers = {books: "_openBooksTriad", courses: "_openCoursesTriad", guides: "_openGuidesTriad", papers: "_openPapersTriad", map: "_openMapTriad", pioneers: "_openPioneersTriad"};
     root.querySelectorAll("[data-bvlens]").forEach(b => b.onclick = () => {
       const k = b.dataset.bvlens, fn = openers[k];
