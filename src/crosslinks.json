@@ -21,6 +21,14 @@
       "why": "ARIMA, vector autoregressions, and unit-root econometrics."
     }
   ],
+  "gpuperf": [
+    {
+      "atlas": "game-development-field-map",
+      "topic_id": "gpu-profiling-perf",
+      "name": "Frame profiling: RenderDoc & Tracy",
+      "why": "Diagnosing GPU compute, overdraw, and memory-bandwidth stalls."
+    }
+  ],
   "l-sdd-skills": [
     {
       "atlas": "self-mastery-field-map",
@@ -49,6 +57,14 @@
       "why": "Figma Dev Mode, Code Connect, and Figma MCP parity."
     }
   ],
+  "models": [
+    {
+      "atlas": "security-field-map",
+      "topic_id": "ai-supply-chain",
+      "name": "Model, weight & dataset supply chain",
+      "why": "Malicious model weights, unsafe pickle deserialization, and corpus risks."
+    }
+  ],
   "ingest": [
     {
       "atlas": "data-engineering-field-map",
@@ -75,6 +91,12 @@
       "topic_id": "ai-rag-evals",
       "name": "RAG, pgvector HNSW & CI eval gates",
       "why": "pgvector HNSW search and CI evaluation gates for RAG."
+    },
+    {
+      "atlas": "security-field-map",
+      "topic_id": "rag-data-leakage",
+      "name": "RAG isolation & sensitive data leakage",
+      "why": "Pre-retrieval ACLs and cross-tenant isolation in RAG pipelines."
     }
   ],
   "text2sql": [
@@ -83,6 +105,14 @@
       "topic_id": "text-to-sql",
       "name": "Text-to-SQL & natural-language BI",
       "why": "Semantic layers and reliable natural-language BI."
+    }
+  ],
+  "agents": [
+    {
+      "atlas": "security-field-map",
+      "topic_id": "agent-tool-authz",
+      "name": "Agent, MCP & tool authorization",
+      "why": "Containing the lethal trifecta across private data, untrusted text, and MCP tools."
     }
   ],
   "workflows": [
@@ -117,6 +147,20 @@
       "topic_id": "agents-over-data",
       "name": "AI agents over data & MCP",
       "why": "Safe MCP and agent access over governed data assets."
+    },
+    {
+      "atlas": "security-field-map",
+      "topic_id": "agent-tool-authz",
+      "name": "Agent, MCP & tool authorization",
+      "why": "Authorization boundaries and least privilege for MCP and A2A tool calls."
+    }
+  ],
+  "sandboxes": [
+    {
+      "atlas": "security-field-map",
+      "topic_id": "agent-tool-authz",
+      "name": "Agent, MCP & tool authorization",
+      "why": "Sandboxing tool execution and enforcing least-privilege agent permissions."
     }
   ],
   "s2s": [
@@ -131,6 +175,28 @@
       "topic_id": "voice-multimodal-ai",
       "name": "Voice, Camera & Live Multimodal AI",
       "why": "Live camera, audio, and multimodal AI on mobile."
+    }
+  ],
+  "genmedia": [
+    {
+      "atlas": "game-development-field-map",
+      "topic_id": "genai-in-games",
+      "name": "Generative AI in games & guardrails",
+      "why": "Generative image/asset workflows, cost tradeoffs, and AI disclosures."
+    }
+  ],
+  "audiogen": [
+    {
+      "atlas": "game-development-field-map",
+      "topic_id": "adaptive-music",
+      "name": "Interactive & adaptive game music",
+      "why": "Interactive horizontal/vertical music stems reacting to game state."
+    },
+    {
+      "atlas": "game-development-field-map",
+      "topic_id": "sound-design-foley",
+      "name": "Sound design, foley, buses & loudness",
+      "why": "Layered foley, audio buses, loudness targets, and responsive sound cues."
     }
   ],
   "aiux": [
@@ -201,12 +267,34 @@
       "why": "AI SRE agents for automated incident investigation."
     }
   ],
+  "secopsai": [
+    {
+      "atlas": "security-field-map",
+      "topic_id": "ai-in-defense",
+      "name": "AI for triage, code audit & SecOps",
+      "why": "Using LLMs for SOC alert triage, code auditing, and SecOps."
+    },
+    {
+      "atlas": "security-field-map",
+      "topic_id": "ai-in-offense",
+      "name": "AI-assisted offense & eval benchmarks",
+      "why": "Autonomous security agents on vulnerability benchmarks and defense shifts."
+    }
+  ],
   "roboticsapps": [
     {
       "atlas": "mobile-engineering-field-map",
       "topic_id": "xr",
       "name": "Spatial Mobile: visionOS & XR",
       "why": "Spatial computing on visionOS and mobile XR."
+    }
+  ],
+  "genworlds": [
+    {
+      "atlas": "game-development-field-map",
+      "topic_id": "genai-in-games",
+      "name": "Generative AI in games & guardrails",
+      "why": "Where generative AI fits in games, latency/cost limits, and Steam disclosures."
     }
   ],
   "agentecon": [
@@ -249,6 +337,12 @@
       "topic_id": "mobile-ai-evals",
       "name": "Mobile AI Evals & Injection Defense",
       "why": "On-device and mobile AI evals and injection defense."
+    },
+    {
+      "atlas": "security-field-map",
+      "topic_id": "prompt-injection",
+      "name": "Direct & indirect prompt injection",
+      "why": "Direct and indirect prompt injection threat models and defenses."
     }
   ],
   "guard": [
@@ -263,6 +357,18 @@
       "topic_id": "marketplace-trust",
       "name": "Trust & safety, KYC, double-blind reviews & price clarity",
       "why": "UX trust signals, KYC flows, and transparent reviews."
+    },
+    {
+      "atlas": "security-field-map",
+      "topic_id": "owasp-llm-top10",
+      "name": "OWASP Top 10 for LLM & GenAI apps",
+      "why": "OWASP Top 10 failure modes for LLM and agentic applications."
+    },
+    {
+      "atlas": "game-development-field-map",
+      "topic_id": "genai-in-games",
+      "name": "Generative AI in games & guardrails",
+      "why": "Runtime guardrails, cost caps, and disclosure rules for generative AI."
     }
   ],
   "obs": [
@@ -325,6 +431,12 @@
       "topic_id": "pii-masking",
       "name": "PII, masking & encryption",
       "why": "PII detection, masking, and column encryption."
+    },
+    {
+      "atlas": "security-field-map",
+      "topic_id": "privacy-engineering",
+      "name": "Privacy by design & data minimization",
+      "why": "Data minimization, retention limits, and purpose-bound architecture."
     }
   ]
 }
