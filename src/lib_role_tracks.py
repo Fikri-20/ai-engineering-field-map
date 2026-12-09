@@ -10,7 +10,7 @@ ROADMAP_BENCHMARKS = [
         id="01-ai-founder-corpus",
         name="01-AI Founding Engineer Corpus (Owner's Local Curriculum)",
         kind="Owner's Own Local Curriculum, Not an External Benchmark",
-        url="https://fikri-20.github.io/ai-engineering-field-map/",
+        url="https://ai-field-map.pages.dev/",
         focus="The owner's private 01-AI study corpus: a lean path through LLM internals, production AI applications, PRODUCTION-CHECKLIST.md (A-I), and four time-boxed Founder Reps, published through this atlas rather than as an independent course.",
         strengths=[
             "Written for one reader, so it can be edited freely and tied directly to the projects being shipped.",

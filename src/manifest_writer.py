@@ -8,7 +8,7 @@ Emits a structured JSON manifest enabling cross-atlas search, deep linking
 import json
 from pathlib import Path
 
-BASE_URL = "https://fikri-20.github.io/ai-engineering-field-map/"
+BASE_URL = "https://ai-field-map.pages.dev/"
 
 CROSS_LINKS = {
     "pm": {
