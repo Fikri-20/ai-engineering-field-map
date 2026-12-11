@@ -1,4 +1,62 @@
 {
+  "linalg": [
+    {
+      "atlas": "quant-finance-field-map",
+      "topic_id": "linear-algebra-quant",
+      "name": "Linear algebra & matrix methods",
+      "why": "How matrices, eigenvalues and decompositions show up in covariance matrices, regressions and factor models."
+    },
+    {
+      "atlas": "quant-finance-field-map",
+      "topic_id": "convex-optimization",
+      "name": "Optimisation & convex programming",
+      "why": "Why many quant problems reduce to convex programs and how they are solved reliably."
+    }
+  ],
+  "slt": [
+    {
+      "atlas": "quant-finance-field-map",
+      "topic_id": "ml-foundations-finance",
+      "name": "ML basics for financial data",
+      "why": "Bias and variance, regularisation and validation when signal-to-noise is very low."
+    }
+  ],
+  "features": [
+    {
+      "atlas": "quant-finance-field-map",
+      "topic_id": "features-labels",
+      "name": "Features, labels & meta-labeling",
+      "why": "Building features and labels (fixed horizon, triple barrier, meta-labels) from prices without leaking the future."
+    },
+    {
+      "atlas": "data-engineering-field-map",
+      "topic_id": "point-in-time",
+      "name": "Point-in-time joins & leakage",
+      "why": "How point-in-time joins prevent label leakage in training sets."
+    }
+  ],
+  "bayesml": [
+    {
+      "atlas": "quant-finance-field-map",
+      "topic_id": "bayesian-methods",
+      "name": "Bayesian methods & shrinkage",
+      "why": "How priors, posteriors and shrinkage help when data are short and noisy."
+    },
+    {
+      "atlas": "self-mastery-field-map",
+      "topic_id": "bayesian-updating",
+      "name": "Bayesian Updating & Coherence",
+      "why": "Updating beliefs proportionally to new evidence instead of ignoring or overreacting to it."
+    }
+  ],
+  "rlbasics": [
+    {
+      "atlas": "quant-finance-field-map",
+      "topic_id": "rl-execution-trading",
+      "name": "Reinforcement learning for execution",
+      "why": "How reinforcement learning is applied to order execution and market making, and what makes it hard to trust."
+    }
+  ],
   "causal": [
     {
       "atlas": "product-management-field-map",
@@ -19,6 +77,26 @@
       "topic_id": "time-series-var",
       "name": "Time series: ARIMA, VAR & unit roots",
       "why": "ARIMA, vector autoregressions, and unit-root econometrics."
+    },
+    {
+      "atlas": "quant-finance-field-map",
+      "topic_id": "deep-learning-ts",
+      "name": "Deep learning for market time series",
+      "why": "When recurrent, convolutional or transformer models help on market time series, and what published evidence shows."
+    },
+    {
+      "atlas": "quant-finance-field-map",
+      "topic_id": "purged-cv",
+      "name": "Purged & embargoed cross-validation",
+      "why": "Why ordinary k-fold cross-validation leaks on overlapping financial labels and how purging and embargo fix it."
+    }
+  ],
+  "deeprl": [
+    {
+      "atlas": "quant-finance-field-map",
+      "topic_id": "rl-execution-trading",
+      "name": "Reinforcement learning for execution",
+      "why": "How reinforcement learning is applied to order execution and market making, and what makes it hard to trust."
     }
   ],
   "gpuperf": [
@@ -163,6 +241,22 @@
       "why": "Sandboxing tool execution and enforcing least-privilege agent permissions."
     }
   ],
+  "asr": [
+    {
+      "atlas": "content-storytelling-field-map",
+      "topic_id": "captions-transcripts",
+      "name": "Captions, transcripts & accessibility",
+      "why": "Captions, transcripts and audio descriptions that widen your audience and help search."
+    }
+  ],
+  "tts": [
+    {
+      "atlas": "content-storytelling-field-map",
+      "topic_id": "ai-voice-dubbing",
+      "name": "AI voice, cloning & dubbing",
+      "why": "How AI voice cloning and automatic dubbing work, and what consent and disclosure rules apply."
+    }
+  ],
   "s2s": [
     {
       "atlas": "product-design-field-map",
@@ -183,6 +277,24 @@
       "topic_id": "genai-in-games",
       "name": "Generative AI in games & guardrails",
       "why": "Generative image/asset workflows, cost tradeoffs, and AI disclosures."
+    },
+    {
+      "atlas": "content-storytelling-field-map",
+      "topic_id": "ai-video-generation",
+      "name": "Generated video & AI avatars",
+      "why": "What generated video and AI avatars can do in 2024 to 2026 and where they fail or mislead."
+    },
+    {
+      "atlas": "content-storytelling-field-map",
+      "topic_id": "ai-image-generation",
+      "name": "AI images & visual generation",
+      "why": "How creators use image generators for thumbnails and illustrations, and the rights and quality limits."
+    },
+    {
+      "atlas": "content-storytelling-field-map",
+      "topic_id": "content-provenance-c2pa",
+      "name": "Provenance, C2PA & watermarks",
+      "why": "How C2PA content credentials and watermarks show where an image or video came from."
     }
   ],
   "audiogen": [
@@ -257,14 +369,48 @@
     {
       "atlas": "devops-platform-field-map",
       "topic_id": "agents-in-ci",
-      "name": "AI agents in CI & code review",
+      "name": "AI agents in CI, review & IaC",
       "why": "Integrating AI review and triage agents into CI pipelines."
     },
     {
       "atlas": "devops-platform-field-map",
       "topic_id": "ai-sre-agents",
-      "name": "AI SRE agents & incident automation",
+      "name": "AIOps & AI SRE agents",
       "why": "AI SRE agents for automated incident investigation."
+    }
+  ],
+  "simulations": [
+    {
+      "atlas": "product-management-field-map",
+      "topic_id": "agent-users",
+      "name": "Designing for agent users: MCP & agentic commerce",
+      "why": "Designing products and MCP surfaces for agent users."
+    },
+    {
+      "atlas": "product-design-field-map",
+      "topic_id": "ai-assistant-apps",
+      "name": "Apps inside AI assistants: MCP Apps & ChatGPT Apps SDK",
+      "why": "Interactive app surfaces inside AI assistants and MCP Apps."
+    }
+  ],
+  "eduai": [
+    {
+      "atlas": "learning-field-map",
+      "topic_id": "llm-tutors",
+      "name": "LLM tutors & what studies found",
+      "why": "What 2023-2026 studies found when students learned with LLM tutors, and which designs helped or hurt."
+    },
+    {
+      "atlas": "instructional-design-field-map",
+      "topic_id": "llm-tutors",
+      "name": "LLM tutors & 2024–2026 evidence",
+      "why": "What 2024-2026 trials of LLM tutors found about learning gains and over-reliance."
+    },
+    {
+      "atlas": "instructional-design-field-map",
+      "topic_id": "intelligent-tutoring",
+      "name": "Intelligent tutoring systems",
+      "why": "How intelligent tutoring systems model the learner and give step-level help, and what evaluations found."
     }
   ],
   "secopsai": [
@@ -287,28 +433,6 @@
       "topic_id": "xr",
       "name": "Spatial Mobile: visionOS & XR",
       "why": "Spatial computing on visionOS and mobile XR."
-    }
-  ],
-  "genworlds": [
-    {
-      "atlas": "game-development-field-map",
-      "topic_id": "genai-in-games",
-      "name": "Generative AI in games & guardrails",
-      "why": "Where generative AI fits in games, latency/cost limits, and Steam disclosures."
-    }
-  ],
-  "agentecon": [
-    {
-      "atlas": "product-management-field-map",
-      "topic_id": "agent-users",
-      "name": "Designing for agent users: MCP & agentic commerce",
-      "why": "Designing products and MCP surfaces for agent users."
-    },
-    {
-      "atlas": "product-design-field-map",
-      "topic_id": "ai-assistant-apps",
-      "name": "Apps inside AI assistants: MCP Apps & ChatGPT Apps SDK",
-      "why": "Interactive app surfaces inside AI assistants and MCP Apps."
     }
   ],
   "agenteval": [
@@ -379,12 +503,6 @@
       "why": "Monitoring versus high-cardinality observability."
     },
     {
-      "atlas": "web-engineering-field-map",
-      "topic_id": "observability",
-      "name": "Observability: logs, metrics, traces",
-      "why": "Correlating logs, metrics, and distributed traces."
-    },
-    {
       "atlas": "data-engineering-field-map",
       "topic_id": "data-observability",
       "name": "Data observability & anomaly checks",
@@ -403,6 +521,14 @@
       "topic_id": "gross-margin",
       "name": "Gross Margin & AI Compute Costs",
       "why": "Gross margin structure and AI compute cost pressure."
+    }
+  ],
+  "worldmodels": [
+    {
+      "atlas": "game-development-field-map",
+      "topic_id": "genai-in-games",
+      "name": "Generative AI in games & guardrails",
+      "why": "Where generative AI fits in games, latency/cost limits, and Steam disclosures."
     }
   ],
   "governance": [
