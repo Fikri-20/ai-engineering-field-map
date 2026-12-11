@@ -7,6 +7,11 @@ This project uses [Semantic Versioning](https://semver.org/):
 - **MINOR** (`4.Y.0` / `5.Y.0`) — new views, interactive canvas/UI features, topics, lineages, or batches of books/papers/resources
 - **PATCH** (`5.y.Z`) — bug fixes, link fixes, metadata updates, UI/CSS fixes, and wording improvements
 
+## [5.2.1] - 2026-12-11
+
+### Changed
+- Cross-atlas links: the hub now covers 17 atlases; See-also links to and from Learning, Teaching & Instructional Design, Content & Storytelling and Quantitative Finance; sibling labels updated.
+
 ## [5.2.0] - 2026-12-10
 
 Applies the critique and the 13 taxonomy proposals in the 9 December review (`_reviews/ai-engineering-field-map.md` in the roadmaps workspace). New data is in `src/lib_v52_review.py`. Every new page was opened on 9–10 December 2026 and every new arXiv id was checked against the arXiv API.
